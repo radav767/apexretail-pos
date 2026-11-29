@@ -1,5 +1,7 @@
 # Minimum Windows recovery tools — 29 November 2026
 
+**Update:** operator has verified native GnuPG2.5.24 at `C:\Program Files\GnuPG\bin\gpg.exe`; no key generated/imported. Installation instructions below are retained for provenance, not a request to reinstall. Proceed with the [hash-pinned dedicated-home key ceremony](PHASE11-WINDOWS-KEY-CEREMONY-2026-11-29.md); portable PostgreSQL staging remains pending.
+
 Operator confirms push through775c4cd. GPG/Docker unavailable; both WSL checks report “The Windows Subsystem for Linux is not installed.” SSH/SCP commands exist, but authenticated server access/host identity are unverified. No laptop installation, key generation or settings change has occurred. This document prepares operator actions; Linux cannot perform or attest them.
 
 Use native **Gpg4win5.1.2** for laptop-only key custody and **PostgreSQL16.16-2 portable x64 binaries** for a separately commissioned restore cluster. WSL, Docker, Python, pgAdmin and a persistent database service are not required by this plan. Native Windows restore execution remains untested; do not treat tool installation as backup or restore acceptance. PostgreSQL16 is a restore target for qualification, not authorization to major-upgrade production.

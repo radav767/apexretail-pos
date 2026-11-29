@@ -1,0 +1,11 @@
+{
+  "root": "/tmp/apex-phase11-pwsh-parser-1ksmjnfj",
+  "archive_sha256": "c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb",
+  "version": "7.7.0",
+  "windows_executed": false,
+  "metadata_url": "https://api.github.com/repos/PowerShell/PowerShell/releases/latest",
+  "download_url": "https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell-7.7.0-linux-x64.tar.gz",
+  "executable_sha256": "3f27efac38d345f9a39dbb68c7ca519bcab35884a4f12e36ce0e456f876d275a",
+  "scope": "Linux syntax/AST and non-Windows guard only; no key-generation branch",
+  "production_or_windows_installation": false
+}

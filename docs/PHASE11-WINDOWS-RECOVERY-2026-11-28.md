@@ -4,6 +4,8 @@ The user authorizes a **new dedicated backup/recovery identity on the current Wi
 
 ## Actual new-backup state
 
+**Current operator step,29 November:** native GnuPG2.5.24 verified at `C:\Program Files\GnuPG\bin\gpg.exe`; no key generated/imported. Follow the [exact pinned dedicated-home initializer and invocation](PHASE11-WINDOWS-KEY-CEREMONY-2026-11-29.md). It supersedes the old unexecuted draft and earlier “stop after installation” instruction. Portable PostgreSQL staging/challenge/copies/backup/restore remain pending.
+
 No new real private recovery key has been generated on Linux or provisioned on the server. Windows generation has not run. No new public recipient has been received, source encryption context installed, production backup captured, off-host copy transferred, independent copy verified, full restore performed or recurring job changed. Deployment has not been attempted.
 
 Operator confirms push through775c4cd.29 November follow-up: **GPG/Docker unavailable; WSL NOT installed; SSH/SCP available**. Both WSL distribution/status commands explicitly returned “The Windows Subsystem for Linux is not installed.” No installation, key generation or settings changes occurred. Earlier WSL command-presence evidence did not establish the subsystem. SSH/SCP presence still does not establish authenticated source access or host trust. Second approved device remains planned, not verified custody.

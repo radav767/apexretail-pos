@@ -1,0 +1,11 @@
+{
+  "parse_errors": 0,
+  "automatic_variable_assignments": 0,
+  "gpg_calls": 6,
+  "dedicated_home_checks": true,
+  "native_pinentry_contract": true,
+  "numeric_sid_acl_contract": true,
+  "non_windows_execution_blocked": true,
+  "private_keys_generated": false,
+  "windows_executed": false
+}

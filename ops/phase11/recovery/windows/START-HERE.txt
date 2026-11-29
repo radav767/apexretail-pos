@@ -1,3 +1,9 @@
+CURRENT STEP — Native GnuPG2.5.24 verified; no recovery key generated/imported.
+Follow docs/PHASE11-WINDOWS-KEY-CEREMONY-2026-11-29.md and its exact current
+initializer SHA256/invocation. Old draft/source ZIPs are superseded. Do not
+reinstall GnuPG or repeat WSL discovery. Use the explicit verified executable
+and dedicated protected Windows recovery home; native pinentry only.
+
 WINDOWS RECOVERY — NATIVE INSTALLATION PLAN, 29 NOVEMBER 2026
 
 Operator discovery is complete: GPG and Docker absent; WSL reports not installed;

@@ -1,0 +1,15 @@
+{
+  "source_path": "ops/phase11/recovery/windows/Initialize-ApexRecovery.ps1",
+  "sha256": "9ea80bcb50f4570634de9977e51946c34d4d241d6f68d4dc4368e3ded0831ea6",
+  "encoding": "UTF-8 ASCII-compatible, LF, no BOM",
+  "gpg_executable": "C:\\Program Files\\GnuPG\\bin\\gpg.exe",
+  "expected_version_line": "gpg (GnuPG) 2.5.24",
+  "operator_native_version_verified": true,
+  "recovery_key_generated": false,
+  "windows_initializer_executed": false,
+  "public_recipient_received": false,
+  "challenge_created": false,
+  "backup_restore_accepted": false,
+  "native_pinentry_acceptance": "pending owner witness",
+  "old_draft_superseded": true
+}
