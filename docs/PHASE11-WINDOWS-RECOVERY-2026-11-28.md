@@ -1,0 +1,52 @@
+# New Windows recovery setup and permission qualification — 28 November 2026
+
+The user authorizes a **new dedicated backup/recovery identity on the current Windows laptop**, fresh complete production backup/recovery, reviewed recurring backups and then the limited POS + Backoffice deployment after all required gates pass. This supersedes the earlier requirement to locate/reuse3AFF or the missing old-laptop key. All old keys/backups/data remain preserved; none is marked recovered or deleted. Application/JWT/entitlement/provider credentials remain unchanged. Super Admin stays closed; no optional expansion, real provider/message/payout action or APK publication.
+
+## Actual new-backup state
+
+No new real private recovery key has been generated on Linux or provisioned on the server. Windows generation has not run. No new public recipient has been received, source encryption context installed, production backup captured, off-host copy transferred, independent copy verified, full restore performed or recurring job changed. Deployment has not been attempted.
+
+The user is unsure which Windows tools are installed and mentions a second approved device. It is recorded as the intended second location, not custody/copy proof. The current Linux session has no assumed laptop access. The immediate required operator action is the five-tool availability check already supplied:
+
+```powershell
+'gpg','docker','wsl','ssh','scp' | ForEach-Object {
+  [pscustomobject]@{
+    Tool = $_
+    Available = [bool](Get-Command $_ -ErrorAction SilentlyContinue)
+  }
+}
+```
+
+Return only those booleans. No private keys, passphrases, credentials, customer data or environment dumps are requested. After tools are known, use the existing approved transfer method and verify its host identity; do not assume the laptop has SSH access or a suitable restore engine. Identify the second device/location with a non-sensitive reference and actual accessible destination when needed.
+
+## Prepared laptop/server boundary
+
+[Recovery procedure](../ops/phase11/recovery/README.md) defines the finite ceremony and initial preserve-all retention/failure policy. `Check-ApexRecoveryTools.ps1` is read-only. `Initialize-ApexRecovery.ps1` is **prepared for review, not Windows-executed acceptance**: new local home/ACL, native protected pinentry, dedicated RSA4096 v4 primary/signing+encryption subkey, local protected-keystore checks, public-only export. It does not export private material, use passphrases in arguments/files/loopback, modify old homes or configure scheduled tasks. Official tool/provenance verification and actual Windows execution remain required. Do not bypass an organizational execution policy; use a reviewed native-GUI alternative if scripts are disallowed.
+
+A public-only source package is hash-pinned for later transfer; the operator should run only the tool check now. Private generation and any owner-controlled recovery-copy export/import occur locally on the laptop. A second real independent copy/location and tested unlock/recovery procedure are still required; another directory on the laptop is insufficient.
+
+`public_recipient.py` bounds ASCII armor/packet/MPI parsing, rejects secret/compressed/encrypted/partial/duplicate/unsupported inputs and independently calculates primary/subkey fingerprints and export hash before native GnuPG. `key_context.py` requires exact independently confirmed fingerprints/hash, refuses the old identities and existing/escaping contexts, imports only public data into a new protected context, checks native self-signatures/binding/validity/capabilities and refuses secret material. It does not read production data or application credentials, create private keys, replace old contexts or claim functional decryption/restore/copy success. It never uses --always-trust. It has not been run with a real new Windows recipient; positive Windows↔server key qualification remains open.
+
+Seven public-input tests pass, including native GnuPG refusal of structurally plausible but unsigned synthetic packets. These tests generate **no private keys** and prove no real custody or backup. The PowerShell scripts were source-reviewed here; no PowerShell/Windows runtime was available, so no native Windows execution result is claimed.
+
+## Independent production-permission qualification completed in isolation
+
+Read-only `permissions_preflight.py` resolves the established database binding in memory and asserts a REPEATABLE READ READ ONLY transaction before metadata queries. It captures schemas/owners/effective table+column DML/sequences/functions/role attributes/default ACLs, **no business rows, passwords or signing keys**. Actual production p10a has79 tables,29 app-owned,3 app-owned guard functions,51 functions total, one sequence, no inherited roles/security-definer functions/default ACL records; public-schema CREATE is available to the app. No production grant/owner/service/account change was made.
+
+`permission_profile.py` supports **only the owned synthetic peer-auth cluster**, not production. The explicit proposed narrowing transfers app-owned tables and invoker guard functions to postgres, removes structural DDL/TRUNCATE/REFERENCES/TRIGGER capabilities and makes `alembic_version` read-only to the runtime. Existing business SELECT/INSERT/UPDATE/DELETE and column rights, function execution, role attributes and RLS state are preserved. No security-definer ownership change is permitted. These intentional ownership/metadata-write reductions are documented; no broader authority is granted. The lab normalizes PUBLIC grants while reproducing the business role; a production installer must preserve separately reviewed other grantees and explicitly account for PUBLIC-schema CREATE reduction. This fixture helper is not a production ownership installer. Once a production profile is committed, forward recovery must retain it, not restore app ownership or disable guards.
+
+New socket-only PostgreSQL14 cluster port55445 uses peer mapping: root/postgres→database owner, nobody→apex_user; nobody cannot become/connect as postgres. This uses the existing **test** OS user, not a proposed production shared-service identity. Source metadata was mirrored and effective table/column authority verified, then narrowed.29 ordered p10a→p11ac migrations preserve original data/functions/guards.80 inspected first-party API/session/finance/refund/stock/procurement/count/export/media/PDF/retention/lease tests pass as actual OS nobody and DB apex_user,32subtests/no skips. Six structural/admin actions and a separate owner connection are denied. Two profile-policy tests pass.
+
+A separate fresh populated database contains the30-row cash/credit/refund/collection/debt/stock/open-shift/revoked-session/pending-print/quarantine corpus. Both mirror and explicit narrowing preserve row hashes/numeric controls/function bodies; upgrading to head preserves original ownership/guards/data. Actual ASGI flows as the unprivileged OS/DB role create a newer sale and immutable PDF, logout-all, then a fresh process rejects the revoked credential401, reads the original receipt/PDF bytes and replays the original request once with current same-owner authentication. Final4sales/net35.00, stock97, user epoch1, original POS revocation/pending print/quarantine/queue evidence remain. No provider or physical printer acceptance is claimed.
+
+This qualifies a bounded SQL/runtime-principal profile, **not production cutover readiness**. It does not activate a production OS account, provision private config/media access, change HBA/roles, or qualify every supported business/UI/device combination. Earlier inaccessible private venv path failed the unprivileged probe; the fix uses the sealed accessible runtime rather than broadening permissions on the private source environment. The first disposable cluster start failed its socket-group setting; a fresh cluster uses an explicit process group, with no host group membership changes. Earlier failed fixtures/evidence retained.
+
+## Remaining finite gates/actions
+
+1. **Windows interaction:** tool booleans; locally generated/protected new identity; public export/fingerprints/hash; genuine challenge decryption/native-pinentry and independently recoverable second-copy/custody evidence. Never transfer private material to this server/chat/Git. Old key recovery is not required.
+2. **Backup implementation/commissioning:** reviewed snapshot-consistent DB+required configuration/media capture and encrypted baseline, actual laptop retrieval/checksum, isolated full restore and config/media verification, actual second location; finish/test recurring capture/pull, preserve-all retention/capacity and failure visibility. No duplicate source schedules; replace the single existing daily service only after verified recovery/tool/config bindings. No real message alerts or storage-provider transactions are enabled.
+3. **Runtime/database compatibility:** dedicated production OS/config/media access and protected migration/cutover/forward-recovery rehearsal against the actual profile. PostgreSQL14 upstream support ended12November2026; qualify a maintained-engine logical restore/upgrade path, preserve original data and never silently major-upgrade or downgrade. [PostgreSQL policy](https://www.postgresql.org/support/versioning/). Only14 binaries are currently available in this Linux environment; a supported-engine/Windows restore is not yet accepted.
+4. **Final supported-scope acceptance/freeze:** remaining default-disabled POS/Backoffice finance/refund/collection/shift/stock/offline/old-tab/exposed-form recovery/expiry/disposal journeys; exact clean source/config/effective public ring/runtime/artifact hashes and health/recovery checks. Passing API tests are not completed requirements. POS stays minimal, supported/test-only gates remain disabled, Super Admin remains closed.
+5. **Actual operational clearance and deployment:** genuine bounded sales/write pause, device/retained-queue/open-shift inventory; then execute the reviewed protected workflow and record deployed identities/postchecks only after1–4 pass. Never restore an old backup over newer sales, roll back revocations, or clear/rebind queues.
+
+Tool/custody facts are still pending, not requests to reauthorize the already approved work. Independent implementation continues within this finite ledger. [Exact commands/results](../artifacts/phase11-new-recovery-20261128/COMMANDS.md).

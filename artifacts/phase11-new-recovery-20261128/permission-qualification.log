@@ -1,0 +1,7 @@
+mirror: source-effective DML/column authority verified
+narrow: source-effective DML/column authority verified
+Traceback (most recent call last):
+  File "/tmp/apexpos-phase11/artifacts/phase11-new-recovery-20261128/qualify_permissions.py", line 53, in <module>
+    assert r.returncode==0,'Unprivileged structural denial probe failed'
+           ^^^^^^^^^^^^^^^
+AssertionError: Unprivileged structural denial probe failed

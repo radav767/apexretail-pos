@@ -1,0 +1,13 @@
+{
+  "new_private_recovery_key_generated": false,
+  "new_public_recipient_received": false,
+  "server_public_context_installed": false,
+  "fresh_production_backup_captured": false,
+  "actual_offhost_copy_verified": false,
+  "second_independent_copy_verified": false,
+  "actual_full_restore_verified": false,
+  "recurring_source_job_changed": false,
+  "deployed": false,
+  "old_key_recovery_prerequisite": false,
+  "isolated_principal_tests_passed": true
+}

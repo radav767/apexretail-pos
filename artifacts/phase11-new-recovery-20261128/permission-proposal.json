@@ -1,0 +1,70 @@
+{
+  "prepared_only": true,
+  "production_supported_by_fixture_tool": false,
+  "source_policy_sha256": "c6e9ff273c1a4bd5d61d5343b2758f682c3d2f9c36cf652bc6a5e3893c19e69e",
+  "source_revision": "p10a_platform_management",
+  "table_owners_to_postgres": [
+    "alembic_version",
+    "audit_events",
+    "branches",
+    "categories",
+    "companies",
+    "company_settings",
+    "company_subscription_history",
+    "company_subscriptions",
+    "credit_receivables",
+    "credit_settlements",
+    "customers",
+    "device_activation_attempts",
+    "device_tombstones",
+    "devices",
+    "employee_shop_access",
+    "employees",
+    "expense_categories",
+    "expenses",
+    "inventory_balances",
+    "inventory_movements",
+    "pos_sessions",
+    "product_creation_requests",
+    "products",
+    "sale_items",
+    "sales",
+    "shops",
+    "subscription_checkout_sessions",
+    "subscription_webhook_events",
+    "users"
+  ],
+  "invoker_function_owners_to_postgres": [
+    "reject_credit_settlement_mutation()",
+    "reject_device_tombstone_mutation()",
+    "reject_expense_mutation()"
+  ],
+  "preserve_business_dml": [
+    "SELECT",
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+  ],
+  "structural_rights_removed": [
+    "public_schema_CREATE",
+    "TRUNCATE",
+    "REFERENCES",
+    "TRIGGER",
+    "object_ownership"
+  ],
+  "explicit_metadata_reduction": {
+    "alembic_version": "SELECT only"
+  },
+  "role_attributes_preserved": {
+    "name": "apex_user",
+    "superuser": false,
+    "inherit": true,
+    "create_role": false,
+    "create_database": false,
+    "login": true,
+    "replication": false,
+    "bypass_rls": false
+  },
+  "database_credentials_changed": false,
+  "production_applied": false
+}

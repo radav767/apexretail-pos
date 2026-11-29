@@ -1,0 +1,15 @@
+{
+  "initial_rows": 30,
+  "tables": 78,
+  "synthetic_only": true,
+  "newer_sales": 4,
+  "net_sales": "35.00",
+  "stock": "97.000",
+  "user_epoch": 1,
+  "original_revoked_pos_session": true,
+  "original_pending_print": true,
+  "original_quarantine": true,
+  "queue_sha256": "4f15d79eefe8f94f809b6af9298ae26c5ee3b2b958ae4b945a23ee691a033852",
+  "actual_unprivileged_api_role": "apex_user",
+  "production_changed": false
+}

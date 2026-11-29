@@ -1,0 +1,8 @@
+{
+  "package": "windows-recovery-public-tools.zip",
+  "sha256": "d6b520e73b22410241000f37a233f5fd2867990418268f9ed5ecf3363daa554e",
+  "public_source_only": true,
+  "private_material_included": false,
+  "native_windows_executed": false,
+  "initial_operator_action": "Read-only five-tool availability check; do not run key generation yet"
+}

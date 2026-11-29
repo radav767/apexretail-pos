@@ -1,0 +1,26 @@
+NEW WINDOWS BACKUP RECOVERY — FIRST STEP ONLY
+
+The new recovery key must be generated and remain on your current Windows laptop.
+No old-laptop key is required. Do not send private keys, passphrases or credentials.
+
+For now, open PowerShell and paste this read-only check:
+
+'gpg','docker','wsl','ssh','scp' | ForEach-Object {
+  [pscustomobject]@{
+    Tool = $_
+    Available = [bool](Get-Command $_ -ErrorAction SilentlyContinue)
+  }
+}
+
+Return only the five availability results.
+
+Initialize-ApexRecovery.ps1 is prepared for the later reviewed key-generation step.
+Do not run it until tool provenance/availability and the execution method are verified.
+Do not bypass an organizational execution policy.
+Only public-recipient.asc and PUBLIC-RECIPIENT.json may later be sent to the server.
+The gnupg directory, secret exports, passphrases and decrypted backup contents stay private.
+A second approved device/location must receive an actual verified recovery copy;
+it is not established merely by naming another folder or saying a device is approved.
+
+Official Gpg4win source: https://www.gpg4win.org/
+No installation, key generation, transfer, backup, restore or scheduling is performed by this first check.
