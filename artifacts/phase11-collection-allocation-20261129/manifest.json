@@ -1,0 +1,16 @@
+{
+  "source_base": "05d4e0dd0c98ab9e9dea79100901d5c067cb915e",
+  "scope": "review-only no-write original allocation math; actual collection-backed payout remains missing",
+  "sha256": {
+    "artifacts/phase11-collection-allocation-20261129/COMMANDS.md": "c083cb96fc432f68a881b686a3bd647b731fd93ed5e56dd154a4f06fa8ad8781",
+    "artifacts/phase11-collection-allocation-20261129/math-tests.log": "35fade64e610e9a3e1ac62413d8697d763bd68872ccd6075836f83e75d1be3d5",
+    "artifacts/phase11-collection-allocation-20261129/qualified-math-tests.log": "cff41edfc97410ed22cca7a49dd349589dba3275657b818840da40d957f1e818",
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "a838ab177f9f58dbbd09fe64688d27939984f24a0cafc348179b5cd1b7bdd735",
+    "artifacts/phase11-full-scope-20261129/requirements.json": "50c73ecf0fcec36b7180d613131edc74c33591d35bc8bdeb32b79d609be16980",
+    "backend/app/accounting/collection_refunds.py": "16f02036d3f95ad2cc59e28c4cd28cc501e86aacb24cfdb007b414bd981cc8c3",
+    "backend/tests/test_phase11_collection_refund_plan.py": "d1b26e806d0f9aab944a5e7eefe88b5e21fc55069d12ef648e5e1443d99a61af",
+    "docs/PHASE11-ACCEPTANCE-INVENTORY.md": "3d9f75370b9cd11e31eb4d0bf375b565c2dcb22d7dda5874739aa64942ef9189",
+    "docs/PHASE11-COLLECTION-REFUND-CONTRACT.md": "0e86fec26d0f664cc83a7b0e02b61d7d458430ac74e3d560ee566e95e7672c7e"
+  },
+  "production_deployed": false
+}
