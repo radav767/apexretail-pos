@@ -92,7 +92,7 @@ class WarningService(WorkflowService):
             CompanySubscription.company_id == company_id).execution_options(populate_existing=True))).scalar_one_or_none()
         return {'contract_version': CONTRACT, 'company_id': str(company_id),
                 'version': row.version if row else 0, 'reminder_days': days,
-                'advisory_only': True, **project_notice(subscription, days, now or datetime.now(UTC))}
+                'advisory_only': True, 'can_manage': self.actor.actor_type == 'user' and self.actor.role in {'owner', 'administrator'}, **project_notice(subscription, days, now or datetime.now(UTC))}
 
     @atomic
     async def save(self, data):

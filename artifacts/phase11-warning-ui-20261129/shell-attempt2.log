@@ -1,0 +1,3 @@
+Synthetic warning shell failed: TimeoutError locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('complementary', { name: 'Subscription notice', exact: true }).getByText(/within 6 day/) to be visible

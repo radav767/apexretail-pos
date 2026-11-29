@@ -1,3 +1,4 @@
+import SubscriptionNotice from "../../pos-web/src/subscriptions/SubscriptionNotice";
 import TipsSettingsPanel from './pages/TipsSettingsPanel';
 import SalesReportsHub from "../../pos-web/src/navigation/SalesReportsHub";
 import { readAuthEntry } from './api/authEntry';
@@ -747,6 +748,8 @@ function App() {
             {loading || dashboardLoading ? "Loading..." : "Refresh"}
           </button>
         </header>
+
+        <SubscriptionNotice companyId={companyId} client={api}/>
 
         {page === "dashboard" && (
           <DashboardPanel

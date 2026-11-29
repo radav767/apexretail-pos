@@ -1,10 +1,10 @@
 {
-  "reviewed_source": "dc86226 plus E14 warning policy source manifest",
+  "reviewed_source": "0c929aa plus E15 warning UI source manifest",
   "scope": "full original Phase11A\u201311M; Super Admin commissioning deferred",
   "sha256": {
-    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "a6b3800088c400dfb4d8ff90a7a1dbe1f81185cae30e1f3e58fa2b0376fa709b",
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "b890a44aef1d00467c032d53b40772a02bbe8731e7032ec79251889f2a29a323",
     "artifacts/phase11-full-scope-20261129/reconciliation-result.json": "8125295f969ca2eeecfdcbe3d07ff505e3c481c67d45d0bea6c082f0544950e0",
-    "artifacts/phase11-full-scope-20261129/requirements.json": "388bb172cecfbeb6de36cc7678d4e31d730e072f86165d7aac4190bd1a1d73e5"
+    "artifacts/phase11-full-scope-20261129/requirements.json": "708e72c58103ed077dd8685fc6fffb58b50ed85da81d1ac817b5387faa72cbc1"
   },
   "requirements_acceptance_inferred_from_counts": false
 }

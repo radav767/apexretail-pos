@@ -1,0 +1,3 @@
+Durable lost-response reload/exact replay after concurrent update and cancellation fence passed
+Actual POS/BO read-only notice parity; configuration remains BO-only
+Expiry notices and stale old-tenant response after authenticated account change passed

@@ -75,7 +75,7 @@ class WarningPolicyTests(unittest.IsolatedAsyncioTestCase):
     async def test_default_no_trial_bootstrap_and_persistence_without_business_effect(self):
         sub=(await self.db.execute(select(CompanySubscription).where(CompanySubscription.company_id==self.c))).scalar_one()
         before=(sub.status,sub.trial_ends_at,sub.current_period_ends_at,sub.grace_ends_at,sub.commercial_terms)
-        empty=await self.read();self.assertEqual(empty['reminder_days'],[]);self.assertEqual(empty['version'],0);self.assertTrue(empty['advisory_only'])
+        empty=await self.read();self.assertEqual(empty['reminder_days'],[]);self.assertEqual(empty['version'],0);self.assertTrue(empty['advisory_only']);self.assertTrue(empty['can_manage'])
         data=self.body();ack=await self.put(data);self.assertEqual(ack['id'],str(policy_id(self.c)));self.assertEqual((await self.read())['reminder_days'],[7,3,1])
         self.assertEqual((sub.status,sub.trial_ends_at,sub.current_period_ends_at,sub.grace_ends_at,sub.commercial_terms),before)
         self.assertEqual((await self.db.execute(select(func.count()).select_from(InventoryMovement).where(InventoryMovement.company_id==self.c))).scalar_one(),0)
@@ -101,7 +101,7 @@ class WarningPolicyTests(unittest.IsolatedAsyncioTestCase):
         await self.put({**data,'writes_allowed':True},422)
         token=create_employee_access_token(employee_id=str(self.e),company_id=str(self.c),role='cashier')
         headers={'Authorization':'Bearer '+token}
-        self.assertTrue((await self.read(headers=headers))['advisory_only'])
+        employee_read=await self.read(headers=headers);self.assertTrue(employee_read['advisory_only']);self.assertFalse(employee_read['can_manage'])
         await self.put(data,403,headers=headers)
         await self.db.refresh(self.employee)
         # Direct service cannot turn an employee permission dictionary into owner authority.

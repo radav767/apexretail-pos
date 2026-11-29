@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "dc86226 plus E14 warning policy source manifest",
+  "reviewed_source": "0c929aa plus E15 warning UI source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -46,8 +46,8 @@
       "status": "U",
       "audit_row": "11A: backend subscription enforcement",
       "requirement": "Configurable subscription warning schedule/policy",
-      "evidence": "E14; bounded tenant API/advisory, workflow replay/cancellation and independent concurrency tests",
-      "remaining": "Implement BO-only durable editor and shared read-only POS/BO notices; qualify timing/refresh and approved cadence without changing commercial terms",
+      "evidence": "E14; E15 BO-only durable editor and actual POS/BO notices, recovery/stale identity/expiry and API concurrency",
+      "remaining": "Qualify final restricted-user/browser/native/offline/cross-tab/accessibility matrix and configured operator cadence; no commercial terms changed",
       "external_inputs": "X01",
       "completion_criterion": "Approved schedule is configurable, race-tested and consistent in POS/BO"
     },

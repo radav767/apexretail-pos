@@ -1,0 +1,15 @@
+{
+  "synthetic_only": true,
+  "actual_POS_and_Backoffice_shell_API": true,
+  "original_save_recovery_after_newer_policy": true,
+  "uncommitted_cancellation_late_packet_409": true,
+  "old_tenant_response_rejected": true,
+  "POS_read_only_no_settings_editor": true,
+  "mandatory_expiry_notice": true,
+  "BO_keyboard_focus_390px_28px_smoke": true,
+  "original_sale_items_stock_movements_user_evidence_unchanged": true,
+  "installed_offline_lease_acceptance": false,
+  "production_changed": false,
+  "errors": [],
+  "unexpected": []
+}

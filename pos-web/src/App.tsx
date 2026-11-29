@@ -1,3 +1,4 @@
+import SubscriptionNotice from "./subscriptions/SubscriptionNotice";
 import InlineCustomerCreate from "./components/InlineCustomerCreate";
 import { offlineLease, invalidateOfflineLease, canUseOfflineAction } from "./offline/lease";
 import { requestPosLogout } from "./api/posLogout";
@@ -3824,9 +3825,9 @@ const [loggedIn, setLoggedIn] = useState(
   }
   if (cashier && activePosModule === "Sales" && canProcessSales(cashier.permissions) && (!shiftPromptDismissed || requiresCashierShift) && (shiftLoading || !hasActiveCashierShift(currentShift, currentCashierShiftIdentity()))) {
     if (shiftLoading) {
-      return <main className="pos-shift-page"><section className="pos-shift-panel"><p>Checking the current cashier shift…</p></section></main>;
+      return <main className="pos-shift-page"><SubscriptionNotice companyId={companyId} client={api}/><section className="pos-shift-panel"><p>Checking the current cashier shift…</p></section></main>;
     }
-    return <ShiftManagementPage
+    return <><SubscriptionNotice companyId={companyId} client={api}/><ShiftManagementPage
       companyId={companyId}
       branchId={branchId}
       cashier={cashier}
@@ -3843,7 +3844,7 @@ const [loggedIn, setLoggedIn] = useState(
         if (shift) localStorage.setItem(cacheKey, JSON.stringify(shift));
         else localStorage.removeItem(cacheKey);
       }}
-    />;
+    /></>;
   }
 
   const canManageProducts =
@@ -3854,6 +3855,7 @@ const [loggedIn, setLoggedIn] = useState(
     Boolean(cashier?.permissions?.manage_inventory);
 
   return (
+    <><SubscriptionNotice companyId={companyId} client={api}/>
     <div style={appShell} className={`pos-sales-shell ${menuOpen ? "pos-navigation-open" : ""}`}>
       <PosNavigation
         canSell={canProcessSales(cashier?.permissions)}
@@ -4604,7 +4606,7 @@ const [loggedIn, setLoggedIn] = useState(
           </div>
         </div>
       )}
-    </div>
+    </div></>
   );
 }
 

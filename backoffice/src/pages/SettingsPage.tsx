@@ -1,3 +1,4 @@
+import SubscriptionWarningPolicy from "./SubscriptionWarningPolicy";
 import {settingsGroup,filteredSettingsGroups,type SettingsWorkspace} from './settingsTaxonomy';
 import {useBackofficeWorkspace} from '../../../pos-web/src/preferences/workspace';
 import PresentationPreferences from "../../../pos-web/src/components/PresentationPreferences";
@@ -1182,7 +1183,7 @@ export default function SettingsPage({
         />
       ) : null}
 
-      {section === "subscription" && <CommercialBillingPanel companyId={companyId}/>}
+      {section === "subscription" && <><SubscriptionWarningPolicy key={companyId} companyId={companyId}/><CommercialBillingPanel companyId={companyId}/></>}
       {section === "subscription" && subscription && !subscription.current.commercial_terms ? (
         <section className="settings-card subscription-panel">
           <div className="subscription-panel-heading">
