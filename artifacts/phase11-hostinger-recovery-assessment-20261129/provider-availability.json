@@ -1,0 +1,36 @@
+{
+  "evidence_kind": "operator-reported hPanel provider backup availability",
+  "reported_date": "2026-11-29",
+  "direct_agent_panel_access": false,
+  "automatic_frequency": "weekly",
+  "displayed_timezone": null,
+  "entries": [
+    {
+      "displayed_datetime": "2026-11-26 07:45",
+      "displayed_size": "54.96GB",
+      "displayed_location": "France",
+      "displayed_os": "Ubuntu22.04LTS",
+      "displayed_restore_estimate": "2h2m"
+    },
+    {
+      "displayed_datetime": "2026-11-19 07:32",
+      "displayed_size": "53.84GB",
+      "displayed_location": "France",
+      "displayed_os": "Ubuntu22.04LTS",
+      "displayed_restore_estimate": "2h2m"
+    }
+  ],
+  "provider_claims_reported": {
+    "separate_backup_storage": true,
+    "older_copies_automatically_replaced": true
+  },
+  "provider_availability_recorded": true,
+  "measured_restore_duration": null,
+  "organization_custody_verified": false,
+  "fresh_predeployment_recovery_point": false,
+  "database_config_media_consistency_verified": false,
+  "newer_sales_coverage_verified": false,
+  "independent_restore_verified": false,
+  "production_restore_performed": false,
+  "schedule_or_backup_changed": false
+}

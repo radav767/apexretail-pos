@@ -1,0 +1,796 @@
+{
+  "captured_utc": "2026-11-29T16:39:04.775583+00:00",
+  "metadata_only": true,
+  "transaction_read_only": true,
+  "business_rows_read": false,
+  "production_changes": false,
+  "roles": [
+    {
+      "name": "apex_hotfix_test_20261015",
+      "login": true,
+      "superuser": false,
+      "inherit": true,
+      "create_role": false,
+      "create_database": false,
+      "replication": false,
+      "bypass_rls": false,
+      "database_connect": false,
+      "schema_usage": true,
+      "schema_create": true
+    },
+    {
+      "name": "apex_phase7a_test",
+      "login": true,
+      "superuser": false,
+      "inherit": true,
+      "create_role": false,
+      "create_database": false,
+      "replication": false,
+      "bypass_rls": false,
+      "database_connect": false,
+      "schema_usage": true,
+      "schema_create": true
+    },
+    {
+      "name": "apex_user",
+      "login": true,
+      "superuser": false,
+      "inherit": true,
+      "create_role": false,
+      "create_database": false,
+      "replication": false,
+      "bypass_rls": false,
+      "database_connect": true,
+      "schema_usage": true,
+      "schema_create": true
+    },
+    {
+      "name": "postgres",
+      "login": true,
+      "superuser": true,
+      "inherit": true,
+      "create_role": true,
+      "create_database": true,
+      "replication": true,
+      "bypass_rls": true,
+      "database_connect": true,
+      "schema_usage": true,
+      "schema_create": true
+    }
+  ],
+  "memberships": [
+    {
+      "parent": "pg_read_all_settings",
+      "member": "pg_monitor",
+      "admin_option": false
+    },
+    {
+      "parent": "pg_read_all_stats",
+      "member": "pg_monitor",
+      "admin_option": false
+    },
+    {
+      "parent": "pg_stat_scan_tables",
+      "member": "pg_monitor",
+      "admin_option": false
+    }
+  ],
+  "public_schema": {
+    "owner": "postgres",
+    "acl": "{postgres=UC/postgres,=UC/postgres}"
+  },
+  "objects": [
+    {
+      "name": "alembic_version",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "audit_events",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "batch_allocations",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "batch_inspection_disposals",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "batch_return_holds",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "batch_return_inspections",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "batch_stock_operations",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "billing_invoices",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "billing_notices",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "billing_payments",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "billing_plans",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "branches",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "business_profiles",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "cashier_shift_cash_movements",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "cashier_shift_currency_snapshots",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "cashier_shifts",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "categories",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "commerce_order_items",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "commerce_orders",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "companies",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "company_currencies",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "company_settings",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "company_subscription_history",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "company_subscriptions",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "credit_receivables",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "credit_settlements",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "currency_exchange_rates",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "customers",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "device_activation_attempts",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "device_tombstones",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "devices",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "dining_tables",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "employee_device_access",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "employee_roles",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "employee_shop_access",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "employees",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "expense_categories",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "expenses",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "fiscal_audit",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "fiscal_configurations",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "fiscal_documents",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "fiscal_preparations",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "fiscal_protocol_events",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "fiscal_protocol_states",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "guest_accounts",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "hospitality_rooms",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "inventory_balances",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "inventory_movements",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "kitchen_tickets",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "manager_authorizations",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "offline_sale_resolutions",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "order_sync_receipts",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "platform_admins",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "platform_audit",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "platform_challenges",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "platform_sessions",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "platform_settings",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "platform_settings_id_seq",
+      "owner": "postgres",
+      "acl": null
+    },
+    {
+      "name": "pos_sessions",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "print_jobs",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "printer_routes",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ard/postgres}"
+    },
+    {
+      "name": "printer_stations",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "product_batches",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "product_components",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "product_creation_requests",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "product_media",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "product_price_levels",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "product_variants",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "products",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "sale_item_components",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    },
+    {
+      "name": "sale_items",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "sales",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "shops",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "subscription_checkout_sessions",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "subscription_webhook_events",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "tip_entitlements",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "tip_entries",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=ar/postgres}"
+    },
+    {
+      "name": "tip_settings",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arw/postgres}"
+    },
+    {
+      "name": "users",
+      "owner": "apex_user",
+      "acl": null
+    },
+    {
+      "name": "variant_inventory_balances",
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxt/postgres,apex_user=arwd/postgres}"
+    }
+  ],
+  "functions": [
+    {
+      "name": "armor(bytea)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "armor(bytea,text[],text[])",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "crypt(text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "dearmor(text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "decrypt(bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "decrypt_iv(bytea,bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "digest(bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "digest(text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "encrypt(bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "encrypt_iv(bytea,bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "gen_random_bytes(integer)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "gen_salt(text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "gen_salt(text,integer)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "hmac(bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "hmac(text,text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_armor_headers(text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_key_id(bytea)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_decrypt(bytea,bytea)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_decrypt(bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_decrypt(bytea,bytea,text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_decrypt_bytea(bytea,bytea)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_decrypt_bytea(bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_decrypt_bytea(bytea,bytea,text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_encrypt(text,bytea)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_encrypt(text,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_encrypt_bytea(bytea,bytea)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_pub_encrypt_bytea(bytea,bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_decrypt(bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_decrypt(bytea,text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_decrypt_bytea(bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_decrypt_bytea(bytea,text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_encrypt(text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_encrypt(text,text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_encrypt_bytea(bytea,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "pgp_sym_encrypt_bytea(bytea,text,text)",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "prevent_audit_event_mutation()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_billing_invoice()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_cashier_shift_mutation()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_closed_tip_snapshot()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_fiscal_records()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_offline_sale_resolution_mutation()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_sale_financial_context()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_shift_cash_movement()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "protect_shift_currency_snapshot_mutation()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "public.gen_random_uuid()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "reject_commercial_mutation()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "reject_credit_settlement_mutation()",
+      "owner": "apex_user",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "reject_currency_exchange_rate_mutation()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "reject_device_tombstone_mutation()",
+      "owner": "apex_user",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "reject_expense_mutation()",
+      "owner": "apex_user",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    },
+    {
+      "name": "reject_tip_mutation()",
+      "owner": "postgres",
+      "security_definer": false,
+      "PUBLIC_execute": true
+    }
+  ],
+  "other_non_system_roles": [
+    "apex_hotfix_test_20261015",
+    "apex_phase7a_test"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "qualification_candidate": "9983502e671bf1528fdce9a1afb10ca4a18e2ea7",
+  "production_changes": false,
+  "sha256": {
+    "artifacts/phase11-hostinger-recovery-assessment-20261129/COMMANDS.md": "f9d8a67431876b0090cfca32aba5ea83e2e630a5d33748ec04742c1af91e8215",
+    "artifacts/phase11-hostinger-recovery-assessment-20261129/permission-policy.log": "9cc79b3076f25b70be2613fb1ce5bee3b0a84e02d1c25529d420015389e8ed36",
+    "artifacts/phase11-hostinger-recovery-assessment-20261129/production-role-boundaries.json": "cc17482a4c13beb453716fefab82052b10ffa6f2868eea0fcd156c1d167be904",
+    "artifacts/phase11-hostinger-recovery-assessment-20261129/provider-availability.json": "a78406d9d482598e38972b4817f8d65c4c86f12cf4d144e605138de45bfca10f",
+    "artifacts/phase11-hostinger-recovery-assessment-20261129/release-guard.log": "718a9861e7d9c1397e1f061fc388953c1d2abca92d784192e2d4dd36f89851ac",
+    "artifacts/phase11-hostinger-recovery-assessment-20261129/role-boundaries-preflight.py": "7e870351e518d2018b846df573219e714f205e3d7b2c423c2effed0ffb7a2d7c"
+  }
+}

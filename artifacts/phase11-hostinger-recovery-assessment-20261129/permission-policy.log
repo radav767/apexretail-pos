@@ -1,0 +1,7 @@
+test_function_identifiers_reject_sql_injection_and_unknown_types (test_permission_profile.ProfilePolicyTests.test_function_identifiers_reject_sql_injection_and_unknown_types) ... ok
+test_version_table_is_read_only_but_business_dml_preserved (test_permission_profile.ProfilePolicyTests.test_version_table_is_read_only_but_business_dml_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

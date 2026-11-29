@@ -2,6 +2,8 @@
 
 User confirms Hostinger hosts the current POS and it can record **real sales**. Treat all existing data as live. No reset, replacement database, reinstall, live restore, queue clearing or destructive downgrade is authorized. Limited POS/Backoffice deployment remains conditional on the existing P0 gates; Super Admin closed. Windows key ceremony remains paused.
 
+**Update:** [Provider availability received and minimum remaining proof](PHASE11-HOSTINGER-RECOVERY-ASSESSMENT-2026-11-29.md). Weekly entries26November07:45/54.96GB and19November07:32/53.84GB reported; timezone unknown. Check1 complete, no restore acceptance.
+
 ## Server evidence versus hosting-panel evidence
 
 Read-only server backup review refreshed29 November: existing02:00UTC timer active, latest job reports success. Its inspected script invokes pg_dump but has no encryption/off-server transfer; OnFailure empty. Configured Drive credential presence is not proof of current provider access, organization ownership, shared custody or restore. Historical encrypted manifests still have restore_verified=false. No backup/schedule/service/key/configuration was changed or provider contacted. [Sanitized evidence](../artifacts/phase11-hostinger-runtime-20261129/server-backup-review.json).
@@ -12,14 +14,14 @@ Hostinger's [current VPS backup guide](https://www.hostinger.com/support/1583232
 
 ## One operator check at a time
 
-**Current check1, pending:** open the above page for the actual live POS server and report only the newest **automatic backup** entry's date/time/status, or none. Inspect only. Do not click Restore, Create Snapshot, change schedule, delete or reinstall. Do not send credentials/customer data. This single check does not establish organization ownership or recoverability.
+**Check1 complete:** operator reports the two automatic weekly backups above, France/Ubuntu22.04LTS/estimated2h2m each. Do not request those dates again. No restore, fresh predeployment copy or measured duration claimed. Current single check asks whether an existing separate organization-accessible server/restore environment exists; no resources/keys/settings changed.
 
-After that answer, progress through these evidence items individually; they are not simultaneous user requests:
+Progress through the remaining evidence items individually; they are not simultaneous user requests:
 
 | Evidence item | What it must establish | Current status |
 |---|---|---|
-| Automatic entry existence | Actual retained date/time/status for correct VPS | First check pending |
-| Schedule and retained coverage | Actual configured frequency, retained entries, next backup/action state; distinguish automatic backup from snapshot | Unverified; no change authorized by inspection |
+| Automatic entry existence | Actual retained date/time/status for correct VPS | Operator-reported availability; complete |
+| Schedule and retained coverage | Actual configured frequency, retained entries, next backup/action state; distinguish automatic backup from snapshot | Weekly automatic retention/replacement reported; timezone unknown; no change authorized |
 | Storage/failure-domain and protection | Where actual backup resides, access/protection boundaries and expiry; provider claims cannot establish application consistency | Unverified |
 | Organization control | Organization's account/control recovery, independent authorized maintainers, shared vault and protected emergency access/copy | Unverified; no sole laptop/person |
 | Restore away from live VPS | Verified supported extraction/restore destination and procedure that cannot overwrite live POS; if panel cannot do it, use organization-controlled logical backup path with existing tools | Unverified; no assumption cross-VPS restore/export is supported |
