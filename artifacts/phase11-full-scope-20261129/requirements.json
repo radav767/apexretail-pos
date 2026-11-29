@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "cad3b6a",
+  "reviewed_source": "8c8efbf plus SMTP source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -733,11 +733,11 @@
     },
     {
       "id": "I02",
-      "status": "M",
+      "status": "U",
       "audit_row": "11I: receipt delivery",
       "requirement": "Working configured email delivery and recipient selection",
-      "evidence": "Encrypted TEST sink only; no SMTP/provider transport",
-      "remaining": "Implement production-safe approved transport, recipient selection and async worker integration",
+      "evidence": "E09 encrypted sink; E12 isolated TLS transport foundation only",
+      "remaining": "Wire original-document/consent-bound worker, recipient selection and actual approved delivery; no live path exists yet",
       "external_inputs": "X02",
       "completion_criterion": "Actual explicitly approved delivery reaches test recipient with truthful provider state"
     },
@@ -913,11 +913,11 @@
     },
     {
       "id": "M03",
-      "status": "M",
+      "status": "U",
       "audit_row": "11M: reset/remember me",
       "requirement": "Configured real recovery email asynchronous send/retry",
-      "evidence": "No live sender; business_email_mode permits disabled/sink only",
-      "remaining": "Implement approved production transport/retry with encrypted outbox and safe user-facing recovery",
+      "evidence": "E12 TLS submission foundation; still no wired live sender/worker, modes disabled/sink only",
+      "remaining": "Implement durable claim/retry/uncertain-outcome worker, production-safe config/UI and actual approved provider acceptance",
       "external_inputs": "X02",
       "completion_criterion": "Real approved reset arrives and consumes once; sink alone does not satisfy recovery"
     },

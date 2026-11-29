@@ -1,10 +1,10 @@
 {
-  "reviewed_source": "cad3b6a",
+  "reviewed_source": "8c8efbf plus SMTP source manifest",
   "scope": "full original Phase11A\u201311M; Super Admin commissioning deferred",
   "sha256": {
-    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "28849a0b231891d0c7042579584c1c8be2b66ea9ab595a70aa48249d8deb8321",
-    "artifacts/phase11-full-scope-20261129/reconciliation-result.json": "3cd7a6e34943a51c897a8400908e4ce220f12d5771fbf56cde12cfebad882154",
-    "artifacts/phase11-full-scope-20261129/requirements.json": "0c428d04aa14d5ab38e51a6618d0f3d6571cfac5355502b929e78ae1e95ef450"
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "6c87ab02780155167d7cb7320e4d7d998afa2e89f5df2589670ec737fd718956",
+    "artifacts/phase11-full-scope-20261129/reconciliation-result.json": "81c9d7a9db37bebdb93b210868266c26593705f1f6d99e5e092b57e094b75b0b",
+    "artifacts/phase11-full-scope-20261129/requirements.json": "299d7d63a634412328d79afff7431ac2a6663d60c8da2874e89c4005216f8270"
   },
   "requirements_acceptance_inferred_from_counts": false
 }

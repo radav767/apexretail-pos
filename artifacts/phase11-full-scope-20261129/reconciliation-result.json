@@ -1,1 +1,1 @@
-{"original_audit_rows_covered": 23, "decomposed_checklist_rows": 93, "status_counts": {"A": 0, "U": 62, "M": 23, "B": 8}, "requirements_complete_inferred_from_counts": false}
+{"original_audit_rows_covered": 23, "decomposed_checklist_rows": 93, "status_counts": {"A": 0, "U": 64, "M": 21, "B": 8}, "requirements_complete_inferred_from_counts": false}

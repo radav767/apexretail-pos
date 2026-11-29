@@ -1,0 +1,14 @@
+{
+  "provider_accepted": false,
+  "production_enabled": false,
+  "real_messages_sent": false,
+  "actual_loopback_TLS_only": true,
+  "sha256": {
+    "backend/app/communications/__init__.py": "437f67c8708419c61fa8193b779a2f2b917369b5f9c9d11ff50585871bf25c6e",
+    "backend/app/communications/smtp_transport.py": "11e7c782c9dc9ab6da4caa64c29ee365b6ccf85000ff2c85cb385d12c777a032",
+    "backend/tests/test_phase11_smtp_tls.py": "cfd77bb9d6e991455d73183ba2be7ddf23fd77d83fe6d6a18231a853d34f4297",
+    "backend/tests/test_phase11_smtp_transport.py": "0de10efe20f3e144be817df7b21ee87150bbf83b8633515a3d610c6501854f58",
+    "docs/PHASE11-COMMUNICATIONS-CONTRACT.md": "ffd4fb58582eaf2d18360c61e318dd9cd3103faf277c8472f17282f3a5707cf3",
+    "artifacts/phase11-smtp-transport-20261129/tests.log": "35cb54bf25f90bf81ada5dbd76260c6421c2e2c35a8adbae31b0301518bbb04f"
+  }
+}

@@ -98,7 +98,7 @@ group('11H: airtime/vouchers',[
 ('H03','M','Commission/refund/failure reconciliation and reporting','No actual airtime financial ledger','Implement atomic accounting, fees/commission/reversal and callback order tests','X04 X10','Confirmed delivery/failure/refund reconciles without fake success or duplicate charge')])
 group('11I: receipt delivery',[
 ('I01','U','Private PDF rendering/download tied to original sale/document','E09 immutable snapshot/output/PDF; E01 lost response','Full recipient/UI/layout release acceptance and protected delivery reuse','X06 X07','Download/reprint/resend reuse original bytes and never create another sale'),
-('I02','M','Working configured email delivery and recipient selection','Encrypted TEST sink only; no SMTP/provider transport','Implement production-safe approved transport, recipient selection and async worker integration','X02','Actual explicitly approved delivery reaches test recipient with truthful provider state'),
+('I02','U','Working configured email delivery and recipient selection','E09 encrypted sink; E12 isolated TLS transport foundation only','Wire original-document/consent-bound worker, recipient selection and actual approved delivery; no live path exists yet','X02','Actual explicitly approved delivery reaches test recipient with truthful provider state'),
 ('I03','M','WhatsApp approved API OR user-initiated sharing','No complete commissioned path found','Implement original allowed sharing option; Business API only if selected/approved','X03','Working requested WhatsApp path; opening preview/sink is not delivery confirmation'),
 ('I04','U','Consent, status/retry/resend/audit and revocation','E09 consent-aware encrypted sink; no live transport','Generalize safely to real recipient/provider outcomes; protect PII and race handling','X02 X03','Consent revoked/stale identity prevents send; retry references original sale, no duplicate business posting')])
 group('11J: branding',[
@@ -120,7 +120,7 @@ group('11L: document designer',[
 group('11M: reset/remember me',[
 ('M01','U','Unchecked-by-default Remember Me with secure revocable cookies/refresh family','E11; auth/remembered.py; BO businessSession','Full supported browser/origin/cookie/device lifecycle and installed acceptance','X07','Explicit choice controls remembered lifetime; logout/password change revoke server credentials'),
 ('M02','U','Hashed one-use reset/expiry/generic response/throttling/audit','E11; auth/recovery.py sink-only source','Full real-email/reset UI and expiry/unknown-email/rate-limit acceptance','X02','One reset use, generic enumeration-safe requests, no plaintext reset secrets logged'),
-('M03','M','Configured real recovery email asynchronous send/retry','No live sender; business_email_mode permits disabled/sink only','Implement approved production transport/retry with encrypted outbox and safe user-facing recovery','X02','Real approved reset arrives and consumes once; sink alone does not satisfy recovery'),
+('M03','U','Configured real recovery email asynchronous send/retry','E12 TLS submission foundation; still no wired live sender/worker, modes disabled/sink only','Implement durable claim/retry/uncertain-outcome worker, production-safe config/UI and actual approved provider acceptance','X02','Real approved reset arrives and consumes once; sink alone does not satisfy recovery'),
 ('M04','U','Business/employee/legacy/remembered logout revocation and identity changes','E01; E11; old deployed POS leaves cached owner valid','Full cutover old-client owner+employee revocation/reload with original queues and multi-tab acceptance','X07 X12','All required credentials revoked after logout/reset; no owner fallback or queue/proof loss'),
 ('M05','U','Preserve platform MFA/recovery/session isolation without commissioning console','Existing platform security; original audit; E01 negative boundaries','Keep closed console, verify no new business shortcut bypasses platform boundaries','—','Business features cannot assume platform authority; Super Admin commissioning remains user-deferred')])
 
@@ -130,12 +130,12 @@ audit_rows=re.findall(r'^\| \*\*([^*]+)\*\*',original,re.M)
 assert set(audit_rows)=={r['audit_row'] for r in rows},'Original audit row omitted or renamed'
 assert len({r['id'] for r in rows})==len(rows)
 assert all(r['status'] in labels for r in rows)
-payload={'as_of':'2026-11-29','reviewed_source':'cad3b6a','application_evidence_source':'9983502','production_deployed':False,'status_labels':labels,'original_audit_row_count':len(audit_rows),'requirements':rows}
+payload={'as_of':'2026-11-29','reviewed_source':'8c8efbf plus SMTP source manifest','application_evidence_source':'9983502','production_deployed':False,'status_labels':labels,'original_audit_row_count':len(audit_rows),'requirements':rows}
 here=Path(__file__).resolve().parent
 (here/'requirements.json').write_text(json.dumps(payload,indent=2,ensure_ascii=False)+'\n')
 head='''# Phase11A–11M complete requirement reconciliation
 
-29November2026. [Current user scope](PHASE11-CURRENT-SCOPE.md) supersedes the limited release. Baseline: every feature row and its component clauses in the [original audit](PHASE11-AUDIT-2026-11-18.md#3-feature-by-feature-gaps), plus its safety/test/release requirements. Source reviewed:cad3b6a; most recent application artifact evidence:9983502. This is a source/evidence reconciliation, not whole-system acceptance or a deployed feature claim.
+29November2026. [Current user scope](PHASE11-CURRENT-SCOPE.md) supersedes the limited release. Baseline: every feature row and its component clauses in the [original audit](PHASE11-AUDIT-2026-11-18.md#3-feature-by-feature-gaps), plus its safety/test/release requirements. Source reviewed:8c8efbf plus E12 SMTP source manifest; most recent application artifact evidence:9983502. This is a source/evidence reconciliation, not whole-system acceptance or a deployed feature claim.
 
 **A** = implemented and accepted for real use; **U** = implemented but test-only/unaccepted (including partial implementations); **M** = missing; **B** = blocked by the named credentials/provider/hardware/assets/input. Missing code remains explicit even where external acceptance is also required. Status never comes from test totals. No new Phase11 row is labelled A here: full requested release qualification/operational acceptance has not occurred. Existing live POS can record real sales; this classification does not deny that or permit replacing its data.
 
@@ -155,6 +155,7 @@ The approved settings sections remain **BACKOFFICE ONLY**: Business & Branches; 
 - **E08:** artifacts/phase11-shell-receipts-20261121, phase11-split-receipts-20261121 and E01; pos-web/src/printing, native Android bridge, backend/app/printing. No physical printer or installed-device witness.
 - **E09:** artifacts/phase11-document-{media,outputs,sink}-20261121, phase11-retention-20261121; backend/app/workflows/{documents,layout,media,outputs,delivery,retention}.py. Delivery module explicitly has no network transport; fixed blocks/PDF/QR previews are bounded software evidence.
 - **E10:** backend/app/fiscal/{adapter,protocol,service,receipt}.py and original audit; preparation remains review_only_not_fiscalised, not live FDMS acceptance.
+- **E12:** [SMTP transport contract](PHASE11-COMMUNICATIONS-CONTRACT.md), artifacts/phase11-smtp-transport-20261129 and backend/app/communications/smtp_transport.py; actual loopback TLS tests are not provider or inbox acceptance, no worker/config enablement.
 - **E11:** artifacts/phase11-{identity-continuation,user-sessions-20261118}; backend/app/auth/{sessions,recovery,router}.py and remembered-session implementation. Real recovery email absent; encrypted test sink is not delivery.
 
 Historical artifacts bind their recorded commit/config only. Paths not resolving in the current tree are historical labels, not fabricated current passes. Latest builds/API shells use Chromium1243. Native AT/physical hardware/installed Android/Firefox/WebKit are not accepted from those checks; installing available isolated browser binaries remains independent work, not an external credential prerequisite.
