@@ -1,0 +1,5 @@
+.apex-system-brand { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 88px; padding: 4px; border: 1px solid #07583b; border-radius: 10px; background: #fff; box-sizing: border-box; vertical-align: middle; }
+.apex-system-brand img { display: block; width: 100%; height: auto; aspect-ratio: 752 / 719; object-fit: contain; max-width: 100%; }
+.apex-system-brand--navigation { width: 48px; padding: 2px; border-radius: 7px; }
+.apex-system-brand--loading { width: 64px; }
+@media (forced-colors: active) { .apex-system-brand { border-color: CanvasText; } }

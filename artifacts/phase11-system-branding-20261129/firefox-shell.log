@@ -1,0 +1,10 @@
+Request failed /assets/index-DZ0CNos_.js NS_ERROR_FAILURE
+Request failed /assets/index-BU--rIUm.js NS_ERROR_FAILURE
+Real concurrent BO tabs: one policy version, exact losing-request retry and permanent cancellation passed
+Beginning POS login
+POS login and manifest verified; opening synthetic shift
+Synthetic shift open request completed
+POS navigation branding verified
+Restricted cashier scope and stale response through disconnect/reconnect passed; no offline authority inferred
+Request failed /api/subscriptions/e7d197ad-84ce-4550-81f5-bb4d73f08a97/warning-policy NS_ERROR_FAILURE
+Cross-tab logout rejects held notice and old credential, retains original pending command, preserves cashier authority

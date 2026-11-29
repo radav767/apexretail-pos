@@ -1,0 +1,6 @@
+Request failed /assets/index-DZ0CNos_.js net::ERR_FAILED
+Request failed /assets/index-BU--rIUm.js net::ERR_FAILED
+Real concurrent BO tabs: one policy version, exact losing-request retry and permanent cancellation passed
+Synthetic warning acceptance failed: TimeoutError locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Open POS menu', exact: true })

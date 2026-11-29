@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "e81c7a3 plus E20 internal journal source manifest",
+  "reviewed_source": "4c38cb4 plus E21 approved system branding source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -763,23 +763,23 @@
     },
     {
       "id": "J01",
-      "status": "B",
+      "status": "A",
       "audit_row": "11J: branding",
       "requirement": "Official platform logo/artwork provenance",
-      "evidence": "E16 user approves supplied green/white ApexPOS image as system logo; original file transfer not verified",
-      "remaining": "Receive and hash original approved image, preserve design and derive system icons; do not substitute existing assets or tenant receipt logos",
-      "external_inputs": "X06",
-      "completion_criterion": "Approved original art used, no invented official branding"
+      "evidence": "E21 user-approved original actually transferred and exact SHA256 verified; unchanged original and contained derivatives in branding/system",
+      "remaining": "No provenance input remains for the supplied system logo; receipt logos and site/font inputs are separate",
+      "external_inputs": "—",
+      "completion_criterion": "Approved original art preserved byte-for-byte; no invented official branding"
     },
     {
       "id": "J02",
-      "status": "M",
+      "status": "U",
       "audit_row": "11J: branding",
       "requirement": "Login/loading/sidebar/admin/favicon/PWA/Android branding consistency",
-      "evidence": "Some assets exist; no complete provenance-based audit",
-      "remaining": "Apply approved assets on all required surfaces, retaining closed admin and signer/package",
-      "external_inputs": "X06 X07",
-      "completion_criterion": "All requested surfaces consistently use approved art without tenant-logo confusion"
+      "evidence": "E21 approved art on POS/BO login/loading/navigation/favicon/manifests; whole-source Android launcher/splash resources; isolated builds and Chromium/Firefox shell evidence",
+      "remaining": "Complete installed Android/PWA launcher/splash/upgrade and physical output acceptance; Super Admin commissioning remains deferred and closed",
+      "external_inputs": "X07",
+      "completion_criterion": "All requested in-scope surfaces consistently use approved art without tenant-logo confusion; native acceptance cannot be inferred from source assets"
     },
     {
       "id": "J03",

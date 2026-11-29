@@ -1,0 +1,664 @@
+{
+  "source": "branding/system/apexpos-approved-original.jpg",
+  "source_sha256": "b664e2e915be6c8e9c4f6cf295341a9a0cbf853627e9a820757cfd323a0d88bd",
+  "source_size": [
+    752,
+    719
+  ],
+  "generator": "Pillow 13.0.0",
+  "resampling": "LANCZOS contain, no crop/recolor/redraw",
+  "customer_receipt_logo": false,
+  "android_package_or_signing_changed": false,
+  "assets": {
+    "pos-web/public/branding/apexpos-system-logo.jpg": {
+      "size": [
+        752,
+        719
+      ],
+      "sha256": "b664e2e915be6c8e9c4f6cf295341a9a0cbf853627e9a820757cfd323a0d88bd",
+      "unchanged_original_copy": true
+    },
+    "pos-web/public/branding/icon-16.png": {
+      "size": [
+        16,
+        16
+      ],
+      "content_rect": [
+        0,
+        1,
+        15,
+        14
+      ],
+      "sha256": "a6a2df44027333f7e1a54c3e25084dcf35114da1e5f4c900587ba17f1c2edc8e",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/icon-32.png": {
+      "size": [
+        32,
+        32
+      ],
+      "content_rect": [
+        1,
+        1,
+        30,
+        29
+      ],
+      "sha256": "2b1ea087f71d0697b9a727a2c369c7d09fa7844016637077bf89e23c20ed5d90",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/icon-48.png": {
+      "size": [
+        48,
+        48
+      ],
+      "content_rect": [
+        1,
+        2,
+        45,
+        43
+      ],
+      "sha256": "01ea744376b06e862cfdc0131040b46a35a700775ee2752a0a21fb6ce42012bf",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/icon-128.png": {
+      "size": [
+        128,
+        128
+      ],
+      "content_rect": [
+        4,
+        6,
+        120,
+        115
+      ],
+      "sha256": "f98630cc3629520ae94adadd982b1bb7e7107ac9a2bbd5a9e116e26fd9037a4f",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/icon-180.png": {
+      "size": [
+        180,
+        180
+      ],
+      "content_rect": [
+        5,
+        9,
+        169,
+        162
+      ],
+      "sha256": "7440bc456419a2cf34f3f65676597570dfd632443b890b34a445eb2ba6d7b997",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/icon-192.png": {
+      "size": [
+        192,
+        192
+      ],
+      "content_rect": [
+        6,
+        10,
+        180,
+        172
+      ],
+      "sha256": "6d8d70ee86d0f61c16664ef0737025902d12aa35eef4b91a04eb06a3115abd6e",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/icon-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "content_rect": [
+        15,
+        26,
+        481,
+        460
+      ],
+      "sha256": "35cd9b6cd7e76fe9c88f55e2a2321be5d171703082fd746edd22c93580ab6271",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/maskable-192.png": {
+      "size": [
+        192,
+        192
+      ],
+      "content_rect": [
+        44,
+        47,
+        103,
+        98
+      ],
+      "sha256": "47750668438edf8f87c4e21646da8dc495f1f3953c781d5b341ce26cbc01ff58",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/branding/maskable-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "content_rect": [
+        118,
+        124,
+        276,
+        264
+      ],
+      "sha256": "b4cab453b323b296de38b6ed4432255842847c3b6aa831b4d38953efc721a50c",
+      "whole_original_preserved": true
+    },
+    "pos-web/public/favicon.ico": {
+      "sha256": "76fda1893c3f1832eceac37f18f04eb5b5d4a0fbf13b10a8e57908c6393ad124"
+    },
+    "pos-web/public/favicon.svg": {
+      "sha256": "62c914eb48db30f0966a20f17849f460ba73673de7f735be0d06e003dba3b4dd"
+    },
+    "pos-web/public/manifest.webmanifest": {
+      "sha256": "00b527574f454d1a8f99b2079ae26f46617103a416b8898fe09d35bc97118e98"
+    },
+    "backoffice/public/branding/apexpos-system-logo.jpg": {
+      "size": [
+        752,
+        719
+      ],
+      "sha256": "b664e2e915be6c8e9c4f6cf295341a9a0cbf853627e9a820757cfd323a0d88bd",
+      "unchanged_original_copy": true
+    },
+    "backoffice/public/branding/icon-16.png": {
+      "size": [
+        16,
+        16
+      ],
+      "content_rect": [
+        0,
+        1,
+        15,
+        14
+      ],
+      "sha256": "a6a2df44027333f7e1a54c3e25084dcf35114da1e5f4c900587ba17f1c2edc8e",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/icon-32.png": {
+      "size": [
+        32,
+        32
+      ],
+      "content_rect": [
+        1,
+        1,
+        30,
+        29
+      ],
+      "sha256": "2b1ea087f71d0697b9a727a2c369c7d09fa7844016637077bf89e23c20ed5d90",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/icon-48.png": {
+      "size": [
+        48,
+        48
+      ],
+      "content_rect": [
+        1,
+        2,
+        45,
+        43
+      ],
+      "sha256": "01ea744376b06e862cfdc0131040b46a35a700775ee2752a0a21fb6ce42012bf",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/icon-128.png": {
+      "size": [
+        128,
+        128
+      ],
+      "content_rect": [
+        4,
+        6,
+        120,
+        115
+      ],
+      "sha256": "f98630cc3629520ae94adadd982b1bb7e7107ac9a2bbd5a9e116e26fd9037a4f",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/icon-180.png": {
+      "size": [
+        180,
+        180
+      ],
+      "content_rect": [
+        5,
+        9,
+        169,
+        162
+      ],
+      "sha256": "7440bc456419a2cf34f3f65676597570dfd632443b890b34a445eb2ba6d7b997",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/icon-192.png": {
+      "size": [
+        192,
+        192
+      ],
+      "content_rect": [
+        6,
+        10,
+        180,
+        172
+      ],
+      "sha256": "6d8d70ee86d0f61c16664ef0737025902d12aa35eef4b91a04eb06a3115abd6e",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/icon-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "content_rect": [
+        15,
+        26,
+        481,
+        460
+      ],
+      "sha256": "35cd9b6cd7e76fe9c88f55e2a2321be5d171703082fd746edd22c93580ab6271",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/maskable-192.png": {
+      "size": [
+        192,
+        192
+      ],
+      "content_rect": [
+        44,
+        47,
+        103,
+        98
+      ],
+      "sha256": "47750668438edf8f87c4e21646da8dc495f1f3953c781d5b341ce26cbc01ff58",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/branding/maskable-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "content_rect": [
+        118,
+        124,
+        276,
+        264
+      ],
+      "sha256": "b4cab453b323b296de38b6ed4432255842847c3b6aa831b4d38953efc721a50c",
+      "whole_original_preserved": true
+    },
+    "backoffice/public/favicon.ico": {
+      "sha256": "76fda1893c3f1832eceac37f18f04eb5b5d4a0fbf13b10a8e57908c6393ad124"
+    },
+    "backoffice/public/favicon.svg": {
+      "sha256": "62c914eb48db30f0966a20f17849f460ba73673de7f735be0d06e003dba3b4dd"
+    },
+    "backoffice/public/manifest.webmanifest": {
+      "sha256": "56f1e3e05e0d8e31d4b5ebb34edb79e78b35c452eacff18e3cb27df547a1184e"
+    },
+    "pos-web/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "size": [
+        48,
+        48
+      ],
+      "content_rect": [
+        1,
+        2,
+        45,
+        43
+      ],
+      "sha256": "01ea744376b06e862cfdc0131040b46a35a700775ee2752a0a21fb6ce42012bf",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+      "size": [
+        48,
+        48
+      ],
+      "content_rect": [
+        8,
+        9,
+        31,
+        30
+      ],
+      "sha256": "625fdc5be0477e480d41f737bf58d3ce225292ca0601d574eca5a90e53df975e",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+      "size": [
+        108,
+        108
+      ],
+      "content_rect": [
+        31,
+        32,
+        45,
+        43
+      ],
+      "sha256": "cbc6f66454b889f511cbf22c84be66995b63d174be7e7125de33c8a52fc3e105",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "size": [
+        72,
+        72
+      ],
+      "content_rect": [
+        2,
+        4,
+        67,
+        64
+      ],
+      "sha256": "80b8f0f451eff5ad5cb8657e11935b814385eff5acaabc3c69ff9bea084455bf",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+      "size": [
+        72,
+        72
+      ],
+      "content_rect": [
+        12,
+        13,
+        47,
+        45
+      ],
+      "sha256": "6acd2e40513fdfe8009fd493b33cfcc0caaecb50920365140fa9a4ddc4789fda",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+      "size": [
+        162,
+        162
+      ],
+      "content_rect": [
+        47,
+        48,
+        68,
+        65
+      ],
+      "sha256": "3aac340bb0ea9415f5d6fd617c3415378654370b3c725fe7c1948c43fcab99da",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "size": [
+        96,
+        96
+      ],
+      "content_rect": [
+        3,
+        5,
+        90,
+        86
+      ],
+      "sha256": "2abb45e9956827bb38725546cd364838f66bd23cbdd1244a002dc126480e8a17",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+      "size": [
+        96,
+        96
+      ],
+      "content_rect": [
+        16,
+        18,
+        63,
+        60
+      ],
+      "sha256": "efac65154c3c0911f430ab6d30beba5a28ddfe72eb85c1194f3e268083e3f007",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+      "size": [
+        216,
+        216
+      ],
+      "content_rect": [
+        63,
+        65,
+        90,
+        86
+      ],
+      "sha256": "fbc915d6415118fc163bd31d549a5fcfe64d0fd98b62415444224d661d2b8cb9",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "size": [
+        144,
+        144
+      ],
+      "content_rect": [
+        4,
+        7,
+        135,
+        129
+      ],
+      "sha256": "9080ac5f6c9d2485befc7ae9466fd4a7ed2e3087c50bb17e8fa3e0c94793594e",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+      "size": [
+        144,
+        144
+      ],
+      "content_rect": [
+        24,
+        26,
+        95,
+        91
+      ],
+      "sha256": "c766bb8d5888d8bcbc8c3580078b5b26263df6abacdebfbbb84b7ca1a9975d53",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+      "size": [
+        324,
+        324
+      ],
+      "content_rect": [
+        94,
+        97,
+        136,
+        130
+      ],
+      "sha256": "f47c48172454cdccba997c4918846e9d454ec69b4d730a5911aacb4ae03efdac",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "size": [
+        192,
+        192
+      ],
+      "content_rect": [
+        6,
+        10,
+        180,
+        172
+      ],
+      "sha256": "6d8d70ee86d0f61c16664ef0737025902d12aa35eef4b91a04eb06a3115abd6e",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+      "size": [
+        192,
+        192
+      ],
+      "content_rect": [
+        33,
+        36,
+        126,
+        120
+      ],
+      "sha256": "c6f50d6075715300ab9d768b36fdf91631ba8c11d903ca8627831e7f805fb2cc",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+      "size": [
+        432,
+        432
+      ],
+      "content_rect": [
+        125,
+        129,
+        181,
+        173
+      ],
+      "sha256": "da03bda2ee2d2ea8919407c3794d63daa7b540fe0fc5cf31b98bbef84b08b58f",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable/splash.png": {
+      "size": [
+        480,
+        320
+      ],
+      "content_rect": [
+        179,
+        102,
+        121,
+        116
+      ],
+      "sha256": "22efad634690fd5c97056f834b3243fd2144aa128c1c291983f674972e692396",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-land-hdpi/splash.png": {
+      "size": [
+        800,
+        480
+      ],
+      "content_rect": [
+        309,
+        153,
+        182,
+        174
+      ],
+      "sha256": "b1ff8d8d3966726f4dee343e595eecaa7c430d5530cd1b8bc2d46714dabcb86a",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-land-mdpi/splash.png": {
+      "size": [
+        480,
+        320
+      ],
+      "content_rect": [
+        179,
+        102,
+        121,
+        116
+      ],
+      "sha256": "22efad634690fd5c97056f834b3243fd2144aa128c1c291983f674972e692396",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-land-xhdpi/splash.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "content_rect": [
+        503,
+        229,
+        273,
+        261
+      ],
+      "sha256": "55575c4756d9d4a91d96160fed349e7b51de48e4b98fcb571f2995aca695c0f5",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-land-xxhdpi/splash.png": {
+      "size": [
+        1600,
+        960
+      ],
+      "content_rect": [
+        618,
+        306,
+        364,
+        348
+      ],
+      "sha256": "bc19e561ec66c14212f9e2600902bb31a73cff6f5f374c5a279c3045a9dc2cd2",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-land-xxxhdpi/splash.png": {
+      "size": [
+        1920,
+        1280
+      ],
+      "content_rect": [
+        717,
+        407,
+        486,
+        465
+      ],
+      "sha256": "0feef4d73a27dd47d5bded67d48c66254c2cd6c2328d34448a51cd3843969a1d",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-port-hdpi/splash.png": {
+      "size": [
+        480,
+        800
+      ],
+      "content_rect": [
+        149,
+        313,
+        182,
+        174
+      ],
+      "sha256": "59d9147c2f89e9ed161986f5de08d81a28f5e7cde586261f032bd6d2f0598c50",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-port-mdpi/splash.png": {
+      "size": [
+        320,
+        480
+      ],
+      "content_rect": [
+        99,
+        182,
+        121,
+        116
+      ],
+      "sha256": "1dfcc58ebc0ffb4c1635c40ab71b6fc6dea2811c53ce6a1716431e738b52ab5e",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-port-xhdpi/splash.png": {
+      "size": [
+        720,
+        1280
+      ],
+      "content_rect": [
+        223,
+        509,
+        273,
+        261
+      ],
+      "sha256": "596b38a5afea40244d0c88c3e61e1cc5582b39b0edb2e0193a3d030a162168c2",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-port-xxhdpi/splash.png": {
+      "size": [
+        960,
+        1600
+      ],
+      "content_rect": [
+        298,
+        626,
+        364,
+        348
+      ],
+      "sha256": "58bac3bdf543718e8b764e268ae3153ad7e7b9f652a143506c0295fae3de76e2",
+      "whole_original_preserved": true
+    },
+    "pos-web/android/app/src/main/res/drawable-port-xxxhdpi/splash.png": {
+      "size": [
+        1280,
+        1920
+      ],
+      "content_rect": [
+        397,
+        727,
+        486,
+        465
+      ],
+      "sha256": "c2b7bc512a8e9b3cca5ad2e37a3550553713fb0580a2820eb9664e7f86190d06",
+      "whole_original_preserved": true
+    }
+  }
+}

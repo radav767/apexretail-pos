@@ -1,3 +1,4 @@
+import SystemBrand from "../branding/SystemBrand";
 import {dailyPosDestinations,canLookupStock} from "../navigation/dailyPos";
 import type {NavigationActor} from "../navigation/salesReports";
 import { useEffect, useState, type ReactNode } from "react";
@@ -90,8 +91,8 @@ export default function PosNavigation({
 
     <aside className={`pos-menu-panel ${open ? "is-open" : ""}`} aria-hidden={!open}>
       <div className="pos-menu-brand-row">
-        <span className="pos-brand-mark" aria-hidden="true">A</span>
-        <div><strong>ApexRetail POS</strong><span>Retail workspace</span></div>
+        <SystemBrand variant="navigation" />
+        <div><strong>ApexPOS POS</strong><span>Retail workspace</span></div>
       </div>
 
       <div className="pos-menu-session">

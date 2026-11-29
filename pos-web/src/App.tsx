@@ -1,3 +1,4 @@
+import SystemBrand from "./branding/SystemBrand";
 import SubscriptionNotice from "./subscriptions/SubscriptionNotice";
 import InlineCustomerCreate from "./components/InlineCustomerCreate";
 import { offlineLease, invalidateOfflineLease, canUseOfflineAction } from "./offline/lease";
@@ -3376,8 +3377,8 @@ const [loggedIn, setLoggedIn] = useState(
             width: authMode === "register" ? 760 : 430,
           }}
         >
-          <div className="pos-auth-logo" aria-hidden="true">A</div>
-          <h1 style={brand} className="pos-auth-title">ApexRetail POS</h1>
+          <SystemBrand />
+          <h1 style={brand} className="pos-auth-title">ApexPOS POS</h1>
 
           <p
             style={{
@@ -3688,7 +3689,7 @@ const [loggedIn, setLoggedIn] = useState(
     return (
       <div style={pageCenter} className="pos-auth-page">
         <div style={loginCard} className="pos-auth-card">
-          <div className="pos-auth-logo" aria-hidden="true">A</div>
+          <SystemBrand />
           <h1 style={brand} className="pos-auth-title">Preparing POS</h1>
 
           <p style={{ textAlign: "center" }}>
@@ -3718,7 +3719,7 @@ const [loggedIn, setLoggedIn] = useState(
       const terminals = pinSelection.terminals.filter((item) => !selectedShopId || item.shop_id === selectedShopId);
       return (
         <div style={pageCenter} className="pos-auth-page"><div style={loginCard} className="pos-auth-card">
-          <div className="pos-auth-logo" aria-hidden="true">A</div>
+          <SystemBrand />
           <h1 style={brand} className="pos-auth-title">Choose POS location</h1>
           <p>Select an authorised shop and available terminal. New sign-in requires an internet connection.</p>
           {!pinSelection.shops.length ? <p style={errorText}>No authorised shops are available.</p> : <>
@@ -3736,7 +3737,7 @@ const [loggedIn, setLoggedIn] = useState(
     return (
       <div style={pageCenter} className="pos-auth-page">
         <div style={loginCard} className="pos-auth-card pos-pin-card">
-          <div className="pos-auth-logo pos-auth-logo-pin" aria-hidden="true">••••</div>
+          <SystemBrand />
           <h1 style={brand} className="pos-auth-title">Cashier Sign In</h1>
 
           <p style={{ textAlign: "center" }}>

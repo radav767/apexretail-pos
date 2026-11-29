@@ -1,3 +1,4 @@
+import SystemBrand from "../../pos-web/src/branding/SystemBrand";
 import SubscriptionNotice from "../../pos-web/src/subscriptions/SubscriptionNotice";
 import TipsSettingsPanel from './pages/TipsSettingsPanel';
 import SalesReportsHub from "../../pos-web/src/navigation/SalesReportsHub";
@@ -505,9 +506,9 @@ function App() {
     return (
       <div className="login-page">
         <div className="login-card">
-          <div className="logo-mark">A</div>
+          <SystemBrand />
 
-          <h1>ApexRetail Backoffice</h1>
+          <h1>ApexPOS Backoffice</h1>
           <p>Remote business management</p>
 
           {authMode === 'login' ? <>
@@ -569,10 +570,10 @@ function App() {
       <aside className="sidebar">
         <div className="sidebar-header">
           <div className="sidebar-brand">
-            <div className="logo-mark small">A</div>
+            <SystemBrand variant="navigation" />
 
             <div>
-              <strong>ApexRetail</strong>
+              <strong>ApexPOS</strong>
               <span>Backoffice</span>
             </div>
           </div>
@@ -736,7 +737,7 @@ function App() {
                             : "Shops & Devices"}
             </h1>
 
-            <p>Live data from ApexRetail POS</p>
+            <p>Live data from ApexPOS POS</p>
           </div>
 
           <button

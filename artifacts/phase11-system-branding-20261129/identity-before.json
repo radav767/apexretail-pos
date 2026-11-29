@@ -1,0 +1,6 @@
+{
+  "pos-web/android/app/build.gradle": "a51b03000581286ae30d41b50f0432f7d9767fa24b6820c34f947adbfbaea25d",
+  "pos-web/android/app/src/main/AndroidManifest.xml": "8bee2da54de63bb9c2d79bfd6bea2b57083baee143f2d6395d9d0b2ef41ebb7d",
+  "pos-web/capacitor.config.ts": "d59f06bc0a1f01fc45744971f2019458f86280509a9c5acc5fa88f50b847f481",
+  "pos-web/android/app/src/main/res/values/strings.xml": "fb3ad63b20e7fb14c21947a64d1b60a0b14813344fe5e23401cbbeaf662642f8"
+}
