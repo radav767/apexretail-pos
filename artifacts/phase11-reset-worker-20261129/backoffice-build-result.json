@@ -1,0 +1,14 @@
+{
+  "root": "/tmp/apex-phase11-reset-ui-lujgip4k",
+  "source": "/tmp/apex-phase11-reset-ui-lujgip4k/source",
+  "public_ring_sha256": "fae6a7d408cf0d2c6fc650bfab55159e09957ccb046cf7cbe508b462f8ed28cf",
+  "input_App_sha256": "76a55fb24d01cbd796453ff28c07888150b2ef5f65ad2002f88383b7eaffaeb9",
+  "build_output_sha256": {
+    "assets/index-BWEzczXP.js": "35e8c46da2d092d27791e56709c8dcca713eee8ae9ce597401db7c8a104c24a0",
+    "assets/index-lI4n1cxQ.css": "12056b0b18c07ea6ac86d19f28cad500e290044cb5b494af3674bd4941512307",
+    "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+    "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+    "index.html": "fe6d199749d31b38028166f330194c168483cea0919a78b4723a568a633d4313"
+  },
+  "production_deployed": false
+}

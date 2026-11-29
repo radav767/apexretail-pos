@@ -10,7 +10,7 @@ import psycopg2
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 from snapshot import capture,compare,PreservationError
-START='p10a_platform_management';HEAD='p11ac_quote_refund_evidence'
+START='p10a_platform_management';HEAD='p11af_email_submission_finality'
 class GateError(RuntimeError):pass
 
 def need(condition,message):
@@ -99,6 +99,32 @@ def recovery(plan):
     for name in ['custody','offhost','restore','config_media']:
         load(proof[name+'_receipt'],proof[name+'_sha256'])
 
+def full_scope_acceptance(plan):
+    """The user's full-scope correction forbids an old limited-release plan."""
+    need(plan.get('release_scope')=='phase11-full-a-m','Full original Phase11 scope required; limited release is superseded')
+    review=load(plan['full_scope_review'],plan['full_scope_review_sha256'])
+    need(review.get('commit')==plan['commit'] and review.get('reviewed') is True,'Exact full-scope acceptance review required')
+    need(review.get('synthetic') is False,'A synthetic full-scope review cannot authorize production')
+    need(review.get('super_admin_commissioning')=='deferred_closed','Super Admin must remain deferred and closed')
+    counts={'A':12,'B':13,'C':12,'D':11,'E':8,'F':9,'G':3,'H':3,'I':4,'J':3,'K':5,'L':5,'M':5}
+    required={f'{phase}{number:02}' for phase,count in counts.items() for number in range(1,count+1)}
+    rows=review.get('requirements',[])
+    need(isinstance(rows,list) and len(rows)==len(required) and {r.get('id') for r in rows}==required,'Every original requirement must have one acceptance record')
+    for row in rows:
+        if row['id']=='F09':
+            # Postdeployment checks cannot honestly be completed before cutover.
+            # Permit only that remaining stage; actual bounded clearance is
+            # independently rechecked before and throughout migration below.
+            receipt=load(row['receipt'],row['sha256'])
+            need(row.get('status') in ['A','U'] and receipt.get('requirement_id')=='F09' and receipt.get('predeployment_actions_accepted') is True
+                and receipt.get('remaining_stage')=='postdeployment_checks_only'
+                and receipt.get('postdeployment_checks_defined') is True,'Operational clearance cannot be replaced by pending devices/queues or invented postchecks')
+            continue
+        need(row.get('status')=='A','Unaccepted/test-only/missing/blocked feature cannot authorize deployment')
+        receipt=load(row['receipt'],row['sha256'])
+        need(receipt.get('requirement_id')==row['id'] and receipt.get('qualified_for_real_use') is True,'Requirement-specific real-use qualification required')
+        need(receipt.get('requested_behavior_accepted') is True and receipt.get('test_only_substitute') is False,'Sinks/exports/previews/disabled posting cannot substitute for requested acceptance')
+
 def write_private(path,data):
     fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
     with os.fdopen(fd,'w') as f:json.dump(data,f,indent=2,default=str);f.flush();os.fsync(f.fileno())
@@ -112,7 +138,7 @@ def main():
     root=payload(plan);out=Path(a.output);protected(out,True);need(out.is_dir(),'Private output directory required')
     if production:
         need(plan['database']=='apexretail_pos' and plan['socket']=='/var/run/postgresql' and plan['port']==5432,'Wrong production connection')
-        need(a.interrupt_after is None,'Fault injection forbidden in production');recovery(plan)
+        need(a.interrupt_after is None,'Fault injection forbidden in production');full_scope_acceptance(plan);recovery(plan)
         for unit in ['apexpos.service','apexpos-health.timer','apexpos-health.service']:
             r=subprocess.run(['/usr/bin/systemctl','is-active',unit],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
             need(r.returncode in (3,4) and r.stdout.strip() in ('inactive','failed','unknown'),'Production writers/watchdog must be stopped through approved workflow')

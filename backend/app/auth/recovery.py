@@ -1,4 +1,4 @@
-"""Business password recovery. Only disabled delivery and a test sink exist."""
+"""Business password recovery; immutable sink/SMTP channel and encrypted outbox."""
 import asyncio
 import hashlib
 import hmac
@@ -20,8 +20,8 @@ GENERIC = {'ok': True, 'message': 'If this account is eligible, recovery instruc
 
 def cipher():
     settings = get_settings()
-    if settings.business_email_mode != 'sink' or settings.app_env != 'test' or not settings.business_email_key:
-        raise RuntimeError('Business email sink is available only with explicit test configuration')
+    if (settings.business_email_mode not in ['sink','smtp'] or settings.business_email_mode=='sink' and settings.app_env!='test'
+            or not settings.business_email_key):raise RuntimeError('Business email encryption requires explicit delivery configuration')
     return Fernet(settings.business_email_key.get_secret_value().encode())
 
 
@@ -44,7 +44,7 @@ async def request_reset(db, email, address):
     ip_ok = await throttle(db, 'recovery-ip', address, 10)
     account_ok = await throttle(db, 'recovery-email', email, 3)
     settings = get_settings()
-    if ip_ok and account_ok and settings.business_email_mode == 'sink':
+    if ip_ok and account_ok and settings.business_email_mode in ['sink','smtp']:
         user = (await db.execute(select(User).where(User.email == email, User.active.is_(True), User.deleted.is_(False))
                                  .with_for_update().execution_options(populate_existing=True))).scalar_one_or_none()
         if user and user.role in {'owner', 'administrator'}:
@@ -53,7 +53,9 @@ async def request_reset(db, email, address):
                                      session_version=user.session_version, expires_at=datetime.now(UTC) + timedelta(minutes=15)))
             payload = {'to': user.email, 'subject': 'Reset your ApexRetail password',
                        'reset_url': settings.backoffice_origin + '/#reset=' + token}
-            db.add(BusinessEmailOutbox(user_id=user.id, company_id=user.company_id, ciphertext=cipher().encrypt(json.dumps(payload).encode())))
+            db.add(BusinessEmailOutbox(user_id=user.id, company_id=user.company_id,
+                delivery_channel='smtp' if settings.business_email_mode=='smtp' else 'test_sink',
+                ciphertext=cipher().encrypt(json.dumps(payload).encode())))
             db.add(AuditEvent(company_id=user.company_id, actor_user_id=user.id, action='business_password_reset_requested', details={}))
     await db.commit()
     await asyncio.sleep(max(0, .15 - (time.monotonic() - started)))
@@ -80,15 +82,19 @@ async def reset_password(db, token, password):
     return {'ok': True, 'message': 'Password reset. Sign in with your new password.'}
 
 
-async def drain_sink(db, directory):
+async def drain_sink(db, directory, company_id=None):
     """Operator/test function only. No SMTP, provider or network capability."""
+    settings=get_settings()
+    if settings.app_env!='test' or settings.business_email_mode!='sink':raise RuntimeError('Sink capture requires explicit synthetic configuration')
     decrypt = cipher()
     root = Path(directory)
     if root.is_symlink() or not str(root.resolve()).startswith('/tmp/'):
         raise RuntimeError('Use a private disposable sink directory under /tmp')
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     if root.stat().st_mode & 0o077: raise RuntimeError('Sink directory must be private')
-    rows = (await db.execute(select(BusinessEmailOutbox).where(BusinessEmailOutbox.status == 'queued')
+    query=select(BusinessEmailOutbox).where(BusinessEmailOutbox.status == 'queued',BusinessEmailOutbox.delivery_channel=='test_sink')
+    if company_id is not None:query=query.where(BusinessEmailOutbox.company_id==company_id)
+    rows = (await db.execute(query
                              .with_for_update(skip_locked=True))).scalars().all()
     written = []
     for row in rows:

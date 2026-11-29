@@ -45,6 +45,17 @@ class BusinessEmailOutbox(Base):
     status = Column(String(20), nullable=False, default='queued')
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     sink_written_at = Column(DateTime(timezone=True))
+    delivery_channel = Column(String(20), nullable=False, default='test_sink', server_default='test_sink')
+    attempt_count = Column(Integer, nullable=False, default=0, server_default='0')
+    attempt_token = Column(UUID(as_uuid=True))
+    lease_expires_at = Column(DateTime(timezone=True))
+    next_attempt_at = Column(DateTime(timezone=True))
+    message_id = Column(String(255))
+    payload_sha256 = Column(String(64))
+    sender_snapshot = Column(String(254))
+    last_outcome = Column(String(64))
+    smtp_code = Column(Integer)
+    submitted_at = Column(DateTime(timezone=True))
 
 
 class BusinessAuthThrottle(Base):

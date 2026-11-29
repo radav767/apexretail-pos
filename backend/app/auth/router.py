@@ -25,7 +25,7 @@ async def auth_capabilities(response: Response):
     settings = get_settings()
     sink = settings.app_env == 'test' and settings.business_email_mode == 'sink'
     response.headers['Cache-Control'] = 'no-store'
-    return {'password_recovery': 'test_sink' if sink else 'unavailable'}
+    return {'password_recovery': 'email' if settings.business_email_mode=='smtp' else 'test_sink' if sink else 'unavailable'}
 
 
 @router.get("/registration-currencies")

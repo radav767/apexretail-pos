@@ -1,0 +1,14 @@
+{
+  "synthetic_only": true,
+  "actual_Backoffice_navigation": true,
+  "SMTP_recovery_plain_label_not_sink": true,
+  "API_encrypted_queue_to_actual_loopback_TLS_submission": true,
+  "old_access_and_remembered_refresh_revoked": true,
+  "old_password_rejected_new_password_login": true,
+  "provider_accepted": false,
+  "real_customer_messages_sent": false,
+  "production_deployed": false,
+  "errors": [],
+  "unexpected": [],
+  "original_encrypted_job_link_after_submission_consumed_once": true
+}

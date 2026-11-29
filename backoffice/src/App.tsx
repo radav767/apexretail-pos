@@ -74,10 +74,14 @@ function App() {
   const [rememberMe, setRememberMe] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'forgot' | 'reset' | 'handoff'>(authEntry.handoff !== null ? 'handoff' : authEntry.reset !== null ? 'reset' : 'login');
   const [recoveryAvailable, setRecoveryAvailable] = useState(false);
+  const [recoveryTestSink, setRecoveryTestSink] = useState(false);
   useEffect(() => {
     let active = true;
     api.get('/auth/capabilities').then(({ data }) => {
-      if (active) setRecoveryAvailable(data.password_recovery === 'test_sink');
+      if (active) {
+        setRecoveryAvailable(data.password_recovery === 'email' || data.password_recovery === 'test_sink');
+        setRecoveryTestSink(data.password_recovery === 'test_sink');
+      }
     }).catch(() => { if (active) setRecoveryAvailable(false); });
     return () => { active = false; };
   }, []);
@@ -535,7 +539,7 @@ function App() {
           </button>
 
           {recoveryAvailable
-            ? <button onClick={() => { setAuthMode('forgot'); setMessage(''); }}>Forgot password? (test email sink)</button>
+            ? <button onClick={() => { setAuthMode('forgot'); setMessage(''); }}>{recoveryTestSink ? 'Forgot password? (test email sink)' : 'Forgot password?'}</button>
             : <p>Email password recovery is unavailable. Contact your business administrator.</p>}
           </> : authMode === 'handoff' ? <>
             <h2>Confirm your Backoffice account</h2>

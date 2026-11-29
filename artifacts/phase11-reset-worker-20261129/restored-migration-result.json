@@ -1,0 +1,13 @@
+{
+  "scope": "same-host restored-data only",
+  "production_migrated": false,
+  "application_workers_started": false,
+  "completed_revisions": [
+    "p11ad_recovery_submission",
+    "p11ae_email_channel_binding",
+    "p11af_email_submission_finality"
+  ],
+  "all_original_rows_controls_guards_preserved": true,
+  "original_tables_checked": 96,
+  "final_revision": "p11af_email_submission_finality"
+}

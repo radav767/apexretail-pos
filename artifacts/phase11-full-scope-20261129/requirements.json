@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "8c8efbf plus SMTP source manifest",
+  "reviewed_source": "675e481 plus E13 durable recovery worker source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -906,8 +906,8 @@
       "status": "U",
       "audit_row": "11M: reset/remember me",
       "requirement": "Hashed one-use reset/expiry/generic response/throttling/audit",
-      "evidence": "E11; auth/recovery.py sink-only source",
-      "remaining": "Full real-email/reset UI and expiry/unknown-email/rate-limit acceptance",
+      "evidence": "E11; E13 actual BO/API/local TLS recovery and revocation",
+      "remaining": "Actual approved provider/inbox and full supported-browser expiry/unknown-email/rate-limit acceptance",
       "external_inputs": "X02",
       "completion_criterion": "One reset use, generic enumeration-safe requests, no plaintext reset secrets logged"
     },
@@ -916,8 +916,8 @@
       "status": "U",
       "audit_row": "11M: reset/remember me",
       "requirement": "Configured real recovery email asynchronous send/retry",
-      "evidence": "E12 TLS submission foundation; still no wired live sender/worker, modes disabled/sink only",
-      "remaining": "Implement durable claim/retry/uncertain-outcome worker, production-safe config/UI and actual approved provider acceptance",
+      "evidence": "E12; E13 encrypted SMTP queue, bounded worker, config/UI and local TLS/concurrency tests; production remains disabled",
+      "remaining": "Commission protected approved provider/worker, operational failure visibility and actual approved delivery/reset acceptance",
       "external_inputs": "X02",
       "completion_criterion": "Real approved reset arrives and consumes once; sink alone does not satisfy recovery"
     },

@@ -1,0 +1,12 @@
+test_expiry_bindings_and_queue_revocation_fences (test_release_guard.ReleaseGuardTests.test_expiry_bindings_and_queue_revocation_fences) ... ok
+test_explicit_one_vps_recovery_preserves_evidence_and_isolation_gates (test_release_guard.ReleaseGuardTests.test_explicit_one_vps_recovery_preserves_evidence_and_isolation_gates) ... ok
+test_full_scope_review_cannot_be_replaced_by_limited_or_test_totals (test_release_guard.ReleaseGuardTests.test_full_scope_review_cannot_be_replaced_by_limited_or_test_totals) ... ok
+test_hidden_nested_manifest_and_linked_directory_are_rejected (test_release_guard.ReleaseGuardTests.test_hidden_nested_manifest_and_linked_directory_are_rejected) ... ok
+test_private_hash_and_symlink_checks (test_release_guard.ReleaseGuardTests.test_private_hash_and_symlink_checks) ... ok
+test_snapshot_rejects_data_revocation_queue_or_guard_loss (test_release_guard.ReleaseGuardTests.test_snapshot_rejects_data_revocation_queue_or_guard_loss) ... ok
+test_valid_synthetic_is_not_production_authority (test_release_guard.ReleaseGuardTests.test_valid_synthetic_is_not_production_authority) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+OK

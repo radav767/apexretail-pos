@@ -1,6 +1,6 @@
 # Required working communications: submission, recovery and acceptance
 
-Full Phase11A–11M scope applies. SMTP transport code is a foundation, **not accepted working email recovery or receipt delivery**. Existing sink modes stay test-only. No provider credentials/configuration/workers or real messages have been enabled. Real provider/customer actions require explicit approval.
+Full Phase11A–11M scope applies. SMTP transport and durable password-recovery submission are implemented in development, **not accepted real-provider email recovery or receipt delivery**. Existing sink modes stay test-only. No provider credentials/configuration/workers or real messages have been enabled. Real provider/customer actions require explicit approval.
 
 ## Transport contract
 
@@ -10,14 +10,22 @@ Outcomes: SMTP250 after DATA → **submitted** only, not inbox delivery; explici
 
 Seventeen source tests include actual localhost TLS handshake/auth/message bytes, untrusted certificate rejection and lost DATA acknowledgment plus fake-peer phase/error/authorization tests. All use synthetic keys/addresses; they are software protocol evidence, not customer/provider acceptance.
 
-## Next durable recovery-worker increment
+## Implemented durable recovery-worker contract
 
 1. Reuse the encrypted business-email outbox and hashed reset grants; no new user/identity store. New additive metadata must preserve old rows/ciphertext and existing expiry/throttle/revocation. Production remains disabled until a fully configured approved transport and worker are commissioned; changing APP_ENV must never promote a sink.
 2. Freeze original sender/Message-ID/creation time/message hash at enqueue or first validated preparation before any network attempt. Every retry uses those exact bytes; changed configuration cannot silently rewrite an original job. Keep token/recipient/body encrypted and out of audit/logs. Public capabilities describe configured availability, not claimed successful delivery.
 3. Claim eligible jobs with row locking/SKIP LOCKED and a unique attempt/lease, commit the claim. Revalidate current user/company/role/session epoch and original unused/unexpired grant before the irreversible send boundary. Existing reset/logout invalidates links even if an already in-flight email later arrives; do not promise recall of an SMTP submission. Revoked unsent jobs cancel without sending. Do not hold an authentication row lock across unbounded provider I/O.
 4. Persist `sending` before invoking transport. A crash/lost result after this point becomes **uncertain**, never automatically queued again. An expired claim still proven before sending may be reclaimed; attempting to reuse a stale claim must fail. Only current attempt may commit an outcome. Preserve a durable redacted attempt audit. Do not claim exactly-once network delivery from a database transaction.
 5. Explicit temporary rejection may retry with bounded attempts/backoff only while the same grant/context remains valid. Permanent rejection stops. Positive SMTP submission is `submitted`; unknown outcomes wait for actual provider/operator reconciliation. Token consumption/session change and expiry cancel remaining work; no duplicate stock/payment effect or platform-session authority exists in a recovery job.
-6. Scope producer/worker/config validation and UI availability, row/lease races, revoked/expired/used reset links, recovery after crashes, encrypted payload/PII redaction, exact message bytes and separate-connection worker contention must be tested in isolated synthetic environments. Test providers/sinks are not accepted real mail.
+6. Producer/worker/config validation and UI availability, row/lease races, revoked/expired/used reset links, crash recovery, encrypted payload/PII redaction, exact message bytes and separate-connection contention have bounded synthetic evidence in [E13 commands/results](../artifacts/phase11-reset-worker-20261129/COMMANDS.md). Test providers/sinks are not accepted real mail.
+
+## Configuration and commissioning boundary
+
+`BUSINESS_EMAIL_MODE` remains `disabled` by default. `sink` requires explicit test environment and encryption; `smtp` requires protected `BUSINESS_EMAIL_KEY`, approved `BUSINESS_EMAIL_SMTP_HOST`, port, verified `BUSINESS_EMAIL_SMTP_SECURITY` (`implicit_tls` or `starttls`), protected username/password and sender. Use the existing protected configuration workflow; never pass secrets in command arguments or commit them. Configuring SMTP cannot promote existing `test_sink` jobs: the immutable delivery channel is fixed on creation. UI capabilities expose configured email availability, not successful delivery. SMTP mode uses the normal Forgot password label; the sink label remains explicitly test-only.
+
+`python -m app.communications.worker` is inert until explicitly invoked. A reviewed operator invocation requires `--allow-configured-provider-delivery`; an approved controlled test can additionally use `--job <existing-job-UUID>` to bound one attempt. `--loop` is a separate commissioned continuous operation and cannot be combined with `--job`. These arguments do not themselves constitute user approval for real messages. No worker service, schedule, provider credentials or production settings have been installed or changed. Commissioning must establish its protected identity, restart/failure visibility and status review before release. The worker emits redacted state/error type only; unknown submissions require real reconciliation, never automatic resend.
+
+Three additive forward-only revisions preserve original reset/outbox rows, bind channels and make acknowledged submissions terminal. They were exercised on the retained same-host restored-data clone; production remains unmigrated. The worker revalidates User then grant under the existing reset lock order before its durable sending boundary, releases locks before network I/O and cannot promise recall after that boundary. Link consumption/logout revocation still prevents authentication after a late-arriving email.
 
 ## Required external acceptance
 

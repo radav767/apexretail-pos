@@ -27,7 +27,7 @@ class PasswordRecoveryTests(fixtures.UserSessionTests):
         return await self.client.post('/api/auth/forgot-password', json={'email': email or self.user.email})
 
     async def tokens(self):
-        paths = await drain_sink(self.db, self.sink.name)
+        paths = await drain_sink(self.db, self.sink.name, company_id=self.company.id)
         return [json.loads(Path(path).read_text())['reset_url'].split('#reset=')[1] for path in paths]
 
     async def reset(self, token):
@@ -38,11 +38,11 @@ class PasswordRecoveryTests(fixtures.UserSessionTests):
         known = await self.request_reset()
         unknown = await self.request_reset('absent@example.com')
         self.assertEqual(known.status_code, 202); self.assertEqual(known.json(), unknown.json())
-        row = (await self.db.execute(select(BusinessEmailOutbox))).scalar_one()
+        row = (await self.db.execute(select(BusinessEmailOutbox).where(BusinessEmailOutbox.user_id==self.user.id))).scalar_one()
         self.assertNotIn(self.user.email.encode(), row.ciphertext)
         self.assertNotIn('token', known.text)
         for _ in range(4): self.assertEqual((await self.request_reset()).json(), known.json())
-        self.assertEqual((await self.db.execute(select(func.count()).select_from(PasswordResetGrant))).scalar_one(), 3)
+        self.assertEqual((await self.db.execute(select(func.count()).select_from(PasswordResetGrant).where(PasswordResetGrant.user_id==self.user.id))).scalar_one(), 3)
         tokens = await self.tokens()
         self.assertEqual(len(tokens), 3)
         self.assertEqual(await self.tokens(), [])

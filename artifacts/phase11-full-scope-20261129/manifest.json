@@ -1,10 +1,10 @@
 {
-  "reviewed_source": "8c8efbf plus SMTP source manifest",
+  "reviewed_source": "675e481 plus E13 durable recovery worker source manifest",
   "scope": "full original Phase11A\u201311M; Super Admin commissioning deferred",
   "sha256": {
-    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "6c87ab02780155167d7cb7320e4d7d998afa2e89f5df2589670ec737fd718956",
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "6d6ef78ff3b9803b20aa670027ee98aa7cf29d9286c5e0d838ff614dd7f8e450",
     "artifacts/phase11-full-scope-20261129/reconciliation-result.json": "81c9d7a9db37bebdb93b210868266c26593705f1f6d99e5e092b57e094b75b0b",
-    "artifacts/phase11-full-scope-20261129/requirements.json": "299d7d63a634412328d79afff7431ac2a6663d60c8da2874e89c4005216f8270"
+    "artifacts/phase11-full-scope-20261129/requirements.json": "c6e38706ec63c4da26a8758c21397ba7ec2daa061b710edbf35f51b49e5780cd"
   },
   "requirements_acceptance_inferred_from_counts": false
 }

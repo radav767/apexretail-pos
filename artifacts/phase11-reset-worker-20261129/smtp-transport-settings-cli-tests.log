@@ -1,0 +1,26 @@
+test_complete_production_smtp_configuration_does_not_enable_a_sink (test_phase11_smtp_settings.SMTPSettingsTests.test_complete_production_smtp_configuration_does_not_enable_a_sink) ... ok
+test_missing_credentials_key_sender_and_tls_never_pass (test_phase11_smtp_settings.SMTPSettingsTests.test_missing_credentials_key_sender_and_tls_never_pass) ... ok
+test_production_still_cannot_promote_test_sink (test_phase11_smtp_settings.SMTPSettingsTests.test_production_still_cannot_promote_test_sink) ... ok
+test_worker_import_and_missing_approval_never_start_delivery (test_phase11_smtp_settings.SMTPSettingsTests.test_worker_import_and_missing_approval_never_start_delivery) ... ok
+test_actual_lost_data_ack_is_uncertain_and_not_retried (test_phase11_smtp_tls.LoopbackSMTPTests.test_actual_lost_data_ack_is_uncertain_and_not_retried) ... ok
+test_actual_untrusted_tls_certificate_rejected_without_auth_or_data (test_phase11_smtp_tls.LoopbackSMTPTests.test_actual_untrusted_tls_certificate_rejected_without_auth_or_data) ... ok
+test_verified_actual_tls_auth_and_original_message_bytes (test_phase11_smtp_tls.LoopbackSMTPTests.test_verified_actual_tls_auth_and_original_message_bytes) ... ok
+test_auth_failure_redacted (test_phase11_smtp_transport.SMTPTransportTests.test_auth_failure_redacted) ... ok
+test_bad_certificate_no_fallback_no_auth (test_phase11_smtp_transport.SMTPTransportTests.test_bad_certificate_no_fallback_no_auth) ... ok
+test_before_data_timeout_is_deferred_after_data_is_uncertain (test_phase11_smtp_transport.SMTPTransportTests.test_before_data_timeout_is_deferred_after_data_is_uncertain) ... ok
+test_close_error_does_not_erase_positive_submission_ack (test_phase11_smtp_transport.SMTPTransportTests.test_close_error_does_not_erase_positive_submission_ack) ... ok
+test_config_never_permits_plaintext_or_unbounded_time (test_phase11_smtp_transport.SMTPTransportTests.test_config_never_permits_plaintext_or_unbounded_time) ... ok
+test_explicit_data_rejection_and_lost_ack_remain_distinct (test_phase11_smtp_transport.SMTPTransportTests.test_explicit_data_rejection_and_lost_ack_remain_distinct) ... ok
+test_injection_resources_and_naive_dates_rejected_before_connect (test_phase11_smtp_transport.SMTPTransportTests.test_injection_resources_and_naive_dates_rejected_before_connect) ... ok
+test_malformed_address_errors_remain_generic (test_phase11_smtp_transport.SMTPTransportTests.test_malformed_address_errors_remain_generic) ... ok
+test_no_authorization_no_network (test_phase11_smtp_transport.SMTPTransportTests.test_no_authorization_no_network) ... ok
+test_recipient_rejection_never_sends_data (test_phase11_smtp_transport.SMTPTransportTests.test_recipient_rejection_never_sends_data) ... ok
+test_stable_original_bytes_and_message_id_no_delivery_claim (test_phase11_smtp_transport.SMTPTransportTests.test_stable_original_bytes_and_message_id_no_delivery_claim) ... ok
+test_starttls_precedes_auth_and_is_verified (test_phase11_smtp_transport.SMTPTransportTests.test_starttls_precedes_auth_and_is_verified) ... ok
+test_starttls_required_no_auth_plaintext_fallback (test_phase11_smtp_transport.SMTPTransportTests.test_starttls_required_no_auth_plaintext_fallback) ... ok
+test_temporary_auth_failure_is_not_permanent (test_phase11_smtp_transport.SMTPTransportTests.test_temporary_auth_failure_is_not_permanent) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.146s
+
+OK

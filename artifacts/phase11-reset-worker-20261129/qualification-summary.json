@@ -1,0 +1,15 @@
+{
+  "scope": "synthetic software and same-host restored-data qualification only",
+  "final_source_AST_JSON_whitespace": "pass",
+  "transport_settings_cli_tests": 21,
+  "transport_final_rerun": "pass after approved ephemeral localhost socket access; initial sandbox PermissionError not application failure",
+  "release_guard_tests": 7,
+  "worker_API_regressions": 35,
+  "worker_subtests": 21,
+  "backoffice_isolated_build": "pass; existing chunk warning",
+  "same_host_restored_additive_revisions": 3,
+  "original_restored_tables_controls_guards_preserved": 96,
+  "synthetic_pg_status": "pg_ctl exit3 no server running",
+  "real_provider_accepted": false,
+  "production_changed_or_deployed": false
+}

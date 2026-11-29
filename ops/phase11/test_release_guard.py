@@ -3,7 +3,7 @@ import copy,hashlib,json,os,sys,tempfile,unittest
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 sys.path.insert(0,str(Path(__file__).parent))
-from release_guard import check_clearance,GateError,load,protected,payload,recovery
+from release_guard import check_clearance,GateError,load,protected,payload,recovery,full_scope_acceptance
 from snapshot import compare,PreservationError
 
 class ReleaseGuardTests(unittest.TestCase):
@@ -70,4 +70,29 @@ class ReleaseGuardTests(unittest.TestCase):
    # An accidental missing/unknown policy cannot silently select the weaker route.
    with self.assertRaises(GateError):recovery({**plan,'recovery_policy':'unknown'})
    with self.assertRaises(GateError):recovery({k:v for k,v in plan.items() if k!='recovery_policy'})
+ def test_full_scope_review_cannot_be_replaced_by_limited_or_test_totals(self):
+  from unittest.mock import patch
+  plan={'commit':'1'*40,'release_scope':'phase11-full-a-m','full_scope_review':'review','full_scope_review_sha256':'review-hash'}
+  inventory=json.loads((Path(__file__).resolve().parents[2]/'artifacts/phase11-full-scope-20261129/requirements.json').read_text())
+  rows=[{'id':r['id'],'status':'A','receipt':r['id'],'sha256':'fixture-hash'} for r in inventory['requirements']]
+  review={'commit':plan['commit'],'reviewed':True,'synthetic':False,'super_admin_commissioning':'deferred_closed','requirements':rows}
+  evidence={row['id']:{'requirement_id':row['id'],'qualified_for_real_use':True,'requested_behavior_accepted':True,'test_only_substitute':False} for row in rows}
+  evidence['F09'].update({'predeployment_actions_accepted':True,'remaining_stage':'postdeployment_checks_only','postdeployment_checks_defined':True})
+  with patch('release_guard.load',side_effect=lambda path,digest:review if path=='review' else evidence[path]):
+   full_scope_acceptance(plan)
+   review['synthetic']=True
+   with self.assertRaises(GateError):full_scope_acceptance(plan)
+   review['synthetic']=False
+   with self.assertRaises(GateError):full_scope_acceptance({**plan,'release_scope':'limited'})
+   for status in ['U','M','B','530 tests passed']:
+    rows[0]['status']=status
+    with self.subTest(status=status),self.assertRaises(GateError):full_scope_acceptance(plan)
+   rows[0]['status']='A';evidence[rows[0]['id']]['test_only_substitute']=True
+   with self.assertRaises(GateError):full_scope_acceptance(plan)
+   evidence[rows[0]['id']]['test_only_substitute']=False;removed=rows.pop()
+   with self.assertRaises(GateError):full_scope_acceptance(plan)
+   rows.append(removed);review['super_admin_commissioning']='open'
+   with self.assertRaises(GateError):full_scope_acceptance(plan)
+   review['super_admin_commissioning']='deferred_closed';evidence['F09']['remaining_stage']='unknown_device_queues'
+   with self.assertRaises(GateError):full_scope_acceptance(plan)
 if __name__=='__main__':unittest.main()

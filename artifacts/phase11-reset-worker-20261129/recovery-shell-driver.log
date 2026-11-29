@@ -1,0 +1,1 @@
+{"synthetic_only": true, "real_provider_or_customer_messages": false, "actual_loopback_TLS_message_count": 1, "submitted_raw_message_sha256": "81c7373f4185c61c65b47279587a68d53583191c4fcc201164ccefec3dc0c963", "production_changes": false, "synthetic_api_log_retained_private": "/tmp/apex-phase11-unpriv-home-_o38_gkd/recovery-shell-bth40d86/synthetic-api.log"}

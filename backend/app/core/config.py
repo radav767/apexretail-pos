@@ -53,8 +53,14 @@ class Settings(BaseSettings):
     product_image_max_bytes: int = 5242880
     platform_mfa_key: SecretStr | None = None
     backoffice_origin: str = 'https://backoffice.apexpos.cloud'
-    business_email_mode: Literal['disabled', 'sink'] = 'disabled'
+    business_email_mode: Literal['disabled', 'sink', 'smtp'] = 'disabled'
     business_email_key: SecretStr | None = None
+    business_email_smtp_host: str | None = None
+    business_email_smtp_port: int = 465
+    business_email_smtp_security: Literal['implicit_tls','starttls'] = 'implicit_tls'
+    business_email_smtp_username: SecretStr | None = None
+    business_email_smtp_password: SecretStr | None = None
+    business_email_sender: str | None = None
     document_delivery_mode: Literal['disabled','sink'] = 'disabled'
     document_delivery_key: SecretStr | None = None
     split_checkout_mode: Literal['disabled','test'] = 'disabled'
@@ -66,12 +72,19 @@ class Settings(BaseSettings):
         origin = urlsplit(self.backoffice_origin)
         if origin.scheme != 'https' or not origin.hostname or origin.username or origin.password or origin.path or origin.query or origin.fragment:
             raise ValueError('BACKOFFICE_ORIGIN must be an HTTPS origin without path or credentials')
-        if self.business_email_mode == 'sink' and (self.app_env != 'test' or not self.business_email_key):
+        if self.business_email_mode == 'sink' and self.app_env != 'test':
             raise ValueError('Business email sink requires APP_ENV=test and an explicit encryption key')
-        if self.business_email_mode == 'sink':
+        if self.business_email_mode in ['sink','smtp']:
+            if not self.business_email_key:raise ValueError('Business email requires an explicit outbox encryption key')
             from cryptography.fernet import Fernet
             try: Fernet(self.business_email_key.get_secret_value().encode())
             except (ValueError, TypeError): raise ValueError('BUSINESS_EMAIL_KEY must be a valid Fernet key') from None
+        if self.business_email_mode == 'smtp':
+            from app.communications.smtp_transport import SMTPConfig
+            if not all([self.business_email_smtp_host,self.business_email_sender,self.business_email_smtp_username,self.business_email_smtp_password]):
+                raise ValueError('SMTP mode requires approved endpoint, sender and explicit protected credentials')
+            SMTPConfig(self.business_email_smtp_host,self.business_email_smtp_port,self.business_email_smtp_security,
+                self.business_email_sender,self.business_email_smtp_username.get_secret_value(),self.business_email_smtp_password.get_secret_value())
         if self.document_delivery_mode=='sink':
             if self.app_env!='test' or not self.document_delivery_key:raise ValueError('Document sink requires APP_ENV=test and an explicit test encryption key')
             from cryptography.fernet import Fernet
