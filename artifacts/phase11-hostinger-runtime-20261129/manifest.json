@@ -1,0 +1,16 @@
+{
+  "candidate": "9983502e671bf1528fdce9a1afb10ca4a18e2ea7",
+  "production_deployed": false,
+  "sha256": {
+    "artifacts/phase11-hostinger-runtime-20261129/COMMANDS.md": "1f922fe5361af7a9ba48a290ae4e5dcda597b60e308b2f170acd84ddeaefd16b",
+    "artifacts/phase11-hostinger-runtime-20261129/cleanup.json": "e64c92e326bb969411e3b45066e4ed07a6c14df680b4eb9b4366d175e375005f",
+    "artifacts/phase11-hostinger-runtime-20261129/production-preflight.json": "85a32f5da7a84b51ef5309b1ec2bff93e414704cb7ca5f7bb0c2558573241680",
+    "artifacts/phase11-hostinger-runtime-20261129/runtime-cutover-rehearsal.py": "b2982c0beb5699c6fd7a973167dcf9ae692c9d94483cdae06691aff75ee8366c",
+    "artifacts/phase11-hostinger-runtime-20261129/runtime-cutover-result.json": "eef01a1efac5c617ebeb6c3bf6df8bfc597fa56cd36f0b36b026972eec2fb1ac",
+    "artifacts/phase11-hostinger-runtime-20261129/runtime-cutover.log": "2e355324d46ce91906403db4cac69ce7287fcab936e63b56bedbe46a4380f687",
+    "artifacts/phase11-hostinger-runtime-20261129/runtime-persistence-result.json": "f4fc6fbda2134282bcb17ffa1874665a76ae76b46807b98f51b344ba99e234c7",
+    "artifacts/phase11-hostinger-runtime-20261129/server-backup-review.json": "36e62f78cb587769b9008f4103e72f4f7da8e54aeeded6c20f12ae2cff7e67a2",
+    "artifacts/phase11-hostinger-runtime-20261129/verify-runtime-persistence.py": "ce87a57cc91999755e29c4ecfb4668ac214be7e763eb8e89df5a8f322df57e45"
+  },
+  "read_only_backup_inspection_script_sha256": "c624001c4e0f05d8917939221b8283668e6ed08150b796be98c7c5aeec5a24be"
+}

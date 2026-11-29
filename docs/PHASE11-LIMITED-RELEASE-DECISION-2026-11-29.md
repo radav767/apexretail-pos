@@ -2,6 +2,12 @@
 
 **BLOCKED — not deployed.** Windows key ceremony is paused. Recovery belongs to the organization, not a particular person/laptop; that laptop is only an optional workstation. Super Admin remains deferred/closed. No optional feature or recovery-framework development is authorized by this checkpoint.
 
+## Hostinger clarification and current operator check
+
+User confirms Hostinger hosts the existing POS and it can record real sales; treat every existing row as live. Never reset/replace it. [Hostinger evidence checkpoint](PHASE11-HOSTINGER-RECOVERY-CHECKPOINT-2026-11-29.md) separates read-only server inspection from unknown hPanel settings. First and only current panel check: newest automatic backup entry date/time/status, or none. Hosting alone is no backup/independence/restore proof; no live Restore/snapshot/schedule action requested.
+
+Bounded new runtime/configuration/process-interruption rehearsal passes with synthetic private config/credential resolution and restricted principal. Revoked credentials remain401, newer sale exact replay and original receipt/request bytes survive restart. Independent synthetic persistence:2sales/2stock movements, revenue24/received40/change16/netcash24/stock98. Actual systemd credential mount, production identity/config/media/cutover and genuine independent restore remain unqualified. [Commands/results](../artifacts/phase11-hostinger-runtime-20261129/COMMANDS.md).
+
 ## Candidate and independent qualification
 
 Pinned qualification source: **9983502e671bf1528fdce9a1afb10ca4a18e2ea7**. Actual runtime/configuration cutover is not yet frozen or qualified; this is not deployment approval evidence. Source/artifact identities, exact commands and bounded results are in [the evidence directory](../artifacts/phase11-limited-decision-20261129/COMMANDS.md).

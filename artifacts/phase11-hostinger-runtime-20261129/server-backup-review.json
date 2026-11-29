@@ -1,0 +1,104 @@
+{
+  "read_only": true,
+  "secrets_printed": false,
+  "provider_contacted": false,
+  "new_recovery_framework": false,
+  "offserver_configuration": {
+    "exists": true,
+    "provider": "google-drive",
+    "personal_email_domain": true,
+    "organization_ownership_proven": false,
+    "shared_drive_setting_present": false,
+    "configuration_sha256": "f65ebaebe5e803e4d42011bedbd1c72cd670edd15840c219db645a28412b53e9",
+    "credential_file_present": true
+  },
+  "backup_activation_file_exists": false,
+  "encrypted_scheduled_packages": 0,
+  "legacy_backup_script": {
+    "exists": true,
+    "sha256": "0d47d4eaf78dfa0ee17ea4076d3a394c436a020c8b60cf21d79ef6448e7fd9a0",
+    "calls_pg_dump": true,
+    "calls_gpg": false,
+    "calls_offserver_copy": false
+  },
+  "cloud_vendor": "QEMU",
+  "cloud_product": "other or unavailable",
+  "infrastructure_access_presence": {
+    "/root/.aws/credentials": false,
+    "/root/.config/doctl/config.yaml": false,
+    "/root/.config/hcloud/cli.toml": false,
+    "/root/.azure": false,
+    "/root/.config/gcloud": false,
+    "/etc/restic": false,
+    "/etc/borgmatic": false,
+    "/usr/local/bin/vault": false,
+    "/usr/bin/vault": false
+  },
+  "vault_and_emergency_custody_verified": false,
+  "apexpos-backup.timer": [
+    "TimersCalendar={ OnCalendar=*-*-* 02:00:00 ; next_elapse=Mon 2026-11-30 02:00:00 UTC }",
+    "LastTriggerUSec=Sun 2026-11-29 02:00:13 UTC",
+    "Result=success",
+    "OnFailure=",
+    "LoadState=loaded",
+    "ActiveState=active",
+    "SubState=waiting"
+  ],
+  "apexpos-backup.service": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "User=",
+    "Group=",
+    "OnFailure=",
+    "LoadState=loaded",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "apexpos.service": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "User=",
+    "Group=",
+    "OnFailure=",
+    "LoadState=loaded",
+    "ActiveState=active",
+    "SubState=running"
+  ],
+  "receipts": [
+    {
+      "path": "/root/apexretail-pos/artifacts/current-production-recovery-20261023/owner-snapshot-20261023T101555Z/encrypted-package/snapshot-manifest.json",
+      "sha256": "05c4c42be5d867809bdb9acb1f82d36df12c1029fc1f162fde67f34ac4d74c81",
+      "facts": {
+        "restore_verified": false
+      }
+    },
+    {
+      "path": "/root/apexretail-pos/artifacts/current-production-recovery-20261023/owner-snapshot-20261023T101555Z/maintenance-offserver-readback/snapshot-manifest.json",
+      "sha256": "05c4c42be5d867809bdb9acb1f82d36df12c1029fc1f162fde67f34ac4d74c81",
+      "facts": {
+        "restore_verified": false
+      }
+    },
+    {
+      "path": "/root/apexretail-pos/artifacts/current-production-recovery-20261023/source-20261023T090647Z/encrypted-package/snapshot-manifest.json",
+      "sha256": "84b652468df6d2f570a4518a45ec382ae13b106017d5618c1a92e4543f205d4a",
+      "facts": {
+        "restore_verified": false
+      }
+    },
+    {
+      "path": "/root/apexretail-pos/artifacts/current-production-recovery-20261023/owner-snapshot-20261023T094111Z/encrypted-package/snapshot-manifest.json",
+      "sha256": "f7de8833aec42cd076c549fb785024869db9a2c5142f17608d9005a84d8350e7",
+      "facts": {
+        "restore_verified": false
+      }
+    },
+    {
+      "path": "/root/apexretail-pos/artifacts/owner-offhost-restore-20261105/CONFIRMATION-RECEIPT-VERIFIED.json",
+      "sha256": "cdf9989fe3954950ac890dfeacba26715418819244d770effc0143817aca1cac",
+      "facts": {
+        "production_actions_authorized": false
+      }
+    }
+  ]
+}
