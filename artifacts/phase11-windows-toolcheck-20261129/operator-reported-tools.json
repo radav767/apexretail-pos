@@ -1,0 +1,23 @@
+{
+  "date_utc": "2026-11-29",
+  "evidence_kind": "operator_report",
+  "tools_available": {
+    "gpg": false,
+    "docker": false,
+    "wsl": true,
+    "ssh": true,
+    "scp": true
+  },
+  "wsl_distribution_installed": null,
+  "wsl_distribution_launch_verified": false,
+  "server_access_verified": false,
+  "tools_installed_this_step": false,
+  "keys_generated": false,
+  "settings_changed": false,
+  "second_device_copy_verified": false,
+  "next_readonly_checks": [
+    "wsl --list --verbose",
+    "wsl --status"
+  ],
+  "production_actions": false
+}

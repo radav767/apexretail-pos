@@ -6,18 +6,25 @@ The user authorizes a **new dedicated backup/recovery identity on the current Wi
 
 No new real private recovery key has been generated on Linux or provisioned on the server. Windows generation has not run. No new public recipient has been received, source encryption context installed, production backup captured, off-host copy transferred, independent copy verified, full restore performed or recurring job changed. Deployment has not been attempted.
 
-The user is unsure which Windows tools are installed and mentions a second approved device. It is recorded as the intended second location, not custody/copy proof. The current Linux session has no assumed laptop access. The immediate required operator action is the five-tool availability check already supplied:
+Operator-reported Windows tool check,29 November: **gpg unavailable; Docker unavailable; wsl/ssh/scp available**. No tools installed, keys generated or settings changed. These are command-availability facts only: no installed/runnable Linux distribution, SSH server access/host trust, restore engine or successful transfer is established. The second approved device remains planned, not verified custody. This Linux session has no assumed laptop access.
+
+Next minimum read-only PowerShell check:
 
 ```powershell
-'gpg','docker','wsl','ssh','scp' | ForEach-Object {
-  [pscustomobject]@{
-    Tool = $_
-    Available = [bool](Get-Command $_ -ErrorAction SilentlyContinue)
-  }
-}
+wsl --list --verbose
+wsl --status
 ```
 
-Return only those booleans. No private keys, passphrases, credentials, customer data or environment dumps are requested. After tools are known, use the existing approved transfer method and verify its host identity; do not assume the laptop has SSH access or a suitable restore engine. Identify the second device/location with a non-sensitive reference and actual accessible destination when needed.
+Return the distribution names/state/version (or “none”) and any error code/message; redact personal paths if present. These commands inspect WSL registration/configuration; they do not install/update/convert/unregister distributions or run a Linux shell. Even a listed distribution is not proof it launches or contains qualified tools. [Microsoft command reference](https://learn.microsoft.com/en-us/windows/wsl/basic-commands).
+
+Bounded plan after that result:
+
+- If a usable existing distribution is listed, qualify a deliberately selected distribution with a separate launch/tool/version/capacity check before planning an isolated restore destination. Do not assume its default user, services, network isolation or database contents are safe. No existing database/distro is reused destructively.
+- The prepared key initializer is **native Windows/Gpg4win only**. GPG is absent, so it cannot yet run. Verify the official installer/provenance and native protected pinentry before a later local installation/generation step; no install or key generation is requested now. Do not silently substitute WSL key custody or run the Windows initializer inside WSL.
+- If there is no working distribution, prepare the smallest explicit official-tool setup for key custody and an isolated restore engine; Docker is not assumed or required merely because it was in the discovery check. No WSL install, feature enablement, default change or reboot is requested at this stage.
+- Existing ssh/scp availability can support later ciphertext/public-file transfer only after actual authenticated access and independent server host-key verification. No login credentials are requested. A second device still needs a non-sensitive custody reference and actual copy/readback/recovery evidence.
+
+Public export, challenge decryption, both actual recovery copies, complete isolated restore and recurring protection remain pending. Never send private keys, passphrases, credentials, customer data or environment dumps.
 
 ## Prepared laptop/server boundary
 
@@ -43,10 +50,10 @@ This qualifies a bounded SQL/runtime-principal profile, **not production cutover
 
 ## Remaining finite gates/actions
 
-1. **Windows interaction:** tool booleans; locally generated/protected new identity; public export/fingerprints/hash; genuine challenge decryption/native-pinentry and independently recoverable second-copy/custody evidence. Never transfer private material to this server/chat/Git. Old key recovery is not required.
+1. **Windows interaction:** five tool booleans received; WSL distribution/status and actual launch/tool qualification pending; locally generated/protected new identity; public export/fingerprints/hash; genuine challenge decryption/native-pinentry and independently recoverable second-copy/custody evidence. Never transfer private material to this server/chat/Git. Old key recovery is not required.
 2. **Backup implementation/commissioning:** reviewed snapshot-consistent DB+required configuration/media capture and encrypted baseline, actual laptop retrieval/checksum, isolated full restore and config/media verification, actual second location; finish/test recurring capture/pull, preserve-all retention/capacity and failure visibility. No duplicate source schedules; replace the single existing daily service only after verified recovery/tool/config bindings. No real message alerts or storage-provider transactions are enabled.
 3. **Runtime/database compatibility:** dedicated production OS/config/media access and protected migration/cutover/forward-recovery rehearsal against the actual profile. PostgreSQL14 upstream support ended12November2026; qualify a maintained-engine logical restore/upgrade path, preserve original data and never silently major-upgrade or downgrade. [PostgreSQL policy](https://www.postgresql.org/support/versioning/). Only14 binaries are currently available in this Linux environment; a supported-engine/Windows restore is not yet accepted.
 4. **Final supported-scope acceptance/freeze:** remaining default-disabled POS/Backoffice finance/refund/collection/shift/stock/offline/old-tab/exposed-form recovery/expiry/disposal journeys; exact clean source/config/effective public ring/runtime/artifact hashes and health/recovery checks. Passing API tests are not completed requirements. POS stays minimal, supported/test-only gates remain disabled, Super Admin remains closed.
 5. **Actual operational clearance and deployment:** genuine bounded sales/write pause, device/retained-queue/open-shift inventory; then execute the reviewed protected workflow and record deployed identities/postchecks only after1–4 pass. Never restore an old backup over newer sales, roll back revocations, or clear/rebind queues.
 
-Tool/custody facts are still pending, not requests to reauthorize the already approved work. Independent implementation continues within this finite ledger. [Exact commands/results](../artifacts/phase11-new-recovery-20261128/COMMANDS.md).
+WSL runtime, public-recipient and custody facts are still pending, not requests to reauthorize the already approved work. Independent implementation continues within this finite ledger. [Exact commands/results](../artifacts/phase11-new-recovery-20261128/COMMANDS.md).
