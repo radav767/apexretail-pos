@@ -1,0 +1,474 @@
+{
+  "tables": {
+    "audit_events": {
+      "count": 4,
+      "sha256": "7aba11328f5761020f2e52c57e2e4601819822b20d2d10137ea4590a18367a58"
+    },
+    "batch_allocations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_inspection_disposals": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_return_holds": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_return_inspections": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch_stock_operations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "billing_invoices": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "billing_notices": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "billing_payments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "billing_plans": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "branches": {
+      "count": 1,
+      "sha256": "bf7b7dec70ee34f43ef627ba3e5102375b24c248b378415f44377029ae284582"
+    },
+    "business_auth_throttles": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "business_backoffice_handoffs": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "business_email_outbox": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "business_password_resets": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "business_profiles": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "business_refresh_credentials": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "business_sessions": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cashier_shift_cash_movements": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cashier_shift_currency_snapshots": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cashier_shifts": {
+      "count": 1,
+      "sha256": "30793cdedddca3f44af4716370746e8d0d1e6f0b2b23262137ed45d3243fe2e3"
+    },
+    "categories": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checkout_customer_commands": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commerce_order_items": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commerce_orders": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "companies": {
+      "count": 2,
+      "sha256": "26de2d6f2d754667bd8e5f1334a34c9d1c11b11477946d681588c66782754d6c"
+    },
+    "company_currencies": {
+      "count": 1,
+      "sha256": "ed72eff5c51d4bf3e3b6e03a78243a86d4e954296c231fa2643150f112f25e8f"
+    },
+    "company_settings": {
+      "count": 1,
+      "sha256": "dfdf25c05f94cff1aa601641c43a3fc4326eebd909de27f3e265806216153c68"
+    },
+    "company_subscription_history": {
+      "count": 1,
+      "sha256": "01432a8e73c95d74e97b01488e17985c4060d5f9903a07adc70a2b23f7bc6e6b"
+    },
+    "company_subscriptions": {
+      "count": 1,
+      "sha256": "d7c5742a9df2ffbb46aa36a53580c494443bbc7c1b2815e56a8b810864d31581"
+    },
+    "credit_receivables": {
+      "count": 1,
+      "sha256": "6b1260698204b195cfbbe84d4826c3e96af2eaa651e2793f15b73d65d79f7eef"
+    },
+    "credit_refund_adjustments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "credit_settlements": {
+      "count": 1,
+      "sha256": "45b207c1849899cd00adc9c0902211941a9051380da5fe3211db966b10e17aa4"
+    },
+    "currency_exchange_rates": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "customers": {
+      "count": 1,
+      "sha256": "be498573901887db8797751c9e14d542174c4a4ccf2ee5506d3bef46da8c309b"
+    },
+    "device_activation_attempts": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "device_tombstones": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "devices": {
+      "count": 1,
+      "sha256": "f9d4e0906c98e5be2951404199df35b4b4ef4bd8ae3df8961ed0508a52706bf8"
+    },
+    "dining_tables": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employee_device_access": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employee_roles": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employee_shop_access": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employees": {
+      "count": 1,
+      "sha256": "a2fb2dbc2063e75d3e5dffb4f2e820813f35601e14f598fc7a8af8fafa83f23f"
+    },
+    "expense_categories": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expenses": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_audit": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_configurations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_documents": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_preparations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_protocol_events": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_protocol_states": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest_accounts": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hospitality_rooms": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory_balances": {
+      "count": 1,
+      "sha256": "5917dfd313aad3d83caff349cfe0ce631854e26bb4063be7b427193843350664"
+    },
+    "inventory_movements": {
+      "count": 5,
+      "sha256": "d15e9edbc9ae233da32ce66b65ca00a8b2d5333de360bd196e1eef54221799d8"
+    },
+    "kitchen_tickets": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "manager_authorizations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "offline_sale_resolutions": {
+      "count": 1,
+      "sha256": "a8ed58c56b5365754ffb93f52d9b48dd6ad870474de3f382aecf48db590c5782"
+    },
+    "order_sync_receipts": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_admins": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_audit": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_challenges": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_sessions": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_settings": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pos_sessions": {
+      "count": 2,
+      "sha256": "b3a9a36b19ffa971a4768fc5941af14191a934b971b1528f0ec1c243e822d2a9"
+    },
+    "print_jobs": {
+      "count": 1,
+      "sha256": "5408002cb6c3d37d02e428549e630f3db9112c166bdfad8aa7d1643f557dd504"
+    },
+    "printer_routes": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "printer_stations": {
+      "count": 1,
+      "sha256": "41be845f4b4c006da4c52c7285c367c8c35a4a0639f82ab4799b0513eff879b2"
+    },
+    "product_batches": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_components": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_creation_requests": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_media": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_price_levels": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_variants": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "products": {
+      "count": 1,
+      "sha256": "10bd3ae18e87e0c974be51131b35e1d583d65be2878eae610854c8add5530d26"
+    },
+    "quotation_commands": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "refund_command_receipts": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sale_command_receipts": {
+      "count": 1,
+      "sha256": "e54fdb3bf7db9304e50eb8a562de7eb1935c34f8c3f27d37789e7ab4fc1fb34c"
+    },
+    "sale_item_components": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sale_items": {
+      "count": 4,
+      "sha256": "3b810d79de9a77e2d99b05f0d2f2b27b899e2fa2bbdfcd1f9c23d4beda780787"
+    },
+    "sale_tender_refunds": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sale_tenders": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sales": {
+      "count": 4,
+      "sha256": "9ec296d336d0f108ac1923f3c4e4ae713e68e91ac7b3db1a869f57ad99c68312"
+    },
+    "shift_command_receipts": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "shops": {
+      "count": 1,
+      "sha256": "e2d1704b4ff82dfec12bae6e3377fdf005433be28a3c6cbe28e2d19e4ae71b47"
+    },
+    "stock_revisions": {
+      "count": 1,
+      "sha256": "744b3e4b3811474e7a27e76763a65a9b95349cb48cea8d2a404e16e9c89a0747"
+    },
+    "subscription_checkout_sessions": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "subscription_webhook_events": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tip_entitlements": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tip_entries": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tip_settings": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "users": {
+      "count": 1,
+      "sha256": "e22568d10012fa0829a2cc96929ccd30d682dc99aee403e6fd844a4d663f0157"
+    },
+    "variant_inventory_balances": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workflow_cancellations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workflow_commands": {
+      "count": 3,
+      "sha256": "14b5e4344e45437007d48048b04e70cc724942370031f66ff671f9bd1e4ee782"
+    },
+    "workflow_records": {
+      "count": 3,
+      "sha256": "59315d01a99679c8df6b5b2c0f35138fe660bb19735687bb7b49fcf099126b7c"
+    }
+  },
+  "original_function_hashes": {
+    "armor(bytea)": "db4ffff028873da5cb47e8e2269c27ead2e43599842f9eaf1e2aaef684cb4fdf",
+    "armor(bytea,text[],text[])": "d7149b80bc9353ae8619d6b30fe2fbf55835b2f0b8d40946a8a2ffed8cd06077",
+    "bump_stock_revision(uuid,uuid,uuid)": "3620fddb6dc0b229452f4054bf4938642376ee43045d6825db1ef9a997f2a01d",
+    "crypt(text,text)": "591f322099cdb2147b414ab6198e871b586a92c3e6d55e922fd57598ef1ebc89",
+    "dearmor(text)": "c566a0d63cfdc19f3b793c843dbc5ac7a4efbdcb7a186628f1d8c9a340992c2e",
+    "decrypt(bytea,bytea,text)": "ae2dcb5aec1b71b14a079106473e68332a3cedc9aeb144104695ef4f0129433c",
+    "decrypt_iv(bytea,bytea,bytea,text)": "479caeef667287ff402586793c50b8a731fdf4a416f4c88514f64f7dcc3edf79",
+    "digest(bytea,text)": "80ee243bb975482cebe0c882dde1cfd062a2d4fe4a66b3f96dfebbf0b29cb5ca",
+    "digest(text,text)": "124dccf4fa7554899e3c698925fb8818b516daf19a0dd3507dfd94bd52909b88",
+    "encrypt(bytea,bytea,text)": "fd10ad8c5f206ff894fd986863657dfab6f0f6c2311e9a8171d1c8f9185a366f",
+    "encrypt_iv(bytea,bytea,bytea,text)": "e73397ad3aea7989236b8eb15d3e26e2a535cded042fda51a7ebe03a33680fa3",
+    "freeze_media_retention_scope()": "823cdc2452794439784f6969b0fdb3e2af02c484696c5a6fcf7d59ad376b7b19",
+    "freeze_quotation_items()": "141645f0bc59eddffa13dbad4da75e05e9c9e05845dc63f13fbaa19c11e3c155",
+    "freeze_quotation_lineage()": "bb9479a34cadc3944369d32bd655eb9ab1b9f0029d9fa9ef5e75139a1a4345a9",
+    "freeze_quotation_terms()": "fcfb684bc41664685fc163b5dddeba3b2187498eb5c5427df0c99579296ef42e",
+    "freeze_quote_refund_items()": "82d5f04645ecf36d81df687ec255b6ed64b6c68a6c712d682ace751832fc46dc",
+    "freeze_saved_quote_items()": "5789c6d14e79d92f74b4d2c458a0f33834f307a7e2b17d03f2166322159c71fd",
+    "freeze_saved_quote_pricing()": "076882f4985d72b49841ebc232f32b42fc59695d0ac0ea3b1e7e08cd9b972869",
+    "freeze_saved_quote_sale()": "497c411918d8065433d920e3429b67f1257b74738689cd1cf6e2af4fd03bf679",
+    "freeze_split_sale_items()": "e12236f9dc66191d89d31a05409b03f3e9a3b38ffb5fcf09e3fa78a89b8e578e",
+    "freeze_split_sale_terms()": "a92ca16e051a3cfa906909cf9aba080f43d05e9ad97a5191903c5c1c80a85455",
+    "freeze_workflow_evidence()": "5fd660a22e1f81ca38bbb479eba1c9918fce8a457636520fda135f0c24065f92",
+    "gen_random_bytes(integer)": "3e5d4a298efb95a8c94a2e47a06244bb747c33f2400461b01531b7b12bc010b6",
+    "gen_salt(text)": "4804fccf376c05f751913792c8aecff27c8955d6db09902c57d9723cf3db2b10",
+    "gen_salt(text,integer)": "18b38955c3d8ac21f639aeefbd6c345134b33e2cbe2e560673c9086015d4f643",
+    "guard_quote_refund_evidence()": "05d519d2cc67338402d21289d6bcfc41502cd0127ab5141f6b44c2040cb5fa71",
+    "guard_saved_quote_binding()": "084a0074fb51905cdb26124729a368aa8e31cd204a44363366eba3bcdfe7f780",
+    "hmac(bytea,bytea,text)": "113fd543511a4b0e578190991d390af2653090d976f498ee65b9c0dedd9e2412",
+    "hmac(text,text,text)": "6b7a87a21f69a4f927b52b636b3b195833e70a89b995b8248a1eb540bf8aebbb",
+    "pgp_armor_headers(text)": "ac60bc5af106d5c213df59d56f92e71292cfc39667ef649be6ceac4d02f4d854",
+    "pgp_key_id(bytea)": "d769d3a75aaf5dfdf00f4a1457532c56e65a0e9b04b6e968fb7958d4fc75422e",
+    "pgp_pub_decrypt(bytea,bytea)": "894a93085937fdf29e3a3f5570b9b906f678d59a2c469ae311347c1862967980",
+    "pgp_pub_decrypt(bytea,bytea,text)": "e3cace7ae2a8cb3472125d613935cffa1e520dbbc33c94261156357b05069b2e",
+    "pgp_pub_decrypt(bytea,bytea,text,text)": "682e9df46a0297830e973abd4a799a8d667f4673d03c7c16c9b07d22c2062878",
+    "pgp_pub_decrypt_bytea(bytea,bytea)": "332805431b8a49290591eac0b42cff25f5839d0c104e34daa0bb8f11d603b0c1",
+    "pgp_pub_decrypt_bytea(bytea,bytea,text)": "46a1d20972c28adb7fe916b0b5d1c1ee0172fa56e7bcc1a78fde14038c248b54",
+    "pgp_pub_decrypt_bytea(bytea,bytea,text,text)": "5116c861b7912d89456065021ae8f917b61cd317aecef33ad7a59d7654941f31",
+    "pgp_pub_encrypt(text,bytea)": "6fc65f69a342baaf36cd9acb3377961b7d1ecd511ce3e1634c2baaba438ad2c3",
+    "pgp_pub_encrypt(text,bytea,text)": "690f2a590a982d99dbe8eef3e17fbbee1b1b173ae24d1ca16290690f9f87a2d4",
+    "pgp_pub_encrypt_bytea(bytea,bytea)": "27e5da163964c8fc6c7896f0d3225f126f4fd807c1046937d4a131ef9f777773",
+    "pgp_pub_encrypt_bytea(bytea,bytea,text)": "f0fb74a2f873c08eb994e5cbd4f70850b90cddd19094a19a30783a10a18045a1",
+    "pgp_sym_decrypt(bytea,text)": "5a0c2ceb815303b3cbae7c555191529bde22bc202a1005ad8080d40a7273a0d5",
+    "pgp_sym_decrypt(bytea,text,text)": "04ea7eb20d69fd20422e1fd16a6a7febfa47509dc0fc3ca27123db8574c06f62",
+    "pgp_sym_decrypt_bytea(bytea,text)": "bfbc21b4c0535cccf97d1c0821fb1b0e78cba917cfa23f60a28dc4c5528437f8",
+    "pgp_sym_decrypt_bytea(bytea,text,text)": "38060617cad7da4af3ec3c1aeb23a39f931be5a04050dd961e6a7a9ca6b8e95e",
+    "pgp_sym_encrypt(text,text)": "4363b0ef60e3183efca1bef3a5516f624c4d8a28169580f7a9d78c5155cec303",
+    "pgp_sym_encrypt(text,text,text)": "2f016bc9276f05bc98ff9e5e9677ff83570631649a2513a3f031ec362eb43b4d",
+    "pgp_sym_encrypt_bytea(bytea,text)": "74a3ff713523d0d61e52a97e51411708826f90d1722e1e7d08d2a9f542b7ec49",
+    "pgp_sym_encrypt_bytea(bytea,text,text)": "48aa7cc7acd97708f773bd4f181d95ebba1eeef643011ac3daa8c814a6528ce3",
+    "prevent_audit_event_mutation()": "5f1ab15b40155cb99e4a1669c5c685e8b391b514d180f04f6dfeb94130ce341f",
+    "protect_billing_invoice()": "4152ca4ef8cecb3dd2a2dd9ec36c26898dd8065ffcde835090fcf209d95af9af",
+    "protect_cashier_shift_mutation()": "847a20858e21b03f71d08e751df04fdf289d5ca6c8f4bc139b17b16db772f67c",
+    "protect_closed_tip_snapshot()": "bcd62be22895711ef76b0bea2433fb87f6b066ad2dcc5322b3dacbc6832dfde7",
+    "protect_financial_command_proof()": "a29cafd0c0d80b204b75416eb0319d331134cab49af9705cc043d94e2d4c18cf",
+    "protect_fiscal_records()": "8a4012b0522b8df107577399a195289ce173b33ccdb3a696009bc659af9a22f9",
+    "protect_offline_sale_resolution_mutation()": "5439f0798fe3e8334ede7fa513589e15592fdfc3daf5dea0b6e87a386de17fa6",
+    "protect_order_command_proofs()": "d2c5976cca93d49348c8deccc8c51f6d3c45d06d3a6df200a2a026788d16cccd",
+    "protect_sale_command_receipt()": "5b03e53e54ae6b11e667ef51601bcd642a584e4d1f9bae06c924d86536a6a7b4",
+    "protect_sale_financial_context()": "5c0a1267f05be6f00549496e6f1e5f3824fec5506c33061e35db72ddb42f2b77",
+    "protect_shift_cash_movement()": "801d9a6b3959851b762d29f56e106dadd544575ed377002b3fbaf642ae07e976",
+    "protect_shift_currency_snapshot_mutation()": "780e3b850d306285644d62b0a3ed4265909ab1fc0a912cbc440c705dd73faa25",
+    "protect_stock_command_audit()": "3209e1d57264338b7720668e6933aab349fa2f0ae54d6e49073410058367d081",
+    "public.gen_random_uuid()": "25638e75fc207943fb8c90fd9b288fc578f1895e6efa498bbbb9c348bab75ca3",
+    "reject_commercial_mutation()": "ecc3f667688705cce27f0b7a8f9ddb8452504d7ff7470466be99d0016f6d3113",
+    "reject_credit_settlement_mutation()": "5658c562c6002557cfcc897a828be0ba92f2c6f01b94dcdf4d5bfe89e4dd7c95",
+    "reject_currency_exchange_rate_mutation()": "52a03fa6da10dda0cdb0280f967c1620be7203d91438b62b95cbdec890bb94d7",
+    "reject_device_tombstone_mutation()": "1f3f78a7e42cd067b3e6694dd01859f8e03bfc0e47071891b69b5399eb844f29",
+    "reject_expense_mutation()": "447d1ca754fd81c5a8d9845d6b2fbc7e71fa30f89e602b09e74289cd47f9e8ac",
+    "reject_tip_mutation()": "51062a8a60bc923b84a3451bc6a1325be905880e4249873c384c3356742ee9be",
+    "track_inspection_revision()": "f9701614e663af5058f4c603ebfdb34d55f4b986e5fb28d6addb1e201be16404",
+    "track_product_scope_revision()": "8140b7ed788c3138fbb2de2a28aa9d572c4276770121a3f4495b910de5e91624",
+    "track_stock_revision()": "1980bcaaf24900e40a8a8d0186bbd1b060541e64bfb1a0aefba9ba4439e985df",
+    "validate_split_credit_note()": "d6f3474240bbde0dbbc9faeaa7385f47cad711873a652a31004991feb36db486",
+    "validate_split_refund_budget()": "9ed832bf2277d8b20437b36695ffe9caceaa5b12dfa95adc4429dfd070af6894",
+    "validate_split_tender_sum()": "94e97b0a401b1999ff755dca75f7c43ee424d056e4a9e925eb0b676eff4e14a6"
+  },
+  "before_controls_sha256": "db412d1db33c1c0077dd81cca439ca39189571467ecfa9744f1775c56d8dfb2b",
+  "after_controls_sha256": "9c733f72c9e94643a62752ddf01ee2b17a7e29da54f2cfd6965c38546fbe64a3",
+  "rows_equal": true,
+  "numeric_controls_equal": true,
+  "original_triggers_preserved": true,
+  "original_function_hashes_equal": true,
+  "ownership_acl_mapped_not_identical": true,
+  "windows_executed": false,
+  "full_private_evidence": "/tmp/apex-phase11-restore-pg16-evidence-coemieqa"
+}

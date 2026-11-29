@@ -1,0 +1,47 @@
+{
+  "root": "/tmp/apex-phase11-pg16-build-x2id2l2t",
+  "prefix": "/tmp/apex-phase11-pg16-build-x2id2l2t/installed",
+  "archive_sha256": "9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87881a",
+  "synthetic_only": true,
+  "host_installed": false,
+  "production_engine_changed": false,
+  "versions": {
+    "pg_dump": "pg_dump (PostgreSQL) 16.16",
+    "pg_restore": "pg_restore (PostgreSQL) 16.16",
+    "postgres": "postgres (PostgreSQL) 16.16",
+    "pg_ctl": "pg_ctl (PostgreSQL) 16.16"
+  },
+  "logs": {
+    "configure.log": {
+      "path": "/tmp/apex-phase11-pg16-build-x2id2l2t/configure.log",
+      "sha256": "8c914f119d07c0d3f78589d8e7676602421e73ca4d5f512b1bb2bd55a312d4e1",
+      "bytes": 15636
+    },
+    "pgcrypto.log": {
+      "path": "/tmp/apex-phase11-pg16-build-x2id2l2t/pgcrypto.log",
+      "sha256": "a7dc2aef2c3d9177722943a23c6fb5bf70a3a811f224ccb569b1f58cee6c01a9",
+      "bytes": 12709
+    },
+    "make.log": {
+      "path": "/tmp/apex-phase11-pg16-build-x2id2l2t/make.log",
+      "sha256": "93d6bacfd6bda9d6bb0f8a2989aae81981486942f3c9a8bcc4a0ccf96ae640d6",
+      "bytes": 785565
+    },
+    "pgcrypto-install.log": {
+      "path": "/tmp/apex-phase11-pg16-build-x2id2l2t/pgcrypto-install.log",
+      "sha256": "ca88d0a38f0323735ac6db78c30f92e3a94ed8e27e94570cdb89becce392b15b",
+      "bytes": 2257
+    },
+    "install.log": {
+      "path": "/tmp/apex-phase11-pg16-build-x2id2l2t/install.log",
+      "sha256": "a758f4552ffdfb490a8a0c29c74d722cbcf62cd14e1b308ff06a0f533331c2ea",
+      "bytes": 123995
+    }
+  },
+  "executable_sha256": {
+    "pg_dump": "1e839e1bb5f6e7c126bf07c4075c2440545a8369a49eafdf7a4d6a3d46be59e2",
+    "pg_restore": "18f9ed5f1c3cdba2efe70eec4ea2e79e6613e91ee7e9cbfd93cd7b0cfabd37fa",
+    "postgres": "1c83b8630e59accabfedd95cf01a59397dddbdb3a1788017286cbc5880d9765a",
+    "pg_ctl": "6036dd6626f194cb287ae19efa6db05534ba79c37a5f945da0f760c9a2063cc1"
+  }
+}

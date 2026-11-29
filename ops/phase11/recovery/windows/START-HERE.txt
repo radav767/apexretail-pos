@@ -1,26 +1,25 @@
-NEW WINDOWS BACKUP RECOVERY — FIRST STEP ONLY
+WINDOWS RECOVERY — NATIVE INSTALLATION PLAN, 29 NOVEMBER 2026
 
-The new recovery key must be generated and remain on your current Windows laptop.
-No old-laptop key is required. Do not send private keys, passphrases or credentials.
+Operator discovery is complete: GPG and Docker absent; WSL reports not installed;
+SSH/SCP commands available. No tools/keys/settings were changed by discovery.
 
-For now, open PowerShell and paste this read-only check:
+Follow docs/PHASE11-WINDOWS-INSTALL-2026-11-29.md:
+1. Verify Windows version/AMD64 64-bit process.
+2. Download official Gpg4win5.1.2; verify pinned SHA256, Valid Authenticode
+   and the reviewed g10 Code signing certificate before execution.
+3. Install GnuPG/Kleopatra only; exclude optional mail/browser/office integrations.
+4. Reopen PowerShell; return only the first gpg --version line.
+5. Stage vendor-checksummed PostgreSQL16.16-2 portable x64 ZIP; verify versions,
+   without registering a service, creating a cluster or changing PATH.
 
-'gpg','docker','wsl','ssh','scp' | ForEach-Object {
-  [pscustomobject]@{
-    Tool = $_
-    Available = [bool](Get-Command $_ -ErrorAction SilentlyContinue)
-  }
-}
+No WSL/Docker installation required by this plan. Native Windows steps have not
+been executed or accepted from this Linux session. Do not bypass execution policy.
+Do not run Initialize-ApexRecovery.ps1 until verified tools and source delivery
+are complete. Keep new private keys/passphrase on Windows, outside Git, shared
+folders and server backup directories. Only public-recipient.asc and
+PUBLIC-RECIPIENT.json may later be transferred to the server.
 
-Return only the five availability results.
-
-Initialize-ApexRecovery.ps1 is prepared for the later reviewed key-generation step.
-Do not run it until tool provenance/availability and the execution method are verified.
-Do not bypass an organizational execution policy.
-Only public-recipient.asc and PUBLIC-RECIPIENT.json may later be sent to the server.
-The gnupg directory, secret exports, passphrases and decrypted backup contents stay private.
-A second approved device/location must receive an actual verified recovery copy;
-it is not established merely by naming another folder or saying a device is approved.
-
-Official Gpg4win source: https://www.gpg4win.org/
-No installation, key generation, transfer, backup, restore or scheduling is performed by this first check.
+Actual challenge decryption, authenticated ciphertext retrieval, a protected
+second-device copy and a full isolated restore remain mandatory and unverified.
+No real backup, restore, scheduling or deployment is performed by this file.
+Earlier dated public ZIPs remain historical; use the current hashed source.

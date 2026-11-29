@@ -1,0 +1,15 @@
+{
+  "synthetic_only": true,
+  "source_version": "140024",
+  "restored_version": "160016",
+  "revision": "p11ac_quote_refund_evidence",
+  "table_count": 96,
+  "rows": 47,
+  "rows_numeric_controls_shifts_revocations_queue_and_guards_preserved": true,
+  "source_archive_sha256": "1dc5af0653f09dcbea2b9b5c1bcff48ae614ac10c2db7e047a355296d345e7b5",
+  "ownership_acl_mapping": "all objects restored under isolated postgres; source owners/ACL retained separately; no LOGIN copied",
+  "windows_executed": false,
+  "production_backup_or_restore": false,
+  "target": "/tmp/apex-phase11-restore-pg16-2ns037ww",
+  "evidence": "/tmp/apex-phase11-restore-pg16-evidence-coemieqa"
+}

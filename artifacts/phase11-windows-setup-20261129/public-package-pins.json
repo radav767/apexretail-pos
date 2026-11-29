@@ -1,0 +1,29 @@
+{
+  "checked_utc_date": "2026-11-29",
+  "verification_kind": "primary publisher HTTPS metadata; actual Windows verification pending",
+  "gpg4win": {
+    "version": "5.1.2",
+    "url": "https://files.gpg4win.org/gpg4win-5.1.2.exe",
+    "sha256": "6bd36865f951c299e559ecb891f22e19b6fa0f4dfedc596f73d259f8365408eb",
+    "certificate_sha256": "cd5616b8ee4cf0eb90457e14e9892a6ebc26b5d3665903ee13cf1ece79700e2a",
+    "certificate_subject_organization": "g10 Code GmbH",
+    "pin_source": "https://www.gpg4win.org/package-integrity.html",
+    "requirements": "https://www.gpg4win.org/system-requirements.html"
+  },
+  "postgres_windows_restore_tools": {
+    "version": "16.16-2",
+    "url": "https://get.enterprisedb.com/postgresql/postgresql-16.16-2-windows-x64-binaries.zip",
+    "sha256": "add1de261b150e6923266abee293f05050795e73f5356158aee4221a2170c073",
+    "pin_source": "https://get.enterprisedb.com/postgresql/postgresql-16.16-2-windows-x64-binaries.zip.sha256",
+    "community_link": "https://www.postgresql.org/download/windows/",
+    "actual_windows_executed": false
+  },
+  "postgres_linux_synthetic_rehearsal": {
+    "version": "16.16",
+    "source_url": "https://ftp.postgresql.org/pub/source/v16.16/postgresql-16.16.tar.bz2",
+    "sha256": "9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87881a",
+    "pin_source": "https://ftp.postgresql.org/pub/source/v16.16/postgresql-16.16.tar.bz2.sha256",
+    "production_upgrade_authorized_by_this_record": false
+  },
+  "no_private_material": true
+}

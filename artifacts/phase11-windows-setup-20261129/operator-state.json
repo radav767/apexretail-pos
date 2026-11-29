@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-11-29",
+  "evidence_kind": "operator_report",
+  "push_confirmed_through": "775c4cd",
+  "gpg_available": false,
+  "docker_available": false,
+  "wsl_installed": false,
+  "wsl_list_result": "The Windows Subsystem for Linux is not installed.",
+  "wsl_status_result": "The Windows Subsystem for Linux is not installed.",
+  "ssh_available": true,
+  "scp_available": true,
+  "tools_installed": false,
+  "keys_generated": false,
+  "settings_changed": false,
+  "new_backup_or_restore_verified": false,
+  "planned_setup": "native Gpg4win plus portable PostgreSQL16; no WSL/Docker required"
+}
