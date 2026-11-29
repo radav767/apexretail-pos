@@ -1,0 +1,945 @@
+{
+  "as_of": "2026-11-29",
+  "reviewed_source": "cad3b6a",
+  "application_evidence_source": "9983502",
+  "production_deployed": false,
+  "status_labels": {
+    "A": "implemented and accepted for real use",
+    "U": "implemented but test-only/unaccepted",
+    "M": "missing",
+    "B": "blocked by specific external input"
+  },
+  "original_audit_row_count": 23,
+  "requirements": [
+    {
+      "id": "A01",
+      "status": "U",
+      "audit_row": "11A: backend subscription enforcement",
+      "requirement": "Tenant/branch/role/subscription guards on every mutating API and direct service",
+      "evidence": "E01; subscriptions/write_policy.py; endpoint/service/replay matrices",
+      "remaining": "Reconcile newly required modules into guard matrix; frozen full-config direct/race acceptance",
+      "external_inputs": "X01",
+      "completion_criterion": "Every new write authorized at both endpoint and service, no owner shortcuts"
+    },
+    {
+      "id": "A02",
+      "status": "U",
+      "audit_row": "11A: backend subscription enforcement",
+      "requirement": "Expired-account historical/fiscal reads and exact committed replay",
+      "evidence": "E01; sale/stock/financial replay contracts",
+      "remaining": "Qualify all full-scope historical/fiscal/reprint routes and old clients",
+      "external_inputs": "X01",
+      "completion_criterion": "History and original committed evidence remain readable only within current scope/revocation policy"
+    },
+    {
+      "id": "A03",
+      "status": "U",
+      "audit_row": "11A: backend subscription enforcement",
+      "requirement": "Queued uncommitted sales versus committed replay and changed identity/register",
+      "evidence": "E01; transaction/lease policies",
+      "remaining": "Installed original-queue/schema upgrade and full-feature replay acceptance",
+      "external_inputs": "X07 X12",
+      "completion_criterion": "Current policy governs new uploads; exact proof governs committed replay; no duplicate stock/payment or proof rebinding"
+    },
+    {
+      "id": "A04",
+      "status": "M",
+      "audit_row": "11A: backend subscription enforcement",
+      "requirement": "Configurable subscription warning schedule/policy",
+      "evidence": "Existing status messages; no complete warning schedule found",
+      "remaining": "Implement scoped bounded warning policy and UI timing without changing trial/grace/commercial terms",
+      "external_inputs": "X01",
+      "completion_criterion": "Approved schedule is configurable, race-tested and consistent in POS/BO"
+    },
+    {
+      "id": "A05",
+      "status": "U",
+      "audit_row": "11A: backend subscription enforcement",
+      "requirement": "Commercial terms, capacity, renewal/history and suspension enforcement",
+      "evidence": "Existing subscriptions/commercial.py and service.py; E01",
+      "remaining": "Qualify genuine renewal/admin dependency and full-module feature limits",
+      "external_inputs": "X01",
+      "completion_criterion": "Existing commercial policy preserved; genuine authorized renewal/history, no fabricated paid status"
+    },
+    {
+      "id": "A06",
+      "status": "U",
+      "audit_row": "11A: offline licensing",
+      "requirement": "Signed bounded lease/device/epoch and server-time anchors",
+      "evidence": "E01; offline lease client; subscriptions/offline_actor.py",
+      "remaining": "Installed-client clock/reload/reboot/storage-restore acceptance; document bounded trust",
+      "external_inputs": "X07 X12",
+      "completion_criterion": "Supported lease bound enforced; signatures never claimed absolute anti-tampering"
+    },
+    {
+      "id": "A07",
+      "status": "U",
+      "audit_row": "11A: offline licensing",
+      "requirement": "Offline suspension/reconnect and queue retention",
+      "evidence": "E01; lease/quarantine/order tests",
+      "remaining": "Physical device pending/conflict/ack recovery with current full-scope client",
+      "external_inputs": "X07 X12",
+      "completion_criterion": "Reconnect applies revocation without erasing queued evidence; immediate disconnected revocation not falsely promised"
+    },
+    {
+      "id": "A08",
+      "status": "U",
+      "audit_row": "11A: offline licensing",
+      "requirement": "Retired/wrong keys, tenant/device, expiry/grace and fail-closed unknowns",
+      "evidence": "E01; keyring/lease tests; E02 public-ring verification",
+      "remaining": "Qualify eventual installed/full-release artifacts with unchanged effective ring",
+      "external_inputs": "X07",
+      "completion_criterion": "Wrong binding/signature/time never authorizes capture/posting; old valid evidence retained"
+    },
+    {
+      "id": "A09",
+      "status": "U",
+      "audit_row": "11A: expired UX/data preservation",
+      "requirement": "Branded blocking/warnings/renewal UX in POS/BO",
+      "evidence": "Current subscription UX; E01",
+      "remaining": "Full warning/historical/renewal journeys, approved artwork and native-client acceptance",
+      "external_inputs": "X01 X06 X07",
+      "completion_criterion": "Clear approved blocked/allowed actions and renewal instructions, no expired-data deletion"
+    },
+    {
+      "id": "A10",
+      "status": "U",
+      "audit_row": "11A: expired UX/data preservation",
+      "requirement": "Expired fiscal/history/receipt/print recovery preserves data",
+      "evidence": "E01; receipt/output and replay acceptance",
+      "remaining": "Full fiscal/provider/installed-client boundary acceptance",
+      "external_inputs": "X07 X09",
+      "completion_criterion": "Expired state neither deletes data nor recreates committed sale/fiscal/output evidence"
+    },
+    {
+      "id": "A11",
+      "status": "U",
+      "audit_row": "11A: POS→Backoffice identity",
+      "requirement": "Single-use short-lived account handoff and prior-context replacement",
+      "evidence": "E01 real shell handoff; auth/handoff.py",
+      "remaining": "Frozen full-config cross-browser and old-tab journeys",
+      "external_inputs": "X07",
+      "completion_criterion": "Same permitted tenant/branch/actor opens once; old BO identity explicitly replaced"
+    },
+    {
+      "id": "A12",
+      "status": "U",
+      "audit_row": "11A: POS→Backoffice identity",
+      "requirement": "Cashier/branch/role/expired/replayed/stale handoff denial",
+      "evidence": "E01 owner/restricted/wrong-tenant shells",
+      "remaining": "Full browser/device acceptance; preserve cashier token and no reusable URL bearer",
+      "external_inputs": "X07",
+      "completion_criterion": "Denied handoff leaks no authority/data and never changes cashier identity"
+    },
+    {
+      "id": "B01",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "Supplier records and PO drafts: selection, lines and unit costs",
+      "evidence": "E03; workflows/procurement.py",
+      "remaining": "Required field/tax/currency completeness and operational review; current core drafts exist",
+      "external_inputs": "X13",
+      "completion_criterion": "All requested PO fields persist with tenant/role scope and no stock/payment effect"
+    },
+    {
+      "id": "B13",
+      "status": "M",
+      "audit_row": "11B: purchase orders",
+      "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
+      "evidence": "Current POInput has branch/supplier/lines, no tax/ETA fields",
+      "remaining": "Implement requested tax/ETA/currency snapshots, rounding and approval-document parity",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
+    },
+    {
+      "id": "B02",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "PO approval/cancellation, version/recovery and outstanding quantities",
+      "evidence": "E03; StockWorkflowPanel.tsx",
+      "remaining": "Full configuration/role/concurrent cancel/receive acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Approval/cancel moves no stock; original recovery and remaining budget stay exact"
+    },
+    {
+      "id": "B03",
+      "status": "M",
+      "audit_row": "11B: purchase orders",
+      "requirement": "PO send/issued document and supplier communication lifecycle",
+      "evidence": "Draft/approved/receiving states exist; delivery only sink",
+      "remaining": "Implement issued/sent evidence and permitted real share/delivery with retry/recovery",
+      "external_inputs": "X02 X13",
+      "completion_criterion": "Actual requested sending path works; no sent claim from draft/save/sink"
+    },
+    {
+      "id": "B04",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "Atomic partial/final receiving through existing GRNs",
+      "evidence": "E03; E01 procurement tests",
+      "remaining": "Full business/variant/lot/unit/cost and partial failure/rollback acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Each receipt owns exactly one stock effect, no overreceipt or duplicate GRN"
+    },
+    {
+      "id": "B05",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "Older receipt pagination, pending discovery, lost responses and role scopes",
+      "evidence": "E03; E01 transfer/count/workflow shells",
+      "remaining": "Final full-config large-history and accessibility acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "Older original receipts and pending requests remain discoverable, scoped and recoverable"
+    },
+    {
+      "id": "B06",
+      "status": "U",
+      "audit_row": "11B: supplier returns",
+      "requirement": "Original receipt/line-bound supplier return and exact stock budget",
+      "evidence": "E03; procurement.py supplier_return",
+      "remaining": "Complete return approval/state presentation and valuation acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "No overreturn; one atomic original-linked stock movement under concurrency"
+    },
+    {
+      "id": "B07",
+      "status": "M",
+      "audit_row": "11B: supplier returns",
+      "requirement": "Explicit supplier-return approval/reasons and reviewed lifecycle",
+      "evidence": "Reason required; stock command exists, no complete distinct approval chain",
+      "remaining": "Implement review/approval/cancel with no preapproval movement and durable recovery",
+      "external_inputs": "X13",
+      "completion_criterion": "Only authorized approved return changes stock once; reasons/history immutable"
+    },
+    {
+      "id": "B08",
+      "status": "M",
+      "audit_row": "11B: supplier returns",
+      "requirement": "Supplier credit/refund financial ledger and reconciliation",
+      "evidence": "Stock returns only; no supplier financial ledger",
+      "remaining": "Define AP/credit/cost/tax/currency/refund invariants; implement atomic linked ledger and no duplicate credit",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Return stock and financial evidence reconcile; no payout/provider success inferred from local credit"
+    },
+    {
+      "id": "B09",
+      "status": "U",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Durable full/partial/category count drafts and resume",
+      "evidence": "E03; workflows/counts.py",
+      "remaining": "Scale/category/selected unavailable positions and full form acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Saved scope/measurements survive reload/identity safely; draft changes no stock"
+    },
+    {
+      "id": "B10",
+      "status": "U",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Movement revisions/cutoff, stale counts, recount and approval",
+      "evidence": "E03; E01 durable-count tests",
+      "remaining": "Operational movement-cutoff/recount approval acceptance in final config",
+      "external_inputs": "X13",
+      "completion_criterion": "Concurrent movement forces review/recount; approved variance posts once"
+    },
+    {
+      "id": "B11",
+      "status": "U",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Branch/warehouse/variant/batch isolation and valuation",
+      "evidence": "Existing branch/variant/batch count coverage; E03",
+      "remaining": "Map warehouse semantics to actual locations; finish held/unassigned/valuation acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Every requested supported location/position reconciles stock and value without fabricated attribution"
+    },
+    {
+      "id": "B12",
+      "status": "M",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Scanning/count sheets and complete operational count workflow",
+      "evidence": "Partial source documents/selector; no complete scanner/count-sheet acceptance",
+      "remaining": "Finish physical scan/count-sheet UI and operator journey; verify large counts",
+      "external_inputs": "X07 X13",
+      "completion_criterion": "Requested full/partial stock take can be performed and audited end to end"
+    },
+    {
+      "id": "C01",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Draft/sent/accepted/rejected/expired lifecycle and validity",
+      "evidence": "E04; quotations.py; QuotationLifecycle.tsx",
+      "remaining": "Real sent/share evidence, expiry and full operational lifecycle acceptance",
+      "external_inputs": "X02 X13",
+      "completion_criterion": "All requested states have truthful evidence; draft/revision never changes stock/payment/revenue"
+    },
+    {
+      "id": "C02",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Accepted-only conversion, stock/credit checks, exact request recovery",
+      "evidence": "E04; E01 sales/replay coverage",
+      "remaining": "Full-config conversion/revision/replay/concurrency across supported catalog changes",
+      "external_inputs": "X13",
+      "completion_criterion": "One accepted quotation creates one sale; no oversell or stale accepted terms"
+    },
+    {
+      "id": "C03",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Frozen tax/discount/unit/currency, variants/tiers/multiple positions",
+      "evidence": "E04 saved-pricing implementation is test-only",
+      "remaining": "Complete supported parity/precision and release qualification; retain gates meanwhile",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Saved acceptance and conversion agree on rounding/stock/tax/discount; no test-mode enablement shortcut"
+    },
+    {
+      "id": "C04",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Quotation documents and real email/share",
+      "evidence": "E04; E09 private snapshots/PDF; sink only",
+      "remaining": "Complete requested document presentation and actual allowed sharing/delivery",
+      "external_inputs": "X02 X03 X06",
+      "completion_criterion": "Full quotation reaches chosen recipient through commissioned path without posting a sale"
+    },
+    {
+      "id": "C05",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Source-name/catalog changes, older pagination and pending discovery",
+      "evidence": "E04 real-shell bounded variant/tier/catalog fixtures",
+      "remaining": "Complete all supported unit/base precision/repeated-position contracts and old-request acceptance",
+      "external_inputs": "X07 X13",
+      "completion_criterion": "Stable accepted names/amounts/proofs; unsupported cases explicitly implemented before release claims"
+    },
+    {
+      "id": "C06",
+      "status": "U",
+      "audit_row": "11C: credit checkout",
+      "requirement": "Inline customer creation preserves checkout cart/progress",
+      "evidence": "E04; checkout customer shared form",
+      "remaining": "Final full-config cancel/failure/retry/stale-context acceptance",
+      "external_inputs": "—",
+      "completion_criterion": "One scoped customer after retry; cart unchanged on failure/cancel"
+    },
+    {
+      "id": "C07",
+      "status": "U",
+      "audit_row": "11C: credit checkout",
+      "requirement": "Collision-safe customer code and credit limits/approval",
+      "evidence": "Existing customer command and permission checks; E04",
+      "remaining": "Full direct API/UI/role/concurrency and credit-limit review",
+      "external_inputs": "X13",
+      "completion_criterion": "Cashier cannot grant unlimited credit or bypass limits; partial/full settlements replay once"
+    },
+    {
+      "id": "C08",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Revenue/cost/profit/discount/tax/refund/credit-note metrics",
+      "evidence": "E05; tax/credit/refund/accounting modules",
+      "remaining": "Complete required dashboard/report/UI parity and unknown historical-evidence presentation",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Every requested report reconciles original evidence and never invents missing tax/cost history"
+    },
+    {
+      "id": "C09",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Dated original tender/collection/refund, debt and shift reconciliation",
+      "evidence": "E01 ordinary real-shell persistence; E05 tender flows",
+      "remaining": "Full supported currency/shift/cutoff/returned-after-close and operator accounting acceptance",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Revenue, debt reductions, cash/change and FX remain distinct at exact report boundaries"
+    },
+    {
+      "id": "C10",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Split-tender one-sale posting and refunds/credit notes",
+      "evidence": "E05 cash/credit synthetic-only implementation; split.py503 outside test",
+      "remaining": "Implement/qualify requested cash/card/mobile/credit combinations and UI; preserve atomic proof and original-leg budgets",
+      "external_inputs": "X04",
+      "completion_criterion": "One sale owns all legs/stock; partial/final refunds after collections reconcile without duplicates"
+    },
+    {
+      "id": "C11",
+      "status": "M",
+      "audit_row": "11C: reports",
+      "requirement": "Collected-credit refund/payout allocation",
+      "evidence": "Unpaid-credit adjustment exists; excess paid-credit path guarded",
+      "remaining": "Implement original collection allocation/payout accounting and concurrency before enabling",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "No negative debt or excess payout; frozen original amounts/rates/residuals reverse exactly"
+    },
+    {
+      "id": "C12",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Multi-currency precision, cash change/FX and settlement date boundaries",
+      "evidence": "E04 foreign shift/concurrency; E05 accounting planner",
+      "remaining": "Complete originally supported base/foreign precisions and all payment/refund paths",
+      "external_inputs": "X04",
+      "completion_criterion": "Totals and final residuals reconcile in original/base currencies without hidden fees or join multiplication"
+    },
+    {
+      "id": "D01",
+      "status": "U",
+      "audit_row": "11D: searchable product selection",
+      "requirement": "Shared name/SKU/barcode/category/unit/price/branch-stock table",
+      "evidence": "E06; components/ProductSelector.tsx",
+      "remaining": "Finish all required operational/management form adoption; preserve semantic distinctions",
+      "external_inputs": "—",
+      "completion_criterion": "Required forms use bounded scoped search with the requested fields and safe selected-ID reads"
+    },
+    {
+      "id": "D02",
+      "status": "U",
+      "audit_row": "11D: searchable product selection",
+      "requirement": "Server pagination/scan focus/large catalogue and stale responses",
+      "evidence": "E06 selector/management acceptance",
+      "remaining": "Large-scale, scanner, keyboard/native AT and real supported-browser acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "Search stays responsive/scoped; scan/focus works and stale identity cannot install results"
+    },
+    {
+      "id": "D03",
+      "status": "U",
+      "audit_row": "11D: searchable product selection",
+      "requirement": "Active/inactive management and variant/product boundaries",
+      "evidence": "E06 management selector policy/tests",
+      "remaining": "Complete dedicated management forms and required business-position semantics",
+      "external_inputs": "X13",
+      "completion_criterion": "Inactive products appear only with authorized management scope; no selling/stock guard bypass"
+    },
+    {
+      "id": "D04",
+      "status": "U",
+      "audit_row": "11D: settings/navigation",
+      "requirement": "Approved ten-section BACKOFFICE ONLY configuration taxonomy",
+      "evidence": "E07; SETTINGS-PREFERENCE-MAP; App.tsx",
+      "remaining": "Verify every existing option/leaf/permission and separate required mixed-screen behavior safely",
+      "external_inputs": "—",
+      "completion_criterion": "All ten approved sections preserve values and links; operations remain operational"
+    },
+    {
+      "id": "D05",
+      "status": "U",
+      "audit_row": "11D: settings/navigation",
+      "requirement": "Sales & Reports compatible hierarchy/deep links/history",
+      "evidence": "E07; E01 actual owner/restricted shell",
+      "remaining": "Full required pages, permission roles, pending recovery/back-forward acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "No orphaned report or pending request; old leaf URLs and browser navigation work"
+    },
+    {
+      "id": "D06",
+      "status": "U",
+      "audit_row": "11D: settings/navigation",
+      "requirement": "Minimal POS daily workflows and secure Open Backoffice",
+      "evidence": "E07; E01 real shells/handoff",
+      "remaining": "Full-business/installed-device operational acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "Checkout/history/permitted refunds/shifts/customer/stock lookup/recovery remain; no BO administration mirrored in POS"
+    },
+    {
+      "id": "D07",
+      "status": "U",
+      "audit_row": "11D: POS customization",
+      "requirement": "Company/branch/device persisted preference overrides",
+      "evidence": "E07; business_settings/preferences.py v1–v3",
+      "remaining": "Complete required customization keys and assignment/version/recovery scopes",
+      "external_inputs": "—",
+      "completion_criterion": "Overrides persist deterministically without changing transaction authority or original request hashes"
+    },
+    {
+      "id": "D08",
+      "status": "U",
+      "audit_row": "11D: POS customization",
+      "requirement": "Light/dark, screen layout and grid/list selling views",
+      "evidence": "Bounded shared tools/BO tiles/list/large text implemented; E07",
+      "remaining": "Extend to complete requested daily POS surfaces; not just selector theme",
+      "external_inputs": "X07",
+      "completion_criterion": "Chosen selling appearance/layout persists and is readable/accessible on supported devices"
+    },
+    {
+      "id": "D09",
+      "status": "M",
+      "audit_row": "11D: POS customization",
+      "requirement": "Customer display and terminal/checkout modes",
+      "evidence": "No complete persisted requested suite",
+      "remaining": "Define/build supported daily-selling display/checkout modes and safe scoped settings in BO",
+      "external_inputs": "X07 X13",
+      "completion_criterion": "Actual supported display/modes function with permissions/cart/queue/recovery preserved"
+    },
+    {
+      "id": "D10",
+      "status": "M",
+      "audit_row": "11D: POS customization",
+      "requirement": "Menu/button customization",
+      "evidence": "No complete requested persisted menu/button suite",
+      "remaining": "Implement bounded authorized customization and reset/version/deep-link behavior",
+      "external_inputs": "X07",
+      "completion_criterion": "Only permitted daily actions customizable; no hidden admin authority or lost recovery entries"
+    },
+    {
+      "id": "D11",
+      "status": "U",
+      "audit_row": "11D: POS customization",
+      "requirement": "Accessibility/reflow for every required customization",
+      "evidence": "E07 bounded keyboard/reflow/forced-colour evidence",
+      "remaining": "Full keyboard/focus/native AT/real device/browser acceptance across all required surfaces",
+      "external_inputs": "X07",
+      "completion_criterion": "Supported settings and selling remain operable at large text/contrast without overlays hiding actions"
+    },
+    {
+      "id": "E01",
+      "status": "B",
+      "audit_row": "11E: printers",
+      "requirement": "Actual Android USB permission/output/status and 58/80mm",
+      "evidence": "Existing native bridge/stations; E08 software evidence only",
+      "remaining": "Physical permission/denial/reconnect/status/original output acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "Witnessed hardware output/permissions, not PDF preview; identity and queue intact"
+    },
+    {
+      "id": "E02",
+      "status": "B",
+      "audit_row": "11E: printers",
+      "requirement": "Bluetooth/LAN/kitchen routes, drawer/test/retry/deduplication",
+      "evidence": "Existing transport/routes/queue code; E08",
+      "remaining": "Physical devices, drawer/status and retry/lost-response acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "Requested transports/routes work, original job evidence retained, no duplicate business effects"
+    },
+    {
+      "id": "E03",
+      "status": "M",
+      "audit_row": "11E: printers",
+      "requirement": "Secured Windows/Linux local silent printer bridge",
+      "evidence": "Browser OS-print exists, secured requested local bridge not established",
+      "remaining": "Implement authenticated origin/device-bound enumeration/selection/print transport and local installation path",
+      "external_inputs": "X07",
+      "completion_criterion": "Actual supported desktop bridge selects/status/prints securely; ordinary browser dialog not substituted"
+    },
+    {
+      "id": "E04",
+      "status": "U",
+      "audit_row": "11E: printers",
+      "requirement": "Print/output request identity, logout/revocation, concurrent tabs and byte parity",
+      "evidence": "E01/E08 original payload/output shell tests",
+      "remaining": "Qualify every real transport and installed package under full config",
+      "external_inputs": "X07",
+      "completion_criterion": "No stale identity invokes transport; exact recovery preserves original job payload and document bytes"
+    },
+    {
+      "id": "E05",
+      "status": "M",
+      "audit_row": "11E: accounting",
+      "requirement": "QuickBooks connection, accounts/tax mappings and transaction sync",
+      "evidence": "Read-only exports only; no vendor adapter",
+      "remaining": "Implement exact authorized product API adapter, secure config and persisted external IDs",
+      "external_inputs": "X05",
+      "completion_criterion": "Actual sandbox/vendor-confirmed mapped transactions reconcile; export is not live sync"
+    },
+    {
+      "id": "E06",
+      "status": "M",
+      "audit_row": "11E: accounting",
+      "requirement": "Sage/Pastel integration for exact selected products/region",
+      "evidence": "No actual adapter found",
+      "remaining": "Resolve supported product/API/import contract; implement originally required integration path",
+      "external_inputs": "X05",
+      "completion_criterion": "Requested supported integration works with truthful vendor status and mapping acceptance"
+    },
+    {
+      "id": "E07",
+      "status": "M",
+      "audit_row": "11E: accounting",
+      "requirement": "Accounting outbox, retry/errors/idempotency and reconciliation",
+      "evidence": "Ledger/export foundation exists, no vendor sync outbox",
+      "remaining": "Implement transaction-bound jobs/checkpoints/unknown-outcome recovery/callback reconciliation",
+      "external_inputs": "X05",
+      "completion_criterion": "Retry/out-of-order/duplicate confirmations cannot duplicate external postings"
+    },
+    {
+      "id": "E08",
+      "status": "U",
+      "audit_row": "11E: accounting",
+      "requirement": "Explicit XLSX/export contract and safe reconciliation exports",
+      "evidence": "E05 scoped CSV snapshot export/formula neutralization",
+      "remaining": "Implement requested XLSX/consumer contracts and full-ledger agreement; qualify export separately",
+      "external_inputs": "X05 X13",
+      "completion_criterion": "Safe requested formats reconcile snapshots/scopes; never described as a live integration"
+    },
+    {
+      "id": "F01",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Every visible button/form/deep-link/opaque overlay and realistic-scale matrix",
+      "evidence": "E01/E03/E04/E06/E07 bounded shells",
+      "remaining": "Complete action inventory against all full-scope features and roles; no test-count completion claims",
+      "external_inputs": "X07 X13",
+      "completion_criterion": "Every exposed required action has positive/failure/recovery/permission evidence"
+    },
+    {
+      "id": "F02",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Tenant/branch/role and subscription/security negative matrix",
+      "evidence": "E01 broad scoped API tests",
+      "remaining": "Add all new modules and final frozen-config direct service/API races",
+      "external_inputs": "X01",
+      "completion_criterion": "No cross-tenant/role/branch leakage or entitlement bypass in any required module"
+    },
+    {
+      "id": "F03",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Keyboard/focus/screen readers and 320/390/820/1440 responsive widths",
+      "evidence": "E07 Chromium bounded reflow/forced colours",
+      "remaining": "Native AT and whole required surface/width acceptance; Firefox/WebKit binaries can be isolated where feasible",
+      "external_inputs": "X07",
+      "completion_criterion": "Real supported browsers/devices and AT meet required actions, not emulation-only certification"
+    },
+    {
+      "id": "F04",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Android offline/install/in-place upgrade, package and signer preservation",
+      "evidence": "Existing cloud.apexpos.pos/native queue; historical checks",
+      "remaining": "Verify real installed version/signer and safe original-data upgrade/queue behavior",
+      "external_inputs": "X07 X12",
+      "completion_criterion": "Approved device upgrades preserve identity/data/queues; acceptance suffix never shipped as production"
+    },
+    {
+      "id": "F05",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Dependency/advisory/legal attribution and reproducible builds",
+      "evidence": "E01 patched locks/public ring/builds; licensed bundled font",
+      "remaining": "Recheck all newly introduced adapters/bridge/dependencies and legal notices at full freeze",
+      "external_inputs": "—",
+      "completion_criterion": "Exact artifacts/locks/ring/source and licenses verified; no synthetic build keyring"
+    },
+    {
+      "id": "F06",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Ordered populated upgrade/interruption and compatible forward recovery",
+      "evidence": "E02 genuine same-host restored-data29step interruption/resume; earlier synthetic newer-sale proof",
+      "remaining": "Repeat for remaining new migrations/final full candidate and complete protected service/static/ACL switch",
+      "external_inputs": "X12",
+      "completion_criterion": "All newest sales/revocations/stock/immutable evidence survive interruption/forward repair"
+    },
+    {
+      "id": "F07",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Accepted one-VPS backup/capacity/permissions and same-host restore",
+      "evidence": "E02 genuine exported-snapshot dump/config restore, root-only",
+      "remaining": "Final pause-bound fresh capture/restore and optional safe hPanel recovery-point action",
+      "external_inputs": "X12",
+      "completion_criterion": "Actual current snapshot restores separately on same host; limitations/data-loss window explicit, no independent DR claim"
+    },
+    {
+      "id": "F08",
+      "status": "U",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Actual runtime/private config/media/credential and least-privilege deployment",
+      "evidence": "E02 actual DynamicUser/systemd readonly credential + metadata test",
+      "remaining": "Finish reviewed other-principal grants/ownership and full candidate service/cutover bindings",
+      "external_inputs": "X12",
+      "completion_criterion": "Supported runtime operates with unchanged keys/policy and compatible media/access, no silent privilege broadening"
+    },
+    {
+      "id": "F09",
+      "status": "B",
+      "audit_row": "11F: whole-system QA",
+      "requirement": "Device-local queue/open-shift inventory, confirmed pause and final postchecks",
+      "evidence": "E02 server records72active/22open, local pending unknown",
+      "remaining": "Collect real per-device evidence and bounded pause; only then full-scope deployment/postchecks",
+      "external_inputs": "X12",
+      "completion_criterion": "No fabricated clearance, queue clearing, destructive downgrade or old restore over newer data"
+    },
+    {
+      "id": "G01",
+      "status": "M",
+      "audit_row": "11G: dispatch",
+      "requirement": "Entitled business/role delivery dispatch module",
+      "evidence": "Orders/transfers and kitchen dispatch are not fulfillment",
+      "remaining": "Build actual requested dispatch workflow in dependency order; original audit labels module optional",
+      "external_inputs": "X13",
+      "completion_criterion": "Business-gated delivery dispatch works without exposing administration in POS"
+    },
+    {
+      "id": "G02",
+      "status": "M",
+      "audit_row": "11G: dispatch",
+      "requirement": "Pick/pack/source location/driver/vehicle/notes/status/POD/history/reports",
+      "evidence": "No complete fulfillment/POD model/API/UI",
+      "remaining": "Implement audited assignment/state/POD/report lifecycle",
+      "external_inputs": "X13",
+      "completion_criterion": "Operator can complete requested delivery flow and inspect immutable history"
+    },
+    {
+      "id": "G03",
+      "status": "M",
+      "audit_row": "11G: dispatch",
+      "requirement": "Single stock owner across sale/transfer/dispatch retry/cancel",
+      "evidence": "Existing stock proof foundation only",
+      "remaining": "Define deduction owner and implement locked allocation/replay/cancel semantics",
+      "external_inputs": "X13",
+      "completion_criterion": "Previously deducted sale/transfer never deducted twice; race/rollback/tenant tests pass"
+    },
+    {
+      "id": "H01",
+      "status": "B",
+      "audit_row": "11H: airtime/vouchers",
+      "requirement": "Authorized Econet/NetOne/Telecel or aggregator/provider access",
+      "evidence": "No commissioned provider module; original audit labels optional",
+      "remaining": "Obtain provider contract/protocol and build isolated adapter/denomination flow",
+      "external_inputs": "X10",
+      "completion_criterion": "Real authorized provider status/denominations, never fabricated codes"
+    },
+    {
+      "id": "H02",
+      "status": "M",
+      "audit_row": "11H: airtime/vouchers",
+      "requirement": "Secure code/delivery/status callbacks and duplicate prevention",
+      "evidence": "No complete provider-delivery model/outbox",
+      "remaining": "Implement protected provider intent/reference/callback and uncertain-outcome recovery",
+      "external_inputs": "X10",
+      "completion_criterion": "One client/provider operation delivers at most once; secrets never leak"
+    },
+    {
+      "id": "H03",
+      "status": "M",
+      "audit_row": "11H: airtime/vouchers",
+      "requirement": "Commission/refund/failure reconciliation and reporting",
+      "evidence": "No actual airtime financial ledger",
+      "remaining": "Implement atomic accounting, fees/commission/reversal and callback order tests",
+      "external_inputs": "X04 X10",
+      "completion_criterion": "Confirmed delivery/failure/refund reconciles without fake success or duplicate charge"
+    },
+    {
+      "id": "I01",
+      "status": "U",
+      "audit_row": "11I: receipt delivery",
+      "requirement": "Private PDF rendering/download tied to original sale/document",
+      "evidence": "E09 immutable snapshot/output/PDF; E01 lost response",
+      "remaining": "Full recipient/UI/layout release acceptance and protected delivery reuse",
+      "external_inputs": "X06 X07",
+      "completion_criterion": "Download/reprint/resend reuse original bytes and never create another sale"
+    },
+    {
+      "id": "I02",
+      "status": "M",
+      "audit_row": "11I: receipt delivery",
+      "requirement": "Working configured email delivery and recipient selection",
+      "evidence": "Encrypted TEST sink only; no SMTP/provider transport",
+      "remaining": "Implement production-safe approved transport, recipient selection and async worker integration",
+      "external_inputs": "X02",
+      "completion_criterion": "Actual explicitly approved delivery reaches test recipient with truthful provider state"
+    },
+    {
+      "id": "I03",
+      "status": "M",
+      "audit_row": "11I: receipt delivery",
+      "requirement": "WhatsApp approved API OR user-initiated sharing",
+      "evidence": "No complete commissioned path found",
+      "remaining": "Implement original allowed sharing option; Business API only if selected/approved",
+      "external_inputs": "X03",
+      "completion_criterion": "Working requested WhatsApp path; opening preview/sink is not delivery confirmation"
+    },
+    {
+      "id": "I04",
+      "status": "U",
+      "audit_row": "11I: receipt delivery",
+      "requirement": "Consent, status/retry/resend/audit and revocation",
+      "evidence": "E09 consent-aware encrypted sink; no live transport",
+      "remaining": "Generalize safely to real recipient/provider outcomes; protect PII and race handling",
+      "external_inputs": "X02 X03",
+      "completion_criterion": "Consent revoked/stale identity prevents send; retry references original sale, no duplicate business posting"
+    },
+    {
+      "id": "J01",
+      "status": "B",
+      "audit_row": "11J: branding",
+      "requirement": "Official platform logo/artwork provenance",
+      "evidence": "Existing assets preserved; literal A and defaults not proven official",
+      "remaining": "Locate/approve original source artwork, license and intended variants",
+      "external_inputs": "X06",
+      "completion_criterion": "Approved original art used, no invented official branding"
+    },
+    {
+      "id": "J02",
+      "status": "M",
+      "audit_row": "11J: branding",
+      "requirement": "Login/loading/sidebar/admin/favicon/PWA/Android branding consistency",
+      "evidence": "Some assets exist; no complete provenance-based audit",
+      "remaining": "Apply approved assets on all required surfaces, retaining closed admin and signer/package",
+      "external_inputs": "X06 X07",
+      "completion_criterion": "All requested surfaces consistently use approved art without tenant-logo confusion"
+    },
+    {
+      "id": "J03",
+      "status": "B",
+      "audit_row": "11J: branding",
+      "requirement": "Public marketing-site source/metadata/indexing",
+      "evidence": "Public-site source not established",
+      "remaining": "Locate owned source/deployment/DNS/search ownership and implement approved metadata/indexing",
+      "external_inputs": "X06",
+      "completion_criterion": "Actual owned public site has correct approved branding/index metadata; BO/POS private pages not falsely indexed"
+    },
+    {
+      "id": "K01",
+      "status": "U",
+      "audit_row": "11K: QR/fiscalisation",
+      "requirement": "Tenant-safe purpose-specific internal lookup QR",
+      "evidence": "E09 authenticated document lookup QR/software decode",
+      "remaining": "Full intended receipt lookup UX and physical scan tests",
+      "external_inputs": "X07",
+      "completion_criterion": "Lookup purpose cannot become payment/fiscal authority or cross tenant"
+    },
+    {
+      "id": "K02",
+      "status": "M",
+      "audit_row": "11K: QR/fiscalisation",
+      "requirement": "Configurable payment QR with real payment-intent/status contract",
+      "evidence": "Lookup QR exists; payment path disabled/missing",
+      "remaining": "Implement approved payment QR intent/expiry/verification/reconciliation",
+      "external_inputs": "X04",
+      "completion_criterion": "Real authorized payment evidence required; lookup QR or decorative code not substituted"
+    },
+    {
+      "id": "K03",
+      "status": "B",
+      "audit_row": "11K: QR/fiscalisation",
+      "requirement": "FDMS official onboarding/signing/live connector/acceptance",
+      "evidence": "Existing fiscal protocol is review_only_not_fiscalised",
+      "remaining": "Obtain official spec/enrollment and implement/qualify real connector",
+      "external_inputs": "X09",
+      "completion_criterion": "Valid authority/provider acknowledgment before fiscalised label; no fabricated confirmation"
+    },
+    {
+      "id": "K04",
+      "status": "B",
+      "audit_row": "11K: QR/fiscalisation",
+      "requirement": "58/80mm/A4/PDF QR output and actual scan readability",
+      "evidence": "E09 software render/decode only",
+      "remaining": "Configure all purposes and real supported print/scan acceptance",
+      "external_inputs": "X07 X09",
+      "completion_criterion": "Physical outputs scan accurately at requested sizes and preserve correct purpose"
+    },
+    {
+      "id": "K05",
+      "status": "U",
+      "audit_row": "11K: QR/fiscalisation",
+      "requirement": "Fiscal retry/reprint reuses original transaction under duplicate/out-of-order outcomes",
+      "evidence": "Existing protocol identity/state checks; E10",
+      "remaining": "Complete authority adapter timeout/retry/reprint callbacks acceptance",
+      "external_inputs": "X09",
+      "completion_criterion": "No second fiscal transaction from reprint/retry; uncertain status remains truthful"
+    },
+    {
+      "id": "L01",
+      "status": "U",
+      "audit_row": "11L: document designer",
+      "requirement": "Durable company/branch versioned templates and immutable historical outputs",
+      "evidence": "E09; workflows/documents.py",
+      "remaining": "Full supported document-type/config/editor acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "New versions never alter old document/template/output bytes"
+    },
+    {
+      "id": "L02",
+      "status": "U",
+      "audit_row": "11L: document designer",
+      "requirement": "Private logo upload/resize/alignment/monochrome raster",
+      "evidence": "E09 validated media + fixed blocks",
+      "remaining": "Full BO upload/editor and actual thermal logo acceptance",
+      "external_inputs": "X06 X07",
+      "completion_criterion": "Tenant-private validated image renders requested size/alignment/monochrome safely"
+    },
+    {
+      "id": "L03",
+      "status": "U",
+      "audit_row": "11L: document designer",
+      "requirement": "Font/layout preview and A4/multi-document designer",
+      "evidence": "E09 bounded fixed vocabulary/Unicode/font/PDF",
+      "remaining": "Complete originally required invoice/quotation/credit note/delivery document coverage and editor parity",
+      "external_inputs": "X06 X13",
+      "completion_criterion": "Requested document types can be designed/previewed/rendered without scripts/remote fetch or missing financial evidence"
+    },
+    {
+      "id": "L04",
+      "status": "U",
+      "audit_row": "11L: document designer",
+      "requirement": "Upload/resource/Unicode/font/layout accessibility and retention",
+      "evidence": "E09 bounded software tests; licensed DejaVuSans",
+      "remaining": "Supported script/font/AT/physical-layout acceptance; no arbitrary font claims",
+      "external_inputs": "X06 X07",
+      "completion_criterion": "Resource/tenant limits hold; historical bytes retained, required accessible layouts work"
+    },
+    {
+      "id": "L05",
+      "status": "U",
+      "audit_row": "11L: document designer",
+      "requirement": "Settings reuse, original printing pipeline and media recovery",
+      "evidence": "E09; E02 current source/config backup; E08 printing",
+      "remaining": "Full feature media/state filesystem/restore and actual output pipeline parity",
+      "external_inputs": "X07 X12",
+      "completion_criterion": "No duplicate settings/document store or unprotected media; recoverable original output"
+    },
+    {
+      "id": "M01",
+      "status": "U",
+      "audit_row": "11M: reset/remember me",
+      "requirement": "Unchecked-by-default Remember Me with secure revocable cookies/refresh family",
+      "evidence": "E11; auth/remembered.py; BO businessSession",
+      "remaining": "Full supported browser/origin/cookie/device lifecycle and installed acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "Explicit choice controls remembered lifetime; logout/password change revoke server credentials"
+    },
+    {
+      "id": "M02",
+      "status": "U",
+      "audit_row": "11M: reset/remember me",
+      "requirement": "Hashed one-use reset/expiry/generic response/throttling/audit",
+      "evidence": "E11; auth/recovery.py sink-only source",
+      "remaining": "Full real-email/reset UI and expiry/unknown-email/rate-limit acceptance",
+      "external_inputs": "X02",
+      "completion_criterion": "One reset use, generic enumeration-safe requests, no plaintext reset secrets logged"
+    },
+    {
+      "id": "M03",
+      "status": "M",
+      "audit_row": "11M: reset/remember me",
+      "requirement": "Configured real recovery email asynchronous send/retry",
+      "evidence": "No live sender; business_email_mode permits disabled/sink only",
+      "remaining": "Implement approved production transport/retry with encrypted outbox and safe user-facing recovery",
+      "external_inputs": "X02",
+      "completion_criterion": "Real approved reset arrives and consumes once; sink alone does not satisfy recovery"
+    },
+    {
+      "id": "M04",
+      "status": "U",
+      "audit_row": "11M: reset/remember me",
+      "requirement": "Business/employee/legacy/remembered logout revocation and identity changes",
+      "evidence": "E01; E11; old deployed POS leaves cached owner valid",
+      "remaining": "Full cutover old-client owner+employee revocation/reload with original queues and multi-tab acceptance",
+      "external_inputs": "X07 X12",
+      "completion_criterion": "All required credentials revoked after logout/reset; no owner fallback or queue/proof loss"
+    },
+    {
+      "id": "M05",
+      "status": "U",
+      "audit_row": "11M: reset/remember me",
+      "requirement": "Preserve platform MFA/recovery/session isolation without commissioning console",
+      "evidence": "Existing platform security; original audit; E01 negative boundaries",
+      "remaining": "Keep closed console, verify no new business shortcut bypasses platform boundaries",
+      "external_inputs": "—",
+      "completion_criterion": "Business features cannot assume platform authority; Super Admin commissioning remains user-deferred"
+    }
+  ]
+}
