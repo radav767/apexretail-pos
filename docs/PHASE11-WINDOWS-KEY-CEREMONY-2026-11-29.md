@@ -11,9 +11,10 @@ Download [Initialize-ApexRecovery.ps1](../ops/phase11/recovery/windows/Initializ
 Open ordinary Windows PowerShell as your own Windows account. Do not elevate or enable transcription/debugging for this ceremony. Verify then invoke:
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 $InitializerPath = Join-Path $env:USERPROFILE 'Downloads\Initialize-ApexRecovery.ps1'
 $ExpectedInitializerHash = '9ea80bcb50f4570634de9977e51946c34d4d241d6f68d4dc4368e3ded0831ea6'
-if ((Get-FileHash -LiteralPath $InitializerPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $ExpectedInitializerHash) {
+if ((Get-FileHash -LiteralPath $InitializerPath -Algorithm SHA256 -ErrorAction Stop).Hash.ToLowerInvariant() -ne $ExpectedInitializerHash) {
   throw 'STOP: initializer bytes differ from the reviewed file.'
 }
 & $InitializerPath
