@@ -47,7 +47,7 @@ export default function SubscriptionWarningPolicy({companyId}:{companyId:string}
   finally{if(current()){lock.current=false;setBusy(false)}}
  }
  const current=owner.current?.isCurrent()&&data?.company_id===companyId;
- return <section className="settings-card" aria-label="Subscription warning policy"><h3>Subscription reminders</h3><p>Choose advance reminders in days before the existing renewal date. Empty means no advance reminders. Expiry, suspension and grace notices remain visible. This does not change subscription terms.</p>
+ return <section className="settings-card subscription-warning-policy" aria-label="Subscription warning policy"><h3>Subscription reminders</h3><p>Choose advance reminders in days before the existing renewal date. Empty means no advance reminders. Expiry, suspension and grace notices remain visible. This does not change subscription terms.</p>
   {current&&data&&!data.can_manage&&<p>Only the business owner or administrator can change this policy.</p>}
   <label>Reminder days before renewal<input value={input} onChange={e=>setInput(e.target.value)} disabled={!current||!data?.can_manage||busy||!!pending||blocked} inputMode="text" placeholder="For example: 7, 3, 1" aria-describedby="warning-days-help"/></label><p id="warning-days-help">Up to 12 unique whole days, from 90 to 1, largest first. This company currently uses: {current&&data?data.reminder_days.join(', ')||'no advance reminders':'unavailable'}.</p>
   <button type="button" onClick={()=>void save()} disabled={!current||!data?.can_manage||busy||blocked}>{busy?'Working…':pending?'Retry original warning save':'Save warning policy'}</button>

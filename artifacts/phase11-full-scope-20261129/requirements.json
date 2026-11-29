@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "14f3661 plus E16 explicit user input update",
+  "reviewed_source": "832ec3f plus E17 warning acceptance source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -46,8 +46,8 @@
       "status": "U",
       "audit_row": "11A: backend subscription enforcement",
       "requirement": "Configurable subscription warning schedule/policy",
-      "evidence": "E14; E15 BO-only durable editor and actual POS/BO notices, recovery/stale identity/expiry and API concurrency",
-      "remaining": "Qualify final restricted-user/browser/native/offline/cross-tab/accessibility matrix and configured operator cadence; no commercial terms changed",
+      "evidence": "E14; E15; E17 real Chromium/Firefox restricted POS and concurrent BO tabs, reconnect, retained requests/revocation and warning-panel reflow",
+      "remaining": "Qualify final frozen/all-module browser and installed native/offline queue/clock matrix, complete native AT/operator cadence acceptance; current warning software journeys are bounded evidence",
       "external_inputs": "X01",
       "completion_criterion": "Approved schedule is configurable, race-tested and consistent in POS/BO"
     },

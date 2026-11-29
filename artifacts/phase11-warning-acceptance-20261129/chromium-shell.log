@@ -1,0 +1,3 @@
+Real concurrent BO tabs: one policy version, exact losing-request retry and permanent cancellation passed
+Restricted cashier scope and stale response through disconnect/reconnect passed; no offline authority inferred
+Cross-tab logout rejects held notice and old credential, retains original pending command, preserves cashier authority

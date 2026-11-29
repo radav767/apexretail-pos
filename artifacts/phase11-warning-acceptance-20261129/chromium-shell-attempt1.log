@@ -1,0 +1,2 @@
+Real concurrent BO tabs: one policy version, exact losing-request retry and permanent cancellation passed
+Synthetic warning acceptance failed: AssertionError {"width":752,"scroll":752,"left":-17,"right":737,"viewport":390}

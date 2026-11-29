@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/apexpos-phase11/artifacts/phase11-warning-acceptance-20261129/run-shell.py", line 22, in <module>
+    assert r.returncode==0,'Inspect bounded synthetic browser log'
+           ^^^^^^^^^^^^^^^
+AssertionError: Inspect bounded synthetic browser log

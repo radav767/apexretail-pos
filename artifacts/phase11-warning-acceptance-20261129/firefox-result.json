@@ -1,0 +1,20 @@
+{
+  "synthetic_only": true,
+  "browser": "firefox",
+  "version": "159.0",
+  "real_first_party_shells": true,
+  "actual_API_and_persistence": true,
+  "concurrent_tab_one_version": true,
+  "losing_original_request_and_cancellation_preserved": true,
+  "restricted_cashier_tenant_role_scopes": true,
+  "stale_response_offline_reconnect": true,
+  "cross_tab_revocation_and_pending_retention": true,
+  "POS_cashier_credential_unchanged": true,
+  "warning_panel_390px_28px_forced_colors_keyboard_bounds": true,
+  "original_sale_stock_user_evidence_unchanged": true,
+  "native_AT_or_installed_offline_acceptance": false,
+  "real_email_or_physical_printer_acceptance": false,
+  "production_changed": false,
+  "errors": [],
+  "unexpected": []
+}

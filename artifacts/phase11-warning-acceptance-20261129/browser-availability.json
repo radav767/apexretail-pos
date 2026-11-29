@@ -1,0 +1,23 @@
+{
+  "scope": "isolated test tooling only",
+  "node_version": "v20.20.2",
+  "npm_version": "10.8.2",
+  "playwright_version": "1.65.1",
+  "browser_manifest_sha256": "38368519e09a8a988fdfdcc5b352d269bee040d4536c1cbd0ede48ffa8dde4a4",
+  "firefox": {
+    "revision": "1572",
+    "browser_version_observed": "159.0",
+    "headless_start_verified": true,
+    "cache": "/tmp/apex-phase11-browser-cache-20261129",
+    "executable_sha256": "fe697a5514e20ffcdb2e2d11e5aaf36afed737367db127eab2a8217bceafba10"
+  },
+  "chromium": {
+    "revision": "1243",
+    "cache": "/root/.cache/ms-playwright",
+    "headless_shell_preexisting": true
+  },
+  "webkit_tested": false,
+  "system_packages_installed": false,
+  "native_AT_accepted": false,
+  "production_changed": false
+}

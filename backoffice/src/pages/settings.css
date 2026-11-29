@@ -1,5 +1,8 @@
 .settings-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
   gap: 22px;
   padding-bottom: 40px;
 }
@@ -487,4 +490,24 @@
  .content>.topbar { display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px; }
  .content>.topbar>div,.content>.topbar h1 { min-width:0;overflow-wrap:anywhere; }
  .content>.topbar .refresh-button { width:100%;max-width:100%;min-height:44px; }
+}
+
+/* Keep the warning editor usable at enlarged text sizes without clipping evidence. */
+.subscription-warning-policy {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.subscription-warning-policy input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.subscription-warning-policy button {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

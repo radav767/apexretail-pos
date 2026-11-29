@@ -1,0 +1,30 @@
+{
+  "source_base": "832ec3fcd8fd8a11080bc4bdc0845e229c57ee22",
+  "scope": "warning software browser/role/reflow/retention acceptance only; full requested release still unqualified",
+  "sha256": {
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "26f98ff7308e0124dd0fe81e3b2fae5e681eaecf86027f84848ef6cebbe043c7",
+    "artifacts/phase11-full-scope-20261129/requirements.json": "f5f903e0f88947539f1b4f442c908c03395e4a45b09879b552908bc98d47ee4d",
+    "artifacts/phase11-warning-acceptance-20261129/COMMANDS.md": "fdd69be8632790df2b0f64fab91bf9abe8dd0f4fab0a391b0558beae0d0d6357",
+    "artifacts/phase11-warning-acceptance-20261129/backoffice-build.log": "2f6210a8833eebc77a92c713761ff9be295995c2ca7da9ebdd5c9abeb8de5000",
+    "artifacts/phase11-warning-acceptance-20261129/browser-availability.json": "6f91c5d6e48d06a75adceb5e8c41e6982e3c99b2896d16364d9c5e6c6a739ad3",
+    "artifacts/phase11-warning-acceptance-20261129/build-result.json": "e2c2c2885ab36ed87c7acb0e10bc8825b19b7f7438e1495ec56cc5ac709f95e9",
+    "artifacts/phase11-warning-acceptance-20261129/build.py": "a94c016e860811f72478b0a0d7c83d23f82fdde11f2af6c50f0b155fda08893b",
+    "artifacts/phase11-warning-acceptance-20261129/chromium-driver-attempt1.log": "e68e14ee914c518e9275ddc1a03be3092bc1428def391840f874c1781135d4f3",
+    "artifacts/phase11-warning-acceptance-20261129/chromium-driver.log": "a09faaf7b004198a6f8cbf475b889cf32cb33e60f9399648a6c30f647618b8f2",
+    "artifacts/phase11-warning-acceptance-20261129/chromium-initial-build-bindings.json": "7b1cab320a28f5425f220859c9171092fce0a3f89806c42650409b3b303e28e0",
+    "artifacts/phase11-warning-acceptance-20261129/chromium-result.json": "02546e92e1c91d01d681ef33bfb35b6babb78865d20a16e3479ca5d4005de310",
+    "artifacts/phase11-warning-acceptance-20261129/chromium-shell-attempt1.log": "692fe754d15f9d419d4d8983165f4bab4be3f6f70781a5b6a4a790bd869f0c9c",
+    "artifacts/phase11-warning-acceptance-20261129/chromium-shell.log": "c68c32d2e83f5236efa7fd8f0ca10c73af1dc4b8f3f93061af09a431d08ec937",
+    "artifacts/phase11-warning-acceptance-20261129/firefox-driver.log": "a09faaf7b004198a6f8cbf475b889cf32cb33e60f9399648a6c30f647618b8f2",
+    "artifacts/phase11-warning-acceptance-20261129/firefox-result.json": "a9ac365dc54eb078dfd9ac337cd4965a96c3c504673e0ffdf7683f44f8b4c12a",
+    "artifacts/phase11-warning-acceptance-20261129/firefox-shell.log": "c68c32d2e83f5236efa7fd8f0ca10c73af1dc4b8f3f93061af09a431d08ec937",
+    "artifacts/phase11-warning-acceptance-20261129/pos-web-build.log": "2d5e79a4f94eedef8e5adef75dcef1997e6ebcc93f684aa24f7e075386e51b93",
+    "artifacts/phase11-warning-acceptance-20261129/run-shell.py": "31814ee74c59b023cff600c6ab2de06fe6398889aeda92e643a8e718aa5523e8",
+    "artifacts/phase11-warning-acceptance-20261129/shell.mjs": "4bd7bc345a8f8102f579f5f24e61eaa3d17efaab964ed480c1af429a5a9f1216",
+    "backoffice/src/pages/SubscriptionWarningPolicy.tsx": "31bbc3a0fda20c793e1fa228b52c7e787900d7612977d81958a87b8ef9483187",
+    "backoffice/src/pages/settings.css": "bdf59c50946f6bd5b3bbc46c2ef51c8447b51ab90c67c9f4919a3ff4f8fc1a5c",
+    "docs/PHASE11-ACCEPTANCE-INVENTORY.md": "5c83492be3b09e59f532fc37cfc02ccbfced9d1f62ec2f4b4dc6051cc5552533",
+    "docs/PHASE11-SUBSCRIPTION-WARNING-POLICY.md": "077d95180512cd5e9c90068a1e1f23b9eff7ab2a54746691b7c4d68330c9c66e"
+  },
+  "production_deployed": false
+}
