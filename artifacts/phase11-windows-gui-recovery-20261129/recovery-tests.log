@@ -1,0 +1,16 @@
+test_existing_and_escaping_contexts_are_never_overwritten (test_key_context.KeyContextTests.test_existing_and_escaping_contexts_are_never_overwritten) ... ok
+test_mismatch_and_old_identity_stop_before_context_creation (test_key_context.KeyContextTests.test_mismatch_and_old_identity_stop_before_context_creation) ... ok
+test_native_gpg_rejects_structural_fixture_without_valid_signatures (test_key_context.KeyContextTests.test_native_gpg_rejects_structural_fixture_without_valid_signatures) ... ok
+test_additional_usage_disabled_or_wrong_algorithms_rejected (test_native_profile.NativeProfileTests.test_additional_usage_disabled_or_wrong_algorithms_rejected) ... ok
+test_aggregate_uppercase_cannot_substitute_for_own_roles (test_native_profile.NativeProfileTests.test_aggregate_uppercase_cannot_substitute_for_own_roles) ... ok
+test_exact_primary_and_encryption_subkey (test_native_profile.NativeProfileTests.test_exact_primary_and_encryption_subkey) ... ok
+test_identity_shape_validity_and_signatures_fail_closed (test_native_profile.NativeProfileTests.test_identity_shape_validity_and_signatures_fail_closed) ... ok
+test_public_structure_and_fingerprints (test_public_recipient.PublicRecipientTests.test_public_structure_and_fingerprints) ... ok
+test_resource_bounds_checksum_and_modulus (test_public_recipient.PublicRecipientTests.test_resource_bounds_checksum_and_modulus) ... ok
+test_secret_packets_and_wrong_armor_are_rejected (test_public_recipient.PublicRecipientTests.test_secret_packets_and_wrong_armor_are_rejected) ... ok
+test_truncation_compression_partial_length_and_duplicate_keys (test_public_recipient.PublicRecipientTests.test_truncation_compression_partial_length_and_duplicate_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.011s
+
+OK

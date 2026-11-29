@@ -1,0 +1,21 @@
+{
+  "linux_gpg_version": "2.2.27",
+  "windows_gpg_version_tested": false,
+  "home_binding_matches": true,
+  "config_checks": {
+    "gpg": {
+      "exit_code": 0,
+      "output": "gpg:OpenPGP:/usr/bin/gpg:1:1:"
+    },
+    "gpg-agent": {
+      "exit_code": 0,
+      "output": "gpg-agent:Private Keys:/usr/bin/gpg-agent:1:1:"
+    }
+  },
+  "private_keys_created": false,
+  "default_home_created": false,
+  "profile_sha256": {
+    "gpg-agent.conf": "cf8f85af851e8be4d6236cf8f324f35db45fcf73ccde73e0452fd331b5e5c927",
+    "gpg.conf": "8b72b09d3df22555e12897108c24590d1378facb893dc915cc7a1fb01aaaabdb"
+  }
+}

@@ -1,3 +1,11 @@
+POLICY UPDATE — Exact initializer hash matched, but Windows blocked execution.
+No key/pinentry/policy change. Do not run/repackage the blocked script or change
+execution policy. Use docs/PHASE11-WINDOWS-GUI-RECOVERY-2026-11-29.md: protected
+new home, process-only GNUPGHOME, qualified standalone Kleopatra/RSA4096/native
+pinentry/agent protection checks and public-only export. Native GUI version,
+controls and all ceremony facts remain unverified; yes is acknowledgment only.
+Earlier instructions below remain historical preparation, not a request to retry.
+
 CURRENT STEP — Native GnuPG2.5.24 verified; no recovery key generated/imported.
 Follow docs/PHASE11-WINDOWS-KEY-CEREMONY-2026-11-29.md and its exact current
 initializer SHA256/invocation. Old draft/source ZIPs are superseded. Do not

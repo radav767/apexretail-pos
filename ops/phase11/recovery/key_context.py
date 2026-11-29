@@ -9,6 +9,36 @@ from datetime import datetime,timezone
 from public_recipient import inspect_public,PublicRecipientError
 OLD_RECIPIENTS={'3AFF62AEFF5417B73297A5D07E4C1524BABA2793','4447A285D945ECA6A1F93F4A041047039797F95F'}
 
+def validate_native_listing(checked,primary,encryption,now=None):
+    """Require actual per-key roles, not uppercase aggregate capabilities.
+
+    A public export cannot attest private-key protection or custody. Those are
+    independent Windows agent/pinentry/challenge and recovery-copy gates.
+    """
+    now=time.time() if now is None else now
+    try:
+        lines=[line.split(':') for line in checked.splitlines()]
+        if any(line[0] in ('sec','ssb') for line in lines):
+            raise PublicRecipientError('Secret records forbidden in native public listing')
+        pubs=[line for line in lines if line[0]=='pub'];subs=[line for line in lines if line[0]=='sub']
+        fprs=[line[9] for line in lines if line[0]=='fpr']
+        if len(pubs)!=1 or len(subs)!=1 or fprs!=[primary,encryption]:
+            raise PublicRecipientError('Unexpected native public identity')
+        for row,usage,algorithms in [(pubs[0],{'s','c'},{'1','3'}),(subs[0],{'e'},{'1','2'})]:
+            if row[1] in ('r','e','d','i') or row[2]!='4096' or row[3] not in algorithms or not 0<int(row[5])<=now+300 or not row[6] or int(row[6])<now+30*86400:
+                raise PublicRecipientError('Recipient validity/capability window failed')
+            # GnuPG lowercase letters describe this key; uppercase letters on
+            # the primary summarize all usable keys and must not confer roles.
+            capabilities=row[11]
+            if 'D' in capabilities or {c for c in capabilities if c.islower()}!=usage:
+                raise PublicRecipientError('Exact primary certification/signing and encryption-only subkey required')
+        signatures=[row for row in lines if row[0]=='sig']
+        if len(signatures)<2 or any(row[1]!='!' for row in signatures):
+            raise PublicRecipientError('Valid self-certification/subkey binding required')
+    except (IndexError,ValueError) as exc:
+        if isinstance(exc,PublicRecipientError):raise
+        raise PublicRecipientError('Malformed native public listing') from None
+
 def prepare(raw,primary,encryption,export_sha,destination,synthetic=False):
     facts=inspect_public(raw)
     if facts['primary_fingerprint']!=primary or facts['encryption_fingerprint']!=encryption or facts['public_export_sha256']!=export_sha:
@@ -35,15 +65,7 @@ def prepare(raw,primary,encryption,export_sha,destination,synthetic=False):
     secret=gpg(['--with-colons','--list-secret-keys']).decode('utf-8')
     if any(line.startswith(('sec:','ssb:')) for line in secret.splitlines()):raise PublicRecipientError('Secret material is forbidden on server')
     checked=gpg(['--with-colons','--with-fingerprint','--with-subkey-fingerprint','--check-sigs',primary]).decode('utf-8')
-    lines=[line.split(':') for line in checked.splitlines()]
-    pubs=[line for line in lines if line[0]=='pub'];subs=[line for line in lines if line[0]=='sub'];fprs=[line[9] for line in lines if line[0]=='fpr']
-    if len(pubs)!=1 or len(subs)!=1 or fprs!=[primary,encryption]:raise PublicRecipientError('Unexpected native public identity')
-    for row in [pubs[0],subs[0]]:
-        if row[1] in ('r','e','d','i') or row[2]!='4096' or row[3] not in ('1','2','3') or int(row[5])>time.time()+300 or not row[6] or int(row[6])<time.time()+30*86400:
-            raise PublicRecipientError('Recipient validity/capability window failed')
-    if 'e' not in subs[0][11].lower() or 's' not in pubs[0][11].lower():raise PublicRecipientError('Required encryption/signing capability missing')
-    signatures=[row for row in lines if row[0]=='sig']
-    if len(signatures)<2 or any(row[1]!='!' for row in signatures):raise PublicRecipientError('Valid self-certification/subkey binding required')
+    validate_native_listing(checked,primary,encryption)
     # Trust only the independently confirmed fingerprint; never --always-trust.
     gpg(['--import-ownertrust'],(primary+':6:\n').encode())
     metadata={**facts,'prepared_utc':datetime.now(timezone.utc).isoformat(),'schema':'apex-public-backup-context-v1','synthetic':synthetic,'private_material_on_server':False,'functional_decryption_verified':False,'full_restore_verified':False,'second_copy_verified':False,'gpg_binary_sha256':hashlib.sha256(Path('/usr/bin/gpg').read_bytes()).hexdigest()}

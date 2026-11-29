@@ -1,0 +1,20 @@
+{
+  "date_utc": "2026-11-29",
+  "initializer_hash_matched": true,
+  "initializer_executed": false,
+  "initializer_policy_error": [
+    "PSSecurityException",
+    "UnauthorizedAccess",
+    "running scripts is disabled on this system"
+  ],
+  "pinentry_appeared": false,
+  "recovery_key_generated": false,
+  "execution_policy_changed": false,
+  "gui_version_path_verified": false,
+  "gui_key_generation_executed": false,
+  "subsequent_yes": "acknowledgment only; no version/path/protection/custody evidence",
+  "new_public_recipient_received": false,
+  "new_server_context_or_challenge": false,
+  "backup_or_restore_accepted": false,
+  "production_changed": false
+}
