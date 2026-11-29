@@ -1,0 +1,33 @@
+{
+  "source": "explicit user update in this conversation",
+  "recorded_date": "2026-11-29",
+  "email": {
+    "provider_chosen": false,
+    "delivery_acceptance": "pending",
+    "real_send_approval": false
+  },
+  "printers": {
+    "purchased": false,
+    "physical_acceptance": "pending"
+  },
+  "branding": {
+    "system_logo_approved": true,
+    "approved_description": "supplied green/white ApexPOS image",
+    "original_file_transfer_verified": false,
+    "source_path": null,
+    "source_sha256": null,
+    "receipt_logo_approval": false,
+    "permitted_when_original_present": [
+      "POS system branding",
+      "Backoffice system branding",
+      "design-preserving derived icons"
+    ],
+    "preserve": [
+      "original design",
+      "Android package/signing identity",
+      "tenant receipt logo separation",
+      "immutable historical document/output bytes"
+    ]
+  },
+  "production_or_super_admin_commissioned": false
+}

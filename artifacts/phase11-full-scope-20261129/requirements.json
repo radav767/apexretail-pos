@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "0c929aa plus E15 warning UI source manifest",
+  "reviewed_source": "14f3661 plus E16 explicit user input update",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -766,8 +766,8 @@
       "status": "B",
       "audit_row": "11J: branding",
       "requirement": "Official platform logo/artwork provenance",
-      "evidence": "Existing assets preserved; literal A and defaults not proven official",
-      "remaining": "Locate/approve original source artwork, license and intended variants",
+      "evidence": "E16 user approves supplied green/white ApexPOS image as system logo; original file transfer not verified",
+      "remaining": "Receive and hash original approved image, preserve design and derive system icons; do not substitute existing assets or tenant receipt logos",
       "external_inputs": "X06",
       "completion_criterion": "Approved original art used, no invented official branding"
     },
