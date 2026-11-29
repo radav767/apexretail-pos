@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "675e481 plus E13 durable recovery worker source manifest",
+  "reviewed_source": "dc86226 plus E14 warning policy source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -43,11 +43,11 @@
     },
     {
       "id": "A04",
-      "status": "M",
+      "status": "U",
       "audit_row": "11A: backend subscription enforcement",
       "requirement": "Configurable subscription warning schedule/policy",
-      "evidence": "Existing status messages; no complete warning schedule found",
-      "remaining": "Implement scoped bounded warning policy and UI timing without changing trial/grace/commercial terms",
+      "evidence": "E14; bounded tenant API/advisory, workflow replay/cancellation and independent concurrency tests",
+      "remaining": "Implement BO-only durable editor and shared read-only POS/BO notices; qualify timing/refresh and approved cadence without changing commercial terms",
       "external_inputs": "X01",
       "completion_criterion": "Approved schedule is configurable, race-tested and consistent in POS/BO"
     },

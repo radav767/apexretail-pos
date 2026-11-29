@@ -18,7 +18,12 @@ class RecoveryService(WorkflowService):
     @atomic
     async def cancel_uncommitted(self,data):
         proof=await self.current_context(data.company_id)
-        try:original=INPUTS[data.original_kind].model_validate(data.original_payload)
+        try:
+            if data.original_kind=='subscription_warning':
+                from app.subscriptions.warnings import WarningPolicyInput,WarningService
+                WarningService(self.db,self.actor).manager(data.company_id)
+                original=WarningPolicyInput.model_validate(data.original_payload)
+            else:original=INPUTS[data.original_kind].model_validate(data.original_payload)
         except (KeyError,ValueError):raise HTTPException(422,'Original workflow input requires review')
         if original.company_id!=data.company_id or original.request_id!=data.request_id:raise HTTPException(409,'Original workflow identities differ')
         if not data.reason.strip():raise HTTPException(422,'Request cancellation reason is required')

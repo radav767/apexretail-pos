@@ -1,0 +1,23 @@
+{
+  "source_base": "da2fcdbb1699ffd8361b3e9853d4c2ebe57b42a6",
+  "scope": "bounded warning API only; UI and full requested real-use acceptance incomplete",
+  "sha256": {
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "a6b3800088c400dfb4d8ff90a7a1dbe1f81185cae30e1f3e58fa2b0376fa709b",
+    "artifacts/phase11-full-scope-20261129/reconciliation-result.json": "8125295f969ca2eeecfdcbe3d07ff505e3c481c67d45d0bea6c082f0544950e0",
+    "artifacts/phase11-full-scope-20261129/requirements.json": "388bb172cecfbeb6de36cc7678d4e31d730e072f86165d7aac4190bd1a1d73e5",
+    "artifacts/phase11-subscription-warnings-20261129/COMMANDS.md": "d838dab4753ab2a16755d3fd9087c5b5282db85e2d8afb1e723e14f8f86a3cf4",
+    "artifacts/phase11-subscription-warnings-20261129/policy-matrix.csv": "ca0a85cb73ca591a318277f094e671db9b73e4c2f1e6000edbb9c4bdfd87d4cf",
+    "artifacts/phase11-subscription-warnings-20261129/qualify-regression.py": "29408e8b8eecac9454b1900a422507d273cbeb247dfee67778d490937e790f42",
+    "artifacts/phase11-subscription-warnings-20261129/qualify.py": "ae7cfa0ce3c8c93db659d18d19c6fb2b93bdc58e9f6d9ac62c149ff37a59ca4f",
+    "artifacts/phase11-subscription-warnings-20261129/recovery-preferences-regressions.log": "5b250272f8bb71164063ab93443e074e9255d2fc7868fd330d3c9d7bae699c54",
+    "artifacts/phase11-subscription-warnings-20261129/tests-attempt1.log": "fefbd87f92a891e07953898f9b72bf2c52e38a21961ba8effb9cb75daea1fdd4",
+    "artifacts/phase11-subscription-warnings-20261129/tests-final.log": "cf12a020ac5f7c7b47bbbc566d00dc4dd87be38a388217a9b4baa29f44e6b50d",
+    "backend/app/main.py": "c2960f684517359f66b5b36b89bbc789c0d9e9ded061611bdb677f3d29298ef6",
+    "backend/app/subscriptions/warnings.py": "201f6ca0b32c3e2d36ce43fd08f2eae32ef84d6f54dbfccc7d697ca11be0638e",
+    "backend/app/workflows/recovery.py": "70026146b3e664d82a878965d576a53a96c5d8432871057fa3b8514904be4e2a",
+    "backend/tests/test_phase11_subscription_warnings.py": "9d87974e5af0ec4dd4c88d4009c95c7db7fc75e684a080244e170341f3a46a41",
+    "docs/PHASE11-ACCEPTANCE-INVENTORY.md": "e1d95638cd28af9f6de261a70b40a200760cacbbcdaf402fdfaca3ee4798dc15",
+    "docs/PHASE11-SUBSCRIPTION-WARNING-POLICY.md": "a01f71932889238ea8183f2cedcedd8943ab8b98e8d4d4665b984c68027a1180"
+  },
+  "production_deployed": false
+}
