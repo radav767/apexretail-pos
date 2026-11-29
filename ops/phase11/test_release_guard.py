@@ -3,7 +3,7 @@ import copy,hashlib,json,os,sys,tempfile,unittest
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 sys.path.insert(0,str(Path(__file__).parent))
-from release_guard import check_clearance,GateError,load,protected,payload
+from release_guard import check_clearance,GateError,load,protected,payload,recovery
 from snapshot import compare,PreservationError
 
 class ReleaseGuardTests(unittest.TestCase):
@@ -45,4 +45,29 @@ class ReleaseGuardTests(unittest.TestCase):
   for field in original:
    changed=copy.deepcopy(original);changed[field]=[] if field=='triggers' else {} if field=='functions' else 'changed'
    with self.subTest(field=field),self.assertRaises(PreservationError):compare(original,changed)
+ def test_explicit_one_vps_recovery_preserves_evidence_and_isolation_gates(self):
+  from unittest.mock import patch
+  plan={'commit':'1'*40,'database':'apexretail_pos','recovery_policy':'one-vps-hostinger-v1','recovery_review':'review','recovery_review_sha256':'review-hash'}
+  proof={'commit':plan['commit'],'database':plan['database'],'policy':plan['recovery_policy'],'synthetic':False,**dict.fromkeys(['consistent_backup_verified','same_host_restore_verified','config_media_recovery_verified','provider_availability_verified','reviewed'],True)}
+  receipts={'accepted_scope':{'policy':plan['recovery_policy'],'offserver_recovery_deferred':True,'same_host_limitations_accepted':True},'backup':{'database':plan['database'],'consistent_snapshot_verified':True,'final_predeployment_recovery_point':True,'write_pause_verified':True,'database_dump_sha256':'a'*64,'config_media_archive_sha256':'b'*64},'restore':{'source_dump_sha256':'a'*64,'scope':'same-host','all_original_controls_match':True,'production_overwritten':False,'application_workers_started':False},'config_media':{'archive_sha256':'b'*64,'all_file_hashes_match':True},'provider':{'provider_availability_recorded':True}}
+  for name in receipts:proof[name+'_receipt']=name;proof[name+'_sha256']=name+'-hash'
+  def read(path,digest):
+   self.assertEqual(digest,'review-hash' if path=='review' else path+'-hash')
+   return proof if path=='review' else receipts[path]
+  with patch('release_guard.load',side_effect=read):
+   recovery(plan)
+   for field in ['consistent_backup_verified','same_host_restore_verified','config_media_recovery_verified','provider_availability_verified','reviewed']:
+    proof[field]=False
+    with self.subTest(field=field),self.assertRaises(GateError):recovery(plan)
+    proof[field]=True
+   for name,field,value in [('accepted_scope','same_host_limitations_accepted',False),('backup','database','other'),('backup','final_predeployment_recovery_point',False),('backup','write_pause_verified',False),('backup','config_media_archive_sha256',None),('backup','database_dump_sha256','x'),('restore','source_dump_sha256','c'*64),('restore','all_original_controls_match',False),('restore','production_overwritten',True),('restore','application_workers_started',True),('config_media','all_file_hashes_match',False),('provider','provider_availability_recorded',False)]:
+    old=receipts[name][field];receipts[name][field]=value
+    with self.subTest(receipt=name,field=field),self.assertRaises(GateError):recovery(plan)
+    receipts[name][field]=old
+   proof['synthetic']=True
+   with self.assertRaises(GateError):recovery(plan)
+   proof['synthetic']=False
+   # An accidental missing/unknown policy cannot silently select the weaker route.
+   with self.assertRaises(GateError):recovery({**plan,'recovery_policy':'unknown'})
+   with self.assertRaises(GateError):recovery({k:v for k,v in plan.items() if k!='recovery_policy'})
 if __name__=='__main__':unittest.main()

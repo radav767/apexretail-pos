@@ -1,5 +1,7 @@
 # Existing provider route and minimum remaining recovery proof
 
+**Superseded recovery scope:** [Accepted one-VPS release scope and actual same-host restore](PHASE11-ONE-VPS-RELEASE-2026-11-29.md). Additional infrastructure/off-server custody/independent restore are deferred, not release prerequisites. Preserve remaining technical/security/maintenance gates. Earlier contrary requirements below are historical.
+
 **Weekly provider backup availability is recorded. Deployment recovery gates remain open. No production restore.** User's follow-up “we are good with that one so far” acknowledges this route; it supplies no fresh backup, independent restore, shared custody, maintenance or device/queue clearance evidence.
 
 ## Evidence received

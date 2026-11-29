@@ -1,0 +1,31 @@
+{
+  "application_qualification_source": "9983502e671bf1528fdce9a1afb10ca4a18e2ea7",
+  "production_deployed": false,
+  "scope": "one-VPS recovery; full original Phase11 acceptance now required",
+  "sha256": {
+    "artifacts/phase11-one-vps-20261129/COMMANDS.md": "b15d181d31fa052ac89284621e0155d8a9a34ce7c92981c5e9b27f44d7d3d737",
+    "artifacts/phase11-one-vps-20261129/actual-systemd-profile-result.json": "20bdd7005f5db72fffbbb7af728ea5af763fcfc074e7b21fc7672b78a1cb39ac",
+    "artifacts/phase11-one-vps-20261129/actual-systemd-profile.log": "63e7fd74da55d89caedb8cab0b4e2e973479ad3c52c21faa3815ef7c4fee8525",
+    "artifacts/phase11-one-vps-20261129/capacity-preflight.json": "62886f8f24df483393e78bd1e6e449fbe924afe5a5e715be40ce9bc3e6f1b52f",
+    "artifacts/phase11-one-vps-20261129/capacity-preflight.py": "038fa6d382fe87f4fbc412a200e85d93e8736b80edecd042145b3a5e25473667",
+    "artifacts/phase11-one-vps-20261129/fresh-local-backup-result.json": "0e19e7065358b7b596ee715ba6ea1e20d7ac9584bd57b31ca48888b017a22ef9",
+    "artifacts/phase11-one-vps-20261129/fresh-local-backup.py": "0499afdd866a121121feb427cf6db7bc511bc63b3ecc1803fb6a37f09ff1b66a",
+    "artifacts/phase11-one-vps-20261129/inventory-live-operations.py": "2f530b1704c26aafdc556b6cd7595a36b3700d0bb6d9ef8421087af88c748c6c",
+    "artifacts/phase11-one-vps-20261129/live-operations-summary.json": "5296dc6d3e11b36cf366161f574bc1a7ee12a27f24a0e6137f915b613d591f66",
+    "artifacts/phase11-one-vps-20261129/live-operations.log": "01c513feacb412dcee945901043c9389ec72eab4a58abb008f15b7879f5c3e0d",
+    "artifacts/phase11-one-vps-20261129/postgresql-installed.log": "0e8b67db3ee5aa873ea61593b188e00a5d0a9585ca5d7977263c10a14c26561c",
+    "artifacts/phase11-one-vps-20261129/postgresql-package-policy.log": "0dd8eb3feef18963bdd77e65d19510d7c7cb2d3f7acd17e17bb5394441967259",
+    "artifacts/phase11-one-vps-20261129/qualify-systemd-profile.py": "e6dda3209ffbffef78dfee4cc95ee58800a5b5c41d34f48a14d28944cd0971b8",
+    "artifacts/phase11-one-vps-20261129/rehearse-restored-upgrade.py": "ab74051fd17e7dea4a9641653960bad050b0098cb54366b69c648846e29d5134",
+    "artifacts/phase11-one-vps-20261129/revised-guard-tests.log": "80d5a76b8e880aa7c29da67bab8dbe99ff680a313aa07ea7742d5ee0feba615e",
+    "artifacts/phase11-one-vps-20261129/same-host-restore-result.json": "2ce940387cc67970f2fe97c387a20feef3b4e3b9263f7e54c1bd8ea492b03508",
+    "artifacts/phase11-one-vps-20261129/same-host-restore.log": "1ec2e9e59a589889f9141bc40437927b08e3955f197dca3695968904e9acad0f",
+    "artifacts/phase11-one-vps-20261129/service-profile-worker.py": "6043fbaf5e90a023f885e1acfd0cb2e846072296a1cec75c809ef7cb43e387f0",
+    "artifacts/phase11-one-vps-20261129/systemd-profile-driver.log": "d18ff422ee63512f011a1c50bd8df703bf6e9fc846cbe3fdbef72a1e0ed33670",
+    "artifacts/phase11-one-vps-20261129/upgrade-interrupt-result.json": "179e1a760e683be8015725647c951198b29bcff1c073101f98d5735c095d24fa",
+    "artifacts/phase11-one-vps-20261129/upgrade-interrupt.log": "db42ea31fce684f20090e6442d9b4328ff78d28fc86da62507906c4b72247724",
+    "artifacts/phase11-one-vps-20261129/upgrade-resume-result.json": "fa05261706a4d5f9ad1f93de9b5c02a0d09aef23be66d3852f3d6694a942847a",
+    "artifacts/phase11-one-vps-20261129/upgrade-resume.log": "079774dc6286f2cf97af9cc52755461b31e4c6c1ad1f98fb430ef630087ab706",
+    "artifacts/phase11-one-vps-20261129/verify-same-host-restore.py": "e5ec8f8b148429327aa29bcb88566bc6c69c60bf803c3c8c68d74767a40fb659"
+  }
+}

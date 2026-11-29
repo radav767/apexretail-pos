@@ -1,0 +1,145 @@
+{
+  "metadata_only": true,
+  "production_changes": false,
+  "database_bytes": 15486299,
+  "production_data_directory": null,
+  "disk_total_bytes": 103865303040,
+  "disk_free_bytes": 37718732800,
+  "required_free_bytes_for_bounded_test": 8651905162,
+  "memory": {
+    "MemTotal": 8322355200,
+    "MemAvailable": 2725294080,
+    "SwapTotal": 0
+  },
+  "capacity_allows_bounded_same_host_test": true,
+  "configuration_files": [
+    {
+      "path": "/root/apexretail-pos/backend/.env",
+      "resolved": "/root/apexretail-pos/backend/.env",
+      "exists": true,
+      "directory": false,
+      "bytes": 3894,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600"
+    },
+    {
+      "path": "/etc/systemd/system/apexpos.service",
+      "resolved": "/etc/systemd/system/apexpos.service",
+      "exists": true,
+      "directory": false,
+      "bytes": 277,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/systemd/system/apexpos.service.d/20-entitlement-keyring.conf",
+      "resolved": "/etc/systemd/system/apexpos.service.d/20-entitlement-keyring.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 755,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/systemd/system/apexpos.service.d/30-phase4-release.conf",
+      "resolved": "/etc/systemd/system/apexpos.service.d/30-phase4-release.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 252,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/systemd/system/apexpos.service.d/40-phase4-hotfix.conf",
+      "resolved": "/etc/systemd/system/apexpos.service.d/40-phase4-hotfix.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 214,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/systemd/system/apexpos.service.d/50-authorization-fix.conf",
+      "resolved": "/etc/systemd/system/apexpos.service.d/50-authorization-fix.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 214,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/systemd/system/apexpos.service.d/60-phase7-onward.conf",
+      "resolved": "/etc/systemd/system/apexpos.service.d/60-phase7-onward.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 305,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/apexpos/credentials/entitlement-signing-prod-2026-10-13-r1.pem",
+      "resolved": "/etc/apexpos/credentials/entitlement-signing-prod-2026-10-13-r1.pem",
+      "exists": true,
+      "directory": false,
+      "bytes": 2484,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600"
+    },
+    {
+      "path": "/root/apexretail-releases/367ea53f6bbe39cdae027a221c4dbdcfc6b52b3c/staged/config/entitlement-public-keyring.new-only.json",
+      "resolved": "/root/apexretail-releases/367ea53f6bbe39cdae027a221c4dbdcfc6b52b3c/staged/config/entitlement-public-keyring.new-only.json",
+      "exists": true,
+      "directory": false,
+      "bytes": 822,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o444"
+    },
+    {
+      "path": "/etc/nginx/sites-enabled/apexretail-backoffice.conf",
+      "resolved": "/etc/nginx/sites-available/apexretail-backoffice.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 616,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/nginx/sites-enabled/apexretail-admin.conf",
+      "resolved": "/etc/nginx/sites-available/apexretail-admin.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 826,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "/etc/nginx/sites-enabled/apexretail.conf",
+      "resolved": "/etc/nginx/sites-enabled/apexretail.conf",
+      "exists": true,
+      "directory": false,
+      "bytes": 2028,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    }
+  ],
+  "configured_media": {
+    "path": "/var/lib/apexretail/product-images",
+    "exists": false,
+    "files": 0,
+    "bytes": 0
+  },
+  "effective_public_ring_sha256": "fae6a7d408cf0d2c6fc650bfab55159e09957ccb046cf7cbe508b462f8ed28cf",
+  "scope": "same-host only; no independent disaster recovery"
+}

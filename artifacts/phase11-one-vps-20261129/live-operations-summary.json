@@ -1,0 +1,14 @@
+{
+  "captured_utc": "2026-11-29T17:17:27.734380+00:00",
+  "transaction_read_only": true,
+  "private_inventory_path": "/var/backups/apex-phase11-current-1uy6gf95/live-operations-inventory.json",
+  "private_inventory_sha256": "3f1f5615d330da0234b09e910aca44126e9dffda84df998fb38932cde64ff70d",
+  "device_rows": 76,
+  "active_non_deleted_devices": 72,
+  "open_shifts": 22,
+  "pending_offline_transaction_counts": null,
+  "device_local_inventory_complete": false,
+  "sales_paused": false,
+  "maintenance_clearance": false,
+  "production_changes": false
+}

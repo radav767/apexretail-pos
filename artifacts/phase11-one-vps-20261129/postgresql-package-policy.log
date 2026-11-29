@@ -1,0 +1,10 @@
+postgresql-14:
+  Installed: 14.24-0ubuntu0.22.04.1
+  Candidate: 14.24-0ubuntu0.22.04.1
+  Version table:
+ *** 14.24-0ubuntu0.22.04.1 500
+        500 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     14.2-1ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages

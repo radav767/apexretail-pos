@@ -1,0 +1,33 @@
+{
+  "qualification_unit": "apex-phase11-qualification-oncb7fde",
+  "staged_runtime": "/opt/apex-phase11-qualification-oncb7fde",
+  "unit_exit": 0,
+  "production_unit_changed": false,
+  "new_permanent_user_created": false,
+  "actual_profile_properties": {
+    "DynamicUser": "yes",
+    "EnvironmentFile": "/opt/apex-phase11-qualification-oncb7fde/qualification.env",
+    "StateDirectory": "apex-phase11-qualification-oncb7fde",
+    "StateDirectoryMode": "0700",
+    "WorkingDirectory": "/opt/apex-phase11-qualification-oncb7fde/backend",
+    "PrivateTmp": "yes",
+    "PrivateDevices": "yes",
+    "ProtectHome": "yes",
+    "ProtectSystem": "strict",
+    "NoNewPrivileges": "yes",
+    "RestrictSUIDSGID": "yes",
+    "LockPersonality": "yes",
+    "RestrictAddressFamilies": "AF_UNIX AF_INET AF_INET6",
+    "IPAddressDeny": "any",
+    "IPAddressAllow": "localhost",
+    "MemoryMax": "256M",
+    "TasksMax": "16",
+    "Nice": "10",
+    "TimeoutStartSec": "30",
+    "RuntimeMaxSec": "30"
+  },
+  "credential_source": "same effective existing LoadCredential binding; content withheld",
+  "production_source_copied_readonly": true,
+  "app_workers_started": false,
+  "envfile_root_mode": "0600"
+}

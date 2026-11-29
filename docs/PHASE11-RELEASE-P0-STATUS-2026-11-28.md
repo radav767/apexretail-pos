@@ -1,5 +1,9 @@
 # Limited release P0 checkpoint — 28 November 2026 UTC
 
+**Current full-scope correction:** [Current scope](PHASE11-CURRENT-SCOPE.md) supersedes limited feature exclusions and limited-release deployment priority below. One-VPS recovery evidence remains valid; only Super Admin commissioning is deferred. Full original acceptance is required before deployment.
+
+**Superseded recovery scope:** [Accepted one-VPS release scope and actual same-host restore](PHASE11-ONE-VPS-RELEASE-2026-11-29.md). Additional infrastructure/off-server custody/independent restore are deferred, not release prerequisites. Preserve remaining technical/security/maintenance gates. Earlier contrary requirements below are historical.
+
 **Current superseding direction,29 November:** limited POS/Backoffice deployment only; Windows ceremony paused. Organization-owned destination/shared vault/authorized maintainers/separately protected emergency recovery copy required; laptop optional, no sole-person custody or mandatory custom-key framework. [Current finite deployment decision](PHASE11-LIMITED-RELEASE-DECISION-2026-11-29.md) supersedes historical recovery directions below. Qualification candidate9983502 and production-mode/real-shell evidence are pinned, but genuine organization recovery, effective production cutover/config profile and actual maintenance/device/queue/open-shift clearance remain open. No production change/deployment; Super Admin remains503. “David” is a supplied name only, not storage/vault/access/custody proof.
 
 Operator confirms85c9ba1 pushed. Work is restricted to the finite [limited release ledger](PHASE11-LIMITED-RELEASE.md). Deployment remains authorized **conditionally**, but is **HOLD / not performed** while the blockers below remain. Super Admin stays closed. No provider actions, real messages/payouts, APK publication, credential/key changes, production service changes or production migrations occurred.

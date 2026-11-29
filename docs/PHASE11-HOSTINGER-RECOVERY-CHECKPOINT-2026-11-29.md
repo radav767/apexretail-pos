@@ -1,5 +1,7 @@
 # Hostinger recovery evidence and live-data boundary
 
+**Superseded recovery scope:** [Accepted one-VPS release scope and actual same-host restore](PHASE11-ONE-VPS-RELEASE-2026-11-29.md). Additional infrastructure/off-server custody/independent restore are deferred, not release prerequisites. Preserve remaining technical/security/maintenance gates. Earlier contrary requirements below are historical.
+
 User confirms Hostinger hosts the current POS and it can record **real sales**. Treat all existing data as live. No reset, replacement database, reinstall, live restore, queue clearing or destructive downgrade is authorized. Limited POS/Backoffice deployment remains conditional on the existing P0 gates; Super Admin closed. Windows key ceremony remains paused.
 
 **Update:** [Provider availability received and minimum remaining proof](PHASE11-HOSTINGER-RECOVERY-ASSESSMENT-2026-11-29.md). Weekly entries26November07:45/54.96GB and19November07:32/53.84GB reported; timezone unknown. Check1 complete, no restore acceptance.

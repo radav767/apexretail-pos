@@ -69,6 +69,29 @@ def payload(plan):
 def recovery(plan):
     proof=load(plan['recovery_review'],plan['recovery_review_sha256'])
     need(proof.get('commit')==plan['commit'] and proof.get('database')==plan['database'],'Recovery release binding mismatch')
+    policy=plan.get('recovery_policy','independent-v1')
+    if policy=='one-vps-hostinger-v1':
+        need(proof.get('policy')==policy,'Explicit one-VPS recovery policy binding required')
+        for field in ['consistent_backup_verified','same_host_restore_verified','config_media_recovery_verified','provider_availability_verified','reviewed']:
+            need(proof.get(field) is True,'Reviewed one-VPS backup/restore evidence required')
+        need(proof.get('synthetic') is False,'Synthetic restore cannot authorize production')
+        receipts={name:load(proof[name+'_receipt'],proof[name+'_sha256']) for name in ['accepted_scope','backup','restore','config_media','provider']}
+        scope=receipts['accepted_scope']
+        need(scope.get('policy')==policy and scope.get('offserver_recovery_deferred') is True and scope.get('same_host_limitations_accepted') is True,'Explicit accepted scope/limitations required')
+        backup=receipts['backup'];restored=receipts['restore']
+        need(backup.get('database')==plan['database'] and backup.get('consistent_snapshot_verified') is True,'Consistent production database backup required')
+        need(backup.get('final_predeployment_recovery_point') is True and backup.get('write_pause_verified') is True,'Fresh write-pause backup required; live rehearsal capture is insufficient')
+        digest=backup.get('database_dump_sha256','')
+        need(bool(re.fullmatch('[a-f0-9]{64}',digest)),'Actual backup digest required')
+        need(bool(re.fullmatch('[a-f0-9]{64}',str(backup.get('config_media_archive_sha256','')))),'Actual configuration/media archive digest required')
+        need(restored.get('source_dump_sha256')==digest and restored.get('scope')=='same-host' and restored.get('all_original_controls_match') is True,'Matching genuine same-host restore required')
+        need(restored.get('production_overwritten') is False and restored.get('application_workers_started') is False,'Isolated restore must not overwrite production or start workers')
+        need(receipts['config_media'].get('archive_sha256')==backup.get('config_media_archive_sha256') and receipts['config_media'].get('all_file_hashes_match') is True,'Matching configuration/media restore required')
+        need(receipts['provider'].get('provider_availability_recorded') is True,'Existing provider availability evidence required')
+        # This branch records weaker accepted disaster-recovery coverage honestly;
+        # it does not relax clearance, writer/DDL fences or preservation checks.
+        return
+    need(policy=='independent-v1','Unknown recovery policy')
     for field in ['custody_verified','offhost_readback_verified','independent_restore_verified','config_media_recovery_verified','reviewed']:
         need(proof.get(field) is True,'Genuine reviewed recovery evidence required')
     need(proof.get('synthetic') is False,'Synthetic restore cannot authorize production')

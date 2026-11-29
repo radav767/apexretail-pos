@@ -1,0 +1,6 @@
+Running as unit: apex-phase11-qualification-oncb7fde.service
+{"actual_uid": 61343, "python": "3.11.18", "APP_ENV": "production", "optional_modes": "disabled", "actual_systemd_credential_mount_readonly": true, "effective_existing_signer_matches_production_public_ring": true, "protected_source_config_backup_denials": 3, "private_state_media_write": true, "production_database_metadata_readonly": true, "source_revision": "p10a_platform_management", "application_workers_started": false, "production_credentials_rotated": false, "provider_actions": false}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1.662s
+CPU time consumed: 1.627s

@@ -1,5 +1,9 @@
 # Limited POS + Backoffice deployment decision — 29 November 2026
 
+**Current full-scope correction:** [Current scope](PHASE11-CURRENT-SCOPE.md) supersedes limited feature exclusions and limited-release deployment priority below. One-VPS recovery evidence remains valid; only Super Admin commissioning is deferred. Full original acceptance is required before deployment.
+
+**Superseded recovery scope:** [Accepted one-VPS release scope and actual same-host restore](PHASE11-ONE-VPS-RELEASE-2026-11-29.md). Additional infrastructure/off-server custody/independent restore are deferred, not release prerequisites. Preserve remaining technical/security/maintenance gates. Earlier contrary requirements below are historical.
+
 **BLOCKED — not deployed.** Windows key ceremony is paused. Recovery belongs to the organization, not a particular person/laptop; that laptop is only an optional workstation. Super Admin remains deferred/closed. No optional feature or recovery-framework development is authorized by this checkpoint.
 
 ## Hostinger clarification and current operator check
