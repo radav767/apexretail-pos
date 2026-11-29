@@ -1,0 +1,15 @@
+{
+  "date_utc": "2026-11-29",
+  "tested_implementation_commit": "a2462c6337da999a12d2ba1ac43244ae19895e8c",
+  "push_exit_code": 128,
+  "push_blocker": "GitHub HTTPS Username unavailable; terminal prompts disabled",
+  "local_commit_retained": true,
+  "log_copy_normalization": {
+    "path": "artifacts/phase11-windows-setup-20261129/restore-initdb.log",
+    "original_raw_sha256": "9294a083c1f820e14212dcac5719be1a80851d566aa16ecd2289992a46c808b7",
+    "change": "Trailing blank line removed from repository copy only; original private log and historical commit retained"
+  },
+  "synthetic_clusters_stopped": true,
+  "actual_windows_installation_or_keys": false,
+  "production_deployed": false
+}

@@ -20,4 +20,3 @@ syncing data to disk ... ok
 Success. You can now start the database server using:
 
     /tmp/apex-phase11-pg16-build-x2id2l2t/installed/bin/pg_ctl -D /tmp/apex-phase11-restore-pg16-2ns037ww/data -l logfile start
-
