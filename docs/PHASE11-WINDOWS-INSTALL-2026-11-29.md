@@ -1,5 +1,7 @@
 # Minimum Windows recovery tools — 29 November 2026
 
+**PAUSED / superseded as a release dependency:** user29 November requires organization-owned recovery independent of any laptop/person. This laptop is an optional workstation; do not continue this key ceremony or framework. Follow the [finite release decision](PHASE11-LIMITED-RELEASE-DECISION-2026-11-29.md). Historical instructions/evidence below are preserved, not current work or acceptance.
+
 **Update:** operator has verified native GnuPG2.5.24 at `C:\Program Files\GnuPG\bin\gpg.exe`; no key generated/imported. Installation instructions below are retained for provenance, not a request to reinstall. Proceed with the [hash-pinned dedicated-home key ceremony](PHASE11-WINDOWS-KEY-CEREMONY-2026-11-29.md); portable PostgreSQL staging remains pending.
 
 Operator confirms push through775c4cd. GPG/Docker unavailable; both WSL checks report “The Windows Subsystem for Linux is not installed.” SSH/SCP commands exist, but authenticated server access/host identity are unverified. No laptop installation, key generation or settings change has occurred. This document prepares operator actions; Linux cannot perform or attest them.

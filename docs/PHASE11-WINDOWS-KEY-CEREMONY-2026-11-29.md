@@ -1,5 +1,7 @@
 # Dedicated Windows recovery key ceremony — 29 November 2026
 
+**PAUSED / superseded as a release dependency:** user29 November requires organization-owned recovery independent of any laptop/person. This laptop is an optional workstation; do not continue this key ceremony or framework. Follow the [finite release decision](PHASE11-LIMITED-RELEASE-DECISION-2026-11-29.md). Historical instructions/evidence below are preserved, not current work or acceptance.
+
 **Current path:** exact source hash matched, but Windows blocked execution with PSSecurityException/UnauthorizedAccess. Script did not run; no key/pinentry/policy change. Do not retry through inline/encoded/other-shell script execution or change policy. Use the [reviewed native GUI alternative](PHASE11-WINDOWS-GUI-RECOVERY-2026-11-29.md). The prior pinned source/invocation below is historical preparation, not the next execution request.
 
 Operator verifies **gpg (GnuPG)2.5.24**, executable **C:\Program Files\GnuPG\bin\gpg.exe**. No recovery key generated/imported. This records the operator's native version check, not a witnessed ceremony, key protection, challenge decryption, custody, backup or restore result. Portable PostgreSQL staging remains unreported.

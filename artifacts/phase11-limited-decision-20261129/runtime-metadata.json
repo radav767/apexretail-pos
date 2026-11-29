@@ -1,0 +1,35 @@
+{
+  "read_only": true,
+  "production_changes": false,
+  "accounts": {
+    "apexpos": {
+      "present": false
+    },
+    "apexretail": {
+      "present": false
+    },
+    "www-data": {
+      "present": true,
+      "uid": 33,
+      "gid": 33
+    }
+  },
+  "paths": {
+    "/var/lib/apexretail": {
+      "present": false
+    },
+    "/var/lib/apexretail/product-images": {
+      "present": false
+    },
+    "/opt/apexretail": {
+      "present": false
+    },
+    "/etc/apexretail": {
+      "present": true,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o700",
+      "linked": false
+    }
+  }
+}

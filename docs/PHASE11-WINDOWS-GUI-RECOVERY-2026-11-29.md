@@ -1,5 +1,7 @@
 # Reviewed native GUI recovery alternative — 29 November 2026
 
+**PAUSED / superseded as a release dependency:** user29 November requires organization-owned recovery independent of any laptop/person. This laptop is an optional workstation; do not continue this key ceremony or framework. Follow the [finite release decision](PHASE11-LIMITED-RELEASE-DECISION-2026-11-29.md). Historical instructions/evidence below are preserved, not current work or acceptance.
+
 Operator reports exact initializer hash matched, but ordinary Windows PowerShell returned PSSecurityException/UnauthorizedAccess: running scripts disabled. **Initializer did not execute, no key or pinentry appeared, execution policy unchanged.** Native GnuPG2.5.24 is installed at `C:\Program Files\GnuPG\bin\gpg.exe`. The subsequent “yes” is acknowledgment only, not a Kleopatra version/path, key, ACL, custody or recovery result.
 
 Use Windows folder-security dialogs and **Kleopatra's native key-creation GUI**. A fresh Command Prompt is used only to select this GUI process's GnuPG home, launch it, and perform native read-only checks. It does not execute/repackage the blocked initializer, run key-generation commands, change PowerShell policy, use encoded commands or create a CMD/PS script. If the organization's policy also restricts these ordinary native commands or application launches, stop; do not route around that restriction. No global environment/registry/credential changes or new installation are required by this alternative.

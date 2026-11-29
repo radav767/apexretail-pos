@@ -1,0 +1,38 @@
+{
+  "root": "/tmp/apex-phase11-finite-candidate-cwn0jztm",
+  "source": "/tmp/apex-phase11-finite-candidate-cwn0jztm/source",
+  "commit": "a66a949c13c61aa76475c5eda9c935593707cf37",
+  "overlay": {
+    "pos-web/src/business/ReturnInspectionPanel.tsx": "51afa75fec485c75fc31fe0737a627f3d0c7989d72aeacf257435017dffa7d32"
+  },
+  "archive_sha256": "5b9b06c4799204e8e1af5edf3d8d23a14644f564a17d4abf0550b35fc12130be",
+  "public_ring_sha256": "fae6a7d408cf0d2c6fc650bfab55159e09957ccb046cf7cbe508b462f8ed28cf",
+  "builds": {
+    "pos-web": {
+      "files": {
+        "assets/cameraDetector-DrikhTrf.js": "4fa489227cb7f19c58b33238d820f7e31114826b701ef40e54417e576fc00287",
+        "assets/index-BZZUEMNl.js": "944467607f8a15e02ab4ba1c82e97cc97c107a76a8399cf1903ec83869addbb8",
+        "assets/index-ChTp-wL1.css": "fb0310ac08d5437476ef87c60bcfd032cfb67046a91bb656ca9c233c8a79dd11",
+        "assets/ponyfill-mSFP3S02.js": "7428447aca80b0446eeed8a51123614e66ed90176f3a760fd92d042c9830bbcf",
+        "assets/web-06MqwLwD.js": "617a2dd6c3c1e34aebe5ee5690c7d50212fe1211bce22623125bd515e9d1bf7e",
+        "assets/web-CTeAeJcN.js": "52e90cea2e8ab90a3a14a31ccc286fa2d09b31cdb6429bcb39c98cc5eca79690",
+        "assets/zxing_reader-BxB2YfIY.wasm": "2ebda08a93eea3efcd8399cda6b276e6a0b1de4fec60b4d8988a047de4c6d1ba",
+        "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+        "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+        "index.html": "a741f8b6e4fb54f5962d1aca85dc611089078522c431455bb5b7933c9a7d79c3"
+      },
+      "manifest_sha256": "ae4c922246238ed91489c69bdf1fb79951f129386f752b48f21b5f50a1cad1b3"
+    },
+    "backoffice": {
+      "files": {
+        "assets/index-DIKFgDNA.js": "5d19b741dfa2ee3d0f239ad1e8bafd732702f964ea24cd08d8b65dcb78125ffd",
+        "assets/index-lI4n1cxQ.css": "12056b0b18c07ea6ac86d19f28cad500e290044cb5b494af3674bd4941512307",
+        "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+        "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+        "index.html": "136b2517f21a218f2803708850c322c66f6d690c43f712a7480c7b455e21dc4b"
+      },
+      "manifest_sha256": "0bb88495711cdfbd81bc6aff4bbab7161c9c9abcb878ff4a9d6ef9addf7e02f4"
+    }
+  },
+  "deployed": false
+}

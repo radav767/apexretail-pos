@@ -1,0 +1,34 @@
+Old static synthetic failure https://pos.apexpos.cloud/ A
+ApexRetail POS
+
+Sign in to your business or register a new one.
+
+Sign in
+Register business
+Email address
+Password
+Show
+Sign in
+
+Unable to reach ApexPOS. Check the connection and verify the transaction status before retrying.
+
+The same email and password are used for Backoffice.
+Old static synthetic failure about:blank
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Open POS', exact: true }) to be visible
+
+    at pin (/tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/old-tab-shell.mjs:20:91)
+    at loginPOS (/tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/old-tab-shell.mjs:21:266)
+    at async file:///tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/old-tab-shell.mjs:25:75 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Open POS', exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2

@@ -1,0 +1,20 @@
+{
+  "company": "14b64695-ca5d-4ecd-9945-294221a1e372",
+  "product": "00360191-197b-4244-8468-4af4819aeb75",
+  "sale": "af85a6c2-2822-4d93-8728-bffdfc4f378c",
+  "source": "actual copied deployed public assets",
+  "real_old_POS_login_PIN_shift_receipt_checkout": true,
+  "old_request_exact_replay_same_sale": true,
+  "old_Backoffice_history_reads_new_sale": true,
+  "old_POS_logout_revokes_employee_credential": true,
+  "legacy_employee_profile_after_settled_logout": 401,
+  "legacy_cached_owner_profile_after_logout": 200,
+  "explicit_owner_revocation_profile_status": 401,
+  "explicit_revocation_blocks_original_replay": true,
+  "old_tab_release_acceptance": false,
+  "required_cutover": "verified server revocation plus reload; retain original device queues and proofs",
+  "offline_lease_positive_on_production_key": false,
+  "native_device_queue_clearance": false,
+  "errors": [],
+  "unexpected": []
+}

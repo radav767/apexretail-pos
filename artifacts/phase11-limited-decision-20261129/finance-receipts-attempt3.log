@@ -1,0 +1,18 @@
+Ordinary cash/credit/partial-final refunds/collection concurrent exact replay; revenue18, cash15, debt3, stock98.5, shift23; split503 and recovery disabled
+POS actual navigation/auth/persisted original and refund receipts passed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('dialog').getByText('APR-20261129-CE4D3881', { exact: true }).first() to be visible
+
+    at /tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/finance-receipts-shell.mjs:59:404 {
+  log: [
+    "  - waiting for getByRole('dialog').getByText('APR-20261129-CE4D3881', { exact: true }).first() to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2

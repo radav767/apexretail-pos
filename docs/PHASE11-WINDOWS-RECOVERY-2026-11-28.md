@@ -1,5 +1,7 @@
 # New Windows recovery setup and permission qualification — 28 November 2026
 
+**PAUSED / superseded as a release dependency:** user29 November requires organization-owned recovery independent of any laptop/person. This laptop is an optional workstation; do not continue this key ceremony or framework. Follow the [finite release decision](PHASE11-LIMITED-RELEASE-DECISION-2026-11-29.md). Historical instructions/evidence below are preserved, not current work or acceptance.
+
 The user authorizes a **new dedicated backup/recovery identity on the current Windows laptop**, fresh complete production backup/recovery, reviewed recurring backups and then the limited POS + Backoffice deployment after all required gates pass. This supersedes the earlier requirement to locate/reuse3AFF or the missing old-laptop key. All old keys/backups/data remain preserved; none is marked recovered or deleted. Application/JWT/entitlement/provider credentials remain unchanged. Super Admin stays closed; no optional expansion, real provider/message/payout action or APK publication.
 
 ## Actual new-backup state

@@ -1,0 +1,22 @@
+{
+  "company_id": "808fa8b5-a075-48dd-b9cd-1d518e0e4eb3",
+  "branch_id": "19b0c689-441d-461b-8e03-ac6f471acc19",
+  "product_id": "81776d8f-171a-4172-ae21-ee7d7eb5506e",
+  "variant_id": "95b2eeac-9452-4d25-9b83-87056069b149",
+  "device_id": "5a8d090c-a717-49d2-be69-be990e9d33af",
+  "employee_id": "c027ce4f-dc79-4910-8e22-b1ec40385b8b",
+  "sale_id": "3a5266bc-5f87-4f0e-bbf2-92b5ed693cce",
+  "refund_id": "bf0864c2-ed15-4252-a83b-04f630bf85d5",
+  "batch_request_id": "07b99fa1-365f-4053-a025-8a62e129a81d",
+  "inspection_request_id": "8925e38c-8c53-4f42-a248-637815e285ba",
+  "original_batch_id": "a24ab516-5f59-430d-8454-fcae6a18e9e5",
+  "real_first_party_POS_and_BO": true,
+  "actual_lost_responses_exact_reload_PIN_recovery": true,
+  "concurrent_tabs_single_effect": true,
+  "late_response_cashier_change_preserves_original_frame": true,
+  "wrong_actor_tenant_BO_denied": true,
+  "register_reassignment_revokes_and_old_proof_denied": true,
+  "original_sale_and_refund_receipts_unchanged": true,
+  "page_errors": [],
+  "unexpected_origins": []
+}

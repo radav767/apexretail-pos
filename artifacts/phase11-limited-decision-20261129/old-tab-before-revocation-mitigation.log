@@ -1,0 +1,181 @@
+Old POS checkout controls A
+ApexRetail POS
+Retail Workspace
+S
+Synthetic daily owner
+Owner
+Sales
+Business Operations
+Sales Management
+Transaction History
+Shift Management
+Credit Settlement
+Customers
+Expenses
+Products
+Inventory
+Reports
+Settings
+Backoffice
+Log out
+CHECKOUT
+Sales
+Main Shop · Main Branch
+Synthetic daily owner
+Nov 29, 2026 · 04:09 PM
+Shift Open
+Switch cashier
+Log out
+This POS authorization key has changed or retired. Reconnect and reload the POS to renew access.
+Scan Barcode
+DA
+Daily selling stock
+
+SKU: APR-F0B6FA7EDA
+
+Stock: 99 each
+
+$12.00
+Current Sale
+Customer pricing
+Retail / standard
+Daily selling stock
+
+1 each x $12.00
+
+Item total: $12.00
+
+−
+1 each
++
+×
+Sale discount
+Subtotal
+$12.00
+Total:
+$12.00
+CASH
+CARD
+MOBILE
+CREDIT
+Complete Sale
+Clear Cart
+Old static synthetic failure https://pos.apexpos.cloud/?module=Sales A
+ApexRetail POS
+
+Sign in to your business or register a new one.
+
+Sign in
+Register business
+Email address
+Password
+Show
+Sign in
+
+The same email and password are used for Backoffice.
+Old static synthetic failure https://backoffice.apexpos.cloud/?page=sales&sales_view=individual&sales_date_from=2026-11-01&sales_date_to=2026-11-29&sales_sort_by=date&sales_sort_dir=desc&sales_limit=25&sales_offset=0 A
+ApexRetail
+BACKOFFICE
+Dashboard
+SALES MANAGEMENT
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Reports
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Sales History
+
+Live data from ApexRetail POS
+
+Refresh
+Sales History
+
+Transaction and grouped views use Africa/Harare reporting dates.
+
+Report view
+Individual sales and receipts
+Sales by cashier
+Sales by product
+Sales by category
+Sales by payment type
+Sales by shop/branch
+Credit sales
+Refunds and cancellations
+Date from
+Date to
+Shop
+All shops
+Main Shop
+Branch
+All branchs
+Main Branch
+Synthetic transfer destination
+Cashier
+All cashiers
+Restricted daily cashier
+Synthetic daily owner
+Product
+All products
+Daily selling stock
+Category
+All categorys
+Payment type
+Sort by
+Date
+Amount
+Name / receipt
+Transactions
+Quantity
+Direction
+Descending
+Ascending
+Run report
+Export CSV
+Gross sales
+$24.00
+Refunds
+$0.00
+Net sales
+$24.00
+Cost of sales
+$4.00
+Gross profit
+$20.00
+Individual sales and receipts
+
+2 matching rows
+
+NAME / RECEIPT	DATE	TRANSACTIONS	QUANTITY	AMOUNT	COST	GROSS PROFIT	DISCOUNT	STATUS / PAYMENT
+APR-20261129-2CFCCA18	11/29/2026, 4:09:10 PM	1	—	$12.00	$2.00	$10.00	$0.00	completed / cash
+APR-20261129-8F94743A	11/29/2026, 4:09:07 PM	1	—	$12.00	$2.00	$10.00	Unavailable	completed / cash
+1–2 of 2
+Previous
+Next
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+200 !== 401
+
+    at file:///tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/old-tab-shell.mjs:29:233
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 200,
+  expected: 401,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

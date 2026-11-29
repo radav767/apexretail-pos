@@ -1,0 +1,18 @@
+{
+  "read_only": true,
+  "production_deployed": false,
+  "results": {
+    "api": {
+      "http_status": 200
+    },
+    "pos": {
+      "http_status": 200
+    },
+    "backoffice": {
+      "http_status": 200
+    },
+    "super_admin": {
+      "http_status": 503
+    }
+  }
+}

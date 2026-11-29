@@ -1,3 +1,9 @@
+PAUSED — Organization-owned recovery supersedes this laptop ceremony.
+Do not follow the historical steps below. This laptop is optional, never sole
+custodian. Use docs/PHASE11-LIMITED-RELEASE-DECISION-2026-11-29.md for current
+organization destination, shared-vault, emergency-copy and restore requirements.
+No further laptop key generation or recovery-framework development requested.
+
 POLICY UPDATE — Exact initializer hash matched, but Windows blocked execution.
 No key/pinentry/policy change. Do not run/repackage the blocked script or change
 execution policy. Use docs/PHASE11-WINDOWS-GUI-RECOVERY-2026-11-29.md: protected

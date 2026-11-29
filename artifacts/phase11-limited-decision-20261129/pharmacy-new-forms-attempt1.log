@@ -1,0 +1,86 @@
+Synthetic form failure https://backoffice.apexpos.cloud/?page=business-operations&business_view=batches A
+ApexRetail
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Shops & Devices
+
+Live data from ApexRetail POS
+
+Refresh
+PHARMACY
+Batches & expiry
+← Back
+Refresh
+
+Batch reports cover assigned lots. Stock without batch data is not expiry-verified.
+
+Inspect held customer returns
+Receive / return / dispose / count batch stock
+Operation
+Receive stock
+Return to supplier
+Dispose stock
+Count selected batch
+Product
+Select product
+Synthetic pharmacy medicine
+Batch code
+Expiry date
+Quantity
+Purchase unit (optional)
+Reason
+Confirm stock operation
+Batch inventory valuation
+Branch
+Choose…
+Main Branch
+Product: search name, SKU or barcode
+
+1 products · Page 1 of 1
+
+PRODUCT	SKU / BARCODE	CATEGORY	UNIT	PRICE	BRANCH STOCK	SELECT
+Synthetic pharmacy medicine	APR-D9ADC0903F
+—	—	each	12	0	Select
+Previous products
+Next products
+Batch code
+Expiry date
+Assign existing stock
+Assign batch stock
+
+No batch stock assigned
+
+Export batch stock CSV
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('details').filter({ has: locator('summary').filter({ hasText: 'Receive / return / dispose / count batch stock' }) }).getByLabel('Product', { exact: true })
+
+    at /tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/pharmacy-new-forms-shell.mjs:33:92 {
+  log: [
+    "  - waiting for locator('details').filter({ has: locator('summary').filter({ hasText: 'Receive / return / dispose / count batch stock' }) }).getByLabel('Product', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2

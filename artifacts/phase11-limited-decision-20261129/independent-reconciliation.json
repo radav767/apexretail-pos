@@ -1,0 +1,31 @@
+{
+  "synthetic_only": true,
+  "transaction_read_only": true,
+  "finance": {
+    "sales_and_refund_rows": 6,
+    "net_revenue": "18.00",
+    "collection_cash": "3.00",
+    "remaining_debt": "3.00",
+    "cash_movement_report": "15.00",
+    "shift_expected_cash": "23.00",
+    "stock": "98.500",
+    "movements": {
+      "opening_stock": 1,
+      "refund": 3,
+      "sale": 3
+    },
+    "print_job_count": 1
+  },
+  "pharmacy": {
+    "one_inspection_one_disposal": true,
+    "receipt_and_disposal_movement_each_once": true,
+    "variant_stock": "8.000",
+    "sale_refund_net": "0.00"
+  },
+  "daily": {
+    "source_stock": "96",
+    "destination_stock": "2",
+    "retained_transfer_count_exact": true
+  },
+  "production_data_read": false
+}

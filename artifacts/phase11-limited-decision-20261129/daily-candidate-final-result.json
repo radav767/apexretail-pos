@@ -1,0 +1,23 @@
+{
+  "company_id": "eebd1f77-dd44-4180-a71d-100e2f0e27fe",
+  "branch_id": "e30db43c-d387-4a54-baad-bc7d76031190",
+  "product_id": "30d82ec5-9333-43bc-91cc-d0ad79a104c3",
+  "sale_id": "b6549209-df17-4922-920b-ad7846efc136",
+  "restricted_employee_id": "063189af-3ea8-4e93-9479-aa2149df7fcf",
+  "transfer_id": "27e5888b-00a0-44c0-97f5-d8ff06d4a24e",
+  "count_id": "9a2734ed-81b8-452b-9591-7bc9441247b1",
+  "owner_real_POS_BO_navigation": true,
+  "Backoffice_hub_and_legacy_pages_history": true,
+  "POS_daily_only_no_administration_menu": true,
+  "legacy_urls_retained_with_secure_gateways": true,
+  "original_transfer_count_payloads_exact_recovery": true,
+  "restricted_history_shift_allowed_reports_and_refund_guarded": true,
+  "restricted_Backoffice_password_denied": true,
+  "wrong_company_handoff_denied": true,
+  "secure_owner_reauthentication_one_use_handoff": true,
+  "POS_cashier_credential_unchanged": true,
+  "receipt_snapshot_unchanged": true,
+  "Backoffice_and_daily_POS_390px_28px_reflow": true,
+  "page_errors": [],
+  "unexpected_origins": []
+}

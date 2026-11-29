@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+  File "/tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/seed-restricted.py", line 6, in <module>
+    from app.models import Company,User
+ModuleNotFoundError: No module named 'app'
+
+
+1 !== 0
+
+    at file:///tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/old-tab-shell.mjs:17:575
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

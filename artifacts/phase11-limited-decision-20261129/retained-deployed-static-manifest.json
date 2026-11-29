@@ -1,0 +1,38 @@
+{
+  "root": "/tmp/apex-phase11-deployed-static-copy-f_4m7t6_",
+  "public_static_only": true,
+  "sites": {
+    "pos-web": {
+      "source": "/var/www/apexretail-pos",
+      "files": {
+        "index.html": "e79f675b5d78ef3bfaf350ed59c7ba5e64ba184e377e93af67a2b18c7a0ff4dc",
+        "assets/index-CtTEnVc8.js": "c5c8972bf8b0db952cbfc20ff118052fde692ca4812f5768346c8c1317245913",
+        "assets/cameraDetector-QSaB6s-F.js": "4aa7bae4cd61a0fa09735f4fce6cbbd340a0ed41fe5a7f1e482b2b2c2cffd268",
+        "assets/cameraDetector-FGc_IreA.js": "f3ce33bed89fc8fe824777678056075024f52d86119f6433ca57aafad0042344",
+        "assets/web-3YYk8sVk.js": "c6edfbf0df686fc94d710c81a5abb63286ac930375728063a8c653c4bfaad58e",
+        "assets/index-fcDKyzu-.js": "1c5fb2b1d0be51ec2d649764cbc453e4084d6d7021520ae1794c0a292593651c",
+        "assets/web-BvhfG6dv.js": "3b9f452c0ec539e277b8dee04fe367b95f5f8f110dd720835034259c8d0e5bee",
+        "assets/web-DdikDoMt.js": "125a6c689748fd393f60aae800eac6ff2c3d74c89143fccdf103cfbb63fb80ba",
+        "assets/zxing_reader-BxB2YfIY.wasm": "2ebda08a93eea3efcd8399cda6b276e6a0b1de4fec60b4d8988a047de4c6d1ba",
+        "assets/web-yeBDtl6G.js": "c28f44ad605fbb90ff4303f86c2bd8a7531b9a58631eec1eb10a1d7262173942",
+        "assets/index-9aypoL-J.js": "ba1aeb6d5dda3d3053b5299369e3fc78d51fb4a005f72214980343e7a90309e3",
+        "assets/cameraDetector-C-WGWzLu.js": "29a807d31afb58aebd2bc279ec51e24b1671bde91cb2892a9d5481bbffa7f714",
+        "assets/index-DAF0LqVv.css": "68866c900cff3b791b939f4b1616bf34c7b3c99833b4036985f2586741e6ec61",
+        "assets/index-hihwrwE0.css": "720fbdfdf2e09540f80e5b3b68a905a51fdbb4454fcce046ab9d7172c4cbf35a",
+        "assets/web-DyJT-eo8.js": "3169a25a70ea60cdb85e3a5038ebfb4e24756ee07d3fb4a4b5a1d87c96cdfe2b",
+        "assets/ponyfill-mSFP3S02.js": "7428447aca80b0446eeed8a51123614e66ed90176f3a760fd92d042c9830bbcf",
+        "assets/web-aMaZj4_-.js": "ea2391924fbbfbda336bb0e9ff6d53cf91ef51b0766bf9408b5b77006df409b2"
+      }
+    },
+    "backoffice": {
+      "source": "/var/www/apexpos-backoffice",
+      "files": {
+        "index.html": "58463c0fd9a6325a6667114f8522f0e26af9f0b998269c1f1442c89a64c90d1d",
+        "assets/index-hLvmEJTT.css": "d4760e58639dd1ba8be40585337acbc4e435138a5bfe31ce6131a46b4b05219a",
+        "assets/index-DMYA4O_D.css": "bdcaf1df99377d607b41bc19a2f250c353cd7333a18f7e2f22cec526c5d6900d",
+        "assets/index-Dl6eVOzl.js": "d6a912a5df66c85f02fdaf6f615a714630e7d8afb7a7b3b35f1d1b8b90f38f5e",
+        "assets/index-DJcTnW_u.js": "ebbf97f588a7ac3c3bcbc1ca7d0dfc8a6ad1e8e4c0b37ca23ec7cf4cd00c73bd"
+      }
+    }
+  }
+}

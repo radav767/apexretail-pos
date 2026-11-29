@@ -1,0 +1,17 @@
+{
+  "candidate": "9983502e671bf1528fdce9a1afb10ca4a18e2ea7",
+  "backend_python_files_unchanged_since_80_test_run": 469,
+  "tested_overlay_and_clean_candidate_output_bytes_equal": true,
+  "production_cutover_config_frozen": false,
+  "production_deployed": false,
+  "APP_ENV": "production",
+  "disabled": [
+    "SPLIT_CHECKOUT_MODE",
+    "QUOTATION_PRICING_MODE",
+    "BUSINESS_EMAIL_MODE",
+    "DOCUMENT_DELIVERY_MODE"
+  ],
+  "node": "20.20.2",
+  "npm": "10.8.2",
+  "public_ring_sha256": "fae6a7d408cf0d2c6fc650bfab55159e09957ccb046cf7cbe508b462f8ed28cf"
+}

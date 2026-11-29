@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-11-29T16:12:38.100906+00:00",
+  "candidate": "9983502e671bf1528fdce9a1afb10ca4a18e2ea7",
+  "production_deployed": false,
+  "synthetic_api_pid": 2814042,
+  "synthetic_api_shutdown": "Uvicorn application shutdown complete; wrapper SIGINT130 expected",
+  "synthetic_cluster": "/tmp/apex-phase11-permissions-pg-4ze57fos",
+  "synthetic_cluster_shutdown_exit": 0,
+  "synthetic_cluster_data_retained": true,
+  "production_service_changes": false,
+  "normalized_log_copies": {
+    "old-tab-attempt2.log": {
+      "original_sha256": "deef9819184ca09b1363a23e85fc57e61ec10b427b74c6a85e98744ff7b45d80",
+      "normalization": "trailing whitespace/final blank lines only"
+    },
+    "pos-web-build-final.log": {
+      "original_sha256": "162a2e6122d9cf86b66dbcf2e2f6cc8039110b10935f2cb5d5786c514cd7b2e3",
+      "normalization": "trailing whitespace/final blank lines only"
+    },
+    "backoffice-build-final.log": {
+      "original_sha256": "f9920c548ee78b65bd67202fedbb2bc92063fb4388385b9c1d80137b6bec2fd4",
+      "normalization": "trailing whitespace/final blank lines only"
+    }
+  }
+}

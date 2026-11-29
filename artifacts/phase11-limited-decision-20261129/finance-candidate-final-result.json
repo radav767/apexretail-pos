@@ -1,0 +1,22 @@
+{
+  "company": "0265eaed-e05c-431d-af57-6cde0fee3ad3",
+  "product": "233100c9-d923-4c9c-aef3-87d0399cd8b4",
+  "original": "6f8f96dc-4c67-490a-bd97-f09e111ea397",
+  "refund": "6602d24f-1673-493b-bfd2-1115f9a7de3f",
+  "document": "30973797-f98c-4541-93dc-19ee3e170e6b",
+  "output": "088af60e-014a-48e3-ba00-3f81083fcfc6",
+  "job": "97c946a4-327b-427b-9617-f2bb4a375d4f",
+  "actual_shell_navigation_authentication": true,
+  "persisted_ordinary_cash_credit_refund_collection": true,
+  "exact_lost_document_output_and_print_recovery": true,
+  "concurrent_original_requests_coalesce": true,
+  "logout_drops_receipt_reprint_and_download": true,
+  "concurrent_tab_replacement_drops_output": true,
+  "claim_logout_no_transport_and_readiness_revoked": true,
+  "saved_output_bytes_unchanged": true,
+  "real_transport_invoked": false,
+  "physical_printer_acceptance": false,
+  "split_posting_release_enabled": false,
+  "errors": [],
+  "unexpected": []
+}

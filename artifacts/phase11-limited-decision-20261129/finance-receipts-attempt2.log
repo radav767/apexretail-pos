@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+422 !== 503
+
+    at file:///tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/finance-receipts-shell.mjs:47:183
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 422,
+  expected: 503,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

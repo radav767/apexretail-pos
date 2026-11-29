@@ -1,0 +1,24 @@
+Ordinary cash/credit/partial-final refunds/collection concurrent exact replay; revenue18, cash15, debt3, stock98.5, shift23; split503 and recovery disabled
+POS actual navigation/auth/persisted original and refund receipts passed
+Backoffice actual navigation/auth/persisted original and refund receipts passed
+Backoffice lost identity rejects delayed receipt response
+Backoffice shell lost document/PDF responses recover exact identities and bytes; logout cancels delayed download
+Backoffice shell print enqueue lost response survives reload with exact key/payload; concurrent original requests coalesce
+Concurrent authenticated Backoffice tab replaces old context; late output cannot install in signed-out shell
+POS actual print claim held across logout: no transport; revoked session cannot obtain readiness
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Transaction History', exact: true })
+
+    at /tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/finance-receipts-shell.mjs:106:479 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Transaction History', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2

@@ -1,0 +1,9 @@
+file:///tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/finance-receipts-shell.mjs:46
+ const preview=await request('/shifts/current/close-preview',null,auth.token,'GET');assert.equal(Number(preview.currency_totals[0].expected_cash),23);
+                                                                                                                               ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at file:///tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/finance-receipts-shell.mjs:46:128
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+Node.js v20.20.2
