@@ -1,0 +1,95 @@
+Synthetic form failure https://backoffice.apexpos.cloud/?page=business-operations&business_view=batches A
+ApexRetail
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Shops & Devices
+
+Live data from ApexRetail POS
+
+Refresh
+PHARMACY
+Batches & expiry
+← Back
+Refresh
+
+Batch reports cover assigned lots. Stock without batch data is not expiry-verified.
+
+Inspect held customer returns
+
+New pharmacy/batch returns cannot be sold until inspected. Financial refunds remain separate.
+
+Pending inspection confirmation
+
+{
+  "request_id": "3d95e3a0-ff8c-4c46-93ee-814377b74dc4",
+  "hold_id": "af51f3ac-ccfb-4ed8-a94d-532c41cfc00e",
+  "code": "SYN-EXPIRED-RETURN",
+  "expires_on": "2026-11-28",
+  "disposition": "restock",
+  "reason": "Synthetic expired restock rejection",
+  "confirmed": true
+}
+Retry original inspection
+
+Expired returns cannot be released for sale; review disposal instead
+
+Receive / return / dispose / count batch stock
+Batch inventory valuation
+Branch
+Choose…
+Main Branch
+Product: search name, SKU or barcode
+
+1 products · Page 1 of 1
+
+PRODUCT	SKU / BARCODE	CATEGORY	UNIT	PRICE	BRANCH STOCK	SELECT
+Synthetic pharmacy medicine	APR-7DBEA43B97
+—	—	each	12	10	Select
+Previous products
+Next products
+Batch code
+Expiry date
+Assign existing stock
+Assign batch stock
+Available
+Synthetic pharmacy medicine — 250mg synthetic
+
+SYN-NEW-BO · 8 units
+
+Expiry 2027-02-27
+Export batch stock CSV
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- true
+    at file:///tmp/apexpos-phase11/artifacts/phase11-limited-decision-20261129/pharmacy-new-forms-shell.mjs:41:247 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

@@ -1,0 +1,21 @@
+{
+  "company_id": "757d8e5e-82e2-4c4d-ab2e-7544feb93688",
+  "branch_id": "ceb869a1-af39-4740-955f-b72213e2d088",
+  "product_id": "0371c721-8a32-48fa-9879-a8cc86a9ba56",
+  "variant_id": "5e4321f2-f91c-42af-83cb-d52c442a0b61",
+  "original_sale_id": "726c35ac-c0eb-4134-a1c5-b5b804be91b8",
+  "original_refund_id": "30d23f3c-d3bb-4704-9860-90b52ada7a37",
+  "batch_id": "c3a6d12d-ed94-4518-b94e-39ab7e88d8dc",
+  "batch_movement_id": "c6fda313-7097-462f-854b-5fdc2410c3ef",
+  "inspection_id": "0fea0ba0-0d8a-411a-acd3-deecee79091c",
+  "batch_request_id": "8533a07c-e2e0-4b15-8daf-20ed0d958a27",
+  "inspection_request_id": "47ab6ed0-daae-42e6-a423-5e2678a24537",
+  "new_BO_forms": true,
+  "lost_receipt_disposal_exact_recovery": true,
+  "expired_restock_rejected_and_archived": true,
+  "duplicate_disposal_single_effect": true,
+  "sale_refund_evidence_unchanged": true,
+  "remaining_lot_stock": "8",
+  "errors": [],
+  "unexpected": []
+}

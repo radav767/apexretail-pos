@@ -28,9 +28,9 @@ export default function ReturnInspectionPanel({ api, identity, allowDispose, onl
       setMessage("Inspection recorded. The original financial refund is unchanged."); if(!recoveryOnly)await load(); await changed();
     } catch (error) {
       if(!scope.isCurrent())return;
-      const response = (error as { response?: { status?: number; data?: { detail?: string | { code?: string; message?: string } } } }).response;
+      const response = (error as { response?: { status?: number; data?: { code?: string; detail?: string | { code?: string; message?: string } } } }).response;
       const detail = response?.data?.detail;
-      if (response?.status === 400 || response?.status === 422 || (typeof detail === "object" && detail?.code === "expired_return_requires_disposal")) {
+      if (response?.status === 400 || response?.status === 422 || response?.data?.code === "expired_return_requires_disposal" || (typeof detail === "object" && detail?.code === "expired_return_requires_disposal")) {
         try { const original = JSON.parse(localStorage.getItem(key) || "null") as Pending | null; if (original) { const rejected = { ...original, rejectedValidation: true }; localStorage.setItem(key, JSON.stringify(rejected)); setPending(rejected); } } catch { /* No records cleared. */ }
       }
       setMessage(typeof detail === "string" ? detail : detail?.message || "Inspection not confirmed. Original request retained; do not repeat stock movements manually.");

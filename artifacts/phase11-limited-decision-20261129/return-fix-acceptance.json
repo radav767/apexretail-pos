@@ -1,0 +1,16 @@
+{
+  "base_commit": "a66a949c13c61aa76475c5eda9c935593707cf37",
+  "tested_overlay": {
+    "pos-web/src/business/ReturnInspectionPanel.tsx": "51afa75fec485c75fc31fe0737a627f3d0c7989d72aeacf257435017dffa7d32"
+  },
+  "red_before_fix": "pharmacy-new-forms-before-fix.log",
+  "green_after_fix": "pharmacy-new-forms-shell.log",
+  "real_api_top_level_error_code": true,
+  "rejected_original_archived": true,
+  "disposal_lost_response_exact_recovery": true,
+  "concurrent_single_stock_effect": true,
+  "sale_refund_evidence_unchanged": true,
+  "candidate_public_ring": "effective production public ring; no synthetic build ring",
+  "backend": "production mode, synthetic credentials/private DB, actual restricted principal",
+  "production_changed": false
+}
