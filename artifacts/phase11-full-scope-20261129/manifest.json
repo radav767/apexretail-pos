@@ -1,10 +1,10 @@
 {
-  "reviewed_source": "05d4e0d plus E19 allocation math source manifest",
+  "reviewed_source": "e81c7a3 plus E20 internal journal source manifest",
   "scope": "full original Phase11A\u201311M; Super Admin commissioning deferred",
   "sha256": {
-    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "a838ab177f9f58dbbd09fe64688d27939984f24a0cafc348179b5cd1b7bdd735",
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "1da2ce01cb968bf087135acaa84a63d9bde6c1f228697cc5ec31cbfe0e0ab681",
     "artifacts/phase11-full-scope-20261129/reconciliation-result.json": "8125295f969ca2eeecfdcbe3d07ff505e3c481c67d45d0bea6c082f0544950e0",
-    "artifacts/phase11-full-scope-20261129/requirements.json": "50c73ecf0fcec36b7180d613131edc74c33591d35bc8bdeb32b79d609be16980"
+    "artifacts/phase11-full-scope-20261129/requirements.json": "c2bff52082c383daafc3c3f5b03ed11b7da40dc214a2c0b634c4e8db22cd1ca4"
   },
   "requirements_acceptance_inferred_from_counts": false
 }

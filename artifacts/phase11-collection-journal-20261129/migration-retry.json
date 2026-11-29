@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "initial_revision_identifier_exceeded_32_characters": true,
+  "failed_upgrade_rolled_back": true,
+  "readonly_verified_previous_head": "p11ah_collection_refund_journal",
+  "readonly_verified_shift_lock_absent_before_retry": true,
+  "corrected_revision": "p11ai_collection_shift_lock",
+  "corrected_upgrade_succeeded": true,
+  "production_changed": false
+}

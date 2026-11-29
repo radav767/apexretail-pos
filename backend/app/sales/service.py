@@ -994,6 +994,8 @@ class SalesService:
             if committed is not None: return committed
             if data.employee_id and await self.repo.get_employee(data.employee_id, company_id=data.company_id) is None:
                 raise HTTPException(404, 'Refund employee is not active in this business')
+        if data.refund_method == 'collection_refund':
+            raise HTTPException(503, 'Collection-backed refund posting is not enabled; retain original evidence')
         if actor is not None:
             if actor.company_id != data.company_id:
                 raise HTTPException(403, "Forbidden")

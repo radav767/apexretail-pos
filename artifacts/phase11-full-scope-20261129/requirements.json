@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "05d4e0d plus E19 allocation math source manifest",
+  "reviewed_source": "e81c7a3 plus E20 internal journal source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -366,8 +366,8 @@
       "status": "M",
       "audit_row": "11C: reports",
       "requirement": "Collected-credit refund/payout allocation",
-      "evidence": "Unpaid-credit adjustment exists; E18 freezes precision/guards zero-native collection; E19 original-allocation math only; actual paid-credit ledger/path still missing and guarded",
-      "remaining": "Implement immutable original collection payout ledger/allocation accounting, atomic service and concurrency/receipt/report/UI acceptance before enabling",
+      "evidence": "E18 precision/zero-unit guards; E19 math; E20 internal immutable cash allocation journal only; atomic paid-credit workflow/API/UI still missing and guarded",
+      "remaining": "Integrate journal with versioned atomic item/stock/debt/refund proof service, actual shift/report/receipt/UI and current role/recovery races; qualify historical/provider evidence before enabling",
       "external_inputs": "X04 X13",
       "completion_criterion": "No negative debt or excess payout; frozen original amounts/rates/residuals reverse exactly"
     },

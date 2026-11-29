@@ -61,3 +61,5 @@ from app.models.sale_tender_refund import SaleTenderRefund
 from app.models.workflow import WorkflowRecord,WorkflowCommand
 from app.models.stock_revision import StockRevision
 from app.models.workflow_cancellation import WorkflowCancellation
+
+from app.models.credit_collection_refund import CreditCollectionRefund

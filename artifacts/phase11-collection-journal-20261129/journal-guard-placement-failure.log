@@ -1,0 +1,425 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_ CollectionJournalTests.test_closed_shift_rejects_new_journal_but_historical_counter_update_preserves_evidence _
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_precision.py:27: in asyncSetUp
+    self.original,_=await self.sell('credit');self.receivable=await self.debt(self.original)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:41: in sell
+    sale=await self.sales.create_sale(SaleCreate(company_id=self.company.id,branch_id=self.branch.id,device_id=self.device.id,
+apexpos-phase11/backend/app/sales/service.py:124: in create_sale
+    if data.refund_method == 'collection_refund':
+       ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = SaleCreate(company_id=UUID('eb3495b3-9ae3-43cc-911f-5e88ca4b24b0'), branch_id=UUID('dda4a794-83ae-4bbf-a96f-f37584be59...riant_id=None, quantity=Decimal('3'), selling_unit=None, unit_price=None, line_total=None, line_discount_amount=None)])
+item = 'refund_method'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'SaleCreate' object has no attribute 'refund_method'
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/pydantic/main.py:1042: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.215 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.237 seconds
+_ CollectionJournalTests.test_debt_and_collection_payout_total_are_separate_and_complete _
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_precision.py:27: in asyncSetUp
+    self.original,_=await self.sell('credit');self.receivable=await self.debt(self.original)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:41: in sell
+    sale=await self.sales.create_sale(SaleCreate(company_id=self.company.id,branch_id=self.branch.id,device_id=self.device.id,
+apexpos-phase11/backend/app/sales/service.py:124: in create_sale
+    if data.refund_method == 'collection_refund':
+       ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = SaleCreate(company_id=UUID('0eeebe12-ce86-47d0-9256-229cae4821c6'), branch_id=UUID('021aea3b-01d2-4cd6-a6cb-92c9a2f4e4...riant_id=None, quantity=Decimal('3'), selling_unit=None, unit_price=None, line_total=None, line_discount_amount=None)])
+item = 'refund_method'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'SaleCreate' object has no attribute 'refund_method'
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/pydantic/main.py:1042: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-7' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.260 seconds
+_ CollectionJournalTests.test_distinct_concurrent_refunds_cannot_exceed_original_collection_or_sale _
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_precision.py:27: in asyncSetUp
+    self.original,_=await self.sell('credit');self.receivable=await self.debt(self.original)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:41: in sell
+    sale=await self.sales.create_sale(SaleCreate(company_id=self.company.id,branch_id=self.branch.id,device_id=self.device.id,
+apexpos-phase11/backend/app/sales/service.py:124: in create_sale
+    if data.refund_method == 'collection_refund':
+       ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = SaleCreate(company_id=UUID('1c68c6fe-2e44-4205-b58b-9194849cbbec'), branch_id=UUID('bfdf09b8-8c72-4512-8ab6-367b93b2bf...riant_id=None, quantity=Decimal('3'), selling_unit=None, unit_price=None, line_total=None, line_discount_amount=None)])
+item = 'refund_method'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'SaleCreate' object has no attribute 'refund_method'
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/pydantic/main.py:1042: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-13' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.299 seconds
+_ CollectionJournalTests.test_linked_partial_final_allocations_are_immutable_without_stock_or_debt_rewrite _
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_precision.py:27: in asyncSetUp
+    self.original,_=await self.sell('credit');self.receivable=await self.debt(self.original)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:41: in sell
+    sale=await self.sales.create_sale(SaleCreate(company_id=self.company.id,branch_id=self.branch.id,device_id=self.device.id,
+apexpos-phase11/backend/app/sales/service.py:124: in create_sale
+    if data.refund_method == 'collection_refund':
+       ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = SaleCreate(company_id=UUID('7c6308ff-c7a5-4450-9fec-05b383288b91'), branch_id=UUID('cd547707-782f-4ea4-8e9a-b059670a11...riant_id=None, quantity=Decimal('3'), selling_unit=None, unit_price=None, line_total=None, line_discount_amount=None)])
+item = 'refund_method'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'SaleCreate' object has no attribute 'refund_method'
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/pydantic/main.py:1042: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-19' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.294 seconds
+_ CollectionJournalTests.test_real_refund_API_cannot_promote_reserved_journal_method _
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_precision.py:27: in asyncSetUp
+    self.original,_=await self.sell('credit');self.receivable=await self.debt(self.original)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:41: in sell
+    sale=await self.sales.create_sale(SaleCreate(company_id=self.company.id,branch_id=self.branch.id,device_id=self.device.id,
+apexpos-phase11/backend/app/sales/service.py:124: in create_sale
+    if data.refund_method == 'collection_refund':
+       ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = SaleCreate(company_id=UUID('c08a4e7c-98d7-423f-9b0c-a18f4a146c3a'), branch_id=UUID('bca1e497-c861-41c4-83ee-ac5466edb9...riant_id=None, quantity=Decimal('3'), selling_unit=None, unit_price=None, line_total=None, line_discount_amount=None)])
+item = 'refund_method'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'SaleCreate' object has no attribute 'refund_method'
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/pydantic/main.py:1042: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-25' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.321 seconds
+_ CollectionJournalTests.test_target_shift_close_serializes_before_new_journal _
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_precision.py:27: in asyncSetUp
+    self.original,_=await self.sell('credit');self.receivable=await self.debt(self.original)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:41: in sell
+    sale=await self.sales.create_sale(SaleCreate(company_id=self.company.id,branch_id=self.branch.id,device_id=self.device.id,
+apexpos-phase11/backend/app/sales/service.py:124: in create_sale
+    if data.refund_method == 'collection_refund':
+       ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = SaleCreate(company_id=UUID('8a550133-6071-4dd2-acb0-2f2194bf4403'), branch_id=UUID('ad05bcee-7a51-4fed-a643-cf3e6e9459...riant_id=None, quantity=Decimal('3'), selling_unit=None, unit_price=None, line_total=None, line_discount_amount=None)])
+item = 'refund_method'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'SaleCreate' object has no attribute 'refund_method'
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/pydantic/main.py:1042: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-31' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.259 seconds
+_ CollectionJournalTests.test_wrong_tenant_precision_rate_missing_allocation_and_native_budget_fail_atomically _
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_precision.py:27: in asyncSetUp
+    self.original,_=await self.sell('credit');self.receivable=await self.debt(self.original)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:41: in sell
+    sale=await self.sales.create_sale(SaleCreate(company_id=self.company.id,branch_id=self.branch.id,device_id=self.device.id,
+apexpos-phase11/backend/app/sales/service.py:124: in create_sale
+    if data.refund_method == 'collection_refund':
+       ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = SaleCreate(company_id=UUID('4db209d7-1728-4b1c-a1fa-edad3121ae6b'), branch_id=UUID('aaacdae4-da69-48b1-810d-cf6d8fa47a...riant_id=None, quantity=Decimal('3'), selling_unit=None, unit_price=None, line_total=None, line_discount_amount=None)])
+item = 'refund_method'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'SaleCreate' object has no attribute 'refund_method'
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/pydantic/main.py:1042: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-37' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.246 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_journal.py::CollectionJournalTests::test_closed_shift_rejects_new_journal_but_historical_counter_update_preserves_evidence
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_journal.py::CollectionJournalTests::test_debt_and_collection_payout_total_are_separate_and_complete
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_journal.py::CollectionJournalTests::test_distinct_concurrent_refunds_cannot_exceed_original_collection_or_sale
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_journal.py::CollectionJournalTests::test_linked_partial_final_allocations_are_immutable_without_stock_or_debt_rewrite
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_journal.py::CollectionJournalTests::test_real_refund_API_cannot_promote_reserved_journal_method
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_journal.py::CollectionJournalTests::test_target_shift_close_serializes_before_new_journal
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_journal.py::CollectionJournalTests::test_wrong_tenant_precision_rate_missing_allocation_and_native_budget_fail_atomically
+7 failed, 3 warnings in 8.52s
