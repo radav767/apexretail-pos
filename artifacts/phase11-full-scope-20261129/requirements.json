@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "4c38cb4 plus E21 approved system branding source manifest",
+  "reviewed_source": "31f796f plus E22 collection reporting source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -366,8 +366,8 @@
       "status": "M",
       "audit_row": "11C: reports",
       "requirement": "Collected-credit refund/payout allocation",
-      "evidence": "E18 precision/zero-unit guards; E19 math; E20 internal immutable cash allocation journal only; atomic paid-credit workflow/API/UI still missing and guarded",
-      "remaining": "Integrate journal with versioned atomic item/stock/debt/refund proof service, actual shift/report/receipt/UI and current role/recovery races; qualify historical/provider evidence before enabling",
+      "evidence": "E18 precision/zero-unit guards; E19 math; E20 internal immutable cash allocation journal; E22 report/native-base shift accounting and synthetic close/retry; atomic paid-credit workflow/API/UI still missing and guarded",
+      "remaining": "Integrate journal with versioned atomic item/stock/debt/refund proof service, full workflow shift/report/receipt/UI parity and current role/recovery races; qualify historical/provider evidence before enabling",
       "external_inputs": "X04 X13",
       "completion_criterion": "No negative debt or excess payout; frozen original amounts/rates/residuals reverse exactly"
     },

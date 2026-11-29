@@ -1,0 +1,107 @@
+FF........................ [ 41%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+_ CollectionReportingTests.test_debt_note_cash_refund_revenue_and_pagination_never_multiply _
+
+self = <test_phase11_collection_reporting.CollectionReportingTests testMethod=test_debt_note_cash_refund_revenue_and_pagination_never_multiply>
+
+    async def test_debt_note_cash_refund_revenue_and_pagination_never_multiply(self):
+        await self.seed('10');first=await self.stage(self.db,total='25',base='5',native='5',note='20')
+        second=await self.stage(self.db,total='5',base='5',native='5')
+        result=await self.flow();self.assertEqual(result['event_count'],5)
+        self.assertEqual(D(result['revenue'][0]['billed']),0)
+        self.assertEqual(sum(D(r['debt_delta']) for r in result['totals']),0)
+        cash=next(r for r in result['totals'] if r['method']=='cash')
+        self.assertEqual(D(cash['applied_base']),0);self.assertEqual(D(cash['known_drawer_valuation']),0)
+        self.assertEqual(len([e for e in result['events'] if e['kind']=='paid_refund']),2)
+        note=next(e for e in result['events'] if e['event_id'].startswith('collection-debt-note:'))
+        self.assertEqual((note['method'],D(note['debt_delta']),D(note['applied_base'])),('credit',D('-20'),D(0)))
+        self.assertIsNone(note['original_net']);self.assertFalse(note['unknown_provenance'])
+        pages=[(await self.flow(limit=1,offset=i))['events'][0]['event_id'] for i in range(5)]
+        self.assertEqual(pages,[e['event_id'] for e in result['events']]);self.assertEqual(len(set(pages)),5)
+        self.assertEqual(await self.flow(start=datetime.fromisoformat(result['start_inclusive']),end=datetime.fromisoformat(result['end_exclusive'])),result)
+        at=(await self.db.get(Sale,first)).created_at
+        window=await self.flow(start=at,end=at+timedelta(microseconds=1))
+        self.assertEqual({e['source_id'] for e in window['events']},{str(first)})
+        self.assertEqual(D(window['revenue'][0]['billed']),-25)
+        self.assertEqual(sum(D(r['debt_delta']) for r in window['totals']),-20)
+        self.assertEqual((await self.flow(end=at))['event_count'],2)
+        with self.assertRaises(HTTPException) as missing:await self.flow(shift=uuid4())
+        self.assertEqual(missing.exception.status_code,404)
+        shift=await self.db.get(CashierShift,self.shift_id);service=ShiftService(ShiftRepository(self.db))
+        view=await service.view(shift);usd=next(c for c in view['currencies'] if c['currency_code']=='USD')
+>       self.assertEqual((D(usd['cash_refunds']),D(usd['cash_settlements']),D(usd['expected_cash'])),(10,10,100))
+E       AssertionError: Tuples differ: (Decimal('10.00'), Decimal('0.00'), Decimal('90.00')) != (10, 10, 100)
+E
+E       First differing element 1:
+E       Decimal('0.00')
+E       10
+E
+E       - (Decimal('10.00'), Decimal('0.00'), Decimal('90.00'))
+E       + (10, 10, 100)
+
+apexpos-phase11/backend/tests/test_phase11_collection_reporting.py:53: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.272 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-3' coro=<CollectionReportingTests.test_debt_note_cash_refund_revenue_and_pagination_never_multiply() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_reporting.py:29> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.544 seconds
+_ CollectionReportingTests.test_saved_foreign_precision_change_and_native_payouts_stay_separate _
+
+self = <test_phase11_collection_reporting.CollectionReportingTests testMethod=test_saved_foreign_precision_change_and_native_payouts_stay_separate>
+
+    async def test_saved_foreign_precision_change_and_native_payouts_stay_separate(self):
+        currencies=[]
+        for places in range(5):
+            row=await self.foreign(places)
+            self.db.add(CurrencyExchangeRate(company_id=self.company_id,currency_id=row.id,currency_code=row.code,foreign_units_per_base=3,effective_at=datetime.now(timezone.utc)-timedelta(seconds=1)))
+            currencies.append(row)
+        await self.db.commit();await self.seed('5');usd_collection=self.collection_id
+        for row in currencies:
+            command=SettlementCreate(company_id=self.company_id,branch_id=self.branch_id,receivable_id=self.receivable.id,payment_method='cash',payment_currency_code=row.code,original_amount=D(15),tendered_amount_original=D(16),idempotency_key=str(uuid4()))
+            value=await self.credit.create_settlement(command,self.owner);self.collection_id=value['id']
+            row.decimal_places=(row.decimal_places+1)%5;row.active=False;await self.db.commit()
+        # Debt must be completely settled before collection-backed payout-only fixtures.
+        from app.models import CreditSettlement
+        for row in currencies:
+            collection=(await self.db.execute(select(CreditSettlement).where(CreditSettlement.company_id==self.company_id,CreditSettlement.payment_currency_code==row.code))).scalar_one()
+            self.collection_id=collection.id;await self.stage(self.db,total='5',base='5',native='15')
+        self.collection_id=usd_collection;await self.stage(self.db,total='5',base='5',native='5')
+        result=await self.flow();self.assertEqual(D(result['revenue'][0]['billed']),0)
+        self.assertEqual(result['event_count'],13) # Credit origination, six collections, six journal allocations.
+        service=ShiftService(ShiftRepository(self.db))
+        for row in currencies:
+            currency=next(c for c in result['cash_original_units'] if c['currency_code']==row.code)
+            self.assertEqual((D(currency['known_tender']),D(currency['known_change']),D(currency['known_net'])),(1,1,0))
+            refunds=[e for e in result['events'] if e['kind']=='paid_refund' and e['currency_code']==row.code]
+            self.assertEqual(len(refunds),1);self.assertEqual(D(refunds[0]['original_net']),-15);self.assertEqual(D(refunds[0]['rate']),3)
+            activity=await service._currency_activity(self.shift_id,row.code)
+>           self.assertEqual((activity[1],activity[2]),(15,15))
+E           AssertionError: Tuples differ: (Decimal('15.0000'), Decimal('0')) != (15, 15)
+E
+E           First differing element 1:
+E           Decimal('0')
+E           15
+E
+E           - (Decimal('15.0000'), Decimal('0'))
+E           + (15, 15)
+
+apexpos-phase11/backend/tests/test_phase11_collection_reporting.py:85: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-9' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.236 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_reporting.py::CollectionReportingTests::test_debt_note_cash_refund_revenue_and_pagination_never_multiply
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_reporting.py::CollectionReportingTests::test_saved_foreign_precision_change_and_native_payouts_stay_separate
+2 failed, 60 passed, 3 warnings, 46 subtests passed in 44.00s

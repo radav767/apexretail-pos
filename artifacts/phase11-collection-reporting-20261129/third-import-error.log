@@ -1,0 +1,30 @@
+
+==================================== ERRORS ====================================
+_ ERROR collecting apexpos-phase11/backend/tests/test_phase11_collection_reporting.py _
+ImportError while importing test module '/tmp/apexpos-phase11/backend/tests/test_phase11_collection_reporting.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/tests/test_phase11_collection_reporting.py:9: in <module>
+    from app.auth.session_service import hash_session_token
+E   ModuleNotFoundError: No module named 'app.auth.session_service'
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR apexpos-phase11/backend/tests/test_phase11_collection_reporting.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+3 warnings, 1 error in 3.67s

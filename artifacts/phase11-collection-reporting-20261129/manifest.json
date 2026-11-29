@@ -1,0 +1,20 @@
+{
+  "baseline": "31f796f34bf8b5e01096c922f8f755ebd48dd651",
+  "sha256": {
+    "artifacts/phase11-collection-reporting-20261129/COMMANDS.md": "906bb8180246dcd17d2e5e21a9041c0bff228d4258d035ce1e74c791154de9bd",
+    "artifacts/phase11-collection-reporting-20261129/focused-tests.log": "88a89b01deaca7f0f6ab5e75d6c3966683d4183c35d9c15ef048b6bb92ef0870",
+    "artifacts/phase11-collection-reporting-20261129/initial-failures.json": "09b038f2188c003f0f8eb56df932f38b77cc42da6a17f5ab95f012721fb42063",
+    "artifacts/phase11-collection-reporting-20261129/multi-fixture-id-failure.log": "89c2cd9fd18ebd568117a506de1ae978d44e3518b0e2d06c80de5f894a27c1a5",
+    "artifacts/phase11-collection-reporting-20261129/qualify-all.py": "e7078e3c69dd99f10b82a2a2d659f4a2f82eacb0243763049fbb1b54b0c31419",
+    "artifacts/phase11-collection-reporting-20261129/qualify.py": "1950a8d6451b0bd6e94dc73c0b2196a139f9c6956c0af94c98b9b6a18e2a083b",
+    "artifacts/phase11-collection-reporting-20261129/second-failures.log": "dc96bbb565920888f3234c4bb316a9718deab260112eb199d508a4fe8f75e09c",
+    "artifacts/phase11-collection-reporting-20261129/tests.log": "0091777b672c592b79d2152c6fe4899c6552bf21213a50a97f2e245702660996",
+    "artifacts/phase11-collection-reporting-20261129/third-import-error.log": "a8c43657040f259b7969b3f31960a4664e8a0833cfffb938e30543cc75953c28",
+    "backend/app/accounting/tender_flows.py": "05d5d23173bd2e245a5d5df99357a57264d40a9ec64701b5c21762a9f24caf6d",
+    "backend/app/shifts/collection_accounting.py": "7cf896856bebb0e86693461bb6a4eb8a52c4bac15efde4b8dc2eff4f9c2e2099",
+    "backend/app/shifts/service.py": "5df6524e41d07de2bdf22e536c4230a486fc2eab74984a63cdcabc4a5a182fe0",
+    "backend/tests/test_phase11_collection_reporting.py": "4e6e68a62a02e9473c6c189aeb68b65ab7f997b9ed208596c9c047e49063935e"
+  },
+  "working_collected_credit_refund_accepted": false,
+  "production_changed": false
+}

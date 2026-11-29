@@ -41,12 +41,20 @@ raw AS (
  CASE WHEN a.kind='debt_reduction' THEN NULL ELSE 0 END,t.exchange_rate_snapshot
  FROM scoped_sales s JOIN sale_tender_refunds a ON a.refund_sale_id=s.id AND a.company_id=s.company_id JOIN sale_tenders t ON t.id=a.tender_id AND t.company_id=a.company_id WHERE s.payment_method='split_refund'
  UNION ALL
+ SELECT 'collection-debt-note:'||n.id,'debt_reduction',s.id,s.branch_id,s.shift_id,s.created_at,s.receipt_number,s.base_currency_code,'credit',NULL,
+ 0,-n.amount,NULL,NULL,NULL,NULL
+ FROM scoped_sales s JOIN credit_refund_adjustments n ON n.refund_sale_id=s.id AND n.company_id=s.company_id WHERE s.payment_method='collection_refund'
+ UNION ALL
+ SELECT 'collection-refund:'||a.id,'paid_refund',s.id,s.branch_id,s.shift_id,s.created_at,s.receipt_number,a.base_currency_code,'cash',a.payment_currency_code,
+ -a.amount_base,0,-a.amount_original,-a.amount_original,0,a.exchange_rate_snapshot
+ FROM scoped_sales s JOIN credit_collection_refunds a ON a.refund_sale_id=s.id AND a.company_id=s.company_id WHERE s.payment_method='collection_refund'
+ UNION ALL
  SELECT 'refund:'||s.id,CASE WHEN s.payment_method='credit' THEN 'debt_reduction' ELSE 'paid_refund' END,
  s.id,s.branch_id,s.shift_id,s.created_at,s.receipt_number,s.base_currency_code,s.payment_method,s.payment_currency_code,
  CASE WHEN s.payment_method='credit' THEN 0 ELSE s.total_amount END,CASE WHEN s.payment_method='credit' THEN -n.amount ELSE 0 END,
  CASE WHEN s.payment_method='credit' THEN NULL ELSE -abs(s.payment_amount_original) END,CASE WHEN s.payment_method='credit' THEN NULL ELSE -abs(s.payment_amount_original) END,
  CASE WHEN s.payment_method='credit' THEN NULL ELSE 0 END,s.exchange_rate_snapshot
- FROM scoped_sales s LEFT JOIN credit_refund_adjustments n ON n.refund_sale_id=s.id AND n.company_id=s.company_id WHERE s.original_sale_id IS NOT NULL AND s.payment_method<>'split_refund'
+ FROM scoped_sales s LEFT JOIN credit_refund_adjustments n ON n.refund_sale_id=s.id AND n.company_id=s.company_id WHERE s.original_sale_id IS NOT NULL AND s.payment_method NOT IN ('split_refund','collection_refund')
 ), converted AS (
  SELECT *, (currency_code IS NOT NULL AND original_net IS NOT NULL AND tender IS NOT NULL AND change IS NOT NULL AND tender-change=original_net) original_units_known,
  CASE WHEN method='cash' AND rate>0 THEN round(original_net/rate,2) END converted_net,
