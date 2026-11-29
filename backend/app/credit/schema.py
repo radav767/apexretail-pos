@@ -54,6 +54,8 @@ class SettlementCreate(BaseModel):
 
 
 class SettlementOut(BaseModel):
+    base_places_snapshot: int | None = None
+    payment_places_snapshot: int | None = None
     id: UUID
     company_id: UUID
     receivable_id: UUID

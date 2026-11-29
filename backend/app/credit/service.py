@@ -16,6 +16,21 @@ from app.currencies.service import CurrencyService
 from app.financial_context import resolve_shift_for_write
 
 
+class CollectionCurrencyRepository(CurrencyRepository):
+    """Capture current precision even when a direct caller reuses an ORM session."""
+    async def base(self, company_id):
+        row = await super().base(company_id)
+        if row is not None:
+            await self.db.refresh(row)
+        return row
+
+    async def by_code(self, company_id, code, *, active=True):
+        row = await super().by_code(company_id, code, active=active)
+        if row is not None:
+            await self.db.refresh(row)
+        return row
+
+
 class CreditService:
     def __init__(self, repo: CreditRepository):
         self.repo = repo
@@ -101,7 +116,7 @@ class CreditService:
             raise HTTPException(404, "Receivable not found")
         enforce_actor_branch(actor, receivable.branch_id)
         outstanding = Decimal(receivable.outstanding_balance)
-        currency_repository = CurrencyRepository(self.repo.db)
+        currency_repository = CollectionCurrencyRepository(self.repo.db)
         currency_service = CurrencyService(currency_repository)
         settings = await currency_repository.settings(data.company_id, for_update=True)
         current_version = int(getattr(settings, "currency_config_version", 0) or 0) if settings is not None else None
@@ -122,6 +137,11 @@ class CreditService:
             amount = Decimal(snapshot["base_amount"]).quantize(Decimal("0.01"))
             if data.amount is not None and data.original_amount is not None and Decimal(data.amount).quantize(Decimal("0.01")) != amount:
                 raise HTTPException(409, "Settlement base amount does not match the authoritative currency conversion")
+        # The current receivable ledger is Numeric(...,2). Preserve its explicit
+        # unsupported-base gate instead of freezing a misleading precision.
+        base_places = int(snapshot["base_currency"].decimal_places)
+        if base_places != 2:
+            raise HTTPException(409, "Credit collection requires the supported two-decimal base ledger; retain for review")
         self.validate_currency_quote(data, snapshot, current_version)
         if amount <= 0:
             raise HTTPException(400, "Settlement amount must be greater than zero")
@@ -131,6 +151,8 @@ class CreditService:
         payment_places = int(snapshot["currency"].decimal_places)
         payment_quantum = Decimal(1).scaleb(-payment_places)
         applied_original = Decimal(snapshot["original_amount"]).quantize(payment_quantum)
+        if applied_original <= 0:
+            raise HTTPException(409, "Collection is below the selected currency minor unit; select a representable payment currency")
         if not data.settle_full and Decimal(data.original_amount if data.original_amount is not None else data.amount) != applied_original:
             raise HTTPException(400, "Settlement amount exceeds the selected currency precision")
         if data.payment_method == "cash":
@@ -162,6 +184,7 @@ class CreditService:
             cashier_employee_id=actor.employee.id if actor.actor_type == "employee" else None,
             device_id=shift.device_id if shift else (actor.pos_session.device_id if actor.actor_type == "employee" and actor.pos_session else None),
             shift_id=shift.id if shift else None,
+            base_places_snapshot=base_places, payment_places_snapshot=payment_places,
             base_currency_code=snapshot["base_currency"].code,
             payment_currency_code=snapshot["currency"].code,
             exchange_rate_id=snapshot["exchange_rate_id"],

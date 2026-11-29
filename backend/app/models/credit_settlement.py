@@ -12,6 +12,12 @@ from app.db.base import Base
 class CreditSettlement(Base):
     __tablename__ = "credit_settlements"
     __table_args__ = (
+        CheckConstraint(
+            '(base_places_snapshot IS NULL AND payment_places_snapshot IS NULL) OR '
+            '(base_places_snapshot IS NOT NULL AND payment_places_snapshot IS NOT NULL '
+            'AND base_places_snapshot=2 AND payment_places_snapshot BETWEEN 0 AND 4)',
+            name='ck_credit_settlement_precision_snapshot',
+        ),
         UniqueConstraint("company_id", "idempotency_key", name="uq_credit_settlements_company_idempotency"),
         CheckConstraint("amount > 0", name="ck_credit_settlements_amount_positive"),
         CheckConstraint("payment_method IN ('cash','card','mobile')", name="ck_credit_settlements_method"),
@@ -23,6 +29,10 @@ class CreditSettlement(Base):
             name="ck_credit_settlements_tender_change_consistent",
         ),
     )
+
+    # Nullable only for legacy evidence; never infer these from mutable settings.
+    base_places_snapshot: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    payment_places_snapshot: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     command_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)

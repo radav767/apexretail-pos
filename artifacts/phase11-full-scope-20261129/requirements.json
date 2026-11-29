@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-29",
-  "reviewed_source": "832ec3f plus E17 warning acceptance source manifest",
+  "reviewed_source": "545184a plus E18 collection precision source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -366,8 +366,8 @@
       "status": "M",
       "audit_row": "11C: reports",
       "requirement": "Collected-credit refund/payout allocation",
-      "evidence": "Unpaid-credit adjustment exists; excess paid-credit path guarded",
-      "remaining": "Implement original collection allocation/payout accounting and concurrency before enabling",
+      "evidence": "Unpaid-credit adjustment exists; E18 freezes new collection precision and rejects zero-native-unit settlements; paid-credit path still guarded",
+      "remaining": "Implement immutable original collection payout ledger/allocation accounting, atomic service and concurrency/receipt/report/UI acceptance before enabling",
       "external_inputs": "X04 X13",
       "completion_criterion": "No negative debt or excess payout; frozen original amounts/rates/residuals reverse exactly"
     },

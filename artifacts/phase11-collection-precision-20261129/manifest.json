@@ -1,0 +1,31 @@
+{
+  "source_base": "545184ae60e3ff70bd759c4c0f598e2e418c9529",
+  "scope": "collection capture prerequisite and rounding fix only; no collection-backed payout or full release acceptance",
+  "sha256": {
+    "artifacts/phase11-collection-precision-20261129/COMMANDS.md": "528d6f2939c3f90a8e70ed0bbcc25ece55815a907b72feeaa110c721cf87cfec",
+    "artifacts/phase11-collection-precision-20261129/qualify-final.py": "617f577f907e3714fe157072ed21b2f88deb056989b391c9ed060e5887818e69",
+    "artifacts/phase11-collection-precision-20261129/qualify-restored-migration.py": "add99dbd46df0de527105c0785eefd24a71bd69c0a3ed54b57231bd958075fb8",
+    "artifacts/phase11-collection-precision-20261129/qualify-specific.py": "10d271e00037630e2fc14f3a830578f2c6852be01bfaff3ac63fbc60db905b9f",
+    "artifacts/phase11-collection-precision-20261129/qualify.py": "f118c709a7fc29df33c831ffa98b611b4786b44dc50763a98ab1ec62b7f6489e",
+    "artifacts/phase11-collection-precision-20261129/release-guard-tests.log": "a41f2af5a9f1bc4da214e392b98f52a58380110787716f733504ba77072af9aa",
+    "artifacts/phase11-collection-precision-20261129/restored-migration-result.json": "37793f42c8adf053231d08ea348e1759eff2d704d1b2f3a4a264586a246de3b3",
+    "artifacts/phase11-collection-precision-20261129/restored-migration.log": "014af1c413dfac2f4dd771c957d7a04313897fb822aa25b919291944544e13e3",
+    "artifacts/phase11-collection-precision-20261129/tests-attempt1.log": "f1d03d44273f0fcf4635f2b1b91a45f42e8c50e6dc91956a75ea0cd342337028",
+    "artifacts/phase11-collection-precision-20261129/tests-final.log": "117dffa897be25ddc0f3d9ac110b50dfa05d745c595c945d675afcef745c166f",
+    "artifacts/phase11-collection-precision-20261129/tests-qualified.log": "98d39f3a36fb6c14c11dfb4de40e2aede0de509e7572d53f6327f505e4a7c851",
+    "artifacts/phase11-collection-precision-20261129/zero-native-before-fix.log": "41444badd9116daf360b38f2c1f91d68f1a33ba7ccc2a3607884ca22d303a19c",
+    "artifacts/phase11-full-scope-20261129/reconcile_inventory.py": "b0fa683e78de2ea48cb397c602023f9dec6e0ee48c2f5455d3a5182ee087c01d",
+    "artifacts/phase11-full-scope-20261129/requirements.json": "a850edacc491cdc17dbf7216261b61fe25776cf662cc18077750ed8102f12b4f",
+    "backend/app/credit/schema.py": "dd83d9fcd4af20b4314c264d351ad3e9a2e5dd07900d91ca3328da33d61426d6",
+    "backend/app/credit/service.py": "6369b481a1763e1dcd1dee7841b14b39cfdd26ddfb71fa43bba6f6b7f6e4fcb9",
+    "backend/app/models/credit_settlement.py": "a85889f5a106738ae4c9963e9df218b6917a00dc6a73dbbe91ca9c44f51a48b3",
+    "backend/migrations/versions/p11ag_collection_precision.py": "3f83232d887ea3247d1df4019362e693f11f68bb1a4713461943d2b8ca292167",
+    "backend/tests/test_phase11_collection_precision.py": "f21e600ff053a2ff6feade8e3a02fe144a108b0aae26a5fe32fb838cdff7e6c8",
+    "docs/PHASE11-ACCEPTANCE-INVENTORY.md": "3848fd665c94802d97f3abcdf74d42620771902ff01d751c5eed2da23a0331cf",
+    "docs/PHASE11-COLLECTION-REFUND-CONTRACT.md": "e4aa94a19f5e836698f919b542b1e9d5bd3f57e83463c8657cf980a365cc5d07",
+    "docs/PHASE11-CURRENT-SCOPE.md": "2151365304ec4831945c9143e5c09531778d07b935a86772cc5e5d4f487db4bd",
+    "docs/PHASE11-SPLIT-TENDER-POLICY.md": "9d96f3b364d702e2ab23d55e181979df56abfddc915b1f1d6c1aeba8b0b1ae4f",
+    "ops/phase11/release_guard.py": "ea9a3c80c60a82d8aedc97ad890eab7cff9d8150a448fa2ea7a41f615610b15a"
+  },
+  "production_deployed": false
+}
