@@ -11,11 +11,11 @@ self = <test_phase11_password_recovery.PasswordRecoveryTests testMethod=test_gen
 >       row = (await self.db.execute(select(BusinessEmailOutbox))).scalar_one()
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-apexpos-phase11/backend/tests/test_phase11_password_recovery.py:41: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_phase11_password_recovery.py:41:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/result.py:1518: in scalar_one
     return self._only_one_row(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <sqlalchemy.engine.result.ChunkedIteratorResult object at 0x7f9997328d50>
 raise_for_second_row = True, raise_for_none = True, scalar = True
@@ -27,7 +27,7 @@ raise_for_second_row = True, raise_for_none = True, scalar = True
         scalar: bool,
     ) -> Optional[_R]:
         onerow = self._fetchone_impl
-    
+
         row: Optional[_InterimRowType[Any]] = onerow(hard_close=True)
         if row is None:
             if raise_for_none:
@@ -36,36 +36,36 @@ raise_for_second_row = True, raise_for_none = True, scalar = True
                 )
             else:
                 return None
-    
+
         if scalar and self._source_supports_scalars:
             self._generate_rows = False
             make_row = None
         else:
             make_row = self._row_getter
-    
+
         try:
             row = make_row(row) if make_row else row
         except:
             self._soft_close(hard=True)
             raise
-    
+
         if raise_for_second_row:
             if self._unique_filter_state:
                 # for no second row but uniqueness, need to essentially
                 # consume the entire result :(
                 uniques, strategy = self._unique_strategy
-    
+
                 existing_row_hash = strategy(row) if strategy else row
-    
+
                 while True:
                     next_row: Any = onerow(hard_close=True)
                     if next_row is None:
                         next_row = _NO_ROW
                         break
-    
+
                     try:
                         next_row = make_row(next_row) if make_row else next_row
-    
+
                         if strategy:
                             assert next_row is not _NO_ROW
                             if existing_row_hash == strategy(next_row):
@@ -81,7 +81,7 @@ raise_for_second_row = True, raise_for_none = True, scalar = True
                 next_row = onerow(hard_close=True)
                 if next_row is None:
                     next_row = _NO_ROW
-    
+
             if next_row is not _NO_ROW:
                 self._soft_close(hard=True)
 >               raise exc.MultipleResultsFound(

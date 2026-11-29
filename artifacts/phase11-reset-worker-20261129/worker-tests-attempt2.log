@@ -13,8 +13,8 @@ self = <test_phase11_reset_outbox.ResetOutboxTests testMethod=test_claim_expiry_
 >       self.assertEqual(await recover_stale_claims(self.db,company_id=company),1);self.assertIsNone(await self.claim());self.assertEqual(self.transport.messages,[])
                                                                                                      ^^^^^^^^^^^^^^^^^^
 
-apexpos-phase11/backend/tests/test_phase11_reset_outbox.py:81: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_phase11_reset_outbox.py:81:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 apexpos-phase11/backend/tests/test_phase11_reset_outbox.py:38: in claim
     async def claim(self,db=None,**kw):return await claim_one(db or self.db,config=self.config,box=self.box,origin=self.origin,company_id=self.company.id,**kw)
                                                                                                                                           ^^^^^^^^^^^^^^^
@@ -79,24 +79,24 @@ apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy
     cursor.execute(statement, parameters)
 apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:585: in execute
     self._adapt_connection.await_(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 awaitable = <coroutine object AsyncAdapt_asyncpg_cursor._prepare_and_execute at 0x7f72893afd00>
 
     def await_only(awaitable: Awaitable[_T]) -> _T:
         """Awaits an async function in a sync method.
-    
+
         The sync method must be inside a :func:`greenlet_spawn` context.
         :func:`await_only` calls cannot be nested.
-    
+
         :param awaitable: The coroutine to call.
-    
+
         """
         # this is called in the context greenlet while running fn
         current = getcurrent()
         if not getattr(current, "__sqlalchemy_greenlet_provider__", False):
             _safe_cancel_awaitable(awaitable)
-    
+
 >           raise exc.MissingGreenlet(
                 "greenlet_spawn has not been called; can't call await_only() "
                 "here. Was IO attempted in an unexpected place?"
@@ -116,12 +116,12 @@ self = <test_phase11_reset_outbox.ResetOutboxTests testMethod=test_expired_and_c
 >           row=await self.enqueue();value=json.loads(self.box.decrypt(row.ciphertext));token=value['reset_url'].split('#reset=')[1]
                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-apexpos-phase11/backend/tests/test_phase11_reset_outbox.py:60: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_phase11_reset_outbox.py:60:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/cryptography/fernet.py:87: in decrypt
     timestamp, data = Fernet._get_unverified_token_data(token)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 token = b''
 
@@ -129,12 +129,12 @@ token = b''
     def _get_unverified_token_data(token: bytes | str) -> tuple[int, bytes]:
         if not isinstance(token, (str, bytes)):
             raise TypeError("token must be bytes or str")
-    
+
         try:
             data = base64.urlsafe_b64decode(token)
         except (TypeError, binascii.Error):
             raise InvalidToken
-    
+
         if not data or data[0] != 0x80:
 >           raise InvalidToken
 E           cryptography.fernet.InvalidToken
