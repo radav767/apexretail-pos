@@ -146,8 +146,8 @@
       "status": "U",
       "audit_row": "11B: purchase orders",
       "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
-      "evidence": "E24–E28 versioned terms/GRNs/lifecycle and0–4 native API; actual Chromium/Firefox four-place edits/pagination; E29 received-slice invoice/explicit variance/combined application backend and real-shell recovery, immutable original movement/unit/lot provenance; default-disabled/test-only",
-      "remaining": "Complete0–3 first-party/native/assistive-technology, restricted-role/register/tab and variant/lot/custom-unit/catalogue-change matrices plus operational financial policy; direct API0–4/browser4 coverage and large-history tests are bounded, not full real-use qualification",
+      "evidence": "E24–E28 versioned terms/GRNs/lifecycle and0–4 native API; actual Chromium/Firefox four-place edits/pagination; E29 received-slice invoice/explicit variance/combined application backend and real-shell recovery, immutable original movement/unit/lot provenance; E30 real0–3 variant/lot/crate/catalog-change/tab recovery; default-disabled/test-only",
+      "remaining": "E30 real Chromium/Firefox0–3 explicit variants/lot/custom crate partial-final receipts/invoices after later catalog/rate changes and concurrent-tab logout recovery; complete supplier-return/credit/application native matrices, first-party restricted-actor/register/native-AT and operational qualification. Explicit direct-conversion/source-rounding presentation still required; bounded evidence is not real-use release acceptance",
       "external_inputs": "X04 X13",
       "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
     },

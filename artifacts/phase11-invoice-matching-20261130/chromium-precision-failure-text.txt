@@ -1,0 +1,175 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Inventory Management
+
+Live data from ApexPOS POS
+
+Refresh
+WORKING BRANCH
+Main Branch
+Select branch
+Main Shop — Main Branch
+Overview
+Goods Received
+Stock Adjustment
+Stock Take
+Purchasing & Counts
+Branches & Transfers
+Valuation
+History
+Refresh
+Purchasing, counts & documents
+
+Drafts and purchase approval do not change stock. Receiving, returns and reviewed count variances post through the stock ledger.
+
+purchasing
+counts
+documents
+Reload current records
+
+Action confirmed. Current records reloaded.
+
+Suppliers
+Supplier name
+Contact details
+Save supplier
+Synthetic native vendor · active
+Purchase order draft
+Supplier
+Choose supplier
+Synthetic native vendor
+Product: search name, SKU or barcode
+
+0 products · Page 1 of 1
+
+Selected: Synthetic crate 3
+
+PRODUCT	SKU / BARCODE	CATEGORY	UNIT	PRICE	BRANCH STOCK	SELECT
+
+No matching products.
+
+Previous products
+Next products
+Variant
+Base stock
+Original variant 3
+Order quantity
+Base / purchase unit
+Cost per ordered unit
+Add purchase line
+Save new PO draft
+Purchase tax, ETA and original currency
+
+Qualification mode only. Order values are commitment estimates. Choose the inventory basis explicitly; this does not decide tax recovery or record a supplier invoice/payment.
+
+Expected delivery dateDelivery date explicitly unknownOriginal purchase currency
+Choose configured currency
+FPC0 · 0 places
+FPC1 · 1 places
+FPC2 · 2 places
+FPC3 · 3 places
+USD · 2 places
+
+Base USD; frozen foreign units per base 2.0000000000. Rate caecdad2-6d03-4e1b-9568-c2274becd2b1. Current configuration is checked again on approval.
+
+Purchase tax percentageOriginal price tax treatment
+Choose treatment
+Includes tax
+Tax added
+Inventory cost basis
+Choose approved basis
+Net of purchase tax
+Including purchase tax
+Review purchase terms and base costs
+
+Review only. Nothing approved, reserved, received or paid.
+
+Purchase orders
+Synthetic native vendor · received · 6587eba3Synthetic native vendor · received · 6f0caf4bSynthetic native vendor · received · 4b07641aSynthetic native vendor · received · dd402603
+Supplier-return approval plans
+Partial supplied invoice matching & reviewed variances
+
+Qualification mode only. Match received quantities to an actual supplied invoice. Original receipt/stock values stay frozen; acknowledgement and credit application do not move money. Use the source upload above for a distinct actual invoice file.
+
+Versioned supplier accounting
+Versioned supplier action
+Match supplied partial invoice
+Versioned noncash credit application
+
+Original PO 6587eba3-89b9-40c4-804d-7b330816e378; supplier Synthetic native vendor; saved FPC3 / rate 2.0000000000.
+
+Partial invoice source IDPartial invoice source SHA256Partial invoice exact referencePartial invoice issue dateActual partial invoice original-currency totalReceived position to match
+Choose original receipt/line
+SYN-NATIVE-3-1 · Synthetic crate 3 · received 2
+SYN-NATIVE-3-0 · Synthetic crate 3 · received 1
+Received quantity on this invoiceSupplier-stated original netSupplier-stated original taxThe supplied document states these net and tax amounts separatelyExplicit invoice variance reasonI explicitly reviewed any price/tax variance for this sliceAdd received invoice slice
+2 from 4a1d8856-2ab7-4017-88bb-e72c0bae4e37; supplied net 8.008, tax 0.000; No variance reason statedRemove invoice slice
+I reviewed the actual supplied partial invoice, reference, amount and source evidenceReview received matching and variance
+
+Saved partial invoice 599187e2-0a4e-4483-a02b-7d84f4c9cab1 · NATIVE-3-1 · original payable 8.008 FPC3. Source/match/variance proof is immutable; this is not payment.
+
+Supplier documents, credits and payable applications
+
+Qualification mode only. Choose an original valued PO to work with its supplier. An order estimate or stock return is not a supplier invoice or acknowledged credit. Applications are noncash accounting; no payment/provider action is available.
+
+Original PO 6587eba3-89b9-40c4-804d-7b330816e378 · Synthetic native vendor. Saved FPC3, rate 2.0000000000
+
+Retain actual supplied source
+Supplier source purpose
+Choose document purpose
+Supplier invoice
+Supplier credit note
+Private supplier source file
+
+Original bytes stay private and are downloaded as opaque attachments. They are never rendered here or represented as provider-verified. Customer receipt logos are separate.
+
+Selected native-3-1.txt
+
+Retain supplied supplier document
+
+Retained invoice source 9f966d17-fec6-4adb-af2c-4855548f9c93; SHA256 406ff715120e4392b4080ee4493675cd70ace99171ef7660bcb38f471deef11cDownload private invoice source
+
+Review supplier accounting action
+Supplier action
+Acknowledge supplied invoice
+Acknowledge supplied credit note
+Apply acknowledged credit to payable
+Exact supplied document referenceSupplied document issue dateActual original-currency document amount
+
+Match whole original valued receipts. Price/quantity variances need a separate reviewed workflow and cannot be silently posted.
+
+SYN-NATIVE-3-1 · original receipt 4a1d8856-2ab7-4017-88bb-e72c0bae4e37SYN-NATIVE-3-0 · original receipt a25afad6-57b0-4dbd-8d47-5f3d453c83cdI reviewed the actual supplied invoice and its original reference, amount and source evidenceReview supplier allocation
+Recorded supplier balances
+Reload supplier balances
+supplier_invoice_v2 · NATIVE-0-0: acknowledged 8, applied 0, remaining 8.0000 FPC0; open. This does not mean paid.
+supplier_invoice_v2 · NATIVE-0-1: acknowledged 16, applied 0, remaining 16.0000 FPC0; open. This does not mean paid.
+supplier_invoice_v2 · NATIVE-1-0: acknowledged 4.4, applied 0, remaining 4.4000 FPC1; open. This does not mean paid.
+supplier_invoice_v2 · NATIVE-1-1: acknowledged 8.8, applied 0, remaining 8.8000 FPC1; open. This does not mean paid.
+supplier_invoice_v2 · NATIVE-2-0: acknowledged 4.04, applied 0, remaining 4.0400 FPC2; open. This does not mean paid.
+supplier_invoice_v2 · NATIVE-2-1: acknowledged 8.08, applied 0, remaining 8.0800 FPC2; open. This does not mean paid.
+supplier_invoice_v2 · NATIVE-3-0: acknowledged 4.004, applied 0, remaining 4.0040 FPC3; open. This does not mean paid.
+supplier_invoice_v2 · NATIVE-3-1: acknowledged 8.008, applied 0, remaining 8.0080 FPC3; open. This does not mean paid.
+Previous supplier balancesOlder supplier balances
+Recorded supplied document evidence
+
+NATIVE-3-1 · original 8.008 FPC3; source SHA256 406ff715120e4392b4080ee4493675cd70ace99171ef7660bcb38f471deef11c. Acknowledgement is not payment or provider confirmation.
+
+Download recorded supplier source
