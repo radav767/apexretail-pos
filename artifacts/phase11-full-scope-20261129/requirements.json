@@ -147,7 +147,7 @@
       "audit_row": "11B: purchase orders",
       "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
       "evidence": "E24–E28 versioned terms/GRNs/lifecycle and0–4 native API; actual Chromium/Firefox four-place edits/pagination; E29 received-slice invoice/explicit variance/combined application backend and real-shell recovery, immutable original movement/unit/lot provenance; E30 real0–3 variant/lot/crate/catalog-change/tab recovery; default-disabled/test-only",
-      "remaining": "E30 real Chromium/Firefox0–3 explicit variants/lot/custom crate partial-final receipts/invoices after later catalog/rate changes and concurrent-tab logout recovery; complete supplier-return/credit/application native matrices, first-party restricted-actor/register/native-AT and operational qualification. Explicit direct-conversion/source-rounding presentation still required; bounded evidence is not real-use release acceptance",
+      "remaining": "E30 real Chromium/Firefox0–3 explicit variants/lot/custom crate partial-final receipts/invoices after later catalog/rate changes and concurrent-tab logout recovery; complete supplier-return/credit/application native matrices, first-party restricted-actor/register/native-AT and operational qualification. E31 explicitly displays direct-conversion/source-rounding differences and freezes them in new documents without changing posting or original outputs; bounded evidence is not real-use release acceptance",
       "external_inputs": "X04 X13",
       "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
     },

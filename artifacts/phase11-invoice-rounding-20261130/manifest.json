@@ -1,0 +1,25 @@
+{
+  "parent_commit": "313e2017df4ef4cc0f993cff5c09130cd0e55d7f",
+  "scope": "derived review/new-document original source-rounding presentation; no posting, historical payload or release/payment enablement",
+  "source_sha256": {
+    "backend/app/workflows/documents.py": "657d0bb0fddf8403eaed8de71d77ade580f1fd0bd915c1e8cc6f9b7d1b4705ad",
+    "backend/app/workflows/invoice_matching.py": "859a070269bc2a13c7f6fc55b4d69bc246d72afbc744385a597315d7cdeb070b",
+    "backend/tests/test_phase11_invoice_matching.py": "86d3a1eea4cb7a1e8fd56965a7d5861b0df9f28b6c632bc4251621ed59c28b99",
+    "backoffice/src/pages/InvoiceMatchingPanel.tsx": "e57c6b65b32de0954213f2c53826b350a3bd50ee92e9bc1b15b869ffb37eaa8f"
+  },
+  "evidence_sha256": {
+    "artifacts/phase11-invoice-rounding-20261130/COMMANDS.md": "2b613d9b3168315cf1c0b9d975d8fce74e4cf8207feff666c2caed81903d3c55",
+    "artifacts/phase11-invoice-rounding-20261130/backoffice-build.log": "bd3a5b69de9f85e26117b80cef00cc003145bcd8d58986ebf299804af2223d9b",
+    "artifacts/phase11-invoice-rounding-20261130/build-result.json": "41a9b650eba834a9305288dcd1a6caa57effe3a5e6a56ea804a863912ab0b67a",
+    "artifacts/phase11-invoice-rounding-20261130/chromium-precision-result.json": "d4c00a769c3dad94395d99fa11bc1f3a437938ab63a8f32f6a5f66dd065477d4",
+    "artifacts/phase11-invoice-rounding-20261130/chromium-precision-shell.log": "4b3566db7dcb2297c60ba310206bc9f8c946e43174134fa63b0fffb7d228de67",
+    "artifacts/phase11-invoice-rounding-20261130/firefox-precision-result.json": "f98301d212166ee22952086831fc7b18068d16f60fa6744e5fc83bad2b9818f3",
+    "artifacts/phase11-invoice-rounding-20261130/firefox-precision-shell.log": "4b3566db7dcb2297c60ba310206bc9f8c946e43174134fa63b0fffb7d228de67",
+    "artifacts/phase11-invoice-rounding-20261130/pos-web-build.log": "ecc07b0a205650ffeb195c506dd4a131f8f5d8326c6420a1845b93d6025fe6f0",
+    "artifacts/phase11-invoice-rounding-20261130/precision-shell.mjs": "6e5b6345428e747d8dd9a04f221ed3d271775e132967408dac15a1c0a3aa0fa6",
+    "artifacts/phase11-invoice-rounding-20261130/qualify.py": "7a557bcc6e4ccaed7db47987e7303403366b8b9da6566268c45b9e8d899bd6c1",
+    "artifacts/phase11-invoice-rounding-20261130/rebuild.py": "b778536d7d22ec78379fc744e0ff2d90c921e756aa8e61fb97640532ca43faed",
+    "artifacts/phase11-invoice-rounding-20261130/run-shell.py": "c76cee6b35daa854cd61f6778827bc630130d111181db27a72a98a7090779800",
+    "artifacts/phase11-invoice-rounding-20261130/tests.log": "e3c9d33486542e20d9c1767dd1aac17ff8b50cfa2973b5850ac55675afa0b167"
+  }
+}

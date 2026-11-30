@@ -1,0 +1,46 @@
+{
+  "synthetic_only": true,
+  "browser": "firefox",
+  "version": "159.0",
+  "first_party_native_precisions_0_to_3": [
+    {
+      "precision": 0,
+      "original_rate": 2,
+      "current_rate": 99,
+      "variant_lot_custom_crate_frozen": true,
+      "partial_final_receipts_and_matching_conserve_native_base_residuals": true,
+      "stock_base_units": 6
+    },
+    {
+      "precision": 1,
+      "original_rate": 2,
+      "current_rate": 99,
+      "variant_lot_custom_crate_frozen": true,
+      "partial_final_receipts_and_matching_conserve_native_base_residuals": true,
+      "stock_base_units": 6
+    },
+    {
+      "precision": 2,
+      "original_rate": 2,
+      "current_rate": 99,
+      "variant_lot_custom_crate_frozen": true,
+      "partial_final_receipts_and_matching_conserve_native_base_residuals": true,
+      "stock_base_units": 6
+    },
+    {
+      "precision": 3,
+      "original_rate": 2,
+      "current_rate": 99,
+      "variant_lot_custom_crate_frozen": true,
+      "partial_final_receipts_and_matching_conserve_native_base_residuals": true,
+      "stock_base_units": 6
+    }
+  ],
+  "concurrent_tab_logout_revokes_bearer_and_recovers_original_pending": true,
+  "late_catalog_name_unit_cost_rate_do_not_rewrite_source": true,
+  "explicit_original_cumulative_vs_direct_conversion_rounding_display_including_nonzero_cent": true,
+  "provider_or_payment_acceptance": false,
+  "production_changed": false,
+  "errors": [],
+  "unexpected": []
+}

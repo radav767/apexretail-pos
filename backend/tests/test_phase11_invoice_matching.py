@@ -31,6 +31,9 @@ class InvoiceMatchingTests(unittest.IsolatedAsyncioTestCase):
         return {'company_id':str(self.c),'request_id':str(uuid4()),'branch_id':str(self.b),'po_id':self.po,'contract_version':'supplier-invoice-v2','reference':'SYN-PARTIAL-'+uuid4().hex,'issued_on':'2026-11-30','evidence_id':evidence['id'],'evidence_sha256':evidence['payload']['sha256'],'document_reviewed':True,'amount_original':str(D(net)+D(tax)),'expected_amount_base':'0','expected_review_sha256':'0'*64,'matches':[{'receipt_id':self.receipt_id,'line_id':self.line,'quantity':quantity,'actual_net_original':net,'actual_tax_original':tax,'tax_treatment':'supplier-stated-net-and-tax','variance_reason':reason,'variance_reviewed':reviewed}]}
     async def reviewed(self,body):
         r=(await self.request('/invoices/review',body)).json();self.assertTrue(r['reserves_nothing']);self.assertIsNone(await self.db.get(WorkflowCommand,UUID(body['request_id'])))
+        from app.workflows.invoice_matching import converted
+        original=r['snapshot'];direct=converted(D(original['amount_original']),D(original['exchange_rate_snapshot']))
+        self.assertEqual(D(r['independently_rounded_conversion_base']),direct);self.assertEqual(D(r['source_allocation_rounding_difference_base']),D(original['amount_base'])-direct)
         return {**body,'expected_review_sha256':r['review_sha256'],'expected_amount_base':r['snapshot']['amount_base']}
     async def applied(self,invoice,credit,amount,contract='v2'):
         body={'company_id':str(self.c),'request_id':str(uuid4()),'branch_id':str(self.b),'supplier_id':self.supplier,'contract_version':'supplier-application-v2','invoice_contract':contract,'credit_id':credit['id'],'invoice_id':invoice['id'],'amount_original':amount,'expected_credit_base':'0','expected_invoice_base':'0'}
@@ -59,6 +62,9 @@ class InvoiceMatchingTests(unittest.IsolatedAsyncioTestCase):
             if net!='1.0001':await self.request('/invoices/review',{**body,'matches':[{**body['matches'][0],'variance_reviewed':False}]},409)
             body=await self.reviewed(body);records.append((await self.request('/invoices',body)).json())
         self.assertEqual([r['payload']['amount_base'] for r in records],['0.32','0.35','0.33'])
+        template=await self.post('/templates',{'paper':'A4','blocks':[{'kind':'title','text':'Synthetic original conversion disclosure'},{'kind':'totals'}]})
+        document=await self.post('/documents',{'template_id':template['id'],'source_kind':'supplier_invoice_v2','source_id':records[0]['id']})
+        totals=document['payload']['source_snapshot']['totals'];self.assertEqual(totals['Independently rounded supplied conversion base'],'0.33');self.assertEqual(totals['Source allocation rounding difference base'],'-0.01')
         self.assertEqual(sum((D(r['payload']['matches'][0]['variance']['gross_original']) for r in records),D(0)),0)
         currency=await self.db.get(CompanyCurrency,self.currency_id);currency.active=False;currency.decimal_places=0;await self.db.commit()
         note=await self.credit_command();note.update(amount_original='3.0003',expected_amount_base='1.00');credit=await self.ledger('/credits',note)

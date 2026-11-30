@@ -104,6 +104,10 @@ class DocumentService(WorkflowService):
                     for field in ['net_original','tax_original','gross_original','net_base','tax_base','gross_base']:
                         totals[category+' '+field]=str(sum((Decimal(r[category][field]) for r in p['matches']),Decimal(0)))
                 totals['Original allocated inventory base']=str(sum((Decimal(r['matched']['inventory_value_base']) for r in p['matches']),Decimal(0)))
+                from .supplier_ledger import fraction
+                direct=fraction(1,Decimal(p['amount_original']),Decimal(p['exchange_rate_snapshot']))
+                totals['Independently rounded supplied conversion base']=format(direct,'.2f')
+                totals['Source allocation rounding difference base']=format(Decimal(p['amount_base'])-direct,'.2f')
                 rows=[{'name':str(r['source_receipt_name'])+' (order: '+r['source_order_name']+')','quantity':r['quantity']+' '+r['unit']+' ('+r['conversion']+' '+r['base_unit']+' per ordered unit)','amount':'Original movement base-unit cost '+r['movement_unit_cost']+'; allocated inventory '+r['matched']['inventory_value_base']+'; matched gross '+r['matched']['gross_original']+'; supplied net '+r['actual']['net_original']+' tax '+r['actual']['tax_original']+'; variance '+r['variance']['gross_original']+'; '+r['variance_reason']} for r in p['matches']]
             else:
                 totals['Original application amount']=totals.pop('Original supplied amount')

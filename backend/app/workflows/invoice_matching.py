@@ -97,7 +97,9 @@ class InvoiceServiceV2(SupplierService):
         require_posting();await require_new_write(self.db,data.company_id)
         if not review and fresh!=proof:raise HTTPException(403,'Invoice authority/register changed while waiting')
         review_digest=digest(canonical(snapshot))
-        if review:return {'review_only':True,'reserves_nothing':True,'review_sha256':review_digest,'snapshot':snapshot}
+        if review:
+            direct=converted(D(snapshot['amount_original']),D(snapshot['exchange_rate_snapshot']))
+            return {'review_only':True,'reserves_nothing':True,'review_sha256':review_digest,'snapshot':snapshot,'independently_rounded_conversion_base':money_text(direct,2),'source_allocation_rounding_difference_base':money_text(D(snapshot['amount_base'])-direct,2)}
         if review_digest!=data.expected_review_sha256 or D(snapshot['amount_base'])!=data.expected_amount_base:raise HTTPException(409,'Original matching/variance budgets changed; review the retained request')
         row=WorkflowRecord(id=uuid4(),company_id=data.company_id,branch_id=data.branch_id,kind='supplier_invoice_v2',state='acknowledged',payload=snapshot);self.db.add(row);await self.db.flush([row])
         invoice=Invoice(id=row.id,company_id=data.company_id,branch_id=data.branch_id,supplier_id=UUID(snapshot['supplier_id']),po_id=data.po_id,evidence_id=data.evidence_id,reference=data.reference,currency_code=snapshot['currency_code'],currency_places=snapshot['currency_places'],base_currency_code=snapshot['base_currency_code'],exchange_rate=D(snapshot['exchange_rate_snapshot']),amount_original=D(snapshot['amount_original']),amount_base=D(snapshot['amount_base']));self.db.add(invoice);await self.db.flush([invoice])
