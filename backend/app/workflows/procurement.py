@@ -32,6 +32,7 @@ class ProcurementService(WorkflowService):
     async def supplier(self,data):
         self.authorize(data.company_id,owner=True)
         old,proof=await self.begin(data,'supplier_create')
+        self.authorize(data.company_id,owner=True)
         if old:return old
         if not data.name.strip():raise HTTPException(422,'Supplier name is required')
         row=WorkflowRecord(id=uuid4(),company_id=data.company_id,kind='supplier',state='active',payload={'name':data.name.strip(),'contact':data.contact.strip()})
@@ -40,6 +41,7 @@ class ProcurementService(WorkflowService):
     async def update_supplier(self,supplier_id,data):
         self.authorize(data.company_id,owner=True)
         old,proof=await self.begin(data,'supplier_update',record_id=supplier_id)
+        self.authorize(data.company_id,owner=True)
         if old:return old
         row=await self.record(data.company_id,supplier_id,'supplier',True);self.version(row,data,{'active','inactive'})
         if not data.name.strip():raise HTTPException(422,'Supplier name is required')
@@ -49,13 +51,17 @@ class ProcurementService(WorkflowService):
     async def edit_po(self,po_id,data):
         self.authorize(data.company_id,owner=True)
         old,proof=await self.begin(data,'po_edit',record_id=po_id)
+        self.authorize(data.company_id,owner=True)
         if old:return old
         row=await self.record(data.company_id,po_id,'po',True);self.version(row,data,{'draft'})
         if row.branch_id!=data.branch_id:raise HTTPException(409,'Draft branch is fixed; create a new draft to change location')
         await self.check_register(row.branch_id)
         supplier=await self.record(data.company_id,data.supplier_id,'supplier')
         if supplier.state!='active':raise HTTPException(409,'Supplier is inactive')
-        row.payload={**row.payload,'supplier_id':str(supplier.id),'supplier_name':supplier.payload['name'],'lines':await self.freeze_lines(data)}
+        from .purchase_terms import POInputV2,freeze
+        if row.payload.get('financial_terms') and not isinstance(data,POInputV2):raise HTTPException(409,'Use the versioned terms editor; legacy edits cannot retain stale financial terms')
+        terms=await freeze(self.db,data) if isinstance(data,POInputV2) else None
+        row.payload={**row.payload,'supplier_id':str(supplier.id),'supplier_name':supplier.payload['name'],'lines':await self.freeze_lines(data),**({'financial_terms':terms} if terms else {})}
         row.version+=1;return await self.finish(data,'po_edit',row,proof)
     async def dimensions(self,company,lines,lock=False):
         ids=sorted({line.product_id for line in lines},key=str)
@@ -91,18 +97,22 @@ class ProcurementService(WorkflowService):
     async def create_po(self,data):
         self.authorize(data.company_id,owner=True);await self.branch(data.company_id,data.branch_id)
         old,proof=await self.begin(data,'po_create',data.branch_id)
+        self.authorize(data.company_id,owner=True)
         if old:return old
         supplier=await self.record(data.company_id,data.supplier_id,'supplier')
         if supplier.state!='active':raise HTTPException(409,'Supplier is inactive')
         lines=await self.freeze_lines(data)
         base=(await self.db.execute(select(CompanyCurrency).where(CompanyCurrency.company_id==data.company_id,CompanyCurrency.is_base.is_(True)))).scalar_one_or_none()
         if not base:raise HTTPException(409,'Base currency is not configured')
-        row=WorkflowRecord(id=uuid4(),company_id=data.company_id,branch_id=data.branch_id,kind='po',state='draft',payload={'supplier_id':str(supplier.id),'supplier_name':supplier.payload['name'],'currency':base.code,'lines':lines})
+        from .purchase_terms import POInputV2,freeze
+        terms=await freeze(self.db,data) if isinstance(data,POInputV2) else None
+        row=WorkflowRecord(id=uuid4(),company_id=data.company_id,branch_id=data.branch_id,kind='po',state='draft',payload={'supplier_id':str(supplier.id),'supplier_name':supplier.payload['name'],'currency':base.code,'lines':lines,**({'financial_terms':terms} if terms else {})})
         self.db.add(row);return await self.finish(data,'po_create',row,proof)
     @atomic
     async def approve(self,po_id,data):
         self.authorize(data.company_id,owner=True)
         old,proof=await self.begin(data,'po_approve',record_id=po_id)
+        self.authorize(data.company_id,owner=True)
         if old:return old
         row=await self.record(data.company_id,po_id,'po',True);await self.branch(data.company_id,row.branch_id)
         await self.check_register(row.branch_id)
@@ -110,11 +120,16 @@ class ProcurementService(WorkflowService):
         from .schema import POInput,POLine
         draft=POInput(company_id=data.company_id,request_id=data.request_id,branch_id=row.branch_id,supplier_id=UUID(row.payload['supplier_id']),lines=[POLine(**{k:v for k,v in line.items() if k not in {'conversion','base_unit','name'}}) for line in row.payload['lines']])
         if await self.freeze_lines(draft,True)!=row.payload['lines']:raise HTTPException(409,'Catalog/unit terms changed; create a revised draft')
+        if row.payload.get('financial_terms'):
+            from .purchase_terms import POInputV2,freeze
+            versioned=POInputV2(**draft.model_dump(),contract_version='purchase-terms-v2',terms=row.payload['financial_terms']['input'])
+            if await freeze(self.db,versioned)!=row.payload['financial_terms']:raise HTTPException(409,'Financial terms changed; explicitly revise the draft')
         row.state='approved';row.version+=1;return await self.finish(data,'po_approve',row,proof)
     @atomic
     async def cancel_po(self,po_id,data):
         self.authorize(data.company_id,owner=True)
         old,proof=await self.begin(data,'po_cancel',record_id=po_id)
+        self.authorize(data.company_id,owner=True)
         if old:return old
         row=await self.record(data.company_id,po_id,'po',True);await self.check_register(row.branch_id)
         self.version(row,data,{'draft','approved','partially_received'})
@@ -130,6 +145,7 @@ class ProcurementService(WorkflowService):
     async def receive(self,po_id,data):
         self.authorize(data.company_id,'inventory_receive');self.costs(data.company_id)
         old,proof=await self.begin(data,'po_receive',record_id=po_id)
+        self.authorize(data.company_id,'inventory_receive');self.costs(data.company_id)
         if old:return old
         row=await self.record(data.company_id,po_id,'po',True);await self.branch(data.company_id,row.branch_id);await self.check_register(row.branch_id)
         self.version(row,data,{'approved','partially_received'})
@@ -146,6 +162,13 @@ class ProcurementService(WorkflowService):
             targets.append(POLine(**{k:v for k,v in line.items() if k not in {'conversion','base_unit','name'}}))
         products,variants=await self.dimensions(data.company_id,targets,True)
         if any(line.variant_id for line in targets):await require_new_write(self.db,data.company_id,features=('variants',))
+        allocated=[]
+        from .purchase_terms import allocation
+        finance=row.payload.get('financial_terms')
+        if finance:
+            from .purchase_terms import require_posting
+            require_posting()
+        original_finance={r['line_id']:r for r in finance['rows']} if finance else {}
         results=[]
         for entry in sorted(data.lines,key=lambda e:(planned[str(e.line_id)]['product_id'],planned[str(e.line_id)].get('variant_id') or '')):
             line=planned[str(entry.line_id)];p=products[UUID(line['product_id'])];v=variants.get(UUID(line['variant_id'])) if line['variant_id'] else None
@@ -170,13 +193,15 @@ class ProcurementService(WorkflowService):
             if v:v.cost_price=(cost/factor).quantize(Decimal('.01'))
             movement=await InventoryService(repo).receive_stock(GRNCreate(company_id=data.company_id,branch_id=row.branch_id,product_id=p.id,quantity=entry.quantity,received_unit=unit if unit!=p.unit else None,unit_cost=None if v else cost,reference=data.reference,supplier=row.payload['supplier_name'],reason='Purchase order receiving'),self.actor)
             results.append({'line_id':str(entry.line_id),'quantity':str(entry.quantity),'base_quantity':str(entry.quantity*factor),'movement_id':str(movement.id),'batch_id':str(batch.id) if batch else None,'product_id':str(p.id),'variant_id':str(v.id) if v else None})
+            if finance:allocated.append(allocation(original_finance[str(entry.line_id)],previous[str(entry.line_id)],entry.quantity,finance['currency_places']))
             previous[str(entry.line_id)]+=entry.quantity
         row.state='received' if all(previous[key]==Decimal(line['quantity']) for key,line in planned.items()) else 'partially_received';row.version+=1
-        return await self.finish(data,'po_receive',row,proof,{'order':self.view(row),'lines':results,'reference':data.reference})
+        return await self.finish(data,'po_receive',row,proof,{'order':self.view(row),'lines':results,'reference':data.reference,**({'financial_allocations':{'version':'purchase-allocation-v2','currency_code':finance['currency_code'],'currency_places':finance['currency_places'],'base_currency_code':finance['base_currency_code'],'exchange_rate_snapshot':finance['exchange_rate_snapshot'],'rows':allocated,'scope':'receipt allocation estimate; not supplier invoice/payment'}} if finance else {})})
     @atomic
     async def supplier_return(self,po_id,data):
         self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
         old,proof=await self.begin(data,'supplier_return',record_id=po_id)
+        self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
         if old:return old
         row=await self.record(data.company_id,po_id,'po',True);await self.branch(data.company_id,row.branch_id);await self.check_register(row.branch_id)
         receipt=await self.db.get(WorkflowCommand,data.receipt_id)
@@ -198,8 +223,19 @@ class ProcurementService(WorkflowService):
         amount=data.quantity*Decimal(line['conversion'])
         if p.unit!=line.get('base_unit') or amount!=amount.quantize(Decimal('.001')):raise HTTPException(409,'Original return unit/conversion requires review')
         if not data.reason.strip():raise HTTPException(422,'Supplier return reason is required')
+        if row.payload.get('financial_terms'):
+            from .purchase_terms import require_posting
+            require_posting()
         repo=ReturnLotRepository(self.db,batch) if batch else DimensionRepository(self.db,v,True)
         movement=await InventoryService(repo).adjust_stock(StockAdjustmentCreate(company_id=data.company_id,branch_id=row.branch_id,product_id=p.id,adjustment_type='remove',quantity=amount,reason=data.reason,reference='SUP-'+str(data.request_id)),self.actor)
+        financial=None
+        if row.payload.get('financial_terms'):
+            from .purchase_terms import allocation
+            source=receipt.result.get('financial_allocations')
+            if not source:raise HTTPException(409,'Original receipt financial evidence requires review')
+            budget=next((r for r in source['rows'] if r['line_id']==str(data.line_id)),None)
+            if not budget:raise HTTPException(409,'Original receipt line financial evidence missing')
+            financial={**{k:source[k] for k in ['currency_code','currency_places','base_currency_code','exchange_rate_snapshot']},'version':'supplier-return-claim-v2','allocation':allocation(budget,returned,data.quantity,source['currency_places']),'supplier_credit_acknowledged':False,'payment_moved':False,'stock_movement_unit_cost':str(movement.unit_cost)}
         # Returns do not reopen the purchase budget or fabricate supplier payment.
         row.version+=1
-        return await self.finish(data,'supplier_return',row,proof,{'order':self.view(row),'receipt_id':str(data.receipt_id),'line_id':str(data.line_id),'quantity':str(data.quantity),'movement_id':str(movement.id)})
+        return await self.finish(data,'supplier_return',row,proof,{'order':self.view(row),'receipt_id':str(data.receipt_id),'line_id':str(data.line_id),'quantity':str(data.quantity),'movement_id':str(movement.id),**({'financial_claim':financial} if financial else {})})

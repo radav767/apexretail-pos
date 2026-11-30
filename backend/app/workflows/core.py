@@ -22,18 +22,19 @@ class WorkflowService:
         if row.kind in {'supplier','po'}:
             self.authorize(row.company_id,'inventory_receive')
             if row.kind=='po':self.costs(row.company_id)
+        elif row.kind.startswith('supplier_'):
+            self.authorize(row.company_id,owner=True);self.costs(row.company_id)
         elif row.kind=='count':self.authorize(row.company_id,'inventory_count')
         elif row.kind in {'document','document_output'}:
-            from .documents import PERMISSIONS
-            self.authorize(row.company_id,PERMISSIONS[row.payload['source_kind']])
-            if row.payload['source_kind'] in {'purchase_order','supplier_receipt','supplier_return'}:self.costs(row.company_id)
+            self.document_authority(row.company_id,row.payload['source_kind'])
         elif row.kind.startswith('delivery_'):
             self.authorize(row.company_id,'business_settings_manage',owner=True)
-            if row.kind=='delivery_outbox':
-                from .documents import PERMISSIONS
-                self.authorize(row.company_id,PERMISSIONS[row.payload['source_kind']])
-                if row.payload['source_kind'] in {'purchase_order','supplier_receipt','supplier_return'}:self.costs(row.company_id)
+            if row.kind=='delivery_outbox':self.document_authority(row.company_id,row.payload['source_kind'])
         else:self.authorize(row.company_id,'business_settings_manage')
+    def document_authority(self,company,source_kind):
+        from .documents import PERMISSIONS
+        self.authorize(company,PERMISSIONS[source_kind],owner=source_kind in {'supplier_invoice','supplier_credit','supplier_application'})
+        if source_kind in {'purchase_order','supplier_receipt','supplier_return','supplier_invoice','supplier_credit','supplier_application'}:self.costs(company)
     async def record(self,company,record_id,kind=None,lock=False):
         self.authorize(company)
         query=select(WorkflowRecord).where(WorkflowRecord.company_id==company,WorkflowRecord.id==record_id)
@@ -47,14 +48,22 @@ class WorkflowService:
         row=(await self.db.execute(select(Branch).where(Branch.id==branch,Branch.company_id==company,Branch.active.is_(True),Branch.deleted.is_(False)))).scalar_one_or_none()
         if not row:raise HTTPException(404,'Branch not found')
         return row
-    def view(self,row):return {'id':str(row.id),'kind':row.kind,'state':row.state,'version':row.version,'company_id':str(row.company_id),'branch_id':str(row.branch_id) if row.branch_id else None,'payload':row.payload}
+    def view(self,row):
+        payload={k:v for k,v in row.payload.items() if k!='data_base64'} if row.kind=='supplier_evidence' else row.payload
+        return {'id':str(row.id),'kind':row.kind,'state':row.state,'version':row.version,'company_id':str(row.company_id),'branch_id':str(row.branch_id) if row.branch_id else None,'payload':payload}
     async def current_context(self,company,branch=None):
         self.authorize(company)
         entity=self.actor.user if self.actor.actor_type=='user' else self.actor.employee
         await self.db.refresh(entity)
+        self.actor.role=entity.role
+        if self.actor.employee:
+            from app.employees.permissions import normalize_permissions
+            self.actor.permissions=normalize_permissions(entity.role,entity.permissions)
         if self.actor.pos_session:
             original_hash=self.actor.pos_session.token_hash
             await self.db.refresh(self.actor.pos_session)
+            from datetime import datetime,timezone
+            if self.actor.pos_session.expires_at<=datetime.now(timezone.utc):raise HTTPException(401,'POS session expired; sign in again')
             if self.actor.pos_session.token_hash!=original_hash:raise HTTPException(401,'POS session rotated; sign in again')
         return await context(self.db,self.actor,company,branch)
     async def begin(self,data,kind,branch=None,record_id=None,license_required=True):
@@ -85,6 +94,7 @@ class WorkflowService:
         if row.version!=data.version or row.state not in states:raise HTTPException(409,'Workflow changed or is locked; reload before a new command')
     async def list(self,company,kind,branch=None,limit=100,offset=0):
         if not 1<=limit<=100 or offset<0:raise HTTPException(422,'Workflow page must have limit 1–100 and a nonnegative offset')
+        if kind.startswith('supplier_'):self.authorize(company,owner=True);self.costs(company)
         self.authorize(company,'inventory_receive' if kind in {'supplier','po'} else 'inventory_count' if kind=='count' else 'business_settings_manage')
         if kind=='po':self.costs(company)
         query=select(WorkflowRecord).where(WorkflowRecord.company_id==company,WorkflowRecord.kind==kind)

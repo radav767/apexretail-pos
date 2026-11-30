@@ -11,7 +11,7 @@ from .core import WorkflowService,atomic
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def digest(value):return hashlib.sha256(value.encode('utf8')).hexdigest()
 def text(value):return html.escape('Unavailable' if value is None else str(value),quote=True)
-PERMISSIONS={'sale':'sales_receipt_reprint','quotation':'quotations_manage','purchase_order':'inventory_receive','supplier_receipt':'inventory_receive','supplier_return':'inventory_adjust','count_sheet':'inventory_count'}
+PERMISSIONS={'sale':'sales_receipt_reprint','quotation':'quotations_manage','purchase_order':'inventory_receive','supplier_receipt':'inventory_receive','supplier_return':'inventory_adjust','count_sheet':'inventory_count','supplier_invoice':'business_settings_manage','supplier_credit':'business_settings_manage','supplier_application':'business_settings_manage'}
 
 def render(template,snapshot):
     if template.get('layout_version')==2:
@@ -95,6 +95,22 @@ class DocumentService(WorkflowService):
             return row.branch_id,{'title':'Quotation','identity':row.number,'source_id':str(row.id),'notice':'NOT A PAYMENT RECEIPT. '+('Frozen terms; validity '+str(row.quotation_valid_until) if row.quotation_terms else 'Draft estimate; terms not frozen.'),
                 'rows':[{'name':i.name,'quantity':str(i.quantity),'amount':str(i.price)+' unit price'} for i in items if i.quantity>0],
                 'totals':{'State':state(row),**({'Total':row.quotation_terms['total'],'Tax':row.quotation_terms['tax'],'Currency':row.quotation_terms['currency']} if row.quotation_terms else {})}}
+        if data.source_kind in {'supplier_invoice','supplier_credit','supplier_application'}:
+            record=await self.record(data.company_id,data.source_id,data.source_kind)
+            await context(self.db,self.actor,data.company_id,record.branch_id)
+            p=record.payload
+            totals={'State':record.state,'Currency':p['currency_code'],'Base currency':p['base_currency_code'],'Original amount':p['amount_original'],'Payment moved':'No','Provider confirmation':'None'}
+            if data.source_kind=='supplier_application':
+                totals.update({'Credit base reduction':p['credit_base'],'Payable base reduction':p['invoice_base'],'FX/rounding variance base':p['variance_base']})
+                rows=[{'name':'Original acknowledged credit','quantity':None,'amount':p['credit_id']},{'name':'Original matched payable','quantity':None,'amount':p['invoice_id']}]
+            else:
+                totals.update({'Original base amount':p['amount_base'],'Frozen rate':p['exchange_rate_snapshot'],'Supplied reference':p['reference'],'Supplied issue date':p['issued_on']})
+                rows=[{'name':'Supplied source SHA256','quantity':None,'amount':p['evidence_sha256']},{'name':'Original purchase order','quantity':None,'amount':p['po_id']}]
+                rows.extend({'name':'Matched original receipt','quantity':None,'amount':key} for key in p['receipt_ids'])
+                if p['source_return_id']:rows.append({'name':'Original stock-return claim','quantity':None,'amount':p['source_return_id']})
+            return record.branch_id,{'title':'Recorded '+data.source_kind.replace('_',' ')+' acknowledgement','identity':p.get('reference',str(record.id)),'source_id':str(record.id),
+                'notice':'INTERNAL ACCOUNTING RECORD. Supplied evidence retained separately. Not an official supplier/fiscal invoice or payment receipt. No stock or money moves when this document is rendered. Balances may change after this snapshot.',
+                'rows':rows,'totals':totals}
         command=None
         if data.source_kind in {'supplier_receipt','supplier_return'}:
             command=await self.db.get(WorkflowCommand,data.source_id)
@@ -108,14 +124,23 @@ class DocumentService(WorkflowService):
         else:
             quantities={r['line_id']:r['quantity'] for r in command.result['lines']} if command and command.kind=='po_receive' else {command.result['line_id']:command.result['quantity']} if command else None
             rows=[{'name':r['name'],'quantity':quantities[r['line_id']] if quantities else r['quantity'],'amount':r['unit_cost']+' per '+r['unit']} for r in record.payload['lines'] if not quantities or r['line_id'] in quantities]
+        financial_totals={}
+        if record.kind=='po' and record.payload.get('financial_terms'):
+            terms=record.payload['financial_terms']
+            financial_totals={'Order currency':terms['currency_code'],'Base inventory currency':terms['base_currency_code'],'ETA':terms['expected_delivery_on'] or 'Unknown','Original rate':terms['exchange_rate_snapshot'],'Cost basis':terms['inventory_cost_basis'],'Order commitment net':terms['totals']['net_original'],'Order commitment tax':terms['totals']['tax_original'],'Order commitment gross':terms['totals']['gross_original']}
+            detail=command.result.get('financial_allocations') if command else None
+            if detail:
+                financial_totals.update({'This receipt '+k:str(sum((Decimal(r[k]) for r in detail['rows']),Decimal(0))) for k in ['net_original','tax_original','gross_original']})
+            claim=command.result.get('financial_claim') if command else None
+            if claim:financial_totals.update({'Return claim '+k:claim['allocation'][k] for k in ['net_original','tax_original','gross_original']});financial_totals['Supplier credit']='Not acknowledged by this stock return'
         return record.branch_id,{'title':data.source_kind.replace('_',' ').title(),'identity':str(data.source_id),'source_id':str(data.source_id),'notice':'NOT A PAYMENT RECEIPT. Stock effects belong only to the original identified stock command; this document does not post stock.',
-            'rows':rows,'totals':{'State':command.result['order']['state'] if command else record.state,'Opened at':record.payload.get('opened_at','Not applicable')}}
+            'rows':rows,'totals':{'State':command.result['order']['state'] if command else record.state,'Opened at':record.payload.get('opened_at','Not applicable'),**financial_totals}}
     @atomic
     async def create_document(self,data):
-        self.authorize(data.company_id,PERMISSIONS[data.source_kind])
-        if data.source_kind in {'purchase_order','supplier_receipt','supplier_return'}:self.costs(data.company_id)
+        self.document_authority(data.company_id,data.source_kind)
         old,proof=await self.begin(data,'document_render',license_required=False)
         if old:return old
+        self.document_authority(data.company_id,data.source_kind)
         template=await self.record(data.company_id,data.template_id,'template')
         branch,snapshot=await self.snapshot(data)
         if template.branch_id and template.branch_id!=branch:raise HTTPException(403,'Template is assigned to another branch')
@@ -129,8 +154,7 @@ class DocumentService(WorkflowService):
         self.db.add(row);return await self.finish(data,'document_render',row,proof)
     async def read_html(self,company,document_id):
         row=await self.record(company,document_id,'document')
-        self.authorize(company,PERMISSIONS[row.payload['source_kind']])
-        if row.payload['source_kind'] in {'purchase_order','supplier_receipt','supplier_return'}:self.costs(company)
+        self.document_authority(company,row.payload['source_kind'])
         await context(self.db,self.actor,company,row.branch_id)
         if digest(row.payload['html'])!=row.payload['content_digest']:raise HTTPException(409,'Stored document digest requires review')
         return row.payload['html']

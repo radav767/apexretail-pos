@@ -1,0 +1,37 @@
+{
+  "legacy_classes_unchanged": [
+    "Strict",
+    "Command",
+    "SupplierInput",
+    "POLine",
+    "POInput",
+    "VersionCommand",
+    "ReceiveLine",
+    "ReceiveInput",
+    "SupplierReturnInput",
+    "CountInput",
+    "Measurement",
+    "MeasureInput",
+    "ReviewInput",
+    "TemplateBlock",
+    "LogoBlock",
+    "SourceBlock",
+    "TemplateInput",
+    "PODraftUpdate",
+    "SupplierUpdate",
+    "CancellationInput",
+    "MediaInput",
+    "OutputInput",
+    "LookupInput",
+    "ConsentInput",
+    "DeliveryInput",
+    "DeliveryAction",
+    "MediaRetentionInput"
+  ],
+  "document_input_change": "source-kind values only; no added defaults",
+  "source_graph_revisions": 90,
+  "heads": [
+    "p11an_supplier_command_bound"
+  ],
+  "c11_logout_retention_source_unchanged": true
+}

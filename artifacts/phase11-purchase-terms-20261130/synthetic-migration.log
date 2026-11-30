@@ -1,0 +1,4 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade p11am_supplier_proof_guard -> p11an_supplier_command_bound, Bind original supplier receipt identities and ledger rows to immutable workflow proofs.
+{"synthetic_only": true, "start": "p11am_supplier_proof_guard", "head": "p11an_supplier_command_bound", "application_workers_started": false}

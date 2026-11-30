@@ -10,7 +10,7 @@ import psycopg2
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 from snapshot import capture,compare,PreservationError
-START='p10a_platform_management';HEAD='p11ak_collection_result_bound'
+START='p10a_platform_management';HEAD='p11an_supplier_command_bound'
 class GateError(RuntimeError):pass
 
 def need(condition,message):

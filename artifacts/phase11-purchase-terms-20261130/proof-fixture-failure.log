@@ -1,0 +1,39 @@
+.............F....................................                  [100%]
+=================================== FAILURES ===================================
+_ SupplierLedgerTests.test_result_proof_mismatch_and_current_role_rollback_all_ledger_effects _
+
+self = <test_phase11_supplier_ledger.SupplierLedgerTests testMethod=test_result_proof_mismatch_and_current_role_rollback_all_ledger_effects>
+
+    async def test_result_proof_mismatch_and_current_role_rollback_all_ledger_effects(self):
+        await self.seed();body=await self.invoice_command();original=SupplierService.finish
+        async def corrupt(service,data,kind,row,proof,result=None):
+            result=service.view(row);result['payload']={**result['payload'],'amount_original':'999.99'}
+            return await original(service,data,kind,row,proof,result)
+>       with patch.object(SupplierService,'finish',new=corrupt):await self.ledger('/invoices',body,409)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_phase11_supplier_ledger.py:170:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+apexpos-phase11/backend/tests/test_phase11_supplier_ledger.py:23: in ledger
+    self.assertEqual(r.status_code,status,r.text);return r.json() if status!=500 else r.text
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 200 != 409 : {"branch_id":"c9e95476-029f-4177-a2fb-dfa1d6e403e3","company_id":"3229591c-d519-40c5-8c6f-e2b5ce1ca3a8","id":"3f4a5eb1-32b3-49d2-b74a-24e295eaf944","kind":"supplier_invoice","payload":{"amount_base":"3.45","amount_original":"999.99","base_currency_code":"USD","currency_code":"USD","currency_places":2,"evidence_id":"7d91504a-f1f4-4a22-aefe-66afebc86b1e","evidence_sha256":"c5c0f85c265c80720e1db2942e5994920136dfee6e333b994e9408c45e94b20a","exchange_rate_snapshot":"1","issued_on":"2026-11-30","payment_moved":false,"po_id":"5ed24134-0599-4478-a4b2-bae63f988a97","provider_confirmed":false,"receipt_ids":["608a9cfa-38d2-44b5-a92d-fb2067479d8f"],"reference":"SYN-I-41f6f18bdacd4fe49354d6260e14fee9","scope":"authorized operator supplied-document acknowledgement","source_return_id":null,"supplier_id":"8fca6f84-93e4-48bd-ac0b-9adb209f597c"},"request_id":"6948ef8f-d8cc-4613-bb5f-47a154220eec","state":"acknowledged","version":1}
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-129' coro=<PurchaseTermsTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_purchase_terms.py:19> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.241 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_supplier_ledger.py::SupplierLedgerTests::test_result_proof_mismatch_and_current_role_rollback_all_ledger_effects
+1 failed, 49 passed, 3 warnings, 5 subtests passed in 46.45s

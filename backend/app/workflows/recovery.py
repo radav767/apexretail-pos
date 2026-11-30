@@ -4,7 +4,9 @@ from app.models import WorkflowCommand,WorkflowCancellation
 from .core import WorkflowService,atomic
 from . import schema
 from app.sales.commands import fingerprint
+from .supplier_ledger import EvidenceInput,InvoiceInput,CreditInput,ApplicationInput
 INPUTS={
+ "supplier_evidence":EvidenceInput,"supplier_invoice":InvoiceInput,"supplier_credit":CreditInput,"supplier_application":ApplicationInput,
  "media_retention":schema.MediaRetentionInput,
  "media_upload":schema.MediaInput,
  "document_output":schema.OutputInput,
@@ -23,6 +25,9 @@ class RecoveryService(WorkflowService):
                 from app.subscriptions.warnings import WarningPolicyInput,WarningService
                 WarningService(self.db,self.actor).manager(data.company_id)
                 original=WarningPolicyInput.model_validate(data.original_payload)
+            elif data.original_kind in {'po_create','po_edit'} and data.original_payload.get('contract_version')=='purchase-terms-v2':
+                from .purchase_terms import POInputV2,POEditV2
+                original=(POEditV2 if data.original_kind=='po_edit' else POInputV2).model_validate(data.original_payload)
             else:original=INPUTS[data.original_kind].model_validate(data.original_payload)
         except (KeyError,ValueError):raise HTTPException(422,'Original workflow input requires review')
         if original.company_id!=data.company_id or original.request_id!=data.request_id:raise HTTPException(409,'Original workflow identities differ')
@@ -36,14 +41,13 @@ class RecoveryService(WorkflowService):
                 if committed.company_id!=data.company_id or (committed.actor_type,committed.actor_id)!=(self.actor.actor_type,proof['actor_id']):raise HTTPException(403,'Original request belongs to another actor')
                 if committed.kind!=data.original_kind or committed.payload_hash!=fingerprint(original) or data.record_id and committed.record_id!=data.record_id:raise HTTPException(409,'Original committed command differs; recover the original evidence')
                 if committed.kind in {'supplier_create','supplier_update','po_create','po_edit','po_approve','po_cancel'}:self.authorize(data.company_id,owner=True)
+                elif committed.kind in {'supplier_evidence','supplier_invoice','supplier_credit','supplier_application'}:self.authorize(data.company_id,owner=True);self.costs(data.company_id)
                 elif committed.kind=='po_receive':self.authorize(data.company_id,'inventory_receive');self.costs(data.company_id)
                 elif committed.kind=='supplier_return':self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
                 elif committed.kind.startswith('count_'):self.authorize(data.company_id,'inventory_count',owner=committed.kind in {'count_approve','count_reject'})
                 elif committed.kind in {'template_publish','media_upload','media_retention'}:self.authorize(data.company_id,'business_settings_manage',owner=True)
                 elif committed.kind=='document_render':
-                    from .documents import PERMISSIONS
-                    self.authorize(data.company_id,PERMISSIONS[original.source_kind])
-                    if original.source_kind in {'purchase_order','supplier_receipt','supplier_return'}:self.costs(data.company_id)
+                    self.document_authority(data.company_id,original.source_kind)
                 elif committed.kind=='document_output':
                     record=await self.record(data.company_id,committed.record_id,'document_output');self.authorize_record(record)
                 elif committed.kind.startswith('delivery_'):

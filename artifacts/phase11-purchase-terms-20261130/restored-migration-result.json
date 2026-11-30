@@ -1,0 +1,12 @@
+{
+  "scope": "same-host restored-data only",
+  "production_migrated": false,
+  "application_workers_started": false,
+  "completed_revisions": [
+    "p11al_supplier_ledger",
+    "p11am_supplier_proof_guard"
+  ],
+  "all_original_rows_controls_guards_preserved": true,
+  "original_tables_checked": 98,
+  "final_revision": "p11am_supplier_proof_guard"
+}

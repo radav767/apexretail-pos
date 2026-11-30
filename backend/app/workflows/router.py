@@ -8,7 +8,7 @@ from .schema import SupplierInput,POInput,VersionCommand,ReceiveInput,SupplierRe
 router=APIRouter(prefix='/inventory/workflows',tags=['Stock workflows'])
 def service(db=Depends(get_db),actor=Depends(get_auth_actor)):return ProcurementService(db,actor)
 @router.get('/{company_id}')
-async def records(company_id:UUID,kind:Literal['supplier','po','count','template','document'],branch_id:UUID|None=None,limit:int=Query(default=100,ge=1,le=100),offset:int=Query(default=0,ge=0),svc=Depends(service)):
+async def records(company_id:UUID,kind:Literal['supplier','po','count','template','document','supplier_invoice','supplier_credit','supplier_application','supplier_evidence'],branch_id:UUID|None=None,limit:int=Query(default=100,ge=1,le=100),offset:int=Query(default=0,ge=0),svc=Depends(service)):
     return await svc.list(company_id,kind,branch_id,limit,offset)
 @router.get('/{company_id}/{record_id}')
 async def record(company_id:UUID,record_id:UUID,svc=Depends(service)):
@@ -88,3 +88,14 @@ async def cancel_request(request_id:UUID,data:CancellationInput,svc=Depends(reco
     from fastapi import HTTPException
     if request_id!=data.request_id:raise HTTPException(409,'Cancellation request identities differ')
     return await svc.cancel_uncommitted(data)
+
+# Separate DTOs keep legacy PO fingerprints and retained endpoint bodies intact.
+from .purchase_terms import POInputV2,POEditV2
+@router.post('/purchase-orders/v2')
+async def create_po_v2(data:POInputV2,svc=Depends(service)):
+    from .supplier_ledger import response
+    return response(await svc.create_po(data))
+@router.put('/purchase-orders/{po_id}/terms-v2')
+async def edit_po_v2(po_id:UUID,data:POEditV2,svc=Depends(service)):
+    from .supplier_ledger import response
+    return response(await svc.edit_po(po_id,data))

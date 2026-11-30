@@ -143,11 +143,11 @@
     },
     {
       "id": "B13",
-      "status": "M",
+      "status": "U",
       "audit_row": "11B: purchase orders",
       "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
-      "evidence": "Current POInput has branch/supplier/lines, no tax/ETA fields",
-      "remaining": "E24 defines separate v2 contract to preserve legacy fingerprints; implement explicit tax/ETA/FX/cost-basis snapshots, receipt residuals, approval/form/document parity",
+      "evidence": "E24 contract; E25 versioned direct API/service persistence, original partial/final GRN/return allocations and immutable document/PDF tests; default-disabled/test-only",
+      "remaining": "Missing Backoffice terms/approval presentation and real shell lost-response/accessibility acceptance; qualify requested currencies/financial policy and final operational configuration. API subset is not full end-to-end acceptance",
       "external_inputs": "X04 X13",
       "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
     },
@@ -213,11 +213,11 @@
     },
     {
       "id": "B08",
-      "status": "M",
+      "status": "U",
       "audit_row": "11B: supplier returns",
       "requirement": "Supplier credit/refund financial ledger and reconciliation",
-      "evidence": "Stock returns only; no supplier financial ledger",
-      "remaining": "Define AP/credit/cost/tax/currency/refund invariants; implement atomic linked ledger and no duplicate credit",
+      "evidence": "E25 supplied source attachments, matched-invoice/return-bound credit acknowledgement and noncash application API, atomic immutable proof/rounding/stock/concurrency tests; default-disabled",
+      "remaining": "Missing first-party acknowledgement/application forms and shell acceptance; invoice variances, split receipt matching, cross-currency applications and actual settlement remain unsupported pending explicit contracts. No supplier cash/provider payment is implemented or inferred",
       "external_inputs": "X04 X13",
       "completion_criterion": "Return stock and financial evidence reconcile; no payout/provider success inferred from local credit"
     },

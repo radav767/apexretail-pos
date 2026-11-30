@@ -1,0 +1,42 @@
+{
+  "parent_commit": "e8e8837ccd1da7f474eb679c04f760bcdc360c46",
+  "scope": "default-disabled backend/API subset, not release or first-party UI acceptance",
+  "source_sha256": {
+    "backend/app/core/config.py": "cc4b323614d1b12242aaf51c7ea0f516917a0b214090dc445067e48dbd9312f8",
+    "backend/app/main.py": "9b48ebf236a3000ffa6e0a7df7e66a7a284f77b6078ca571674dd450e198a3c1",
+    "backend/app/models/__init__.py": "587c534b36ad7ee726fc14ef94f3a52f5d9cfd00d888d24fe963daf11a4a58f5",
+    "backend/app/models/supplier_ledger.py": "0ec36cb7f20134e65b55f912d0ddd5af2fc4463fce97169542032832721178d1",
+    "backend/app/workflows/core.py": "c1dc3201f7856886a464271bda18b3d9c1f701b98b491b2cef2bb637f2019fd3",
+    "backend/app/workflows/documents.py": "5e81124fea5b1fd9b7a59471afa3dccf3ac852b2d9082de21d9b4c1fc75dd3e3",
+    "backend/app/workflows/procurement.py": "bb03b24ad404959e40fcf07f44ea32b230b3eaa11278c734d380f5480e79abe7",
+    "backend/app/workflows/purchase_terms.py": "1bb8cb3fd9edcee45d0f491bd4ed50d49e4a1157acafb755c5815d8d0968faee",
+    "backend/app/workflows/recovery.py": "8bdd89ebbc1a9a9a5906d3e9430ff2a5d210db5b691be2c2a90dd6a6938b3fa0",
+    "backend/app/workflows/router.py": "9391854bf679ffa0a339e8f709085194fc3f9513fe2953da8ae299c5be65294e",
+    "backend/app/workflows/schema.py": "0fbd3d6ed96421f5d8390f08dc47c8a3ba9f26ae3a9de863fd14fd453ac36da6",
+    "backend/app/workflows/supplier_ledger.py": "75f4de4cde8e1a3ccb7ced3152be4de7a19d987c9bc248dbedb2af20d537c28b",
+    "backend/migrations/versions/p11al_supplier_ledger.py": "44ab756df3c9d7e6621394da04b6e72fb19782467bafa7fe8d1a90aee285e0e9",
+    "backend/migrations/versions/p11am_supplier_proof_guard.py": "72db6d47d34bdf53057da8736ab70e7b2981e97d91d699fb8379f513019bfcbb",
+    "backend/migrations/versions/p11an_supplier_command_bound.py": "209ab9690fec1d6b298342910de150ce43f307df86b627867249f076af8fd577",
+    "backend/tests/test_phase11_purchase_terms.py": "fe8365c6e6054a95c909ac70d6ce25db4afa0f2bb13a067282afd43e8616171d",
+    "backend/tests/test_phase11_supplier_ledger.py": "bf2c3dc5cc6e4ff044706bd8b9320db028b23be8949d27dea8c0a24807597712",
+    "ops/phase11/release_guard.py": "07ecd73277631486a969527f7c69aca083cb70a7493f8b266aca01aa478a5811"
+  },
+  "evidence_sha256": {
+    "artifacts/phase11-purchase-terms-20261130/COMMANDS.md": "7056b156f1b95b6e13e596677dda79bf9908704526974dade24f89e4588179c1",
+    "artifacts/phase11-purchase-terms-20261130/compatibility.json": "34d3e0cff74b4822a13e09fa57ae9c6bb364b47652ffef814225d9f79fd56f70",
+    "artifacts/phase11-purchase-terms-20261130/guard-development-failure.log": "701684cbee93ed71b43a154bb0b198facbf7215e13fc7573002dc6a4727feb21",
+    "artifacts/phase11-purchase-terms-20261130/initial-ledger-36.log": "ae9e7e9f59bffa664b3658928301eb4d5aeb85970366f1d91f516f20dde31ea3",
+    "artifacts/phase11-purchase-terms-20261130/ledger-41.log": "18a65057970c22443262f59480d742d8e731203db9a43e9cbad6bb026588b6c7",
+    "artifacts/phase11-purchase-terms-20261130/ledger-documents-48.log": "6160ff3ba1851be569d802b6d725d0aba91fbe3ac0c7a692958d102d5deefd8c",
+    "artifacts/phase11-purchase-terms-20261130/migrate-synthetic.py": "c025894f08b35cade9323991a3fa39e85f3f3d2bab493ddeba8202ecc3630c98",
+    "artifacts/phase11-purchase-terms-20261130/proof-fixture-failure.log": "a128c0112c89ba4703ec5b76ce55539d7640e3c61a8f4c85ee151d9545aeac1e",
+    "artifacts/phase11-purchase-terms-20261130/qualify-restored-binding.py": "f77bb2ce893c804ca78ff9027872d819ab025346474387c6919828cfe0a74f65",
+    "artifacts/phase11-purchase-terms-20261130/qualify-restored-migration.py": "9106b230ef9ff9cbab4e192251ef95c4d83ca94ee3720a19200a8169f4122e67",
+    "artifacts/phase11-purchase-terms-20261130/qualify.py": "f906a37b9300331af8843151358a7295ead16be6abc35103d5257a32e5dc6d09",
+    "artifacts/phase11-purchase-terms-20261130/release-guard.log": "76b9cb19abc37fdaa5bb9034297697b40439e2e69e0f797c156a7a87dc64af49",
+    "artifacts/phase11-purchase-terms-20261130/restored-binding-result.json": "a8d272f6d91bc2b6cdc3f159d789957d0b6e2da1ad4d2d301cfe0678321f72c3",
+    "artifacts/phase11-purchase-terms-20261130/restored-migration-result.json": "4d606b85b5881e52bcd65f63dfa3795ff7fc5716f6d43cdb36ca8963afcb15e3",
+    "artifacts/phase11-purchase-terms-20261130/synthetic-migration.log": "f38592520ceb3bdc928b3139676beef25b29ceacfc258e63789656d2355b0377",
+    "artifacts/phase11-purchase-terms-20261130/tests.log": "dbec8555d928272dd2cd7c565b9c58d70c842eea71b10833a008cb4931a69f3e"
+  }
+}
