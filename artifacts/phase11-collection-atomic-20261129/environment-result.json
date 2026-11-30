@@ -1,0 +1,10 @@
+{
+  "synthetic_cluster": "/tmp/apex-phase11-permissions-pg-4ze57fos",
+  "synthetic_cluster_stopped": true,
+  "synthetic_data_retained": true,
+  "restored_clone_stopped_by_finally": true,
+  "recovered_application_workers_started": false,
+  "production_changed": false,
+  "real_provider_or_message_or_payout_invoked": false,
+  "APK_published": false
+}

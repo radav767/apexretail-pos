@@ -63,3 +63,4 @@ from app.models.stock_revision import StockRevision
 from app.models.workflow_cancellation import WorkflowCancellation
 
 from app.models.credit_collection_refund import CreditCollectionRefund
+from .collection_refund_result import CollectionRefundResult

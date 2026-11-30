@@ -1,0 +1,11 @@
+Cashier Sign In
+
+Enter your four-digit employee PIN
+
+Main Branch
+
+Open POS
+
+Wait for the terminal connection check to finish before signing in.
+
+Use Email Login

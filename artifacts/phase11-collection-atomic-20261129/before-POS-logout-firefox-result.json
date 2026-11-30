@@ -1,0 +1,20 @@
+{
+  "synthetic_only": true,
+  "browser": "firefox",
+  "version": "159.0",
+  "real_POS_email_PIN_shift_history_refund_UI": true,
+  "real_Backoffice_receipt_navigation": true,
+  "lost_response_after_commit_and_full_refund_reload": true,
+  "original_payload_and_response_bytes_equal": true,
+  "fully_refunded_pending_request_discovery": true,
+  "pending_discovery_outside_receipt_date_filter_without_auto_post": true,
+  "stale_receipt_after_logout_discarded": true,
+  "report_debt_cash_revenue_reconcile": true,
+  "print_job_original_payload_hash_and_rows_recover": true,
+  "real_money_moved": false,
+  "physical_printer_or_installed_device_accepted": false,
+  "posting_release_enabled": false,
+  "production_changed": false,
+  "errors": [],
+  "unexpected": []
+}

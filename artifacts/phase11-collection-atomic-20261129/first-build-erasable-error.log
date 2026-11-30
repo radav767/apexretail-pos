@@ -1,0 +1,8 @@
+
+> backoffice@0.0.0 build
+> tsc -b && vite build
+
+../pos-web/src/collectionRefundCommand.ts(6,15): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+../pos-web/src/collectionRefundCommand.ts(6,39): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+../pos-web/src/collectionRefundCommand.ts(6,60): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+../pos-web/src/collectionRefundCommand.ts(6,82): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.

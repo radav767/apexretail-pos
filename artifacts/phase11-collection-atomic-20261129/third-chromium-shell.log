@@ -1,0 +1,5 @@
+Opened synthetic shift
+Committed response dropped; reloading full-refund original
+TimeoutError locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Transaction History', exact: true }) to be visible

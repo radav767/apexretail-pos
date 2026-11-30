@@ -1,0 +1,6 @@
+{
+  "command": "env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp PYTHONDONTWRITEBYTECODE=1 /tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python -m unittest discover -s ops/phase11 -p test_release_guard.py -v",
+  "tests": 7,
+  "result": "pass",
+  "production_authority_inferred": false
+}

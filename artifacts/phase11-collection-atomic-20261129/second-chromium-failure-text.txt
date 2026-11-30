@@ -1,0 +1,7 @@
+Cashier Sign In
+
+Enter your four-digit employee PIN
+
+Main Branch
+
+Open POSUse Email Login

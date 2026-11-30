@@ -32,12 +32,16 @@ export class RefundCommands {
   private company: string;
   private originalSale: string;
   private lock: Lock;
+  private collectionGeneration: number;
   constructor(company: string, actor: string, originalSale: string, storage: Store = localStorage, lock: Lock = browserLock) {
     if (!company || !actor || !originalSale) throw new Error("Original refund account and sale identity are required.");
     this.storage = storage; this.actor = actor; this.company = company; this.originalSale = originalSale; this.lock = lock;
     // Shared across cashiers/registers for this original sale: a context change
     // cannot silently create another identity for an unconfirmed refund.
     this.key = "apexpos_refund_command_v1:" + [company,originalSale].map(encodeURIComponent).join(":");
+    const rawCollection=this.storage.getItem("apexpos_collection_refund_v1:"+[company,originalSale].map(encodeURIComponent).join(":"));
+    this.collectionGeneration=rawCollection?JSON.parse(rawCollection).generation:0;
+    if (!Number.isSafeInteger(this.collectionGeneration) || this.collectionGeneration<0) throw new Error('Retained collected-credit request needs review.');
   }
   load(): Frame {
     const raw = this.storage.getItem(this.key);
@@ -67,6 +71,9 @@ export class RefundCommands {
     const canonical = JSON.parse(JSON.stringify(safe)) as RefundPayload;
     if (canonical.company_id !== this.company || canonical.original_sale_id !== this.originalSale) throw new Error("Refund scope changed. Reload the original sale.");
     return this.lock(this.key, () => {
+      const collection = this.storage.getItem('apexpos_collection_refund_v1:' + [this.company,this.originalSale].map(encodeURIComponent).join(':'));
+      if ((collection?JSON.parse(collection).generation:0)!==this.collectionGeneration) throw new Error('Another refund was confirmed. Reload the original sale before a separate refund.');
+      if (collection && JSON.parse(collection).pending) throw new Error('Resolve the retained original collected-credit refund before creating another request.');
       const frame = this.load();
       if (frame.pending) {
         if (frame.pending.actor !== this.actor) throw new Error("Another account has an unconfirmed refund for this sale. Check its server confirmation or return to the original account.");

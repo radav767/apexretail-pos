@@ -1,3 +1,4 @@
+import type {CollectionAccounting} from '../../../pos-web/src/printing/collectionReceipt';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api/client";
 import {contextGeneration} from '../api/businessSession';
@@ -46,7 +47,7 @@ export default function SalesHistoryPage({ companyId }: { companyId: string }) {
   const [report, setReport] = useState<Report | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [receipt,setReceipt]=useState<{receipt_number:string;payment_method:string;total_amount:string;split_accounting?:SplitAccounting|null;items:Array<{id:string;product_name:string;quantity:string;line_total:string}>}|null>(null);
+  const [receipt,setReceipt]=useState<{receipt_number:string;payment_method:string;total_amount:string;split_accounting?:SplitAccounting|null;collection_accounting?:CollectionAccounting|null;items:Array<{id:string;product_name:string;quantity:string;line_total:string}>}|null>(null);
   const sequence=useRef(0);
   const receiptSequence=useRef(0),[contextTick,setContextTick]=useState(0);
   const defaultDates=useRef(!new URLSearchParams(window.location.search).has('sales_date_from')&&!new URLSearchParams(window.location.search).has('sales_date_to'));
@@ -100,7 +101,7 @@ export default function SalesHistoryPage({ companyId }: { companyId: string }) {
       <div className="reports-presets"><button onClick={() => void load()} disabled={loading}>{loading ? "Loading…" : "Run report"}</button><button onClick={() => void exportCsv()} disabled={loading}>Export CSV</button></div>
     </section>
     {error && <p className="reports-message" role="alert">{error}</p>}
-    {receipt&&<section role="dialog" aria-label={`Receipt ${receipt.receipt_number}`}><h2>Receipt {receipt.receipt_number}</h2><p>{receipt.payment_method} · Total {receipt.total_amount}</p><ul>{receipt.items.map(item=><li key={item.id}>{item.product_name} · {item.quantity} · {item.line_total}</li>)}</ul><AllocationDetails accounting={receipt.split_accounting} total={receipt.total_amount} method={receipt.payment_method}/><button type="button" onClick={()=>{receiptSequence.current++;setReceipt(null)}}>Close receipt</button></section>}
+    {receipt&&<section role="dialog" aria-label={`Receipt ${receipt.receipt_number}`}><h2>Receipt {receipt.receipt_number}</h2><p>{receipt.payment_method} · Total {receipt.total_amount}</p><ul>{receipt.items.map(item=><li key={item.id}>{item.product_name} · {item.quantity} · {item.line_total}</li>)}</ul><AllocationDetails accounting={receipt.split_accounting} collection={receipt.collection_accounting} total={receipt.total_amount} method={receipt.payment_method}/><button type="button" onClick={()=>{receiptSequence.current++;setReceipt(null)}}>Close receipt</button></section>}
     {loading && <section className="reports-panel reports-empty">Loading Sales History…</section>}
     {!loading && report && <>
       <section className="reports-summary-grid">

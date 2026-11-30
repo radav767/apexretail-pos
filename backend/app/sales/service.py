@@ -980,6 +980,9 @@ class SalesService:
     ):
         data = data.model_copy(deep=True)
         from .split_schema import SplitRefundCreate
+        from .collection_schema import CollectionRefundCreate
+        is_collection_refund=isinstance(data,CollectionRefundCreate)
+        if is_collection_refund and not getattr(self.repo,'collection_refund_capable',False):raise HTTPException(409,'Versioned collected-credit refund requires its atomic repository')
         is_split_refund=isinstance(data,SplitRefundCreate)
         if is_split_refund and not getattr(self.repo,'split_refund_capable',False):raise HTTPException(409,'Versioned split refund requires its atomic allocation repository')
         if len({item.sale_item_id for item in data.items}) != len(data.items):
@@ -1045,7 +1048,7 @@ class SalesService:
         planned_total = sum((line if original_sale.tax_inclusive else line+tax for line,tax,cost in plan.values()), Decimal(0))
         frozen_quote_currency = await self.repo.quotation_refund_currency(original_sale,data,planned_total) if hasattr(self.repo,'quotation_refund_currency') else None
         credit_receivable = None
-        if original_sale.payment_method == 'credit':
+        if original_sale.payment_method == 'credit' and not is_collection_refund:
             if data.payment_currency_code and data.payment_currency_code.strip().upper() != original_sale.base_currency_code:
                 raise HTTPException(409, 'Credit notes must use the original base currency')
             if not data.request_id or data.refund_method not in {None, 'credit'}:
@@ -1076,11 +1079,13 @@ class SalesService:
                         data.device_key and data.device_key != refund_device.device_key):
                     raise HTTPException(403, 'Refund register is no longer authorized')
                 data.device_id = refund_device.id
-        if original_sale.payment_method == 'credit':
+        if original_sale.payment_method == 'credit' and not is_collection_refund:
             credit_receivable = await self.repo.credit_receivable_for_update(data.company_id, original_sale.id)
             if not credit_receivable or planned_total <= 0 or planned_total > credit_receivable.outstanding_balance:
                 raise HTTPException(409, 'Refund exceeds unpaid debt or requires a reviewed paid-refund allocation')
         credit_adjustment_total=planned_total
+        if is_collection_refund:
+            credit_receivable,credit_adjustment_total=await self.repo.prepare_collection_refund(data,original_sale,planned_total,shift=shift)
         if is_split_refund:
             credit_receivable,credit_adjustment_total=await self.repo.prepare_split_refund(data,original_sale,planned_total,shift=shift)
         refund_id = uuid.uuid4()
@@ -1260,12 +1265,12 @@ class SalesService:
                 )
 
         refund_total = -(total if original_sale.tax_inclusive else total + refund_tax)
-        refund_method = 'split_refund' if is_split_refund else data.refund_method or original_sale.payment_method
-        refund_currency = None if is_split_refund else frozen_quote_currency or await self.currency_from_base(
+        refund_method = 'collection_refund' if is_collection_refund else 'split_refund' if is_split_refund else data.refund_method or original_sale.payment_method
+        refund_currency = None if (is_split_refund or is_collection_refund) else frozen_quote_currency or await self.currency_from_base(
             data.company_id, refund_method, data.payment_currency_code, abs(refund_total),
             at=datetime.now(timezone.utc),
         )
-        refund_original = None if is_split_refund else -Decimal(refund_currency["original_amount"])
+        refund_original = None if (is_split_refund or is_collection_refund) else -Decimal(refund_currency["original_amount"])
         refund_sale = Sale(
             client_sale_id=data.request_id,
             id=refund_id,
@@ -1280,13 +1285,13 @@ class SalesService:
             employee_id=shift.employee_id if shift else (data.employee_id or original_sale.employee_id),
             cashier_name=getattr(actor.employee, "name", None) if actor and actor.actor_type == "employee" else original_sale.cashier_name,
             shift_id=shift.id if shift else None,
-            base_currency_code=original_sale.base_currency_code if is_split_refund else refund_currency["base_currency"].code,
-            payment_currency_code=None if is_split_refund else refund_currency["currency"].code,
-            exchange_rate_id=None if is_split_refund else refund_currency["exchange_rate_id"],
-            exchange_rate_snapshot=None if is_split_refund else refund_currency["exchange_rate_snapshot"],
+            base_currency_code=original_sale.base_currency_code if (is_split_refund or is_collection_refund) else refund_currency["base_currency"].code,
+            payment_currency_code=None if (is_split_refund or is_collection_refund) else refund_currency["currency"].code,
+            exchange_rate_id=None if (is_split_refund or is_collection_refund) else refund_currency["exchange_rate_id"],
+            exchange_rate_snapshot=None if (is_split_refund or is_collection_refund) else refund_currency["exchange_rate_snapshot"],
             payment_amount_original=refund_original,
             tendered_amount_original=refund_original,
-            change_amount_original=None if is_split_refund else Decimal("0"),
+            change_amount_original=None if (is_split_refund or is_collection_refund) else Decimal("0"),
             shop_name_snapshot=original_sale.shop_name_snapshot,
             shop_address_snapshot=original_sale.shop_address_snapshot,
             branch_name_snapshot=original_sale.branch_name_snapshot,
@@ -1424,6 +1429,12 @@ class SalesService:
             await WorkflowService(self.repo.db,actor).current_context(company_id,sale.branch_id)
             from .split_receipts import snapshot
             split_snapshot=await snapshot(self.repo.db,sale)
+        collection_snapshot=None
+        if sale.payment_method=='collection_refund':
+            from app.workflows.core import WorkflowService
+            await WorkflowService(self.repo.db,actor).current_context(company_id,sale.branch_id)
+            from .collection_receipts import snapshot as collection_snapshot_for
+            collection_snapshot=await collection_snapshot_for(self.repo.db,sale)
         if mark_reprint:
             sale.reprint_count = int(sale.reprint_count or 0) + 1
             sale.last_reprinted_at = datetime.now(timezone.utc)
@@ -1434,4 +1445,5 @@ class SalesService:
 
         result={**sale.__dict__,"items":receipt_items}
         if split_snapshot is not None:result['split_accounting']=split_snapshot
+        if collection_snapshot is not None:result['collection_accounting']=collection_snapshot
         return result

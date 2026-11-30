@@ -1,7 +1,7 @@
 export type DeviceIdentityStorage = Pick<
   Storage,
   "getItem" | "setItem" | "removeItem" | "clear"
->;
+> & Partial<Pick<Storage,"key" | "length">>;
 
 export type PinLoginDeviceIdentity = {
   device_id?: string;
@@ -13,6 +13,7 @@ const DEVICE_KEY = "device_key";
 const DEVICE_ID = "device_id";
 const DEVICE_COMPANY_ID = "device_company_id";
 const DEVICE_ASSIGNMENT_KEYS = [
+  "device_assignment_revision",
   "shop_id",
   "shop_name",
   "branch_id",
@@ -82,6 +83,21 @@ export function clearAuthenticationPreservingDeviceIdentity(
   suppliedStorage?: DeviceIdentityStorage,
 ) {
   const storage = storageOrDefault(suppliedStorage);
+  // Enumerate removals rather than clearing/recreating queues: another tab may
+  // append a durable transaction while logout removes current credentials.
+  const identityKeys = new Set<string>([DEVICE_COMPANY_ID,DEVICE_KEY,DEVICE_ID,...DEVICE_ASSIGNMENT_KEYS]);
+  const durableKeys = new Set(['apexretail_receipt_archive_v1','apexretail_print_intents_v1']);
+  const durablePrefixes = ['apexpos_refund_command_v1:','apexpos_collection_refund_v1:',
+    'apexretail_unpaid_order_outbox_v1:','apexretail_batch_command_v1:',
+    'apexretail_return_inspection_v1:','apexretail_tip_record_v1:',
+    'apexretail_open_order_request_v1:','apexretail_transfer_confirmation_v1:',
+    'apexretail_checkout_customer_v1:'];
+  if (typeof storage.key === 'function' && typeof storage.length === 'number') {
+    const keys=Array.from({length:storage.length},(_,index)=>storage.key!(index));
+    for (const key of keys) if (key && !identityKeys.has(key) && !durableKeys.has(key) && !durablePrefixes.some(prefix=>key.startsWith(prefix))) storage.removeItem(key);
+    return;
+  }
+  // Compatibility for narrow non-browser adapters that cannot enumerate keys.
   const retainedEntries = [
     DEVICE_COMPANY_ID,
     DEVICE_KEY,

@@ -1,0 +1,109 @@
+{
+  "title": "SALES RECEIPT",
+  "order_number": "RFD-20261130-97DC6C4B",
+  "created_at": "2026-11-30T06:31:54.789363Z",
+  "cashier_name": "Synthetic refund owner",
+  "waiter": "Synthetic refund owner",
+  "table": "",
+  "notes": "",
+  "business_name": "Synthetic collected-credit acceptance",
+  "shop_name": "Main Shop",
+  "branch_name": "Main Branch",
+  "reprint": false,
+  "items": [
+    {
+      "id": "48450652-e5c1-471d-8c68-f4b19fd655a2",
+      "line_discount_amount": null,
+      "line_total": "-30.00",
+      "original_sale_item_id": "9329e2dd-d688-4f29-8519-31c8e85afbf2",
+      "price_level_name_snapshot": null,
+      "product_id": "97583e99-d730-44c9-af3b-ba5dcff01d7e",
+      "product_name": "Synthetic original refundable product",
+      "quantity": "3.000",
+      "refundable_quantity": "0",
+      "refunded_quantity": "0",
+      "selling_unit": "each",
+      "tax_amount": "0.00",
+      "tax_exempt_snapshot": false,
+      "tax_rate_snapshot": "0.0000",
+      "unit_price": "10.00",
+      "variant_id": null,
+      "variant_name_snapshot": null,
+      "name": "Synthetic original refundable product"
+    }
+  ],
+  "id": "97dc6c4b-5ae8-4fc2-8b1c-1d890c976f95",
+  "company_id": "f78fcb6e-2f82-4353-bf01-f48bef47696b",
+  "receipt_number": "RFD-20261130-97DC6C4B",
+  "subtotal_amount": "-30.00",
+  "discount_amount": null,
+  "sale_discount_amount": null,
+  "tax_name": "VAT",
+  "tax_rate": "0.000",
+  "tax_amount": "0.00",
+  "tax_inclusive": false,
+  "total_amount": "-30.00",
+  "amount_received": "0.00",
+  "change_due": "0.00",
+  "payment_method": "collection_refund",
+  "base_currency_code": "USD",
+  "payment_currency_code": null,
+  "payment_amount_original": null,
+  "tendered_amount_original": null,
+  "change_amount_original": null,
+  "exchange_rate_snapshot": null,
+  "status": "refunded",
+  "receipt_footer": null,
+  "is_duplicate": false,
+  "collection_accounting": {
+    "base_code": "USD",
+    "cash_refund_base": "10.00",
+    "debt_reduction_base": "20.00",
+    "legs": [
+      {
+        "amount_base": "10.00",
+        "amount_original": "10.0000",
+        "collection_id": "fc5f5f72-3fda-46b3-81ac-0ab87361d779",
+        "currency_code": "USD",
+        "currency_places": 2,
+        "rate": "1.0000000000"
+      }
+    ],
+    "original_sale_id": "f33b0851-3839-4690-b932-d6d2d7942b45",
+    "provider_confirmed": false,
+    "rows": [
+      [
+        "Payment",
+        "COLLECTED CREDIT REFUND"
+      ],
+      [
+        "Scope",
+        "Recorded accounting only"
+      ],
+      [
+        "Debt reduction",
+        "20.00 USD"
+      ],
+      [
+        "Cash refund",
+        "10.00 USD"
+      ],
+      [
+        "Base reversal",
+        "10.00 USD"
+      ],
+      [
+        "Original collection",
+        "fc5f5f72-3fda-46b3-81ac-0ab87361d779"
+      ]
+    ],
+    "scope": "recorded accounting only",
+    "version": "collection-receipt-v1"
+  },
+  "printer": {
+    "transport": "system",
+    "address": "",
+    "paper_width": "80mm",
+    "name": "Synthetic no-transport receipt station"
+  }
+}

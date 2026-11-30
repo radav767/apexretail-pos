@@ -1,3 +1,4 @@
+import type { CollectionAccounting } from "./collectionReceipt.ts";
 import type { SplitAccounting } from "./splitReceipt.ts";
 export type PrinterConnectionType =
   | "bluetooth"
@@ -90,6 +91,7 @@ export type ReceiptSnapshot = {
   change_due: string;
   payment_method: string;
   split_accounting?: SplitAccounting | null;
+  collection_accounting?: CollectionAccounting | null;
   base_currency_code?: string | null;
   payment_currency_code?: string | null;
   exchange_rate_id?: string | null;

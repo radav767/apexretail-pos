@@ -1,0 +1,30 @@
+Opened synthetic shift
+AssertionError Expected values to be strictly deep-equal:
++ actual - expected
+
++ null
+- {
+-   generation: 1,
+-   pending: {
+-     actor: 'employee:87b4f64c-eb74-4712-af62-5be63ea3e82f',
+-     body: {
+-       allocations: [
+-         {
+-           amount_base: '10.00',
+-           amount_original: '10.00',
+-           collection_id: '2a3fee94-38b9-4269-9b51-a0bc89b1c25a',
+-           exchange_rate_snapshot: '1.0000000000',
+-           payment_currency_code: 'USD',
+-           payment_places_snapshot: 2
+-         }
+-       ],
+-       assignment_revision: 1,
+-       branch_id: 'a63b3ae0-95dc-4151-8904-d7c34b7c41d6',
+-       company_id: '3645f4ae-78d8-4169-b3e8-9a2dfd94b797',
+-       contract_version: 'collection-refund-v1',
+-       device_id: '8a4ff7b0-7e1a-4a2e-8785-6a20df421996',
+-       expected_debt_reduction: '20.00',
+-       expected_total: '30.00',
+-       items: [
+-         {
+-           quantity:

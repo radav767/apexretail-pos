@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 from fastapi import HTTPException
+from sqlalchemy import select
 from app.printing.service import permit
 from app import financial_commands
 from app.subscriptions.write_policy import require_new_write
@@ -107,6 +108,8 @@ class CreditService:
         branch = await self.repo.get_branch(data.company_id, data.branch_id)
         if not branch:
             raise HTTPException(404, "Branch not found")
+        from app.models import Sale,CreditReceivable
+        await self.repo.db.execute(select(Sale).join(CreditReceivable,CreditReceivable.sale_id==Sale.id).where(Sale.company_id==data.company_id,CreditReceivable.company_id==data.company_id,CreditReceivable.id==data.receivable_id).with_for_update(of=Sale))
         shift = await resolve_shift_for_write(
             self.repo.db, actor, data.company_id, branch.id, data.shift_id,
             attach_active=True,

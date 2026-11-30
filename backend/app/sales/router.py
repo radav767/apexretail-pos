@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -50,12 +50,15 @@ async def create_sale(
     response_model=SaleOut,
 )
 async def create_refund(
+    request: Request,
     data: RefundCreate,
     service: SalesService = Depends(get_service),
     actor: AuthActor | None = Depends(
         get_auth_actor
     ),
 ):
+    if (await request.json()).get("contract_version") == "collection-refund-v1":
+        raise HTTPException(422,"Use the versioned original-collection refund endpoint")
     return await service.create_refund(
         data,
         actor=actor,

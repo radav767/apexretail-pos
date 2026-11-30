@@ -80,7 +80,7 @@ def pdf_bytes(template,snapshot):
     if 'totals' not in placed:totals()
     line('Document source '+snapshot['source_id']);canvas.save();raw=output.getvalue()
     if len(raw)>MAX_BYTES:raise HTTPException(413,'PDF exceeds two million bytes')
-    return raw,'reportlab-'+reportlab.Version+(';layout3-split;' if snapshot.get('payment_rows') else ';layout2;')+'DejaVuSans-'+font_hash
+    return raw,'reportlab-'+reportlab.Version+(';layout3-collection;' if snapshot.get('collection_accounting') else ';layout3-split;' if snapshot.get('payment_rows') else ';layout2;')+'DejaVuSans-'+font_hash
 
 def qr_bytes(company,document):
     import qrcode

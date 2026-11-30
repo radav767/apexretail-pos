@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-11-29",
-  "reviewed_source": "31f796f plus E22 collection reporting source manifest",
+  "as_of": "2026-11-30",
+  "reviewed_source": "1459382 plus E23 atomic collected-credit source manifest",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -363,13 +363,13 @@
     },
     {
       "id": "C11",
-      "status": "M",
+      "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Collected-credit refund/payout allocation",
-      "evidence": "E18 precision/zero-unit guards; E19 math; E20 internal immutable cash allocation journal; E22 report/native-base shift accounting and synthetic close/retry; atomic paid-credit workflow/API/UI still missing and guarded",
-      "remaining": "Integrate journal with versioned atomic item/stock/debt/refund proof service, full workflow shift/report/receipt/UI parity and current role/recovery races; qualify historical/provider evidence before enabling",
-      "external_inputs": "X04 X13",
-      "completion_criterion": "No negative debt or excess payout; frozen original amounts/rates/residuals reverse exactly"
+      "evidence": "E18–E22 foundations; E23 actual atomic stock/debt/cash/response API and POS/BO recovery/receipt/report/shift/PDF software acceptance; default-disabled",
+      "remaining": "Release-qualify exact runtime/configuration and applicable operator/historical proof; finish approved provider/card/mobile payout contracts where required; qualify native/physical/old-client scope. Do not promote test mode",
+      "external_inputs": "X04 X07 X12 X13",
+      "completion_criterion": "One original item/stock/debt/cash owner, exact original response/receipt recovery and frozen residuals under current scope; real movement/provider/operational acceptance remains distinct"
     },
     {
       "id": "C12",

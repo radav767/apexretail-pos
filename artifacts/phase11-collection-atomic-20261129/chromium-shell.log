@@ -1,0 +1,4 @@
+Opened synthetic shift
+Original request survives genuine POS logout; old opaque credential rejected
+Committed response dropped; reloading full-refund original
+Actual POS/Backoffice C11 synthetic lost-response, receipt and reconciliation acceptance passed
