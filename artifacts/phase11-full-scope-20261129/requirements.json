@@ -147,7 +147,7 @@
       "audit_row": "11B: purchase orders",
       "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
       "evidence": "Current POInput has branch/supplier/lines, no tax/ETA fields",
-      "remaining": "Implement requested tax/ETA/currency snapshots, rounding and approval-document parity",
+      "remaining": "E24 defines separate v2 contract to preserve legacy fingerprints; implement explicit tax/ETA/FX/cost-basis snapshots, receipt residuals, approval/form/document parity",
       "external_inputs": "X04 X13",
       "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
     },
