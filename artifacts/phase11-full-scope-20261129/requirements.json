@@ -146,8 +146,8 @@
       "status": "U",
       "audit_row": "11B: purchase orders",
       "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
-      "evidence": "E24 contract; E25 versioned API/GRN allocations; E26 actual compiled Chromium/Firefox Backoffice tax/ETA/currency/source approval/recovery/immutable PDF journeys; default-disabled/test-only",
-      "remaining": "Qualify versioned edit/foreign-precision/inclusive-gross/large-history/restricted-role/register forms and complete operational financial policy. E26 first-party USD/net/single-position acceptance is bounded, not full real-use qualification",
+      "evidence": "E24 contract; E25–E27 API/GRN/lifecycle; E28 actual0–4 native API edits/inclusive-gross/two-position movements and real Chromium/Firefox four-place edit/partial-final receipt/recovery/pagination; default-disabled/test-only",
+      "remaining": "Complete0–3 first-party/native/assistive-technology, restricted-role/register/tab and variant/lot/custom-unit/catalogue-change matrices plus operational financial policy; direct API0–4/browser4 coverage and large-history tests are bounded, not full real-use qualification",
       "external_inputs": "X04 X13",
       "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
     },
@@ -207,7 +207,7 @@
       "audit_row": "11B: supplier returns",
       "requirement": "Explicit supplier-return approval/reasons and reviewed lifecycle",
       "evidence": "E27 stock-neutral frozen original-request draft/review/owner approval/cancel, original atomic post, terminal cancellation fence; direct mixed races and real Chromium/Firefox recovery",
-      "remaining": "Qualify first-party employee/register/revocation/pending-return logout-tab and foreign/lot/variant/unit/pagination cases plus final frozen real-use configuration; default-disabled is not release acceptance",
+      "remaining": "E28 adds actual pending-return logout/other-tenant/revoked-bearer recovery and revocation during in-flight posting; complete first-party employee/register/concurrent-tab, foreign/lot/variant/unit plan matrices and final frozen real-use configuration; default-disabled is not release acceptance",
       "external_inputs": "X13",
       "completion_criterion": "Only authorized approved return changes stock once; reasons/history immutable"
     },
@@ -216,8 +216,8 @@
       "status": "U",
       "audit_row": "11B: supplier returns",
       "requirement": "Supplier credit/refund financial ledger and reconciliation",
-      "evidence": "E25 atomic supplied-document ledger/proofs/budgets; E26 first-party private attachments, invoice/credit acknowledgement, partial/final noncash application and immutable documents with lost-response/logout/tenant recovery; default-disabled",
-      "remaining": "Complete mixed-command/new-form/foreign/pagination/role/register acceptance and reviewed archive retention; invoice variances, split receipt matching, cross-currency applications and actual settlement remain unsupported pending explicit contracts. E26 software noncash application never proves supplier cash/provider payment",
+      "evidence": "E25 atomic supplied-document ledger; E26–E28 first-party acknowledgement/noncash application/immutable documents and actual logout/tenant recovery; E28 older103-row balance/private source download agreement; default-disabled",
+      "remaining": "E27 mixed receipt/return/credit/application race and E28 older credit-source pagination accepted within synthetic scope; complete role/register/tab/foreign application and archive operation matrices. Defined variance/partial matching/cross-native conversion/settlement contracts remain unimplemented. No local entry proves supplier cash/provider payment",
       "external_inputs": "X04 X13",
       "completion_criterion": "Return stock and financial evidence reconcile; no payout/provider success inferred from local credit"
     },

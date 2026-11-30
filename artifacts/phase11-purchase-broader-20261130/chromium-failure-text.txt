@@ -1,0 +1,159 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Inventory Management
+
+Live data from ApexPOS POS
+
+Loading...
+WORKING BRANCH
+Main Branch
+Select branch
+Main Shop — Main Branch
+Overview
+Goods Received
+Stock Adjustment
+Stock Take
+Purchasing & Counts
+Branches & Transfers
+Valuation
+History
+Refresh
+Purchasing, counts & documents
+
+Drafts and purchase approval do not change stock. Receiving, returns and reviewed count variances post through the stock ledger.
+
+purchasing
+counts
+documents
+Reload current records
+
+Action confirmed. Current records reloaded.
+
+Suppliers
+Supplier name
+Contact details
+Save supplier
+Synthetic terms vendor · active
+Purchase order draft
+Supplier
+Choose supplier
+Synthetic terms vendor
+Product: search name, SKU or barcode
+
+Searching…
+
+Selected: Synthetic FX second
+
+PRODUCT	SKU / BARCODE	CATEGORY	UNIT	PRICE	BRANCH STOCK	SELECT
+Previous products
+Next products
+Variant
+Base stock
+Order quantity
+Base / purchase unit
+Cost per ordered unit
+Add purchase line
+Save new PO draft
+Purchase tax, ETA and original currency
+
+Qualification mode only. Order values are commitment estimates. Choose the inventory basis explicitly; this does not decide tax recovery or record a supplier invoice/payment.
+
+Editing draft ef1f0f42-6589-4b0d-abb0-9e4e881b7257 version 1. Selection or version changed. Reload that draft before saving.Use these lines for a new terms draft
+
+Expected delivery dateDelivery date explicitly unknownOriginal purchase currency
+Choose configured currency
+USD · 2 places
+XFX4 · 4 places
+
+Base USD; frozen foreign units per base 3.7000000000. Rate f6497f54-15aa-4a32-8b8c-920800c5fa33. Current configuration is checked again on approval.
+
+Purchase tax percentageOriginal price tax treatment
+Choose treatment
+Includes tax
+Tax added
+Inventory cost basis
+Choose approved basis
+Net of purchase tax
+Including purchase tax
+Review purchase terms and base costs
+
+Review only. Nothing approved, reserved, received or paid.
+
+Purchase orders
+Synthetic terms vendor · received · ef1f0f42Synthetic terms vendor · received · 0d8ba8f1
+Synthetic terms vendor · received
+
+Synthetic FX first × 3.001 each · 2.16 USD
+
+Synthetic FX second × 2 each · 2.97 USD
+
+Frozen purchasing terms
+
+ETA 2027-02-15; original XFX4 (4 places), rate 3.7000000000; tax 17.5% included; inventory basis gross.
+
+Commitment net 39.1562, tax 6.8523, gross 46.0085. This is not an invoice or payment.
+
+Return to supplier
+Original receipt
+Choose original receipt
+SYN-FX-1 · c77ad7a3
+SYN-FX-0 · 74ecbce4
+Receipt line
+Choose received line
+Quantity returnedReturn reasonSave supplier-return draft — no stock change
+
+This records stock returned, not a supplier payment or credit confirmation.
+
+Supplier-return approval plans
+cancelled return · 1 · b6b7a5b6posted return · 3 · 547d4f54
+Supplier documents, credits and payable applications
+
+Qualification mode only. Choose an original valued PO to work with its supplier. An order estimate or stock return is not a supplier invoice or acknowledged credit. Applications are noncash accounting; no payment/provider action is available.
+
+Original PO ef1f0f42-6589-4b0d-abb0-9e4e881b7257 · Synthetic terms vendor. Saved XFX4, rate 3.7000000000
+
+Retain actual supplied source
+Supplier source purpose
+Choose document purpose
+Supplier invoice
+Supplier credit note
+Private supplier source file
+
+Original bytes stay private and are downloaded as opaque attachments. They are never rendered here or represented as provider-verified. Customer receipt logos are separate.
+
+Retain supplied supplier document
+Review supplier accounting action
+Supplier action
+Acknowledge supplied invoice
+Acknowledge supplied credit note
+Apply acknowledged credit to payable
+Exact supplied document referenceSupplied document issue dateActual original-currency document amount
+
+Match whole original valued receipts. Price/quantity variances need a separate reviewed workflow and cannot be silently posted.
+
+SYN-FX-1 · original receipt c77ad7a3-82a3-40b8-b596-3af01ab9f319SYN-FX-0 · original receipt 74ecbce4-7254-4e42-8307-d1fe5c5c2b0fI reviewed the actual supplied invoice and its original reference, amount and source evidenceReview supplier allocation
+Recorded supplier balances
+Reload supplier balances
+supplier_invoice · SYN-INVOICE-1: acknowledged 3.45, applied 3.4500, remaining 0.0000 USD; cleared_by_credits. This does not mean paid.
+supplier_credit · SYN-CREDIT-1: acknowledged 3.45, applied 3.4500, remaining 0.0000 USD; fully_applied. This does not mean paid.
+Previous supplier balancesOlder supplier balances
+
+Updating dashboard summary...

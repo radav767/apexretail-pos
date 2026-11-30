@@ -1,0 +1,28 @@
+{
+  "parent_commit": "609158078908f1c1076228bd7c9b83b753bf1562",
+  "scope": "bounded synthetic API/first-party purchasing acceptance, default-disabled; no release or supplier payment acceptance",
+  "source_sha256": {
+    "backoffice/src/pages/SupplierLedgerPanel.tsx": "cdb210d945a82ea312e73c8954b57f3ca2d88775b020ca1c40a8d7dfa1fd79a4",
+    "backend/tests/test_phase11_purchase_acceptance.py": "42b2dc7678e81b4278846117109a9bd7d0e9e28a370b92c34554e36f5296e671"
+  },
+  "evidence_sha256": {
+    "artifacts/phase11-purchase-broader-20261130/COMMANDS.md": "44be1f5bd5b3b43ccb52e3aeff57a59ff51bd3a937a5eb5a51bcb2569a464878",
+    "artifacts/phase11-purchase-broader-20261130/backoffice-build.log": "004723ec1b310a3a12488275cf6818827f34eb1d11f1df1ffaf8252c4d38c443",
+    "artifacts/phase11-purchase-broader-20261130/build-result.json": "9b70040235e6cb49a3135e29c970992489424726d3d1a7245d936226901f8c2d",
+    "artifacts/phase11-purchase-broader-20261130/chromium-failure-text.txt": "b4077a6827f9f43bbdb49cb01cae72e61d7888199584abf76509987d13edc2c1",
+    "artifacts/phase11-purchase-broader-20261130/chromium-failure.png": "5571f8de90f0e7d772762ae6e6ae494942f49178cbff4cbb899d9e9ca5e86ec0",
+    "artifacts/phase11-purchase-broader-20261130/chromium-result.json": "81160568d766632155a9a3fa921b96a052bf09a5283672416b1069261e969268",
+    "artifacts/phase11-purchase-broader-20261130/chromium-shell-attempt-2e1d3532.log": "8504e6aa5fc179efe8a7f7e6906801bd52b0d4bfa6fb386d426987265aaed63f",
+    "artifacts/phase11-purchase-broader-20261130/chromium-shell-attempt-45787a29.log": "f4c5903c446caca5232d3cf4b812b1ad0e1b0ed156ef35cd313304c6e5e91cb4",
+    "artifacts/phase11-purchase-broader-20261130/chromium-shell.log": "f4c5903c446caca5232d3cf4b812b1ad0e1b0ed156ef35cd313304c6e5e91cb4",
+    "artifacts/phase11-purchase-broader-20261130/firefox-result.json": "22377968756f893942eeef0bc94dc87e25eb1eb30d0011c92b51277477e64e54",
+    "artifacts/phase11-purchase-broader-20261130/firefox-shell.log": "f4c5903c446caca5232d3cf4b812b1ad0e1b0ed156ef35cd313304c6e5e91cb4",
+    "artifacts/phase11-purchase-broader-20261130/initial-64-tests.log": "5a5beedb5be86a3971ab7cac589d9bad6a14cc9cd6c197aee1410d10caffe6d7",
+    "artifacts/phase11-purchase-broader-20261130/pos-web-build.log": "d7b957f1f16604e11b34aa5d1112addbf1059a6907f0883824a42e49121c6239",
+    "artifacts/phase11-purchase-broader-20261130/qualify.py": "cd038ecb1c5851424d653961dcccf63963f811300a4324751adcd58807254f6b",
+    "artifacts/phase11-purchase-broader-20261130/rebuild.py": "19c38ea3abd8090b4be73f357c734b2dace88c4a4628540161335b8df14b27d3",
+    "artifacts/phase11-purchase-broader-20261130/run-shell.py": "a45d47f0c90565b739f6aa476b7dbdfbef3d90fba88b38f701afaaa21ef41bd7",
+    "artifacts/phase11-purchase-broader-20261130/shell.mjs": "e75494a5baa5e1867f66116a7cfefdd9fea57b8b1230ca56356ba31d17b08b67",
+    "artifacts/phase11-purchase-broader-20261130/tests.log": "8c174a3d439763a0757ef20dba5ccc0e447923155b608229627a7a40bdeea7d7"
+  }
+}

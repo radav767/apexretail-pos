@@ -1,0 +1,3 @@
+AssertionError The expression evaluated to a falsy value:
+
+  assert.ok(fxReceipts.every(receipt=>receipt.financial_allocations.exchange_rate_snapshot==='3.7'))
