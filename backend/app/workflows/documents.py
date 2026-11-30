@@ -11,7 +11,7 @@ from .core import WorkflowService,atomic
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def digest(value):return hashlib.sha256(value.encode('utf8')).hexdigest()
 def text(value):return html.escape('Unavailable' if value is None else str(value),quote=True)
-PERMISSIONS={'sale':'sales_receipt_reprint','quotation':'quotations_manage','purchase_order':'inventory_receive','supplier_receipt':'inventory_receive','supplier_return':'inventory_adjust','count_sheet':'inventory_count','supplier_invoice':'business_settings_manage','supplier_credit':'business_settings_manage','supplier_application':'business_settings_manage'}
+PERMISSIONS={'sale':'sales_receipt_reprint','quotation':'quotations_manage','purchase_order':'inventory_receive','supplier_receipt':'inventory_receive','supplier_return':'inventory_adjust','count_sheet':'inventory_count','supplier_invoice':'business_settings_manage','supplier_credit':'business_settings_manage','supplier_application':'business_settings_manage','supplier_invoice_v2':'business_settings_manage','supplier_application_v2':'business_settings_manage'}
 
 def render(template,snapshot):
     if template.get('layout_version')==2:
@@ -95,6 +95,21 @@ class DocumentService(WorkflowService):
             return row.branch_id,{'title':'Quotation','identity':row.number,'source_id':str(row.id),'notice':'NOT A PAYMENT RECEIPT. '+('Frozen terms; validity '+str(row.quotation_valid_until) if row.quotation_terms else 'Draft estimate; terms not frozen.'),
                 'rows':[{'name':i.name,'quantity':str(i.quantity),'amount':str(i.price)+' unit price'} for i in items if i.quantity>0],
                 'totals':{'State':state(row),**({'Total':row.quotation_terms['total'],'Tax':row.quotation_terms['tax'],'Currency':row.quotation_terms['currency']} if row.quotation_terms else {})}}
+        if data.source_kind in {'supplier_invoice_v2','supplier_application_v2'}:
+            record=await self.record(data.company_id,data.source_id,data.source_kind);await context(self.db,self.actor,data.company_id,record.branch_id);p=record.payload
+            totals={'Currency':p['currency_code'],'Base currency':p['base_currency_code'],'Original supplied amount':p['amount_original'],'Payment moved':'No','Provider confirmation':'None'}
+            if data.source_kind=='supplier_invoice_v2':
+                totals.update({'Supplied reference':p['reference'],'Supplied issue date':p['issued_on'],'Actual payable base':p['amount_base'],'Frozen rate':p['exchange_rate_snapshot'],'Supplied source SHA256':p['evidence_sha256']})
+                for category in ['matched','actual','variance']:
+                    for field in ['net_original','tax_original','gross_original','net_base','tax_base','gross_base']:
+                        totals[category+' '+field]=str(sum((Decimal(r[category][field]) for r in p['matches']),Decimal(0)))
+                totals['Original allocated inventory base']=str(sum((Decimal(r['matched']['inventory_value_base']) for r in p['matches']),Decimal(0)))
+                rows=[{'name':str(r['source_receipt_name'])+' (order: '+r['source_order_name']+')','quantity':r['quantity']+' '+r['unit']+' ('+r['conversion']+' '+r['base_unit']+' per ordered unit)','amount':'Original movement base-unit cost '+r['movement_unit_cost']+'; allocated inventory '+r['matched']['inventory_value_base']+'; matched gross '+r['matched']['gross_original']+'; supplied net '+r['actual']['net_original']+' tax '+r['actual']['tax_original']+'; variance '+r['variance']['gross_original']+'; '+r['variance_reason']} for r in p['matches']]
+            else:
+                totals['Original application amount']=totals.pop('Original supplied amount')
+                totals.update({'Credit base reduction':p['credit_base'],'Payable base reduction':p['invoice_base'],'FX/rounding variance base':p['variance_base']})
+                rows=[{'name':'Original acknowledged credit','quantity':None,'amount':p['credit_id']},{'name':'Original '+p['invoice_contract']+' payable','quantity':None,'amount':p['invoice_id']}]
+            return record.branch_id,{'title':'Recorded versioned supplier accounting','identity':p.get('reference',str(record.id)),'source_id':str(record.id),'notice':'INTERNAL ACCOUNTING RECORD. Original received capacity/stock valuation, actual supplied invoice and reviewed variance are separate. Not a supplier/fiscal invoice, payment, provider confirmation or stock posting. Original bytes remain frozen.','rows':rows,'totals':totals}
         if data.source_kind in {'supplier_invoice','supplier_credit','supplier_application'}:
             record=await self.record(data.company_id,data.source_id,data.source_kind)
             await context(self.db,self.actor,data.company_id,record.branch_id)

@@ -1,0 +1,136 @@
+..........F........................................................ [ 84%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+_ InvoiceMatchingTests.test_original_proof_does_not_transfer_actor_branch_or_register _
+
+self = <test_phase11_invoice_matching.InvoiceMatchingTests testMethod=test_original_proof_does_not_transfer_actor_branch_or_register>
+
+    async def test_original_proof_does_not_transfer_actor_branch_or_register(self):
+        from datetime import datetime,timezone
+        from fastapi import HTTPException
+        from app.employees.permissions import normalize_permissions
+        await self.seed();body=await self.reviewed(await self.invoice());await self.request('/invoices',body)
+        employee=self.employee;employee.role='administrator';employee.permissions=normalize_permissions('administrator',{'product_costs_view':True});await self.db.commit()
+        actor=AuthActor(actor_type='employee',company_id=self.c,role=employee.role,employee=employee,permissions=employee.permissions,pos_session=self.session,authenticated_session_version=employee.session_version)
+>       with self.assertRaises(HTTPException) as denied:await InvoiceServiceV2(self.db,actor).acknowledge_v2(InvoiceInputV2(**body))
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_phase11_invoice_matching.py:210:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+apexpos-phase11/backend/app/workflows/core.py:119: in execute
+    try:return await method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/app/workflows/invoice_matching.py:89: in acknowledge_v2
+    self.permission(data.company_id)
+apexpos-phase11/backend/app/workflows/supplier_ledger.py:65: in permission
+    def permission(self,company):self.authorize(company,owner=True);self.costs(company)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/app/workflows/core.py:14: in authorize
+    actor_identity(self.actor,company)
+apexpos-phase11/backend/app/sales/commands.py:47: in actor_identity
+    if actor.pos_session and (actor.pos_session.revoked_at or actor.pos_session.session_version != entity.session_version):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:569: in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1096: in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1126: in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/state.py:828: in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:1674: in load_scalar_attributes
+    result = load_on_ident(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:510: in load_on_ident
+    return load_on_pk_identity(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:695: in load_on_pk_identity
+    session.execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2373: in execute
+    return self._execute_internal(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2261: in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2113: in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:2: in _connection_for_bind
+    ???
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:1240: in _connection_for_bind
+    transaction = conn.begin_nested()
+                  ^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:943: in begin_nested
+    return NestedTransaction(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2812: in __init__
+    self._savepoint = self.connection._savepoint_impl()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1158: in _savepoint_impl
+    self.engine.dialect.do_savepoint(self, name)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:768: in do_savepoint
+    connection.execute(expression.SavepointClause(name))
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1421: in execute
+    return meth(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1848: in _execute_context
+    return self._exec_single_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2368: in _handle_dbapi_exception
+    raise exc_info[1].with_traceback(exc_info[2])
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def await_only(awaitable: Awaitable[_T]) -> _T:
+        """Awaits an async function in a sync method.
+
+        The sync method must be inside a :func:`greenlet_spawn` context.
+        :func:`await_only` calls cannot be nested.
+
+        :param awaitable: The coroutine to call.
+
+        """
+        # this is called in the context greenlet while running fn
+        current = getcurrent()
+        if not getattr(current, "__sqlalchemy_greenlet_provider__", False):
+            _safe_cancel_awaitable(awaitable)
+
+>           raise exc.MissingGreenlet(
+                "greenlet_spawn has not been called; can't call await_only() "
+                "here. Was IO attempted in an unexpected place?"
+            )
+E           sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:123: MissingGreenlet
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-118' coro=<PurchaseTermsTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_purchase_terms.py:19> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.245 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-120' coro=<InvoiceMatchingTests.test_original_proof_does_not_transfer_actor_branch_or_register() running at /tmp/apexpos-phase11/backend/tests/test_phase11_invoice_matching.py:207> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181, WorkerThread.stop()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.294 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_invoice_matching.py::InvoiceMatchingTests::test_original_proof_does_not_transfer_actor_branch_or_register
+1 failed, 78 passed, 3 warnings, 5 subtests passed in 101.17s (0:01:41)

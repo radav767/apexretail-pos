@@ -8,7 +8,7 @@ from .schema import SupplierInput,POInput,VersionCommand,ReceiveInput,SupplierRe
 router=APIRouter(prefix='/inventory/workflows',tags=['Stock workflows'])
 def service(db=Depends(get_db),actor=Depends(get_auth_actor)):return ProcurementService(db,actor)
 @router.get('/{company_id}')
-async def records(company_id:UUID,kind:Literal['supplier','po','count','template','document','supplier_invoice','supplier_credit','supplier_application','supplier_evidence','return_plan'],branch_id:UUID|None=None,limit:int=Query(default=100,ge=1,le=100),offset:int=Query(default=0,ge=0),svc=Depends(service)):
+async def records(company_id:UUID,kind:Literal['supplier','po','count','template','document','supplier_invoice','supplier_credit','supplier_application','supplier_evidence','return_plan','supplier_invoice_v2','supplier_application_v2'],branch_id:UUID|None=None,limit:int=Query(default=100,ge=1,le=100),offset:int=Query(default=0,ge=0),svc=Depends(service)):
     return await svc.list(company_id,kind,branch_id,limit,offset)
 @router.get('/{company_id}/{record_id}')
 async def record(company_id:UUID,record_id:UUID,svc=Depends(service)):

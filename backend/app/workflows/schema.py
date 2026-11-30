@@ -68,7 +68,7 @@ class TemplateInput(Command):
     blocks:list[TemplateBlock|LogoBlock|SourceBlock]=Field(min_length=1,max_length=20)
 class DocumentInput(Command):
     template_id:UUID
-    source_kind:Literal['sale','quotation','purchase_order','supplier_receipt','supplier_return','count_sheet','supplier_invoice','supplier_credit','supplier_application']
+    source_kind:Literal['sale','quotation','purchase_order','supplier_receipt','supplier_return','count_sheet','supplier_invoice','supplier_credit','supplier_application','supplier_invoice_v2','supplier_application_v2']
     source_id:UUID
 
 class PODraftUpdate(POInput):

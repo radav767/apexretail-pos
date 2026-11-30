@@ -1,0 +1,4 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade p11ao_supplier_return_plans -> p11ap_partial_supplier_invoices, Additive versioned receipt matching/variance and combined noncash applications.
+{"synthetic_only": true, "start": "p11ao_supplier_return_plans", "head": "p11ap_partial_supplier_invoices", "application_workers_started": false}

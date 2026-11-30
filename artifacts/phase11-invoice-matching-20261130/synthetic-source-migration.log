@@ -1,0 +1,4 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade p11ap_partial_supplier_invoices -> p11aq_supplier_match_source, Bind new slice stock/name/unit provenance without changing any historical guard.
+{"synthetic_only": true, "start": "p11ap_partial_supplier_invoices", "head": "p11aq_supplier_match_source", "application_workers_started": false}

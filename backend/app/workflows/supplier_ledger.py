@@ -8,7 +8,7 @@ from typing import Literal
 from uuid import UUID,uuid4
 from fastapi import APIRouter,Depends,HTTPException,Query,Response
 from fastapi.routing import APIRoute
-from sqlalchemy import select,func,text
+from sqlalchemy import select,func,text,or_,union_all,literal
 from sqlalchemy.exc import DBAPIError
 from pydantic import Field,StrictBool,field_validator
 from app.models import WorkflowRecord,WorkflowCommand,SupplierLedgerEntry as Entry,SupplierInvoiceReceipt as Link,SupplierCreditApplication as Applied
@@ -122,6 +122,8 @@ class SupplierService(WorkflowService):
                 receipt=await self.db.get(WorkflowCommand,key)
                 if not receipt or receipt.company_id!=data.company_id or receipt.record_id!=po.id or receipt.kind!='po_receive' or not receipt.result.get('financial_allocations'):raise HTTPException(404,'Matched original receipt not found')
                 if (await self.db.execute(select(Link.receipt_id).where(Link.receipt_id==key))).first():raise HTTPException(409,'Original receipt is already matched to a supplier invoice')
+                from app.models import SupplierInvoiceMatch
+                if (await self.db.execute(select(SupplierInvoiceMatch.invoice_id).where(SupplierInvoiceMatch.receipt_id==key))).first():raise HTTPException(409,'Original receipt has versioned partial matches; use the versioned matching contract')
                 rows=receipt.result['financial_allocations']['rows'];native+=sum((Decimal(r['gross_original']) for r in rows),Decimal(0));base+=sum((Decimal(r['gross_base']) for r in rows),Decimal(0));receipts.append(key)
             if native!=data.amount_original or base<=0:raise HTTPException(409,'Supplied invoice differs from matched receipt terms; explicit variance review required')
         else:
@@ -149,6 +151,8 @@ class SupplierService(WorkflowService):
         from .purchase_terms import require_posting
         require_posting()
         await self.branch(data.company_id,data.branch_id);await lock(self.db,data.company_id,data.supplier_id)
+        from app.models import SupplierApplicationV2
+        if (await self.db.execute(select(SupplierApplicationV2.id).where(or_(SupplierApplicationV2.credit_id==data.credit_id,SupplierApplicationV2.legacy_invoice_id==data.invoice_id)).limit(1))).first():raise HTTPException(409,'This source uses combined versioned allocation; review a v2 application without replacing the original pending request')
         credit=await self.db.get(Entry,data.credit_id);invoice=await self.db.get(Entry,data.invoice_id)
         if not credit or not invoice or credit.kind!='credit' or invoice.kind!='invoice' or any(r.company_id!=data.company_id or r.branch_id!=data.branch_id or r.supplier_id!=data.supplier_id for r in [credit,invoice]):raise HTTPException(403,'Supplier credit/payable scope differs')
         if (credit.currency_code,credit.currency_places,credit.base_currency_code)!=(invoice.currency_code,invoice.currency_places,invoice.base_currency_code):raise HTTPException(409,'Cross-currency supplier applications require a separate qualified conversion contract')
@@ -164,12 +168,18 @@ class SupplierService(WorkflowService):
         return await self.finish(data,'supplier_application',row,proof)
     async def balances(self,company,branch,supplier,limit=100,offset=0):
         await self.current_context(company,branch);self.permission(company)
-        applied_credit=select(Applied.credit_id.label('id'),func.sum(Applied.amount_original).label('used')).group_by(Applied.credit_id).subquery()
-        applied_invoice=select(Applied.invoice_id.label('id'),func.sum(Applied.amount_original).label('used')).group_by(Applied.invoice_id).subquery()
-        query=select(Entry,WorkflowRecord,func.coalesce(applied_credit.c.used,applied_invoice.c.used,0)).join(WorkflowRecord,WorkflowRecord.id==Entry.id).outerjoin(applied_credit,applied_credit.c.id==Entry.id).outerjoin(applied_invoice,applied_invoice.c.id==Entry.id).where(Entry.company_id==company,Entry.branch_id==branch)
-        if supplier:query=query.where(Entry.supplier_id==supplier)
-        rows=(await self.db.execute(query.order_by(Entry.created_at,Entry.id).limit(limit).offset(offset))).all()
-        return {'scope':'single-statement original supplier balances; noncash applications are not settlement','payment_moved':False,'limit':limit,'offset':offset,'entries':[{**self.view(record),'applied_original':str(used),'remaining_original':str(entry.amount_original-used),'accounting_state':'cleared_by_credits' if entry.kind=='invoice' and used==entry.amount_original else 'fully_applied' if entry.kind=='credit' and used==entry.amount_original else 'open'} for entry,record,used in rows]}
+        from app.models import SupplierInvoiceV2,SupplierApplicationV2
+        def usage(old_id,old_amount,new_id,new_amount):
+            combined=union_all(select(old_id.label('id'),old_amount.label('amount')),select(new_id.label('id'),new_amount.label('amount'))).subquery()
+            return select(combined.c.id,func.sum(combined.c.amount).label('used')).group_by(combined.c.id).subquery()
+        credit=usage(Applied.credit_id,Applied.amount_original,SupplierApplicationV2.credit_id,SupplierApplicationV2.amount_original)
+        invoice=usage(Applied.invoice_id,Applied.amount_original,SupplierApplicationV2.legacy_invoice_id,SupplierApplicationV2.amount_original)
+        invoice_v2=select(SupplierApplicationV2.invoice_v2_id.label('id'),func.sum(SupplierApplicationV2.amount_original).label('used')).group_by(SupplierApplicationV2.invoice_v2_id).subquery()
+        universe=union_all(select(Entry.id,Entry.company_id,Entry.branch_id,Entry.supplier_id,Entry.amount_original,Entry.created_at),select(SupplierInvoiceV2.id,SupplierInvoiceV2.company_id,SupplierInvoiceV2.branch_id,SupplierInvoiceV2.supplier_id,SupplierInvoiceV2.amount_original,SupplierInvoiceV2.created_at)).subquery()
+        query=select(WorkflowRecord,universe.c.amount_original,func.coalesce(credit.c.used,invoice.c.used,invoice_v2.c.used,0)).join(universe,universe.c.id==WorkflowRecord.id).outerjoin(credit,credit.c.id==universe.c.id).outerjoin(invoice,invoice.c.id==universe.c.id).outerjoin(invoice_v2,invoice_v2.c.id==universe.c.id).where(universe.c.company_id==company,universe.c.branch_id==branch)
+        if supplier:query=query.where(universe.c.supplier_id==supplier)
+        rows=(await self.db.execute(query.order_by(universe.c.created_at,universe.c.id).limit(limit).offset(offset))).all()
+        return {'scope':'single-statement original supplier balances; noncash applications are not settlement','payment_moved':False,'limit':limit,'offset':offset,'entries':[{**self.view(record),'invoice_contract':'v2' if record.kind=='supplier_invoice_v2' else 'legacy','applied_original':str(used),'remaining_original':str(amount-used),'accounting_state':'cleared_by_credits' if record.kind in {'supplier_invoice','supplier_invoice_v2'} and used==amount else 'fully_applied' if record.kind=='supplier_credit' and used==amount else 'open'} for record,amount,used in rows]}
 
 class BoundedEvidenceRoute(APIRoute):
     def get_route_handler(self):

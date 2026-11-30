@@ -9,6 +9,7 @@ from app.inventory import router as inventory
 from app.workflows.router import router as workflows_router
 from app.workflows.supplier_ledger import router as supplier_ledger_router
 from app.workflows.return_plans import router as return_plans_router
+from app.workflows.invoice_matching import router as invoice_matching_router
 from app.workflows.media import router as document_media_router
 from app.workflows.outputs import router as document_outputs_router
 from app.workflows.delivery import router as document_delivery_router
@@ -102,6 +103,7 @@ app.include_router(auth.router, prefix="/api")
 app.include_router(products.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")
 app.include_router(inventory.router, prefix="/api")
+app.include_router(invoice_matching_router, prefix="/api")
 app.include_router(return_plans_router, prefix="/api")
 app.include_router(supplier_ledger_router, prefix="/api")
 app.include_router(workflows_router, prefix="/api")

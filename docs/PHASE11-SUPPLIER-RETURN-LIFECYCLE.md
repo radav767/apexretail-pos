@@ -12,7 +12,9 @@ The original legacy stock request body, UUID, kind `supplier_return`, PO record 
 
 Serialize the original posting UUID before plan/PO locks for create/review/approve/cancel/post. Cancellation atomically records the existing original actor-bound cancellation fence, preventing delayed unposted copies. Authorized stock-neutral cancellation remains available after subscription expiry or mode-off; current identity/register/role checks remain mandatory. Posted/cancelled are terminal. A successful post changes the plan state in the same transaction as the existing single original return movement, PO version, financial claim and original command proof; no nested service commit. Supplier-credit acknowledgement remains a later separate supplied-document action, never an effect of stock approval/posting.
 
-## Remaining invoice variance and partial-match contract (not implemented)
+## Invoice variance and partial-match contract — original checkpoint
+
+Implementation update30November2026: [separate v2 contract](PHASE11-PARTIAL-INVOICE-V2.md) and E29 implement the bounded received-slice/explicit variance and combined credit application workflow in default-disabled qualification mode. The following paragraph records the preimplementation boundary; it is superseded for that bounded software subset only. Cross-native conversion, return-claim-exceeding credits, actual settlement and full real-use release acceptance remain unavailable. Original immutable whole-receipt evidence is untouched.
 
 Exact whole-GRN invoice matching remains the only supported acknowledgement today. Extend through a separate versioned invoice contract; never add defaults to existing retained DTOs. Match explicit original receipt/line/quantity slices against unconsumed invoice budgets under supplier→PO→receipt serialization. A return does not reopen invoiced capacity; subsequent supplier credits are separate. Cumulative native/base net/tax/gross final residuals must conserve original receipt amounts across partial invoices, independent retries and races.
 

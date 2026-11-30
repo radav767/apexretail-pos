@@ -34,8 +34,8 @@ class WorkflowService:
         else:self.authorize(row.company_id,'business_settings_manage')
     def document_authority(self,company,source_kind):
         from .documents import PERMISSIONS
-        self.authorize(company,PERMISSIONS[source_kind],owner=source_kind in {'supplier_invoice','supplier_credit','supplier_application'})
-        if source_kind in {'purchase_order','supplier_receipt','supplier_return','supplier_invoice','supplier_credit','supplier_application'}:self.costs(company)
+        self.authorize(company,PERMISSIONS[source_kind],owner=source_kind in {'supplier_invoice','supplier_credit','supplier_application','supplier_invoice_v2','supplier_application_v2'})
+        if source_kind in {'purchase_order','supplier_receipt','supplier_return','supplier_invoice','supplier_credit','supplier_application','supplier_invoice_v2','supplier_application_v2'}:self.costs(company)
     async def record(self,company,record_id,kind=None,lock=False):
         self.authorize(company)
         query=select(WorkflowRecord).where(WorkflowRecord.company_id==company,WorkflowRecord.id==record_id)
