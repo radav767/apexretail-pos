@@ -130,12 +130,12 @@ audit_rows=re.findall(r'^\| \*\*([^*]+)\*\*',original,re.M)
 assert set(audit_rows)=={r['audit_row'] for r in rows},'Original audit row omitted or renamed'
 assert len({r['id'] for r in rows})==len(rows)
 assert all(r['status'] in labels for r in rows)
-payload={'as_of':'2026-11-30','reviewed_source':'1459382 plus E23 atomic collected-credit source manifest','application_evidence_source':'9983502','production_deployed':False,'status_labels':labels,'original_audit_row_count':len(audit_rows),'requirements':rows}
+payload={'as_of':'2026-11-30','reviewed_source':'b026763 plus subsequent coherent programme source/evidence manifests','application_evidence_source':'9983502','production_deployed':False,'status_labels':labels,'original_audit_row_count':len(audit_rows),'requirements':rows}
 here=Path(__file__).resolve().parent
 (here/'requirements.json').write_text(json.dumps(payload,indent=2,ensure_ascii=False)+'\n')
 head='''# Phase11A–11M complete requirement reconciliation
 
-30November2026. [Current user scope](PHASE11-CURRENT-SCOPE.md) supersedes the limited release. Baseline: every feature row and its component clauses in the [original audit](PHASE11-AUDIT-2026-11-18.md#3-feature-by-feature-gaps), plus its safety/test/release requirements. Source reviewed:1459382 plus E23 atomic collected-credit source manifest; earlier ordinary selling evidence:9983502. This is a source/evidence reconciliation, not whole-system acceptance or a deployed feature claim.
+30November2026. [Current user scope](PHASE11-CURRENT-SCOPE.md) supersedes the limited release. Baseline: every feature row and its component clauses in the [original audit](PHASE11-AUDIT-2026-11-18.md#3-feature-by-feature-gaps), plus its safety/test/release requirements. Source reviewed:b026763/E23–E31 and subsequent coherent programme source/evidence manifests; earlier ordinary selling evidence:9983502. This is a source/evidence reconciliation, not whole-system acceptance or a deployed feature claim.
 
 **A** = implemented and accepted for real use; **U** = implemented but test-only/unaccepted (including partial implementations); **M** = missing; **B** = blocked by the named credentials/provider/hardware/assets/input. Missing code remains explicit even where external acceptance is also required. Status never comes from test totals. J01 is accepted only for verified user-approved original artwork provenance. Full requested release qualification/operational acceptance has not occurred; no test total or branding increment implies it. Existing live POS can record real sales; this classification does not deny that or permit replacing its data.
 
