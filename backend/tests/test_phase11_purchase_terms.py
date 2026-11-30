@@ -111,3 +111,22 @@ class PurchaseTermsTests(unittest.IsolatedAsyncioTestCase):
         from pydantic import ValidationError
         with self.assertRaises(ValidationError) as error:Settings(_env_file=None,app_env='production',purchase_terms_mode='test')
         self.assertIn('Purchase terms test mode requires APP_ENV=test',str(error.exception))
+
+    async def test_terms_review_derives_decimal_cost_without_mutation_and_expired_denial(self):
+        await self.draft(True)
+        body={**self.body,'company_id':str(self.c),'request_id':str(uuid4()),'lines':[{**self.body['lines'][0],'unit_cost':'99'}]}
+        quote=await self.post('/purchase-orders/v2/review',body)
+        self.assertTrue(quote['review_only']);self.assertTrue(quote['reserves_nothing']);self.assertEqual(quote['lines'][0]['unit_cost'],'0.33')
+        self.assertIsNone(await self.db.get(WorkflowCommand,UUID(body['request_id'])));self.assertEqual(await self.stock(),100)
+        caps=await self.client.get(f'/api/inventory/workflows/capabilities/{self.c}/current');self.assertTrue(caps.json()['purchase_terms_available'])
+        sub=(await self.db.execute(select(CompanySubscription).where(CompanySubscription.company_id==self.c))).scalar_one();sub.status='expired';await self.db.commit()
+        await self.post('/purchase-orders/v2/review',body,402)
+
+    async def test_large_native_total_cannot_create_an_unrepresentable_supplier_payable(self):
+        from app.workflows.purchase_terms import PurchaseTerms,calculate
+        from app.workflows.schema import POLine
+        from fastapi import HTTPException
+        await self.draft()
+        terms=PurchaseTerms(**{**self.terms,'currency_code':'X4','currency_places':4,'exchange_rate_snapshot':'1000000000','exchange_rate_id':str(uuid4()),'tax_rate':'0','prices':[{'line_id':self.line,'unit_price':'100000000'}]})
+        with self.assertRaises(HTTPException) as error:calculate([POLine(line_id=self.line,product_id=self.p,quantity='1000000',unit='each',unit_cost='.10')],terms)
+        self.assertEqual(error.exception.status_code,422);self.assertIn('original supplier-ledger bound',error.exception.detail)

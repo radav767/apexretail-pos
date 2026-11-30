@@ -193,3 +193,20 @@ class SupplierLedgerTests(unittest.IsolatedAsyncioTestCase):
         await self.ledger('/evidence',{**data,'branch_id':str(uuid4())},404)
         await self.ledger('/evidence',{**data,'content_type':'text/html'},422)
         r=await self.client.get(f"/api/inventory/workflows/{self.c}/{first['id']}");self.assertEqual(r.status_code,200,r.text);self.assertNotIn('data_base64',r.json()['payload'])
+
+    async def test_read_only_supplier_reviews_reserve_nothing_and_recheck_actual_post(self):
+        await self.seed();body=await self.invoice_command()
+        before=(await self.db.execute(select(func.count()).select_from(WorkflowCommand).where(WorkflowCommand.company_id==self.c))).scalar_one()
+        quote=await self.ledger('/invoices/review',{**body,'expected_amount_base':'0'})
+        self.assertTrue(quote['review_only']);self.assertTrue(quote['reserves_nothing']);self.assertEqual(quote['expected_amount_base'],'3.45')
+        self.assertIsNone(await self.db.get(WorkflowCommand,UUID(body['request_id'])))
+        self.assertEqual((await self.db.execute(select(func.count()).select_from(WorkflowCommand).where(WorkflowCommand.company_id==self.c))).scalar_one(),before)
+        invoice=await self.ledger('/invoices',body);credit_body=await self.credit_command()
+        quote=await self.ledger('/credits/review',{**credit_body,'expected_amount_base':'0'});self.assertEqual(quote['expected_amount_base'],'3.45')
+        credit=await self.ledger('/credits',credit_body);application=self.application(invoice,credit,'3.45')
+        quote=await self.ledger('/applications/review',{**application,'expected_credit_base':'0','expected_invoice_base':'0'});self.assertEqual(quote['expected_credit_base'],'3.45')
+        await self.ledger('/applications',self.application(invoice,credit,'1.00'))
+        await self.ledger('/applications',application,409)
+        self.assertIsNone(await self.db.get(WorkflowCommand,UUID(application['request_id'])))
+        from app.core.config import get_settings
+        with patch.object(get_settings(),'purchase_terms_mode','disabled'):await self.ledger('/applications/review',self.application(invoice,credit,'1.00'),503)

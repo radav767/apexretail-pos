@@ -78,7 +78,9 @@ async def capabilities(company_id:UUID,svc=Depends(service)):
     def allowed(permission):return owner if svc.actor.actor_type=='user' else has_permission(svc.actor.permissions or {},permission)
     from app.products.router import can_view_product_cost
     costs=can_view_product_cost(svc.actor)
-    return {'actor_id':str(svc.actor.user.id if svc.actor.user else svc.actor.employee.id),'manage_purchasing':owner,'receive':allowed('inventory_receive') and costs,'return':allowed('inventory_adjust') and costs,'count':allowed('inventory_count'),'approve_count':owner and allowed('inventory_count'),'templates':owner and allowed('business_settings_manage')}
+    from app.core.config import get_settings
+    settings=get_settings()
+    return {'actor_id':str(svc.actor.user.id if svc.actor.user else svc.actor.employee.id),'purchase_terms_available':owner and costs and settings.purchase_terms_mode=='test' and settings.app_env=='test','manage_purchasing':owner,'receive':allowed('inventory_receive') and costs,'return':allowed('inventory_adjust') and costs,'count':allowed('inventory_count'),'approve_count':owner and allowed('inventory_count'),'templates':owner and allowed('business_settings_manage')}
 
 from .schema import CancellationInput
 from .recovery import RecoveryService
@@ -99,3 +101,9 @@ async def create_po_v2(data:POInputV2,svc=Depends(service)):
 async def edit_po_v2(po_id:UUID,data:POEditV2,svc=Depends(service)):
     from .supplier_ledger import response
     return response(await svc.edit_po(po_id,data))
+
+@router.post('/purchase-orders/v2/review')
+async def review_po_v2(data:POInputV2,svc=Depends(service)):
+    from .purchase_terms import review
+    from .supplier_ledger import response
+    return response(await review(svc,data))

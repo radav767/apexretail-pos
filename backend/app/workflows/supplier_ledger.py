@@ -92,11 +92,21 @@ class SupplierService(WorkflowService):
         if duplicate:return await self.finish(data,'supplier_evidence',duplicate,proof)
         row=WorkflowRecord(id=uuid4(),company_id=data.company_id,branch_id=data.branch_id,kind='supplier_evidence',state='retained',payload={'supplier_id':str(data.supplier_id),'purpose':data.purpose,'declared_content_type':data.content_type,'data_base64':data.data_base64,'sha256':hashlib.sha256(raw).hexdigest(),'size_bytes':len(raw),'scope':'private opaque supplied attachment; not rendered or provider-verified'})
         self.db.add(row);return await self.finish(data,'supplier_evidence',row,proof)
+    async def prepare_review(self,data):
+        await self.current_context(data.company_id,data.branch_id);self.permission(data.company_id)
+        from app.subscriptions.write_policy import require_new_write
+        await require_new_write(self.db,data.company_id)
+    async def review(self,data,kind):
+        try:
+            return await (self.apply(data,review=True) if kind=='application' else self.acknowledge(data,kind,review=True))
+        finally:await self.db.rollback()
     @atomic
-    async def acknowledge(self,data,kind):
+    async def acknowledge(self,data,kind,review=False):
         self.permission(data.company_id)
-        old,proof=await self.begin(data,'supplier_'+kind,data.branch_id);self.permission(data.company_id)
-        if old:return old
+        if review:await self.prepare_review(data)
+        else:
+            old,proof=await self.begin(data,'supplier_'+kind,data.branch_id);self.permission(data.company_id)
+            if old:return old
         from .purchase_terms import require_posting
         require_posting()
         await self.branch(data.company_id,data.branch_id)
@@ -121,6 +131,7 @@ class SupplierService(WorkflowService):
             used,base_used=(await self.db.execute(select(func.coalesce(func.sum(Entry.amount_original),0),func.coalesce(func.sum(Entry.amount_base),0)).where(Entry.company_id==data.company_id,Entry.source_return_id==source_return,Entry.kind=='credit'))).one()
             if used+data.amount_original>total:raise HTTPException(409,'Supplier credit exceeds the original unacknowledged return claim')
             native=data.amount_original;base=fraction(claim['gross_base'],used+native,total)-base_used
+        if review:return {'review_only':True,'reserves_nothing':True,'amount_original':str(native),'expected_amount_base':str(base),'currency_code':terms['currency_code'],'base_currency_code':terms['base_currency_code'],'payment_moved':False}
         if base!=data.expected_amount_base:raise HTTPException(409,'Original supplier base allocation changed; review before a new request')
         values={'supplier_id':str(supplier),'po_id':str(po.id),'reference':data.reference,'issued_on':data.issued_on.isoformat(),'evidence_id':str(evidence.id),'evidence_sha256':data.evidence_sha256,'source_return_id':str(source_return) if source_return else None,'receipt_ids':[str(r) for r in receipts],
             'currency_code':terms['currency_code'],'currency_places':p,'base_currency_code':terms['base_currency_code'],'exchange_rate_snapshot':terms['exchange_rate_snapshot'],'amount_original':str(native),'amount_base':str(base),'scope':'authorized operator supplied-document acknowledgement','provider_confirmed':False,'payment_moved':False}
@@ -129,10 +140,12 @@ class SupplierService(WorkflowService):
         self.db.add(entry);await self.db.flush([entry]);self.db.add_all([Link(invoice_id=row.id,receipt_id=key) for key in receipts])
         return await self.finish(data,'supplier_'+kind,row,proof)
     @atomic
-    async def apply(self,data):
+    async def apply(self,data,review=False):
         self.permission(data.company_id)
-        old,proof=await self.begin(data,'supplier_application',data.branch_id);self.permission(data.company_id)
-        if old:return old
+        if review:await self.prepare_review(data)
+        else:
+            old,proof=await self.begin(data,'supplier_application',data.branch_id);self.permission(data.company_id)
+            if old:return old
         from .purchase_terms import require_posting
         require_posting()
         await self.branch(data.company_id,data.branch_id);await lock(self.db,data.company_id,data.supplier_id)
@@ -144,6 +157,7 @@ class SupplierService(WorkflowService):
         used_invoice,invoice_base=(await self.db.execute(select(func.coalesce(func.sum(Applied.amount_original),0),func.coalesce(func.sum(Applied.invoice_base),0)).where(Applied.invoice_id==invoice.id))).one()
         if used_credit+data.amount_original>credit.amount_original or used_invoice+data.amount_original>invoice.amount_original:raise HTTPException(409,'Supplier credit or payable application exceeds remaining original units')
         c=fraction(credit.amount_base,used_credit+data.amount_original,credit.amount_original)-credit_base;i=fraction(invoice.amount_base,used_invoice+data.amount_original,invoice.amount_original)-invoice_base
+        if review:return {'review_only':True,'reserves_nothing':True,'amount_original':str(data.amount_original),'expected_credit_base':str(c),'expected_invoice_base':str(i),'variance_base':str(c-i),'currency_code':credit.currency_code,'base_currency_code':credit.base_currency_code,'payment_moved':False}
         if (c,i)!=(data.expected_credit_base,data.expected_invoice_base):raise HTTPException(409,'Original supplier application rounding changed; review the retained request')
         row=WorkflowRecord(id=uuid4(),company_id=data.company_id,branch_id=data.branch_id,kind='supplier_application',state='recorded',payload={'supplier_id':str(data.supplier_id),'credit_id':str(credit.id),'invoice_id':str(invoice.id),'currency_code':credit.currency_code,'base_currency_code':credit.base_currency_code,'amount_original':str(data.amount_original),'credit_base':str(c),'invoice_base':str(i),'variance_base':str(c-i),'scope':'noncash supplier credit application, not a payment','payment_moved':False,'provider_confirmed':False})
         self.db.add(row);await self.db.flush([row]);self.db.add(Applied(id=row.id,company_id=data.company_id,branch_id=data.branch_id,supplier_id=data.supplier_id,credit_id=credit.id,invoice_id=invoice.id,amount_original=data.amount_original,credit_base=c,invoice_base=i,variance_base=c-i))
@@ -190,3 +204,10 @@ async def download(company_id:UUID,evidence_id:UUID,svc=Depends(service)):
     await svc.current_context(company_id);svc.permission(company_id);row=await svc.record(company_id,evidence_id,'supplier_evidence');raw=base64.b64decode(row.payload['data_base64'],validate=True)
     if hashlib.sha256(raw).hexdigest()!=row.payload['sha256']:raise HTTPException(409,'Original supplier evidence digest differs')
     return Response(raw,media_type='application/octet-stream',headers={'Content-Disposition':f'attachment; filename="supplier-evidence-{evidence_id}.bin"','X-Content-Type-Options':'nosniff','Content-Security-Policy':"sandbox; default-src 'none'",'Cache-Control':'private, no-store'})
+
+@router.post('/invoices/review')
+async def review_invoice(data:InvoiceInput,svc=Depends(service)):return await guarded(svc.review(data,'invoice'))
+@router.post('/credits/review')
+async def review_credit(data:CreditInput,svc=Depends(service)):return await guarded(svc.review(data,'credit'))
+@router.post('/applications/review')
+async def review_application(data:ApplicationInput,svc=Depends(service)):return await guarded(svc.review(data,'application'))

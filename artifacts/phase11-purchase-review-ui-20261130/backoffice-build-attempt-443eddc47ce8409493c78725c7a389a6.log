@@ -1,0 +1,15 @@
+
+> backoffice@0.0.0 build
+> tsc -b && vite build
+
+src/pages/SupplierLedgerPanel.tsx(30,581): error TS1003: Identifier expected.
+src/pages/SupplierLedgerPanel.tsx(30,582): error TS1382: Unexpected token. Did you mean `{'>'}` or `&gt;`?
+src/pages/SupplierLedgerPanel.tsx(30,688): error TS17015: Expected corresponding closing tag for JSX fragment.
+src/pages/SupplierLedgerPanel.tsx(30,694): error TS1382: Unexpected token. Did you mean `{'>'}` or `&gt;`?
+src/pages/SupplierLedgerPanel.tsx(30,697): error TS1003: Identifier expected.
+src/pages/SupplierLedgerPanel.tsx(30,698): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/pages/SupplierLedgerPanel.tsx(31,7): error TS17002: Expected corresponding JSX closing tag for 'section'.
+src/pages/SupplierLedgerPanel.tsx(31,16): error TS1005: ';' expected.
+src/pages/SupplierLedgerPanel.tsx(32,5): error TS2657: JSX expressions must have one parent element.
+src/pages/SupplierLedgerPanel.tsx(34,3): error TS1128: Declaration or statement expected.
+src/pages/SupplierLedgerPanel.tsx(34,13): error TS1109: Expression expected.

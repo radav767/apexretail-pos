@@ -1,0 +1,43 @@
+{
+  "parent_commit": "6adb595578b9f72c1b12c493be217372224e3cb2",
+  "scope": "bounded actual Backoffice shell/API subset; default-disabled, not full procurement or release acceptance",
+  "source_sha256": {
+    "backend/app/workflows/purchase_terms.py": "6baec79074adeb2d404b429c18704daafa42f0e0c057cae3b3ac17c399244933",
+    "backend/app/workflows/router.py": "cccfba11c46afbd332af6525260140b3c29b9b8c3d05e9d21b7f87f5f4bf0419",
+    "backend/app/workflows/supplier_ledger.py": "3fcc64431582af7cca6d15ea6e4ee0cfca24212e7255d0f8e4c27d27592050c5",
+    "backend/tests/test_phase11_purchase_terms.py": "86d92f7f2833d5a426269fbb9371a4672d37faa0b6bd577b44eb3022d3c36096",
+    "backend/tests/test_phase11_supplier_ledger.py": "c826a8162b347922102880a77df9e698a9d31b154a1d0fcd2a87426eaf044d54",
+    "backoffice/src/pages/PurchaseTermsEditor.tsx": "447e7c99cf0f811c6f7b96753f5780fb1c0f148e183ace8951ed03abdc238166",
+    "backoffice/src/pages/StockWorkflowPanel.tsx": "1202713e849dbde7fe4e578070474e519bff26fe7e5ba6c3b5f4e9a4569bc1a5",
+    "backoffice/src/pages/SupplierLedgerPanel.tsx": "03dcce0afc11e78736d2c7d2a96270ca8fc9e85a93f00107fa9d25c67942556f",
+    "backoffice/src/pages/workflowCommands.ts": "7be79d75bf30695f96a86257afd51e1f70a7ac61ce55992e9e100ecfa59b668a"
+  },
+  "evidence_sha256": {
+    "artifacts/phase11-purchase-review-ui-20261130/COMMANDS.md": "e6bac1a505915cbc82ab08998fb3b8c046ea9c0def1c2d0628780f33d1b4d014",
+    "artifacts/phase11-purchase-review-ui-20261130/backoffice-build-attempt-443eddc47ce8409493c78725c7a389a6.log": "a5c24568f2e6fafd965665886805eda8764bd1491815eb1f3ac6c4aa97a64def",
+    "artifacts/phase11-purchase-review-ui-20261130/backoffice-build-attempt-4624613c451943ed9682627de1fb51c0.log": "de82c938d55cb07e2080f6952a26d2d873af03d01ea50766a566c42bcf03bee9",
+    "artifacts/phase11-purchase-review-ui-20261130/backoffice-build-attempt-d1d8a66bb906411cb6c8b0f06d179ce9.log": "c8328f362602e56316e0bd27e0ccda127601cd617f1ea647cd50942e19020490",
+    "artifacts/phase11-purchase-review-ui-20261130/backoffice-build.log": "e2d41075353a340e6c5dec9c74110852e8a0d6b4bab696589fecaf2353dc62d1",
+    "artifacts/phase11-purchase-review-ui-20261130/build-result.json": "9b81521736b2a825e84bc7f74c99ca454c46ea1165a8cea4b33ca8857a20b167",
+    "artifacts/phase11-purchase-review-ui-20261130/build.py": "d998cce1c8559a770b5f181e9615270e4354905ab5cac54826c2132093a18e84",
+    "artifacts/phase11-purchase-review-ui-20261130/chromium-failure-text.txt": "e2e37a7ce6c5701e6c9235b4bb37538dc1f9c7cbc057700221d56f1fd07fcb57",
+    "artifacts/phase11-purchase-review-ui-20261130/chromium-failure.png": "df45df9405ae239cdf01f665b2b62e85474c9b1dd81b03f3669ab1746d2dd247",
+    "artifacts/phase11-purchase-review-ui-20261130/chromium-result.json": "d1ce8177d3725741aa260544ef88894e496f4b8a1fc210a169c8f205e66f7324",
+    "artifacts/phase11-purchase-review-ui-20261130/chromium-shell-attempt-ef674756.log": "c0796b803fb5ce414226604345aa6db1a07e4dbf566fe8026c29c7970a5f45d0",
+    "artifacts/phase11-purchase-review-ui-20261130/chromium-shell-attempt-efe635de.log": "3fd0ea7a5829165d4bd2be2d5d905aed58e51b09db0be88cc72b7c295e68ce3b",
+    "artifacts/phase11-purchase-review-ui-20261130/chromium-shell-attempt-f8a31d11.log": "3878244496ad7b6be444c48593f171fe2135fc14d19ce1e766c97ce54211a182",
+    "artifacts/phase11-purchase-review-ui-20261130/chromium-shell.log": "f4c5903c446caca5232d3cf4b812b1ad0e1b0ed156ef35cd313304c6e5e91cb4",
+    "artifacts/phase11-purchase-review-ui-20261130/firefox-result.json": "1be0c82d7e7ac8e3bba990a73b838a158e89a77fdd956b82439b9c80d1dda820",
+    "artifacts/phase11-purchase-review-ui-20261130/firefox-shell.log": "f4c5903c446caca5232d3cf4b812b1ad0e1b0ed156ef35cd313304c6e5e91cb4",
+    "artifacts/phase11-purchase-review-ui-20261130/frontend-tests.log": "f625441b389041471c30d758911941dabd35cde2643cc7c95e4aaa510ef295be",
+    "artifacts/phase11-purchase-review-ui-20261130/frontend-tests.mjs": "71c7d3dbb5eb3b7172cb1c1d6497a93c0e90e65bed86f5f9b9aa8e533957fa8a",
+    "artifacts/phase11-purchase-review-ui-20261130/pos-web-build-attempt-47972ac0999b45ef9e62d68aefdca1db.log": "fb45c190d2052872d1ed3c45b3d5f0dd7b801c59997e57aa58f394b16615d960",
+    "artifacts/phase11-purchase-review-ui-20261130/pos-web-build-attempt-4d5b4074c6974c90b365e2699f2f00da.log": "35fce4e0902d67b5eff08ed4a7b7ba50df268e8f6343709d334a7014d722a193",
+    "artifacts/phase11-purchase-review-ui-20261130/pos-web-build.log": "de93fc65b0e4ca27ab461fee74a27093aaf5fcb9c591813250e654ab10d8cd9e",
+    "artifacts/phase11-purchase-review-ui-20261130/qualify.py": "f906a37b9300331af8843151358a7295ead16be6abc35103d5257a32e5dc6d09",
+    "artifacts/phase11-purchase-review-ui-20261130/rebuild.py": "9b41f21c4bc7d8e7504e7ef0c04c48763b4c9f8ba9df6c2a51ee9319fbcb3e88",
+    "artifacts/phase11-purchase-review-ui-20261130/run-shell.py": "a45d47f0c90565b739f6aa476b7dbdfbef3d90fba88b38f701afaaa21ef41bd7",
+    "artifacts/phase11-purchase-review-ui-20261130/shell.mjs": "e354ae14667eee5a3b8a968a7d3c06d70c15dda473efde33f66a21eedc652a0d",
+    "artifacts/phase11-purchase-review-ui-20261130/tests.log": "9b0b916813745236dd7bef2e6d782798c1e9a6045dc3f5ceafe36800ebeed9f2"
+  }
+}

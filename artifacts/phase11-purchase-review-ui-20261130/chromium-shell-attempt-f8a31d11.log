@@ -1,0 +1,15 @@
+Error locator.fill: Error: strict mode violation: getByLabel('Expected delivery date', { exact: true }) resolved to 11 elements:
+    1) <input value="" type="date"/> aka getByRole('textbox', { name: 'Expected delivery date' }).first()
+    2) <input value="" type="date"/> aka getByRole('textbox', { name: 'Expected delivery date' }).nth(1)
+    3) <input value="" type="date"/> aka getByRole('textbox', { name: 'Expected delivery date' }).nth(2)
+    4) <input value="" type="date"/> aka getByRole('textbox', { name: 'Expected delivery date' }).nth(3)
+    5) <input value="" type="date"/> aka getByRole('textbox', { name: 'Expected delivery date' }).nth(4)
+    6) <input value="" type="date"/> aka getByRole('textbox', { name: 'Expected delivery date' }).nth(5)
+    7) <input value="" type="date"/> aka locator('fieldset:nth-child(24) > label > input').first()
+    8) <input value="" type="date"/> aka locator('fieldset:nth-child(25) > label > input').first()
+    9) <input value="" type="date"/> aka locator('fieldset:nth-child(26) > label > input').first()
+    10) <input value="" type="date"/> aka locator('fieldset:nth-child(27) > label > input').first()
+    ...
+
+Call log:
+  - waiting for getByLabel('Ex

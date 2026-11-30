@@ -146,8 +146,8 @@
       "status": "U",
       "audit_row": "11B: purchase orders",
       "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
-      "evidence": "E24 contract; E25 versioned direct API/service persistence, original partial/final GRN/return allocations and immutable document/PDF tests; default-disabled/test-only",
-      "remaining": "Missing Backoffice terms/approval presentation and real shell lost-response/accessibility acceptance; qualify requested currencies/financial policy and final operational configuration. API subset is not full end-to-end acceptance",
+      "evidence": "E24 contract; E25 versioned API/GRN allocations; E26 actual compiled Chromium/Firefox Backoffice tax/ETA/currency/source approval/recovery/immutable PDF journeys; default-disabled/test-only",
+      "remaining": "Qualify versioned edit/foreign-precision/inclusive-gross/large-history/restricted-role/register forms and complete operational financial policy. E26 first-party USD/net/single-position acceptance is bounded, not full real-use qualification",
       "external_inputs": "X04 X13",
       "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
     },
@@ -216,8 +216,8 @@
       "status": "U",
       "audit_row": "11B: supplier returns",
       "requirement": "Supplier credit/refund financial ledger and reconciliation",
-      "evidence": "E25 supplied source attachments, matched-invoice/return-bound credit acknowledgement and noncash application API, atomic immutable proof/rounding/stock/concurrency tests; default-disabled",
-      "remaining": "Missing first-party acknowledgement/application forms and shell acceptance; invoice variances, split receipt matching, cross-currency applications and actual settlement remain unsupported pending explicit contracts. No supplier cash/provider payment is implemented or inferred",
+      "evidence": "E25 atomic supplied-document ledger/proofs/budgets; E26 first-party private attachments, invoice/credit acknowledgement, partial/final noncash application and immutable documents with lost-response/logout/tenant recovery; default-disabled",
+      "remaining": "Complete mixed-command/new-form/foreign/pagination/role/register acceptance and reviewed archive retention; invoice variances, split receipt matching, cross-currency applications and actual settlement remain unsupported pending explicit contracts. E26 software noncash application never proves supplier cash/provider payment",
       "external_inputs": "X04 X13",
       "completion_criterion": "Return stock and financial evidence reconcile; no payout/provider success inferred from local credit"
     },

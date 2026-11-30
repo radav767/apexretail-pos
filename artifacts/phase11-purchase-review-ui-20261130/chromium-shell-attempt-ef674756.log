@@ -1,0 +1,38 @@
+Actual Backoffice purchasing API/persistence/recovery/immutable output journeys passed
+node:internal/process/promises:391
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+TargetClosedError2: "route.fetch: Request context disposed.
+Call log:
+  - → GET http://127.0.0.1:18138/api/inventory/history/330c15a0-2fc6-4948-b8bf-24de306a0544?limit=200
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36
+    - accept: application/json, text/plain, */*
+    - accept-encoding: gzip,deflate,br
+[synthetic authentication header redacted]
+[synthetic authentication header redacted]
+    - referer: https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=purchasing
+    - sec-ch-ua: "HeadlessChrome";v="153", "Not_A Brand";v="8", "Chromium";v="153"
+    - sec-ch-ua-mobile: ?0
+    - sec-ch-ua-platform: "Linux"
+    - origin: https://backoffice.apexpos.cloud
+" while running route callback.
+Consider awaiting `await page.unrouteAll({ behavior: 'ignoreErrors' })`
+before the end of the test to ignore remaining routes in flight.
+    at /tmp/apexpos-phase11/artifacts/phase11-purchase-review-ui-20261130/shell.mjs:19:128 {
+  log: [
+    '  - → GET http://127.0.0.1:18138/api/inventory/history/330c15a0-2fc6-4948-b8bf-24de306a0544?limit=200',
+    '    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36',
+    '    - accept: application/json, text/plain, */*',
+    '    - accept-encoding: gzip,deflate,br',
+[synthetic authentication header redacted]
+[synthetic authentication header redacted]
+    '    - referer: https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=purchasing',
+    '    - sec-ch-ua: "HeadlessChrome";v="153", "Not_A Brand";v="8", "Chromium";v="153"',
+    '    - sec-ch-ua-mobile: ?0',
+    '    - sec-ch-ua-platform: "Linux"',
+    '    - origin: https://backoffice.apexpos.cloud'
+  ]
+}
+
+Node.js v20.20.2

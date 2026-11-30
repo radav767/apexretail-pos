@@ -89,6 +89,7 @@ def calculate(lines,terms):
                 'net_base':text(net_base,2),'tax_base':text(tax_base,2),'gross_base':text(gross_base,2),'inventory_value_base':text(inventory,2),
                 'inventory_rounding_difference_base':text(inventory-(net_base if terms.inventory_cost_basis=='net' else gross_base),2)})
         totals={k:text(sum((Decimal(r[k]) for r in rows),Decimal(0)),p if k.endswith('_original') else 2) for k in ['net_original','tax_original','gross_original','net_base','tax_base','gross_base','inventory_value_base','inventory_rounding_difference_base']}
+        if Decimal(totals['gross_original'])>Decimal('99999999999999.9999'):raise HTTPException(422,'Purchase exceeds the supported original supplier-ledger bound')
         if Decimal(totals['gross_base'])>Decimal('9999999999.99'):raise HTTPException(422,'Purchase exceeds the supported total base-ledger bound')
     return {'version':'purchase-terms-v2','input':terms.model_dump(mode='json'),'currency_code':terms.currency_code,'currency_places':p,
         'base_currency_code':terms.base_currency_code,'exchange_rate_id':str(terms.exchange_rate_id) if terms.exchange_rate_id else None,'exchange_rate_snapshot':str(rate),
@@ -107,3 +108,26 @@ def allocation(line,before,quantity,places):
         result[field]=money(new-old,p)
     for suffix,p in [('original',places),('base',2)]:result['gross_'+suffix]=text(Decimal(result['net_'+suffix])+Decimal(result['tax_'+suffix]),p)
     return result
+
+async def review(svc,data):
+    """Current-authority Decimal cost review; no command identity/reservation/effect."""
+    try:
+        await svc.current_context(data.company_id,data.branch_id);svc.authorize(data.company_id,owner=True);svc.costs(data.company_id)
+        from app.subscriptions.write_policy import require_new_write
+        await require_new_write(svc.db,data.company_id);require_posting()
+        await svc.branch(data.company_id,data.branch_id)
+        supplier=await svc.record(data.company_id,data.supplier_id,'supplier')
+        if supplier.state!='active':raise HTTPException(409,'Supplier is inactive')
+        prices={p.line_id:p.unit_price for p in data.terms.prices};normalized=[]
+        if set(prices)!={line.line_id for line in data.lines}:raise HTTPException(422,'Every stock line requires exactly one original price')
+        with localcontext() as ctx:
+            ctx.prec=60
+            for line in data.lines:
+                price=prices[line.line_id];factor=1+data.terms.tax_rate/100
+                basis=price/factor if data.terms.tax_inclusive and data.terms.inventory_cost_basis=='net' else price*factor if not data.terms.tax_inclusive and data.terms.inventory_cost_basis=='gross' else price
+                try:normalized.append(type(line).model_validate({**line.model_dump(),'unit_cost':rounded(basis/data.terms.exchange_rate_snapshot,2)}))
+                except ValueError:raise HTTPException(422,'Reviewed base unit cost exceeds supported stock-ledger precision or bounds') from None
+        normalized=data.model_copy(update={'lines':normalized})
+        terms=await freeze(svc.db,normalized);await svc.freeze_lines(normalized)
+        return {'review_only':True,'reserves_nothing':True,'financial_terms':terms,'lines':[line.model_dump(mode='json') for line in normalized.lines]}
+    finally:await svc.db.rollback()
