@@ -203,7 +203,12 @@ class ProcurementService(WorkflowService):
         old,proof=await self.begin(data,'supplier_return',record_id=po_id)
         self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
         if old:return old
+        from .return_plans import approved_plan
+        plan=await approved_plan(self,po_id,data,proof)
         row=await self.record(data.company_id,po_id,'po',True);await self.branch(data.company_id,row.branch_id);await self.check_register(row.branch_id)
+        fresh=await self.current_context(data.company_id,row.branch_id)
+        self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
+        if fresh!=proof:raise HTTPException(403,'Return authority/register changed while waiting; retain the original request')
         receipt=await self.db.get(WorkflowCommand,data.receipt_id)
         if not receipt or receipt.company_id!=data.company_id or receipt.record_id!=row.id or receipt.kind!='po_receive':raise HTTPException(404,'Original supplier receipt not found')
         entry=next((line for line in receipt.result['lines'] if line['line_id']==str(data.line_id)),None)
@@ -238,4 +243,5 @@ class ProcurementService(WorkflowService):
             financial={**{k:source[k] for k in ['currency_code','currency_places','base_currency_code','exchange_rate_snapshot']},'version':'supplier-return-claim-v2','allocation':allocation(budget,returned,data.quantity,source['currency_places']),'supplier_credit_acknowledged':False,'payment_moved':False,'stock_movement_unit_cost':str(movement.unit_cost)}
         # Returns do not reopen the purchase budget or fabricate supplier payment.
         row.version+=1
-        return await self.finish(data,'supplier_return',row,proof,{'order':self.view(row),'receipt_id':str(data.receipt_id),'line_id':str(data.line_id),'quantity':str(data.quantity),'movement_id':str(movement.id),**({'financial_claim':financial} if financial else {})})
+        plan.state='posted';plan.version+=1
+        return await self.finish(data,'supplier_return',row,proof,{'order':self.view(row),'receipt_id':str(data.receipt_id),'line_id':str(data.line_id),'quantity':str(data.quantity),'movement_id':str(movement.id),'return_plan':self.view(plan),**({'financial_claim':financial} if financial else {})})

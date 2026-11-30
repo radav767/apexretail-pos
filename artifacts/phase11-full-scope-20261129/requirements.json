@@ -203,11 +203,11 @@
     },
     {
       "id": "B07",
-      "status": "M",
+      "status": "U",
       "audit_row": "11B: supplier returns",
       "requirement": "Explicit supplier-return approval/reasons and reviewed lifecycle",
-      "evidence": "Reason required; stock command exists, no complete distinct approval chain",
-      "remaining": "Implement review/approval/cancel with no preapproval movement and durable recovery",
+      "evidence": "E27 stock-neutral frozen original-request draft/review/owner approval/cancel, original atomic post, terminal cancellation fence; direct mixed races and real Chromium/Firefox recovery",
+      "remaining": "Qualify first-party employee/register/revocation/pending-return logout-tab and foreign/lot/variant/unit/pagination cases plus final frozen real-use configuration; default-disabled is not release acceptance",
       "external_inputs": "X13",
       "completion_criterion": "Only authorized approved return changes stock once; reasons/history immutable"
     },

@@ -84,7 +84,10 @@ class PurchaseTermsTests(unittest.IsolatedAsyncioTestCase):
         receipts=await asyncio.wait_for(asyncio.gather(command(body,'receipt'),command(body,'receipt')),15)
         self.assertTrue(all(isinstance(r,dict) for r in receipts),str(receipts));self.assertEqual(receipts[0],receipts[1]);self.assertEqual(receipts[0]['financial_allocations']['rows'][0]['gross_original'],'3.45')
         returned={'company_id':str(self.c),'request_id':str(uuid4()),'receipt_id':body['request_id'],'line_id':self.line,'quantity':'2','reason':'Synthetic independent return'}
-        values=await asyncio.wait_for(asyncio.gather(command(returned,'return'),command({**returned,'request_id':str(uuid4())},'return')),15)
+        other_return={**returned,'request_id':str(uuid4())}
+        await fixtures.ProcurementTests.prepare_return_plan(self,po['id'],returned)
+        await fixtures.ProcurementTests.prepare_return_plan(self,po['id'],other_return)
+        values=await asyncio.wait_for(asyncio.gather(command(returned,'return'),command(other_return,'return')),15)
         self.assertEqual(sum(isinstance(r,dict) for r in values),1,str(values))
         async with AsyncSession(self.engine) as db:
             stock=(await db.execute(select(fixtures.InventoryBalance.quantity).where(fixtures.InventoryBalance.company_id==self.c,fixtures.InventoryBalance.product_id==self.p))).scalar_one()

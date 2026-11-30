@@ -133,6 +133,7 @@ class DocumentService(WorkflowService):
                 financial_totals.update({'This receipt '+k:str(sum((Decimal(r[k]) for r in detail['rows']),Decimal(0))) for k in ['net_original','tax_original','gross_original']})
             claim=command.result.get('financial_claim') if command else None
             if claim:financial_totals.update({'Return claim '+k:claim['allocation'][k] for k in ['net_original','tax_original','gross_original']});financial_totals['Supplier credit']='Not acknowledged by this stock return'
+        if command and command.result.get('return_plan'):financial_totals['Original return approval plan']=command.result['return_plan']['id']
         return record.branch_id,{'title':data.source_kind.replace('_',' ').title(),'identity':str(data.source_id),'source_id':str(data.source_id),'notice':'NOT A PAYMENT RECEIPT. Stock effects belong only to the original identified stock command; this document does not post stock.',
             'rows':rows,'totals':{'State':command.result['order']['state'] if command else record.state,'Opened at':record.payload.get('opened_at','Not applicable'),**financial_totals}}
     @atomic

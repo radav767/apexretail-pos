@@ -1,0 +1,4 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade p11an_supplier_command_bound -> p11ao_supplier_return_plans, Stock-neutral approval plans bind new returns to unchanged original command proofs.
+{"synthetic_only": true, "start": "p11an_supplier_command_bound", "head": "p11ao_supplier_return_plans", "application_workers_started": false}

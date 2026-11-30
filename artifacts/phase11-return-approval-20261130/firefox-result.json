@@ -1,0 +1,21 @@
+{
+  "synthetic_only": true,
+  "browser": "firefox",
+  "version": "159.0",
+  "real_Backoffice_navigation_authentication_and_persisted_terms_receipts_returns": true,
+  "explicit_financial_basis_approval_and_changed_input_fence": true,
+  "return_draft_review_approval_stock_neutral_and_original_post_identity": true,
+  "approved_cancellation_recovery_and_original_late_post_fence": true,
+  "lost_draft_after_logout_other_tenant_and_original_actor_exact_recovery": true,
+  "lost_receipt_return_invoice_credit_partial_final_application_recovery": true,
+  "original_new_contract_payload_and_response_bytes_equal": true,
+  "source_evidence_review_and_non_cash_balances_reconcile": true,
+  "stock_returned_once_to_original100": true,
+  "immutable_HTML_and_PDF_unchanged_after_applications": true,
+  "late_review_response_after_logout_discarded": true,
+  "release_posting_enabled": false,
+  "physical_printer_or_provider_accepted": false,
+  "production_changed": false,
+  "errors": [],
+  "unexpected": []
+}

@@ -1,0 +1,130 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Inventory Management
+
+Live data from ApexPOS POS
+
+Refresh
+WORKING BRANCH
+Main Branch
+Select branch
+Main Shop — Main Branch
+Overview
+Goods Received
+Stock Adjustment
+Stock Take
+Purchasing & Counts
+Branches & Transfers
+Valuation
+History
+Refresh
+Purchasing, counts & documents
+
+Drafts and purchase approval do not change stock. Receiving, returns and reviewed count variances post through the stock ledger.
+
+purchasing
+counts
+documents
+Reload current records
+
+Action confirmed. Current records reloaded.
+
+Suppliers
+Supplier name
+Contact details
+Save supplier
+Synthetic terms vendor · active
+Purchase order draft
+Supplier
+Choose supplier
+Synthetic terms vendor
+Product: search name, SKU or barcode
+
+1 products · Page 1 of 1
+
+PRODUCT	SKU / BARCODE	CATEGORY	UNIT	PRICE	BRANCH STOCK	SELECT
+Synthetic purchasing product	APR-FC597FD5F0
+—	—	each	5	103	Select
+Previous products
+Next products
+Variant
+Base stock
+Order quantity
+Base / purchase unit
+Cost per ordered unit
+Add purchase line
+Save new PO draft
+Purchase tax, ETA and original currency
+
+Qualification mode only. Order values are commitment estimates. Choose the inventory basis explicitly; this does not decide tax recovery or record a supplier invoice/payment.
+
+Expected delivery dateDelivery date explicitly unknownOriginal purchase currency
+Choose configured currency
+USD · 2 places
+Purchase tax percentageOriginal price tax treatment
+Choose treatment
+Includes tax
+Tax added
+Inventory cost basis
+Choose approved basis
+Net of purchase tax
+Including purchase tax
+Review purchase terms and base costs
+Purchase orders
+Synthetic terms vendor · received · eceed6bf
+Supplier-return approval plans
+draft return · 3 · 8085760d
+draft supplier-return plan
+
+Original receipt 0a44d87f-19ea-4966-b5cd-881e2d339aea; line Synthetic purchasing product; quantity 3; reason Synthetic returned original delivery. Draft, review and approval do not reserve stock or acknowledge supplier credit.
+
+Posting requires the original drafting actor/register and current stock/lot/receipt/permission checks.
+
+Supplier-return review reasonReview return — no stock changeCancel return plan — no stock change
+Supplier documents, credits and payable applications
+
+Qualification mode only. Choose an original valued PO to work with its supplier. An order estimate or stock return is not a supplier invoice or acknowledged credit. Applications are noncash accounting; no payment/provider action is available.
+
+Original PO eceed6bf-6409-4c75-a6b6-2e58ee187f99 · Synthetic terms vendor. Saved USD, rate 1
+
+Retain actual supplied source
+Supplier source purpose
+Choose document purpose
+Supplier invoice
+Supplier credit note
+Private supplier source file
+
+Original bytes stay private and are downloaded as opaque attachments. They are never rendered here or represented as provider-verified. Customer receipt logos are separate.
+
+Retain supplied supplier document
+Review supplier accounting action
+Supplier action
+Acknowledge supplied invoice
+Acknowledge supplied credit note
+Apply acknowledged credit to payable
+Exact supplied document referenceSupplied document issue dateActual original-currency document amount
+
+Match whole original valued receipts. Price/quantity variances need a separate reviewed workflow and cannot be silently posted.
+
+SYN-GRN · original receipt 0a44d87f-19ea-4966-b5cd-881e2d339aeaI reviewed the actual supplied invoice and its original reference, amount and source evidenceReview supplier allocation
+Recorded supplier balances
+Reload supplier balances
+Previous supplier balancesOlder supplier balances

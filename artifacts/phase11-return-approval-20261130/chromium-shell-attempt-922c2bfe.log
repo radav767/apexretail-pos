@@ -1,0 +1,7 @@
+TimeoutError locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Save supplier-return draft — no stock change', exact: true })
+    - locator resolved to <button disabled type="button">Save supplier-return draft — no stock change</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+  - element was detached from the DOM, retrying

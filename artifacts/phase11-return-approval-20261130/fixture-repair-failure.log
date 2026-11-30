@@ -1,0 +1,36 @@
+..F...........................................................      [100%]
+=================================== FAILURES ===================================
+_ ReturnPlanTests.test_current_revocation_tenant_and_mode_do_not_transfer_approval _
+
+self = <test_phase11_return_plans.ReturnPlanTests testMethod=test_current_revocation_tenant_and_mode_do_not_transfer_approval>
+
+    async def test_current_revocation_tenant_and_mode_do_not_transfer_approval(self):
+        await self.seed();plan=await self.plan();plan=await self.transition(plan,'review');plan=await self.transition(plan,'approve')
+        await self.raw({**self.original,'company_id':str(uuid4())},403)
+        user=await self.db.get(User,self.u);actor=AuthActor(actor_type='user',company_id=self.c,role='owner',user=user,authenticated_session_version=user.session_version)
+        user.session_version+=1;await self.db.commit()
+        from fastapi import HTTPException
+>       await self.db.refresh(employee)
+                              ^^^^^^^^
+E       NameError: name 'employee' is not defined
+
+apexpos-phase11/backend/tests/test_phase11_return_plans.py:71: NameError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-17' coro=<PurchaseTermsTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_purchase_terms.py:19> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.240 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_return_plans.py::ReturnPlanTests::test_current_revocation_tenant_and_mode_do_not_transfer_approval
+1 failed, 61 passed, 3 warnings, 5 subtests passed in 65.30s (0:01:05)

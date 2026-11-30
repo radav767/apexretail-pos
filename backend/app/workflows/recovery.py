@@ -5,7 +5,9 @@ from .core import WorkflowService,atomic
 from . import schema
 from app.sales.commands import fingerprint
 from .supplier_ledger import EvidenceInput,InvoiceInput,CreditInput,ApplicationInput
+from .return_plans import ReturnPlanInput
 INPUTS={
+ 'return_plan_create':ReturnPlanInput,'return_plan_review':schema.ReviewInput,'return_plan_approve':schema.VersionCommand,'return_plan_cancel':schema.ReviewInput,
  "supplier_evidence":EvidenceInput,"supplier_invoice":InvoiceInput,"supplier_credit":CreditInput,"supplier_application":ApplicationInput,
  "media_retention":schema.MediaRetentionInput,
  "media_upload":schema.MediaInput,
@@ -42,6 +44,7 @@ class RecoveryService(WorkflowService):
                 if committed.kind!=data.original_kind or committed.payload_hash!=fingerprint(original) or data.record_id and committed.record_id!=data.record_id:raise HTTPException(409,'Original committed command differs; recover the original evidence')
                 if committed.kind in {'supplier_create','supplier_update','po_create','po_edit','po_approve','po_cancel'}:self.authorize(data.company_id,owner=True)
                 elif committed.kind in {'supplier_evidence','supplier_invoice','supplier_credit','supplier_application'}:self.authorize(data.company_id,owner=True);self.costs(data.company_id)
+                elif committed.kind.startswith('return_plan_'):self.authorize(data.company_id,'inventory_adjust',owner=committed.kind=='return_plan_approve');self.costs(data.company_id)
                 elif committed.kind=='po_receive':self.authorize(data.company_id,'inventory_receive');self.costs(data.company_id)
                 elif committed.kind=='supplier_return':self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
                 elif committed.kind.startswith('count_'):self.authorize(data.company_id,'inventory_count',owner=committed.kind in {'count_approve','count_reject'})

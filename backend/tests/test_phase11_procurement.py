@@ -4,6 +4,7 @@ from datetime import date,timedelta
 from decimal import Decimal
 from unittest.mock import patch
 import unittest
+from contextlib import nullcontext
 import httpx
 from sqlalchemy import select,func,text
 from sqlalchemy.exc import DBAPIError
@@ -24,9 +25,22 @@ class ProcurementTests(unittest.IsolatedAsyncioTestCase):
         app.dependency_overrides[get_db]=override;self.addCleanup(app.dependency_overrides.clear)
         self.client=httpx.AsyncClient(transport=httpx.ASGITransport(app=app,raise_app_exceptions=False),base_url='http://synthetic.test',headers={'Authorization':'Bearer '+self.owner_token});self.addAsyncCleanup(self.client.aclose)
     async def post(self,path,values,expected=200):
-        response=await self.client.post('/api/inventory/workflows'+path,json={'company_id':str(self.c),'request_id':str(uuid4()),**values})
+        body={'company_id':str(self.c),'request_id':str(uuid4()),**values}
+        returning=path.startswith('/purchase-orders/') and path.endswith('/returns')
+        from app.core.config import get_settings
+        with patch.object(get_settings(),'purchase_terms_mode','test') if returning else nullcontext():
+            if returning and expected==200 and not await self.db.get(WorkflowCommand,UUID(body['request_id'])):
+                await ProcurementTests.prepare_return_plan(self,path.split('/')[2],body)
+            response=await self.client.post('/api/inventory/workflows'+path,json=body)
         self.assertEqual(response.status_code,expected,response.text)
         return response.json() if response.headers.get("content-type","").startswith("application/json") else {"error":response.text}
+    async def prepare_return_plan(self,po_id,original):
+        payload={'company_id':str(self.c),'request_id':str(uuid4()),'branch_id':str(self.b),'po_id':str(po_id),'original':original}
+        r=await self.client.post('/api/inventory/workflows/return-plans',json=payload);self.assertEqual(r.status_code,200,r.text);plan=r.json()
+        for action in ['review','approve']:
+            command={'company_id':str(self.c),'request_id':str(uuid4()),'version':plan['version'],**({'reason':'Synthetic explicit return review'} if action=='review' else {})}
+            r=await self.client.post('/api/inventory/workflows/return-plans/'+plan['id']+'/'+action,json=command);self.assertEqual(r.status_code,200,r.text);plan=r.json()
+        return plan
     async def stock(self):return (await self.db.execute(select(InventoryBalance.quantity).where(InventoryBalance.company_id==self.c,InventoryBalance.product_id==self.p))).scalar_one()
     async def prepare(self,lines=None):
         supplier=await self.post('/suppliers',{'name':'Synthetic supplier','contact':'Sink only'})

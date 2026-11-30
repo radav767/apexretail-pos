@@ -8,7 +8,7 @@ from .schema import SupplierInput,POInput,VersionCommand,ReceiveInput,SupplierRe
 router=APIRouter(prefix='/inventory/workflows',tags=['Stock workflows'])
 def service(db=Depends(get_db),actor=Depends(get_auth_actor)):return ProcurementService(db,actor)
 @router.get('/{company_id}')
-async def records(company_id:UUID,kind:Literal['supplier','po','count','template','document','supplier_invoice','supplier_credit','supplier_application','supplier_evidence'],branch_id:UUID|None=None,limit:int=Query(default=100,ge=1,le=100),offset:int=Query(default=0,ge=0),svc=Depends(service)):
+async def records(company_id:UUID,kind:Literal['supplier','po','count','template','document','supplier_invoice','supplier_credit','supplier_application','supplier_evidence','return_plan'],branch_id:UUID|None=None,limit:int=Query(default=100,ge=1,le=100),offset:int=Query(default=0,ge=0),svc=Depends(service)):
     return await svc.list(company_id,kind,branch_id,limit,offset)
 @router.get('/{company_id}/{record_id}')
 async def record(company_id:UUID,record_id:UUID,svc=Depends(service)):
@@ -80,7 +80,7 @@ async def capabilities(company_id:UUID,svc=Depends(service)):
     costs=can_view_product_cost(svc.actor)
     from app.core.config import get_settings
     settings=get_settings()
-    return {'actor_id':str(svc.actor.user.id if svc.actor.user else svc.actor.employee.id),'purchase_terms_available':owner and costs and settings.purchase_terms_mode=='test' and settings.app_env=='test','manage_purchasing':owner,'receive':allowed('inventory_receive') and costs,'return':allowed('inventory_adjust') and costs,'count':allowed('inventory_count'),'approve_count':owner and allowed('inventory_count'),'templates':owner and allowed('business_settings_manage')}
+    return {'actor_id':str(svc.actor.user.id if svc.actor.user else svc.actor.employee.id),'return_plans_available':costs and allowed('inventory_adjust') and settings.purchase_terms_mode=='test' and settings.app_env=='test','purchase_terms_available':owner and costs and settings.purchase_terms_mode=='test' and settings.app_env=='test','manage_purchasing':owner,'receive':allowed('inventory_receive') and costs,'return':allowed('inventory_adjust') and costs,'count':allowed('inventory_count'),'approve_count':owner and allowed('inventory_count'),'templates':owner and allowed('business_settings_manage')}
 
 from .schema import CancellationInput
 from .recovery import RecoveryService
