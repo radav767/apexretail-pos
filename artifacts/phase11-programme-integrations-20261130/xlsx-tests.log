@@ -1,0 +1,9 @@
+test_rechecks_current_authority_after_workbook_generation_and_no_store_hash (test_phase11_xlsx_export.XlsxContextTests.test_rechecks_current_authority_after_workbook_generation_and_no_store_hash) ... ok
+test_cell_unicode_and_xml_resource_limits_fail_without_silent_truncation (test_phase11_xlsx_export.XlsxEncodingTests.test_cell_unicode_and_xml_resource_limits_fail_without_silent_truncation) ... ok
+test_rejects_changed_parts_duplicate_members_bad_scope_contract_or_mismatched_rows (test_phase11_xlsx_export.XlsxEncodingTests.test_rejects_changed_parts_duplicate_members_bad_scope_contract_or_mismatched_rows) ... ok
+test_true_workbook_pages_formula_free_literal_precision_and_lossless_source (test_phase11_xlsx_export.XlsxEncodingTests.test_true_workbook_pages_formula_free_literal_precision_and_lossless_source) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.602s
+
+OK

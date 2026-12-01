@@ -1,0 +1,27 @@
+{
+  "parent_commit": "f9242b1",
+  "scope": "E07 prepared receipt-evidence foundation and E08 actual XLSX format; no live integration/provider/payment or complete-area acceptance",
+  "source_sha256": {
+    "backend/app/accounting/foundation.py": "c3c1df6bab73eb2e2621684587fccc8880dfb37088a4f606b6085453b9d3e320",
+    "backend/app/accounting/xlsx_export.py": "33a45585ce3066b9abb6afc766459544998528727bb8c778f684dcd374513662",
+    "backend/app/models/accounting_foundation.py": "6601b4b655ed4cdd55264d5d04242ee63a57abb0978c80d539968e5cd979a17c",
+    "backend/migrations/versions/p11ar_accounting_outbox.py": "6b871269573cd1e7e51c77dc72a494a7ed6d4e14bca58dd8b6c2178cd39f4221",
+    "backend/tests/test_phase11_accounting_foundation.py": "f600c1ebb6cef1ee09a8c235fc69e86ce44052c66dcf1873dce7bb032581fbe3",
+    "backend/tests/test_phase11_xlsx_export.py": "d6bad5c8623afb01feb93713bf07938a0e05b1391bd309505c58b4a510b53609",
+    "docs/PHASE11-ACCOUNTING-FOUNDATION-CONTRACT.md": "c7bf6141b541d8d255a4c8cc2457e485c9e3e7449a3a9d94aaa017cc8c4b0e93"
+  },
+  "evidence_sha256": {
+    "artifacts/phase11-programme-integrations-20261130/ACCOUNTING-XLSX-CLOSEOUT.md": "2ee7da57c859db9a31d16cb8aa64964b87b58a8ad386ab6f05de1c5b9cdf4b69",
+    "artifacts/phase11-programme-integrations-20261130/accounting-and-xlsx-tests.log": "e2e7a097ea5aac25d187621fd2784924737e3b049f6987daa1cec142f687efd1",
+    "artifacts/phase11-programme-integrations-20261130/accounting-migration.log": "164de2f0e0686a07e26764f67cfe5c5dd267132dcfa889d4b7c7dcc5bc84bec8",
+    "artifacts/phase11-programme-integrations-20261130/initial-accounting-fixture-count-failure.log": "4af7d4134b1c6f7298158e3fbdbe537de51a6784650ac185e4ff1f0f7a379b07",
+    "artifacts/phase11-programme-integrations-20261130/initial-legacy-subtotal-fixture-failure.log": "d9c5df5a4c0cf3f45f4644861995c40c76ca4c62d4337b05f61685c4d935f04f",
+    "artifacts/phase11-programme-integrations-20261130/initial-sqlascii-migration.log": "164de2f0e0686a07e26764f67cfe5c5dd267132dcfa889d4b7c7dcc5bc84bec8",
+    "artifacts/phase11-programme-integrations-20261130/initial-sqlascii-nine-pass-tests.log": "8d4d4fa32c7b1cc80eb614c7917fe55eabbe212d27b0df9c92c443215cd83a52",
+    "artifacts/phase11-programme-integrations-20261130/initial-xlsx-reader-failure.log": "0a26ebce80d54fb1dbc7c57a005ccbbd00330b1633ae2e4ed13cac9bb9f729f2",
+    "artifacts/phase11-programme-integrations-20261130/migrate-accounting.py": "803818b6cf65b6f24cfc591caa5c855014635e6cb23d0dbaaf07137b9c77dc25",
+    "artifacts/phase11-programme-integrations-20261130/qualify.py": "c2ff5111db870d688df7aa512a661fb0f67b08ed2cf8c59d213ce6c138842679",
+    "artifacts/phase11-programme-integrations-20261130/utf8-seven-tests-before-managed-retirement.log": "e449ba237783e4440e578d4555af0037d5d58cdf81912a86f31412b3b887ebcf",
+    "artifacts/phase11-programme-integrations-20261130/xlsx-tests.log": "bda776fcd1a068f4f0ca8fc4daf7ba76259005e3d2b25418488b85e768068c38"
+  }
+}

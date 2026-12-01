@@ -1,0 +1,4 @@
+{"synthetic_only": true, "area": "integrations", "start": "p11aq_supplier_match_source", "head": "p11ar_accounting_outbox", "application_workers_started": false, "production_changed": false}
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade p11aq_supplier_match_source -> p11ar_accounting_outbox, Append-only receipt-evidence accounting preparation, never vendor posting.
