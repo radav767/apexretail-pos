@@ -2,7 +2,7 @@
 from typing import Literal
 from uuid import UUID,uuid5,NAMESPACE_URL
 from pydantic import BaseModel,ConfigDict,Field,model_validator
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter,Depends,HTTPException,Response
 from sqlalchemy import select,text
 from app.auth.dependencies import get_auth_actor
 from app.db.session import get_db
@@ -95,4 +95,5 @@ async def read(company_id:UUID,branch_id:UUID|None=None,device_id:UUID|None=None
 @router.put('/{company_id}')
 async def save(company_id:UUID,data:SaveSelling,svc=Depends(service)):
     if company_id!=data.company_id:raise HTTPException(422,'Preference tenant differs')
-    return await svc.save(data)
+    from app.workflows.documents import canonical
+    return Response(content=canonical(await svc.save(data)),media_type='application/json',headers={'Cache-Control':'no-store'})

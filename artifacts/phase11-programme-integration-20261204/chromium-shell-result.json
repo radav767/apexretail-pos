@@ -1,0 +1,16 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "main_shell_real_auth_API_persistence": true,
+  "count_original_lost_response_recovery": true,
+  "count_scan_measure_submit_approval": true,
+  "count_original_pdf_sha256": "f371919322b0e95bec4970fc135a9e83e9305fbc70b44b96d6d1a2d3d3736f7e",
+  "immutable_original_output_and_html": true,
+  "backoffice_scoped_selling_preferences_exact_lost_response": true,
+  "xlsx_real_download": true,
+  "email_and_sink_unavailable": true,
+  "physical_native_provider_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

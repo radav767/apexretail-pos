@@ -6,6 +6,7 @@ from app.auth import router as auth
 from app.products import router as products
 from app.dashboard import router as dashboard
 from app.inventory import router as inventory
+from app.workflows.count_workspace import router as count_workspace_router
 from app.workflows.router import router as workflows_router
 from app.workflows.supplier_ledger import router as supplier_ledger_router
 from app.workflows.return_plans import router as return_plans_router
@@ -13,6 +14,7 @@ from app.workflows.invoice_matching import router as invoice_matching_router
 from app.workflows.media import router as document_media_router
 from app.workflows.outputs import router as document_outputs_router
 from app.workflows.delivery import router as document_delivery_router
+from app.communications.document_router import router as document_mail_router
 from app.workflows.retention import router as document_retention_router
 from app.reports.credit_reconciliation import router as credit_reconciliation_router
 from app.sales.split import router as split_checkout_router
@@ -25,7 +27,10 @@ from app.inventory import transfer_router
 from app.devices import router as devices
 from app.employees import router as employees
 from app.reports import router as reports
+from app.accounting.foundation import router as accounting_preparation_router
+from app.accounting.xlsx_export import router as reconciliation_xlsx_router
 from app.business_settings import router as business_settings
+from app.business_settings.pos_preferences import router as pos_selling_preferences_router
 from app.business_settings.preferences import router as presentation_preferences_router
 from app.subscriptions.warnings import router as subscription_warnings_router
 from app.subscriptions import router as subscriptions
@@ -36,6 +41,7 @@ from app.expenses import router as expenses
 from app.currencies import router as currencies
 from app.shifts import router as shifts
 from app.printing.router import router as printing
+from app.printing.desktop_authority import router as desktop_print_authority_router
 from app.business_operations.router import router as operations
 from app.fiscal.router import router as fiscal
 
@@ -106,6 +112,8 @@ app.include_router(inventory.router, prefix="/api")
 app.include_router(invoice_matching_router, prefix="/api")
 app.include_router(return_plans_router, prefix="/api")
 app.include_router(supplier_ledger_router, prefix="/api")
+app.include_router(count_workspace_router, prefix="/api")
+app.include_router(document_mail_router, prefix="/api")
 app.include_router(workflows_router, prefix="/api")
 app.include_router(document_media_router, prefix="/api")
 app.include_router(document_outputs_router, prefix="/api")
@@ -120,8 +128,11 @@ app.include_router(transfer_router.router, prefix="/api")
 app.include_router(devices.router, prefix="/api")
 app.include_router(employees.router, prefix="/api")
 app.include_router(reports, prefix="/api")
+app.include_router(accounting_preparation_router, prefix="/api")
+app.include_router(reconciliation_xlsx_router, prefix="/api")
 app.include_router(business_settings.router, prefix="/api")
 app.include_router(presentation_preferences_router, prefix="/api")
+app.include_router(pos_selling_preferences_router, prefix="/api")
 app.include_router(subscriptions.router, prefix="/api")
 app.include_router(subscription_warnings_router, prefix="/api")
 app.include_router(platform, prefix="/api")
@@ -132,6 +143,7 @@ app.include_router(expenses, prefix="/api")
 app.include_router(currencies, prefix="/api")
 app.include_router(shifts, prefix="/api")
 app.include_router(printing, prefix="/api")
+app.include_router(desktop_print_authority_router, prefix="/api")
 app.include_router(operations, prefix="/api")
 app.include_router(fiscal, prefix="/api")
 

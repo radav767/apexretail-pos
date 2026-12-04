@@ -172,7 +172,7 @@ class DocumentMailTests(unittest.IsolatedAsyncioTestCase):
             task=asyncio.create_task(enqueue());await asyncio.wait_for(entered.wait(),10)
             async with AsyncSession(self.engine) as db:
                 session=await db.get(BusinessSession,self.sid);session.revoked_at=datetime.now(UTC);await db.commit()
-            await blocker.rollback();self.assertEqual(await asyncio.wait_for(task,15),403)
+            await blocker.rollback();self.assertEqual(await asyncio.wait_for(task,15),401)
         self.assertIsNone(await self.db.get(WorkflowCommand,UUID(body['request_id'])));self.assertEqual((await self.db.execute(select(func.count()).select_from(Job).where(Job.company_id==self.c))).scalar_one(),0)
     async def test_configuration_change_blocks_original_job_without_rewriting_source(self):
         from dataclasses import replace

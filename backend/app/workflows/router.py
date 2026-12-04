@@ -80,7 +80,7 @@ async def capabilities(company_id:UUID,svc=Depends(service)):
     costs=can_view_product_cost(svc.actor)
     from app.core.config import get_settings
     settings=get_settings()
-    return {'actor_id':str(svc.actor.user.id if svc.actor.user else svc.actor.employee.id),'return_plans_available':costs and allowed('inventory_adjust') and settings.purchase_terms_mode=='test' and settings.app_env=='test','purchase_terms_available':owner and costs and settings.purchase_terms_mode=='test' and settings.app_env=='test','manage_purchasing':owner,'receive':allowed('inventory_receive') and costs,'return':allowed('inventory_adjust') and costs,'count':allowed('inventory_count'),'approve_count':owner and allowed('inventory_count'),'templates':owner and allowed('business_settings_manage')}
+    return {'actor_id':str(svc.actor.user.id if svc.actor.user else svc.actor.employee.id),'return_plans_available':costs and allowed('inventory_adjust') and settings.purchase_terms_mode=='test' and settings.app_env=='test','purchase_terms_available':owner and costs and settings.purchase_terms_mode=='test' and settings.app_env=='test','manage_purchasing':owner,'receive':allowed('inventory_receive') and costs,'return':allowed('inventory_adjust') and costs,'count':allowed('inventory_count'),'approve_count':owner and allowed('inventory_count'),'templates':owner and allowed('business_settings_manage'),'delivery_sink_available':owner and allowed('business_settings_manage') and settings.app_env=='test' and settings.document_delivery_mode=='sink'}
 
 from .schema import CancellationInput
 from .recovery import RecoveryService

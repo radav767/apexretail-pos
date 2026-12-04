@@ -1,3 +1,4 @@
+import PosSellingPreferences from './PosSellingPreferences';
 import SubscriptionWarningPolicy from "./SubscriptionWarningPolicy";
 import {settingsGroup,filteredSettingsGroups,type SettingsWorkspace} from './settingsTaxonomy';
 import {useBackofficeWorkspace} from '../../../pos-web/src/preferences/workspace';
@@ -748,7 +749,7 @@ export default function SettingsPage({
       {section === "home"&&!group&&<section aria-label="Settings sections" className="settings-home-grid">{filteredSettingsGroups(settingsSearch).map(item=><button type="button" key={item.id} className="settings-home-card" onClick={()=>setGroup(item.id)}><strong>{item.title}</strong><span>{item.description}</span></button>)}{filteredSettingsGroups(settingsSearch).length===0&&<p role="status">No matching settings sections.</p>}</section>}
       {section === "home"&&group&&<section className="settings-group-entries" aria-label={group.title}><p>Configuration links retain their existing forms and permissions. Stock, payment, reporting and recovery workflows stay in their operational menus.</p>{group.entries.map((item,index)=>item.section?<button className="settings-home-card" type="button" key={index} onClick={()=>setSection(item.section as SettingsSection)}><strong>{item.title}</strong><span>{item.description}</span></button>:item.workspace?<button className="settings-home-card" type="button" key={index} disabled={!onOpenWorkspace} onClick={()=>onOpenWorkspace?.(item.workspace!)}><strong>{item.title}</strong><span>{item.description}</span></button>:<article className="settings-card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</section>}
 
-      {section === "presentation" && <PresentationPreferences key={companyId} companyId={companyId} client={api}/>}
+      {section === "presentation" && <><PresentationPreferences key={companyId} companyId={companyId} client={api}/><PosSellingPreferences key={`pos-selling:${companyId}`} companyId={companyId} client={api}/></>}
       {section === "printers" && <PrinterManagement companyId={companyId} api={api} canManage />}
       {section === "tips" && <><TipsSettingsPanel companyId={companyId} mode="configuration"/><p>Tip reports and original tip-request recovery remain in Sales &amp; Reports.</p><button type="button" onClick={()=>onOpenWorkspace?.({page:"tip-operations"})}>Open tip operations &amp; recovery</button></>}
       {section === "fiscal" && <FiscalSettingsPanel key={companyId} companyId={companyId} />}

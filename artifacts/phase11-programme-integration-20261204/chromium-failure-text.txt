@@ -1,0 +1,91 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Inventory Management
+
+Live data from ApexPOS POS
+
+Refresh
+WORKING BRANCH
+Main Branch
+Select branch
+Main Shop — Main Branch
+Overview
+Goods Received
+Stock Adjustment
+Stock Take
+Purchasing & Counts
+Branches & Transfers
+Valuation
+History
+Refresh
+Purchasing, counts & documents
+
+Drafts and purchase approval do not change stock. Receiving, returns and reviewed count variances post through the stock ledger.
+
+purchasing
+counts
+documents
+Reload current records
+
+Action confirmed. Current records reloaded.
+
+Start a durable count
+
+Count the actual branch location. Drafts and variance review change no stock; approval uses the original cutoff and existing single stock owner.
+
+Count scope
+Count scope
+Full branch / category
+Selected products
+Count category
+All categories
+Save count draft
+Saved counts
+draft · 0/1 counted · bf8bb20e
+draft count · version 1
+
+0/1 saved; 0 protected; 0 require stock review. Opened 2026-12-04T10:57:06.561457+00:00. Blank is not zero. Original measurements remain in command history after recount.
+
+Find an original count position
+Count barcode or SKU
+Find scanned count position
+Search frozen count names or lot
+Original frozen count scope — base units only
+POSITION / LOT	BASELINE	EXPLICIT PHYSICAL COUNT	VARIANCE / REVIEW
+SYNTHETIC COORDINATED PRODUCT · POSITION
+EACH
+POSITION:FAA1F2F0-F8B3-4669-9DF8-34DC8764D569:BASE	100.000		Not submitted
+
+1 matching positions · page 1/1. Changing this filter does not remove measurements.
+
+Previous count rowsNext count rowsSave entered measurementsSubmit variance review
+Count review or recount reason
+Start explicit recount — fresh cutoff
+Saved count sheet
+Count sheet template
+Choose an existing template
+Version 1 · A4 · c226edc5
+
+Templates are managed in Documents & Branding. A saved sheet freezes the current count; later measurements/recounts never edit it.
+
+Save original count sheet snapshot
+
+Original count position selected. Enter or confirm an explicit physical quantity; scanning changes nothing.

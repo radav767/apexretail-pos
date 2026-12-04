@@ -1,0 +1,14 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "actual_POS_auth_PIN_shift": true,
+  "company_appearance_modes_and_menu_persisted": true,
+  "focus_reload_preserves_cart": true,
+  "actual_customer_window_readonly_no_opener_or_PII": true,
+  "logout_clears_customer_window_and_revokes_POS": true,
+  "synthetic_zero_shift_genuinely_closed": true,
+  "native_or_physical_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

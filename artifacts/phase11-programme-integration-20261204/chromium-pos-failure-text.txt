@@ -1,0 +1,12 @@
+ApexPOS POS
+
+Sign in to your business or register a new one.
+
+Sign in
+Register business
+Email address
+Password
+Show
+Sign in
+
+The same email and password are used for Backoffice.

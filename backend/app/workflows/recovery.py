@@ -7,7 +7,13 @@ from app.sales.commands import fingerprint
 from .supplier_ledger import EvidenceInput,InvoiceInput,CreditInput,ApplicationInput
 from .return_plans import ReturnPlanInput
 from .invoice_matching import InvoiceInputV2,ApplicationInputV2
+from app.business_settings.pos_preferences import SaveSelling
+from app.communications.document_schema import MailConsentInput,MailEnqueueInput,MailVersionInput,MailCancelInput
+from app.accounting.foundation import MappingInput,PrepareInput
 INPUTS={
+ 'accounting_mapping':MappingInput,'accounting_intent':PrepareInput,
+ 'document_mail_consent':MailConsentInput,'document_mail_enqueue':MailEnqueueInput,'document_mail_revoke':MailVersionInput,'document_mail_cancel':MailCancelInput,
+ 'pos_selling_prefs':SaveSelling,
  'supplier_invoice_v2':InvoiceInputV2,'supplier_application_v2':ApplicationInputV2,
  'return_plan_create':ReturnPlanInput,'return_plan_review':schema.ReviewInput,'return_plan_approve':schema.VersionCommand,'return_plan_cancel':schema.ReviewInput,
  "supplier_evidence":EvidenceInput,"supplier_invoice":InvoiceInput,"supplier_credit":CreditInput,"supplier_application":ApplicationInput,
@@ -24,6 +30,13 @@ class RecoveryService(WorkflowService):
     @atomic
     async def cancel_uncommitted(self,data):
         proof=await self.current_context(data.company_id)
+        if data.original_kind in {'accounting_mapping','accounting_intent'}:
+            self.authorize(data.company_id,'revenue_view',owner=True)
+        if data.original_kind.startswith('document_mail_'):
+            from app.communications.document_outbox import DocumentMailService
+            await DocumentMailService(self.db,self.actor).authority(data.company_id)
+        if data.original_kind=='pos_selling_prefs':
+            self.authorize(data.company_id,'business_settings_manage',owner=True)
         try:
             if data.original_kind=='subscription_warning':
                 from app.subscriptions.warnings import WarningPolicyInput,WarningService
@@ -37,6 +50,10 @@ class RecoveryService(WorkflowService):
         if original.company_id!=data.company_id or original.request_id!=data.request_id:raise HTTPException(409,'Original workflow identities differ')
         if not data.reason.strip():raise HTTPException(422,'Request cancellation reason is required')
         await self.db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key,0))'),{'key':'phase11-workflow:'+str(data.request_id)})
+        if data.original_kind.startswith('document_mail_'):
+            await DocumentMailService(self.db,self.actor).authority(data.company_id)
+        current=await self.current_context(data.company_id)
+        if current!=proof:raise HTTPException(403,'Workflow actor/register changed while waiting; retain the original request')
         key=(data.request_id,data.company_id,self.actor.actor_type,proof['actor_id'])
         cancelled=await self.db.get(WorkflowCancellation,key)
         if not cancelled:
@@ -44,7 +61,9 @@ class RecoveryService(WorkflowService):
             if committed:
                 if committed.company_id!=data.company_id or (committed.actor_type,committed.actor_id)!=(self.actor.actor_type,proof['actor_id']):raise HTTPException(403,'Original request belongs to another actor')
                 if committed.kind!=data.original_kind or committed.payload_hash!=fingerprint(original) or data.record_id and committed.record_id!=data.record_id:raise HTTPException(409,'Original committed command differs; recover the original evidence')
-                if committed.kind in {'supplier_create','supplier_update','po_create','po_edit','po_approve','po_cancel'}:self.authorize(data.company_id,owner=True)
+                if committed.kind in {'accounting_mapping','accounting_intent'}:self.authorize(data.company_id,'revenue_view',owner=True)
+                elif committed.kind=='pos_selling_prefs':self.authorize(data.company_id,'business_settings_manage',owner=True)
+                elif committed.kind in {'supplier_create','supplier_update','po_create','po_edit','po_approve','po_cancel'}:self.authorize(data.company_id,owner=True)
                 elif committed.kind in {'supplier_evidence','supplier_invoice','supplier_credit','supplier_application','supplier_invoice_v2','supplier_application_v2'}:self.authorize(data.company_id,owner=True);self.costs(data.company_id)
                 elif committed.kind.startswith('return_plan_'):self.authorize(data.company_id,'inventory_adjust',owner=committed.kind=='return_plan_approve');self.costs(data.company_id)
                 elif committed.kind=='po_receive':self.authorize(data.company_id,'inventory_receive');self.costs(data.company_id)
@@ -55,6 +74,12 @@ class RecoveryService(WorkflowService):
                     self.document_authority(data.company_id,original.source_kind)
                 elif committed.kind=='document_output':
                     record=await self.record(data.company_id,committed.record_id,'document_output');self.authorize_record(record)
+                elif committed.kind.startswith('document_mail_'):
+                    self.authorize(data.company_id,'business_settings_manage',owner=True)
+                    record=await self.record(data.company_id,committed.record_id)
+                    if record.kind=='delivery_mail_job':
+                        from uuid import UUID
+                        output=await self.record(data.company_id,UUID(record.payload['output_id']),'document_output');self.authorize_record(output)
                 elif committed.kind.startswith('delivery_'):
                     record=await self.record(data.company_id,committed.record_id);self.authorize_record(record)
                 if (committed.device_id,committed.assignment_revision)!=(proof['device_id'],proof['assignment_revision']):raise HTTPException(403,'Recover using the original authorized register assignment')
@@ -62,5 +87,7 @@ class RecoveryService(WorkflowService):
                 if record.branch_id:await self.current_context(data.company_id,record.branch_id)
                 return {'status':'committed','request_id':str(data.request_id),'company_id':str(data.company_id),'actor_id':str(proof['actor_id']),'result':committed.result}
             self.db.add(WorkflowCancellation(request_id=data.request_id,company_id=data.company_id,actor_type=self.actor.actor_type,actor_id=proof['actor_id'],reason=data.reason))
+            current=await self.current_context(data.company_id)
+            if current!=proof:raise HTTPException(403,'Workflow actor/register changed before cancellation; retain the original request')
             await self.db.commit()
         return {'status':'cancelled','request_id':str(data.request_id),'company_id':str(data.company_id),'actor_id':str(proof['actor_id'])}

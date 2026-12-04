@@ -1,0 +1,23 @@
+{
+  "synthetic_only": true,
+  "transaction_read_only_verified": true,
+  "accepted_shell_outputs": [
+    {
+      "saved_pdf_sha256": "f371919322b0e95bec4970fc135a9e83e9305fbc70b44b96d6d1a2d3d3736f7e",
+      "baseline": "100",
+      "physical": "99",
+      "final_branch_stock": "99",
+      "owned_variance_movements": 1,
+      "approval_proofs": 1
+    },
+    {
+      "saved_pdf_sha256": "075b53a9dfc1fcef2ba6a55fddd22d989f786f1fe9f239b1db68f5f57cae797f",
+      "baseline": "100",
+      "physical": "99",
+      "final_branch_stock": "99",
+      "owned_variance_movements": 1,
+      "approval_proofs": 1
+    }
+  ],
+  "production_inspected_or_changed": false
+}

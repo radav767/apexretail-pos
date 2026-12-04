@@ -1,0 +1,4 @@
+{"synthetic_only": true, "area": "lead", "start": "p11as_document_mail", "head": "p11at_print_bridge_grants", "frozen_AR_parent_applied_in_order": true, "application_workers_started": false, "production_changed": false}
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade p11as_document_mail -> p11at_print_bridge_grants, One-attempt desktop print grants, no reusable cloud credential or physical receipt.

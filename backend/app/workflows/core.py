@@ -19,7 +19,11 @@ class WorkflowService:
         from app.products.router import can_view_product_cost
         if not can_view_product_cost(self.actor):raise HTTPException(403,'Product cost visibility is required for this purchasing workflow')
     def authorize_record(self,row):
-        if row.kind in {'supplier','po'}:
+        if row.kind in {'accounting_mapping','accounting_intent'}:
+            self.authorize(row.company_id,'revenue_view',owner=True)
+        elif row.kind=='pos_selling_prefs':
+            self.authorize(row.company_id,'business_settings_manage',owner=True)
+        elif row.kind in {'supplier','po'}:
             self.authorize(row.company_id,'inventory_receive')
             if row.kind=='po':self.costs(row.company_id)
         elif row.kind.startswith('supplier_'):
@@ -31,6 +35,7 @@ class WorkflowService:
         elif row.kind.startswith('delivery_'):
             self.authorize(row.company_id,'business_settings_manage',owner=True)
             if row.kind=='delivery_outbox':self.document_authority(row.company_id,row.payload['source_kind'])
+            elif row.kind=='delivery_mail_job':self.document_authority(row.company_id,row.payload['source_kind'])
         else:self.authorize(row.company_id,'business_settings_manage')
     def document_authority(self,company,source_kind):
         from .documents import PERMISSIONS

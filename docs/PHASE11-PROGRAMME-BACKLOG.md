@@ -23,6 +23,10 @@ Each area returns: precise IDs closed/advanced, implementation and end-to-end ev
 
 Separate Git worktrees/branches start from the frozen baseline. Do not edit another area's files or original/dirty worktrees. No concurrent edits to shared main/router/schema/financial/identity/settings files. Coordinate new migrations before authoring/applying; never migrate a shared test DB concurrently. Area fixtures may use their own disposable environments; production schema inspection remains verified metadata-only/read-only. Installed dependencies and tools may be read; npm ci only in an owned non-symlinked build copy. Central integration performs any necessary shared wiring and ordered migration qualification.
 
+## Current coordinated milestones —4December2026
+
+The frozen assignment table below retains its original starting statuses; [the authoritative current inventory](PHASE11-ACCEPTANCE-INVENTORY.md) records implemented partial scope and exact remaining criteria. Purchasing/security ec9b7e9, accounting/XLSX d9a0f74, POS/count db338da, document mail/share4c413d3 and desktop authority098c473 are source milestones, not completed requirements. [Integrated commands/evidence](../artifacts/phase11-programme-integration-20261204/COMMANDS.md) covers real two-browser BO/POS controls, protected same-host AR/AS/AT preservation and original response/output proofs. Dispatch, versioned designer and explicit desktop connection/queue followups remain independently owned; actual provider/hardware/operator/release inputs remain below. No duplicate external-input requests.
+
 ## Consolidated external inputs — single programme list
 
 No secrets or customer data in chat/Git. Exact public labels/product/model decisions are sufficient for planning; credentials use the existing protected configuration workflow. Agents report input dependencies to the lead instead of asking separate user questions.

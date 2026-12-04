@@ -66,3 +66,9 @@ from app.models.credit_collection_refund import CreditCollectionRefund
 from .collection_refund_result import CollectionRefundResult
 from .supplier_ledger import SupplierLedgerEntry,SupplierInvoiceReceipt,SupplierCreditApplication
 from .supplier_invoice_v2 import SupplierInvoiceV2,SupplierInvoiceMatch,SupplierApplicationV2
+
+from .document_mail import DocumentMailConsent, DocumentMailJob, DocumentMailEvent
+
+from .accounting_foundation import AccountingMappingVersion, AccountingOutboxIntent
+
+from .desktop_print_grant import DesktopPrintGrant

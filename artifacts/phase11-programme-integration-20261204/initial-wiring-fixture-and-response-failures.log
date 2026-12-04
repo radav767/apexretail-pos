@@ -1,0 +1,85 @@
+FF..........................F...........                                 [100%]
+=================================== FAILURES ===================================
+_ ProgrammeIntegrationTests.test_main_accounting_generic_record_and_recovery_require_financial_owner _
+
+self = <test_phase11_programme_integration.ProgrammeIntegrationTests testMethod=test_main_accounting_generic_record_and_recovery_require_financial_owner>
+
+    async def test_main_accounting_generic_record_and_recovery_require_financial_owner(self):
+        body={'contract_version':'accounting-mapping-v1','company_id':str(self.c),'request_id':str(uuid4()),'branch_id':str(self.b),'target_key':'SYN-'+uuid4().hex,'target_label':'Synthetic uncommissioned mapping','mappings':[{'measure':'billed','account_id':'SYNTHETIC'}]}
+        with patch.object(settings(),'preparation_mode','prepare'):
+            first=await self.client.post('/api/accounting/preparation/mappings',json=body)
+>       self.assertEqual(first.status_code,200,first.text);id=first.json()['id'];recovered=await self.recover('accounting_mapping',body,id);self.assertEqual(recovered['result'],first.json())
+                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_phase11_programme_integration.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_phase11_programme_integration.py:24: in recover
+    r=await self.client.post('/api/inventory/workflows/requests/'+body['request_id']+'/cancel',json=data);self.assertEqual(r.status_code,status,r.text);return r.json()
+                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 404 != 200 : {"detail":"Not Found"}
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<ProgrammeIntegrationTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_programme_integration.py:19> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.401 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<ProgrammeIntegrationTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_programme_integration.py:19> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.485 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-3' coro=<ProgrammeIntegrationTests.test_main_accounting_generic_record_and_recovery_require_financial_owner() running at /tmp/apexpos-phase11/backend/tests/test_phase11_programme_integration.py:35> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.450 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task finished name='Task-3' coro=<ProgrammeIntegrationTests.test_main_accounting_generic_record_and_recovery_require_financial_owner() done, defined at /tmp/apexpos-phase11/backend/tests/test_phase11_programme_integration.py:32> exception=AssertionError('404 != 200 : {"detail":"Not Found"}') created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.709 seconds
+_ ProgrammeIntegrationTests.test_main_scoped_preferences_and_committed_cancel_recovery_keep_original _
+
+self = <test_phase11_programme_integration.ProgrammeIntegrationTests testMethod=test_main_scoped_preferences_and_committed_cancel_recovery_keep_original>
+
+    async def test_main_scoped_preferences_and_committed_cancel_recovery_keep_original(self):
+        body={'contract_version':'pos-selling-preferences-v1','company_id':str(self.c),'request_id':str(uuid4()),'scope':'company','version':0,'preferences':{'color_scheme':'dark','product_view':'list','customer_display':'cart'}}
+        first=await self.client.put('/api/settings/pos-preferences/'+str(self.c),json=body);self.assertEqual(first.status_code,200,first.text)
+>       repeated=await self.client.put('/api/settings/pos-preferences/'+str(self.c),json=body);self.assertEqual(repeated.content,first.content)
+                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: b'{"i[82 chars]ve","payload":{"scope":"company","device_id":n[295 chars]20"}' != b'{"i[82 chars]ve","version":1,"company_id":"a3418571-14e8-4d[295 chars]20"}'
+
+apexpos-phase11/backend/tests/test_phase11_programme_integration.py:28: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-9' coro=<ProgrammeIntegrationTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_programme_integration.py:19> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.329 seconds
+_ DocumentMailTests.test_independent_managed_session_retirement_while_enqueue_waits_creates_nothing _
+
+self = <test_phase11_document_mail.DocumentMailTests testMethod=test_independent_managed_session_retirement_while_enqueue_waits_creates_nothing>
+
+    async def test_independent_managed_session_retirement_while_enqueue_waits_creates_nothing(self):
+        consent=await self.consent();body=self.body(consent);entered=asyncio.Event()
+        async with AsyncSession(self.engine,expire_on_commit=False) as blocker:
+            await blocker.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key,0))'),{'key':'document-email-budget:'+str(self.c)})
+            async def enqueue():
+                async with AsyncSession(self.engine,expire_on_commit=False) as db:
+                    user=await db.get(User,self.u);actor=AuthActor('user',self.c,user.role,user=user,business_session_id=self.sid,authenticated_session_version=user.session_version);execute=db.execute
+                    async def observe(statement,*args,**kw):
+                        params=args[0] if args and isinstance(args[0],dict) else {}
+                        if str(params.get('key','')).startswith('document-email-budget:'):entered.set()
+                        return await execute(statement,*args,**kw)
+                    with patch.object(db,'execute',new=observe):
+                        try:return await DocumentMailService(db,actor,settings=self.mail_settings).enqueue(MailEnqueueInput(**body))
+                        except HTTPException as error:return error.status_code
+            task=asyncio.create_task(enqueue());await asyncio.wait_for(entered.wait(),10)
+            async with AsyncSession(self.engine) as db:
+                session=await db.get(BusinessSession,self.sid);session.revoked_at=datetime.now(UTC);await db.commit()
+>           await blocker.rollback();self.assertEqual(await asyncio.wait_for(task,15),403)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 401 != 403
+
+apexpos-phase11/backend/tests/test_phase11_document_mail.py:175: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-290' coro=<DocumentMailTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_document_mail.py:39> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.239 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_programme_integration.py::ProgrammeIntegrationTests::test_main_accounting_generic_record_and_recovery_require_financial_owner
+FAILED apexpos-phase11/backend/tests/test_phase11_programme_integration.py::ProgrammeIntegrationTests::test_main_scoped_preferences_and_committed_cancel_recovery_keep_original
+FAILED apexpos-phase11/backend/tests/test_phase11_document_mail.py::DocumentMailTests::test_independent_managed_session_retirement_while_enqueue_waits_creates_nothing
+3 failed, 37 passed, 3 warnings in 38.50s

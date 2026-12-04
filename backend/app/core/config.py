@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     business_email_smtp_username: SecretStr | None = None
     business_email_smtp_password: SecretStr | None = None
     business_email_sender: str | None = None
+    document_email_mode: Literal['disabled','smtp'] = 'disabled'
     document_delivery_mode: Literal['disabled','sink'] = 'disabled'
     document_delivery_key: SecretStr | None = None
     split_checkout_mode: Literal['disabled','test'] = 'disabled'
@@ -87,6 +88,9 @@ class Settings(BaseSettings):
                 raise ValueError('SMTP mode requires approved endpoint, sender and explicit protected credentials')
             SMTPConfig(self.business_email_smtp_host,self.business_email_smtp_port,self.business_email_smtp_security,
                 self.business_email_sender,self.business_email_smtp_username.get_secret_value(),self.business_email_smtp_password.get_secret_value())
+        if self.document_email_mode=='smtp':
+            from app.communications.document_settings import configured
+            configured(self)
         if self.document_delivery_mode=='sink':
             if self.app_env!='test' or not self.document_delivery_key:raise ValueError('Document sink requires APP_ENV=test and an explicit test encryption key')
             from cryptography.fernet import Fernet

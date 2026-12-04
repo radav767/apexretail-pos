@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+200 !== 401
+
+    at file:///tmp/apexpos-phase11/artifacts/phase11-programme-integration-20261204/pos-shell.mjs:38:385
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 200,
+  expected: 401,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2
