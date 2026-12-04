@@ -1,0 +1,28 @@
+{
+  "source_parent": "900bdd6",
+  "guard_prerequisite": "ec9b7e9",
+  "synthetic_only": true,
+  "sha256": {
+    "artifacts/phase11-programme-business-documents-20261204/CLOSEOUT.md": "d17a68d1d138f26d9e1407f856f0e83761fb44b3b362da93a781e1de5cf297c9",
+    "artifacts/phase11-programme-business-documents-20261204/CONTRACT.md": "84ce16a35c3f780bb527ecd30e000b3ca405f1e8925ecff6a8192d1a9c7225a3",
+    "artifacts/phase11-programme-business-documents-20261204/INTEGRATION.md": "7d72e4ab4d69fd2ea3db614b14cdb53054302a7c74ebd68e34aebafd1526953b",
+    "artifacts/phase11-programme-business-documents-20261204/api-tests.log": "079576b4040be8baddde43c6c3d935991acb413e0e5e3e446ce55c1c4f57a1d7",
+    "artifacts/phase11-programme-business-documents-20261204/before-collection-source-join.log": "079576b4040be8baddde43c6c3d935991acb413e0e5e3e446ce55c1c4f57a1d7",
+    "artifacts/phase11-programme-business-documents-20261204/before-restricted-permission-fixture.log": "5245b51fc408a8a6dfbf7875b381b84d84efb872c0debd55b92b0503d09c7961",
+    "artifacts/phase11-programme-business-documents-20261204/bounds-tests.log": "ca689232bf868bb8389279ce39489a8b6cbd23f7983666ace8671054b9d51554",
+    "artifacts/phase11-programme-business-documents-20261204/collection-tests.log": "1c1787b9b1e0c4131cc4ee09f40e09b7230a07a5c80adc8906a5714386617cbd",
+    "artifacts/phase11-programme-business-documents-20261204/guard-prerequisite.json": "6822bd31a567b625e0994b9bb1461de692faae262ce9a0dc3ccbdd583885249d",
+    "artifacts/phase11-programme-business-documents-20261204/make-wiring.py": "bc010337217a7face7cb2d5f715bb76fab5f4ec31653c3bc4b3a5843269431cf",
+    "artifacts/phase11-programme-business-documents-20261204/qualify-api.py": "8bb83050315dbb558e4b713dddca806885b9e37047f2d99b8073bacfa88f5c14",
+    "artifacts/phase11-programme-business-documents-20261204/qualify-bounds.py": "e2bacf5f3e4fa35ea933d77391391e25c1f9b69d8a18f25e7b40a5cee94f86db",
+    "artifacts/phase11-programme-business-documents-20261204/recovery-tests.log": "7accb2eaaa141cff68f0139b7ec40080f317d18f21674c21246d6a018c1d3273",
+    "artifacts/phase11-programme-business-documents-20261204/shared-wiring.patch": "321885a265fb91b7a0b5a885c02c9a62f23a848f9de64ca2a0dd803e76c5eef1",
+    "artifacts/phase11-programme-business-documents-20261204/stock-race-tests.log": "6ea51b33f0f46b5d8e3e5d5aa4d5fa093ae81d05ede114c8e3c33ff35619c98d",
+    "backend/app/workflows/presentation_schema.py": "ac126196147bf03bf8ae3c9a964319db15e1b31a81551defe5144431b9c7ba36",
+    "backend/app/workflows/presentation_service.py": "08796b6b51942583fc909204c52797d26e12865f8d10066a0e812ef78affa261",
+    "backend/app/workflows/presentation_sources.py": "1e4bf16b971bdb3a76449cb86946f98488d9bf3be4025932cd9e73d903823eb9",
+    "backend/tests/test_phase11_business_document_bounds.py": "90218edf25d34f6627588d96a75eb890fb2f860032557eaa857b34010ba09432",
+    "backend/tests/test_phase11_business_documents.py": "1abf00e1ba0d8b97b3b5fd2749dfd00cbfa76966ee32f3d1c369105cf8e1b543",
+    "backoffice/src/documentDesign/BusinessDocumentPanel.tsx": "9dfddd4b8ce110cd0de84657ea8d641c064c03580a133c701a965de6f6704aba"
+  }
+}

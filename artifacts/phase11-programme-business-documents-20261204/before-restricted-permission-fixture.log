@@ -1,0 +1,35 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+_ BusinessDocumentTests.test_role_tenant_revocation_and_post_flush_failure_create_no_replacement _
+
+self = <test_phase11_business_documents.BusinessDocumentTests testMethod=test_role_tenant_revocation_and_post_flush_failure_create_no_replacement>
+
+    async def test_role_tenant_revocation_and_post_flush_failure_create_no_replacement(self):
+>       employee=create_employee_access_token(employee_id=str(self.e),company_id=str(self.c),role='cashier');await self.copy(status=403,headers={'Authorization':'Bearer '+employee});await self.copy({**self.body,'company_id':str(uuid4())},403)
+                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_phase11_business_documents.py:56:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend/tests/test_phase11_business_documents.py:33: in copy
+    r=await self.client.post('/api/inventory/workflows/business-documents',json=body or self.body,headers=headers);self.assertEqual(r.status_code,status,r.text[:500]);return r
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 200 != 403 : {"branch_id":"3d0eda93-bc58-4858-b191-cdf651954bc7","company_id":"c8cffc9f-6862-48d3-9cca-fd715b32dc7b","id":"165fdcd3-032f-45a2-93ca-b1f7c5235c1c","kind":"document","payload":{"business_reference":"BI-5cc33805-4a22-4db0-8782-811e219e1211","content_digest":"bedb6648db9a59920d1961e03172a389d66807cc1a494d6f9bf453cf4326fc4b","html":"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Securit
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-23' coro=<BusinessDocumentTests.asyncSetUp() running at /tmp/apex-phase11-business-doc-runtime-rxl1b0m3/backend/tests/test_phase11_business_documents.py:23> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.749 seconds
+=============================== warnings summary ===============================
+backend/app/core/config.py:25
+  /tmp/apex-phase11-business-doc-runtime-rxl1b0m3/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+backend/app/sales/schema.py:48
+  /tmp/apex-phase11-business-doc-runtime-rxl1b0m3/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+backend/app/sales/schema.py:108
+  /tmp/apex-phase11-business-doc-runtime-rxl1b0m3/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_phase11_business_documents.py::BusinessDocumentTests::test_role_tenant_revocation_and_post_flush_failure_create_no_replacement
+1 failed, 3 passed, 3 warnings in 19.31s

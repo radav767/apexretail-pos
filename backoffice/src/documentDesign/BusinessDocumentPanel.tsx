@@ -1,0 +1,10 @@
+import {useRef,useState} from 'react';
+import {contextGeneration} from '../api/businessSession';
+type Props={templateId:string;sourceId:string;sourceKind:string;disabled:boolean;send:(path:string,body:Record<string,unknown>)=>Promise<void>};
+export default function BusinessDocumentPanel(p:Props){
+ const [purpose,setPurpose]=useState<'customer_invoice_copy'|'customer_credit_note'>('customer_invoice_copy'),epoch=useRef(contextGeneration());
+ if(p.sourceKind!=='sale')return null;
+ const valid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p.sourceId)&&!!p.templateId;
+ async function request(){if(p.disabled||!valid||contextGeneration()!==epoch.current)return;await p.send('/business-documents',{contract_version:'business-document-copy-v1',purpose,source_kind:purpose==='customer_credit_note'?'refund':'sale',source_id:p.sourceId,template_id:p.templateId})}
+ return <section aria-label="Original customer business documents"><h3>Original customer invoice or credit note</h3><p>Choose an original sale for an invoice copy, or an actual committed refund for a credit note. Original command, item, stock, tax and allocation proofs are required. A legacy source without those proofs is unavailable. This creates no sale, debt, return or payout and supplies no fiscal or provider confirmation.</p><label>Business document purpose<select value={purpose} disabled={p.disabled} onChange={e=>setPurpose(e.target.value as typeof purpose)}><option value="customer_invoice_copy">Customer invoice — original business copy</option><option value="customer_credit_note">Customer credit note — original refund</option></select></label><p>Use the selected template and source record ID above. The first confirmed copy freezes its template and original evidence; later copy requests reuse it. Follow the shared pending-request controls after an unconfirmed response.</p><button type="button" disabled={p.disabled||!valid} onClick={()=>void request()}>Prepare original business document copy</button></section>;
+}

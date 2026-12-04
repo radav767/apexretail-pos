@@ -1,0 +1,9 @@
+# Lead wiring of original business-copy purposes
+
+Reconcile zero-context shared-wiring.patch with current main/recovery/StockWorkflowPanel/workflowCommands. New router must precede generic workflow paths. Register PresentationInput only for new document_presentation command. Before and after original command UUID waits, recovery invokes the same dedicated source authority; committed recovery retains original source/current branch/source permission checks. Old DTO/fingerprints remain unchanged.
+
+Backoffice component appears alongside existing source/template controls only when existing source type is sale. User explicitly chooses invoice copy or credit note and supplies the actual original Sale or Refund ID respectively. Key by full company/branch/actor scope. Keep existing generic legacy render button and original saved-document/PDF/mail/share/recovery entry points. Do not add administration to POS. Delivery-note source remains unavailable until separately qualified against genuine dispatch command proof.
+
+Service stores existing kind=document/source_kind=sale so existing current receipt source permissions, immutable HTML/output, authenticated lookup and original consent-bound outbox remain authoritative. No new table/model export/settings/migration is needed. Root's installed L03 dispatch renders a styled template if one is selected; legacy fixed safe templates also work. New copy rendering does not invoke stock/refund/collection/provider commands; those appear only in synthetic setup tests to establish genuine original proof.
+
+The artifact qualifier extracts only three ec9b7e9 guard prerequisites into disposable source and applies the supplied wiring patch there. Shared tracked source is never edited by this branch. Do not remove root current_session guards or integrated mail/design registrations when reconciling.

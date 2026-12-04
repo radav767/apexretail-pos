@@ -1,0 +1,37 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -13,0 +14 @@
++from app.workflows.presentation_service import router as presentation_router
+@@ -110,0 +112 @@
++app.include_router(presentation_router, prefix="/api")
+--- a/backend/app/workflows/recovery.py
++++ b/backend/app/workflows/recovery.py
+@@ -5,0 +6 @@
++from .presentation_schema import PresentationInput
+@@ -10,0 +12 @@
++ 'document_presentation':PresentationInput,
+@@ -36,0 +39,3 @@
++        if data.original_kind=='document_presentation':
++            from .presentation_service import PresentationService
++            await PresentationService(self.db,self.actor).authority(original)
+@@ -39,0 +45,2 @@
++        if data.original_kind=='document_presentation':
++            await PresentationService(self.db,self.actor).authority(original)
+@@ -53,0 +61,2 @@
++                elif committed.kind=='document_presentation':
++                    await PresentationService(self.db,self.actor).authority(original)
+--- a/backoffice/src/pages/workflowCommands.ts
++++ b/backoffice/src/pages/workflowCommands.ts
+@@ -4 +4 @@
+-  return new RegExp('^'+root+'/(?:(suppliers|purchase-orders|counts|templates|documents|media|outputs)(/[0-9a-f-]{36}(/(approve|receive|returns|cancel|measure|submit|recount|reject))?)?|purchase-orders/v2|purchase-orders/[0-9a-f-]{36}/terms-v2|return-plans(/[0-9a-f-]{36}/(review|approve|cancel))?|supplier-matching/(invoices|applications)|supplier-ledger/(evidence|invoices|credits|applications)|retention/media|delivery/(consents|outbox)(/[0-9a-f-]{36}/(revoke|capture|cancel))?)$').test(path);
++  return new RegExp('^'+root+'/(?:(suppliers|purchase-orders|counts|templates|business-documents|documents|media|outputs)(/[0-9a-f-]{36}(/(approve|receive|returns|cancel|measure|submit|recount|reject))?)?|purchase-orders/v2|purchase-orders/[0-9a-f-]{36}/terms-v2|return-plans(/[0-9a-f-]{36}/(review|approve|cancel))?|supplier-matching/(invoices|applications)|supplier-ledger/(evidence|invoices|credits|applications)|retention/media|delivery/(consents|outbox)(/[0-9a-f-]{36}/(revoke|capture|cancel))?)$').test(path);
+@@ -9 +9 @@
+-  const original_kind=group==='supplier-matching'?(record==='invoices'?'supplier_invoice_v2':'supplier_application_v2'):group==='return-plans'?(action?'return_plan_'+action:'return_plan_create'):group==='supplier-ledger'?({evidence:'supplier_evidence',invoices:'supplier_invoice',credits:'supplier_credit',applications:'supplier_application'}[record]):group==='retention'?'media_retention':group==='delivery'?(record==='consents'?(parts[3]==='revoke'?'delivery_revoke':'delivery_consent'):parts[3]==='capture'?'delivery_capture':parts[3]==='cancel'?'delivery_cancel':'delivery_enqueue'):group==='suppliers'?(record?'supplier_update':'supplier_create'):group==='purchase-orders'?(record==='v2'?'po_create':action==='terms-v2'?'po_edit':action==='returns'?'supplier_return':action?'po_'+action:record?'po_edit':'po_create'):group==='counts'?(action?'count_'+action:'count_create'):group==='templates'?'template_publish':group==='media'?'media_upload':group==='outputs'?'document_output':'document_render';
++  const original_kind=group==='supplier-matching'?(record==='invoices'?'supplier_invoice_v2':'supplier_application_v2'):group==='return-plans'?(action?'return_plan_'+action:'return_plan_create'):group==='supplier-ledger'?({evidence:'supplier_evidence',invoices:'supplier_invoice',credits:'supplier_credit',applications:'supplier_application'}[record]):group==='retention'?'media_retention':group==='delivery'?(record==='consents'?(parts[3]==='revoke'?'delivery_revoke':'delivery_consent'):parts[3]==='capture'?'delivery_capture':parts[3]==='cancel'?'delivery_cancel':'delivery_enqueue'):group==='suppliers'?(record?'supplier_update':'supplier_create'):group==='purchase-orders'?(record==='v2'?'po_create':action==='terms-v2'?'po_edit':action==='returns'?'supplier_return':action?'po_'+action:record?'po_edit':'po_create'):group==='counts'?(action?'count_'+action:'count_create'):group==='business-documents'?'document_presentation':group==='templates'?'template_publish':group==='media'?'media_upload':group==='outputs'?'document_output':'document_render';
+--- a/backoffice/src/pages/StockWorkflowPanel.tsx
++++ b/backoffice/src/pages/StockWorkflowPanel.tsx
+@@ -1,0 +2 @@
++import BusinessDocumentPanel from "../documentDesign/BusinessDocumentPanel";
+@@ -139 +140 @@
+-      <button type="button" disabled={disabled||!templateId||!sourceId} onClick={()=>void send("/documents",{template_id:templateId,source_kind:sourceKind,source_id:sourceId})}>Render snapshot — no stock or payment</button><h3>Saved documents</h3>{rows("document").map(doc=><div key={doc.id}><button type="button" onClick={async()=>{const current=guard();try{const {data}=await client.get(`${root}/documents/${companyId}/${doc.id}/html`);if(current())setPreview(data)}catch{if(current())setMessage("Cannot read the saved document with this account.")}}}>{doc.payload.source_kind} · {doc.id.slice(0,8)}</button><button type="button" disabled={disabled} onClick={()=>void send("/outputs",{document_id:doc.id,format:"pdf"})}>Prepare PDF {doc.id.slice(0,8)}</button><button type="button" disabled={disabled} onClick={()=>void send("/outputs",{document_id:doc.id,format:"authenticated_lookup_qr"})}>Prepare lookup QR {doc.id.slice(0,8)}</button></div>)}{selected?.kind==="document_output"&&<><p>Saved {selected.payload.format} output · {selected.id}. Lookup QR requires authenticated document access; it is not a payment or fiscal QR.</p><button type="button" disabled={busy} onClick={()=>void downloadOutput(selected.id)}>Download saved output</button></>}
++      <button type="button" disabled={disabled||!templateId||!sourceId} onClick={()=>void send("/documents",{template_id:templateId,source_kind:sourceKind,source_id:sourceId})}>Render snapshot — no stock or payment</button><BusinessDocumentPanel key={`business-document:${scope}`} templateId={templateId} sourceId={sourceId} sourceKind={sourceKind} disabled={disabled} send={send}/><h3>Saved documents</h3>{rows("document").map(doc=><div key={doc.id}><button type="button" onClick={async()=>{const current=guard();try{const {data}=await client.get(`${root}/documents/${companyId}/${doc.id}/html`);if(current())setPreview(data)}catch{if(current())setMessage("Cannot read the saved document with this account.")}}}>{doc.payload.source_kind} · {doc.id.slice(0,8)}</button><button type="button" disabled={disabled} onClick={()=>void send("/outputs",{document_id:doc.id,format:"pdf"})}>Prepare PDF {doc.id.slice(0,8)}</button><button type="button" disabled={disabled} onClick={()=>void send("/outputs",{document_id:doc.id,format:"authenticated_lookup_qr"})}>Prepare lookup QR {doc.id.slice(0,8)}</button></div>)}{selected?.kind==="document_output"&&<><p>Saved {selected.payload.format} output · {selected.id}. Lookup QR requires authenticated document access; it is not a payment or fiscal QR.</p><button type="button" disabled={busy} onClick={()=>void downloadOutput(selected.id)}>Download saved output</button></>}
