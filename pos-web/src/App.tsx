@@ -1,3 +1,6 @@
+import {useSellingPreferences} from './presentation/useSellingPreferences';
+import {CustomerDisplayView,customerDisplayToken,useCustomerDisplay} from './presentation/CustomerDisplay';
+import './presentation/selling.css';
 import SystemBrand from "./branding/SystemBrand";
 import SubscriptionNotice from "./subscriptions/SubscriptionNotice";
 import InlineCustomerCreate from "./components/InlineCustomerCreate";
@@ -317,7 +320,7 @@ function initialPosModule(): PosModuleName {
     .includes(requested as PosModuleName) ? requested as PosModuleName : "Sales";
 }
 
-function App() {
+function PosWorkspace() {
   useEffect(() => {
     const recover = () => { void flushPrintIntents().catch(error => console.warn("Print queue needs review", error)); };
     window.addEventListener("online", recover);
@@ -2187,6 +2190,7 @@ const [loggedIn, setLoggedIn] = useState(
   }
 
   function switchCashier() {
+    customerDisplay.clear();
     const revocation = requestPosLogout(api, false);
     invalidateOfflineLease();
     advanceAuthenticationEpoch();
@@ -3051,6 +3055,7 @@ const [loggedIn, setLoggedIn] = useState(
   }
 
   function logout() {
+    customerDisplay.clear();
     const revocation = requestPosLogout(api, true);
     invalidateOfflineLease();
     advanceAuthenticationEpoch();
@@ -3368,6 +3373,11 @@ const [loggedIn, setLoggedIn] = useState(
       window.clearInterval(intervalId);
     };
   }, [loggedIn, companyId, terminalReady, cashier]);
+
+  const sellingCacheIdentity=JSON.stringify([cashier?.id||'',localStorage.getItem('device_id')||'',localStorage.getItem('device_assignment_revision')||'']);
+  const sellingIdentity=JSON.stringify([sellingCacheIdentity,authenticationRevision]);
+  const selling=useSellingPreferences(companyId,branchId,sellingIdentity,api,loggedIn&&terminalReady&&Boolean(cashier),sellingCacheIdentity);
+  const customerDisplay=useCustomerDisplay(selling.loaded&&selling.values.customer_display==='cart'&&loggedIn&&terminalReady&&Boolean(cashier)&&canProcessSales(cashier?.permissions),JSON.stringify([companyId,branchId,sellingIdentity]),{lines:cart.map((item,index)=>({name:item.name+(item.variant_name?' — '+item.variant_name:''),quantity:formatQuantity(item.quantity,item.selling_unit),amount:formatMoney(discounted.items[index]?.line_total||item.line_total)})),subtotal:formatMoney(subtotal),tax:formatMoney(taxAmount),total:formatMoney(total),currency:businessSettings?.currency_code||'USD',discount:formatMoney(discounted.sale_discount_amount)});
 
   if (!loggedIn) {
     return (
@@ -3859,8 +3869,9 @@ const [loggedIn, setLoggedIn] = useState(
 
   return (
     <><SubscriptionNotice companyId={companyId} client={api}/>
-    <div style={appShell} className={`pos-sales-shell ${menuOpen ? "pos-navigation-open" : ""}`}>
+    <div style={appShell} className={`pos-sales-shell ${menuOpen ? "pos-navigation-open" : ""}`} data-selling-theme={selling.theme} data-selling-view={selling.values.product_view} data-selling-density={selling.values.density} data-checkout-layout={selling.values.checkout_layout} data-terminal-mode={selling.values.terminal_mode} data-selling-buttons={selling.values.button_style}>
       <PosNavigation
+        menuOrder={selling.values.menu_order}
         canSell={canProcessSales(cashier?.permissions)}
         open={menuOpen}
         activeModule={activePosModule}
@@ -3943,6 +3954,7 @@ const [loggedIn, setLoggedIn] = useState(
           branchName={localStorage.getItem("branch_name") || "Assigned branch"}
           shiftStatus={currentShift?.status || "closed"}
           actions={<>
+            {selling.loaded&&selling.values.customer_display==='cart'&&<button className="pos-topbar-action" type="button" onClick={customerDisplay.open}>Open customer display</button>}
             <button className="pos-topbar-action" type="button" onClick={switchCashier}>
               <UsersIcon aria-hidden="true" /> Switch cashier
             </button>
@@ -3952,6 +3964,7 @@ const [loggedIn, setLoggedIn] = useState(
           </>}
         />
 
+        {customerDisplay.message&&<p role="status">{customerDisplay.message}</p>}
         {entitlementSnapshot && !entitlementSnapshot.writes_allowed && (
           <div className="subscription-banner subscription-banner-error" role="alert">
             Subscription: {entitlementSnapshot.status.replace(/_/g, " ")}
@@ -4857,4 +4870,4 @@ const errorText: CSSProperties = {
   textAlign: "center",
 };
 
-export default App;
+export default function App(){const display=customerDisplayToken();return display?<CustomerDisplayView token={display}/>:<PosWorkspace/>}

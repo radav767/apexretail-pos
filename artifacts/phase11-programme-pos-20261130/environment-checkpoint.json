@@ -1,0 +1,9 @@
+{
+  "synthetic_only": true,
+  "area": "pos",
+  "socket": "/tmp/apex-phase11-programme-tests-jvxw8_nw/pos-utf8",
+  "port": 55448,
+  "stopped": true,
+  "data_retained": true,
+  "production_changed": false
+}

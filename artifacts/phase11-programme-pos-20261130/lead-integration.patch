@@ -1,0 +1,124 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -6,6 +6,7 @@
+ from app.products import router as products
+ from app.dashboard import router as dashboard
+ from app.inventory import router as inventory
++from app.workflows.count_workspace import router as count_workspace_router
+ from app.workflows.router import router as workflows_router
+ from app.workflows.supplier_ledger import router as supplier_ledger_router
+ from app.workflows.return_plans import router as return_plans_router
+@@ -26,6 +27,7 @@
+ from app.employees import router as employees
+ from app.reports import router as reports
+ from app.business_settings import router as business_settings
++from app.business_settings.pos_preferences import router as pos_selling_preferences_router
+ from app.business_settings.preferences import router as presentation_preferences_router
+ from app.subscriptions.warnings import router as subscription_warnings_router
+ from app.subscriptions import router as subscriptions
+@@ -106,6 +108,7 @@
+ app.include_router(invoice_matching_router, prefix="/api")
+ app.include_router(return_plans_router, prefix="/api")
+ app.include_router(supplier_ledger_router, prefix="/api")
++app.include_router(count_workspace_router, prefix="/api")
+ app.include_router(workflows_router, prefix="/api")
+ app.include_router(document_media_router, prefix="/api")
+ app.include_router(document_outputs_router, prefix="/api")
+@@ -122,6 +125,7 @@
+ app.include_router(reports, prefix="/api")
+ app.include_router(business_settings.router, prefix="/api")
+ app.include_router(presentation_preferences_router, prefix="/api")
++app.include_router(pos_selling_preferences_router, prefix="/api")
+ app.include_router(subscriptions.router, prefix="/api")
+ app.include_router(subscription_warnings_router, prefix="/api")
+ app.include_router(platform, prefix="/api")
+--- a/backend/app/workflows/recovery.py
++++ b/backend/app/workflows/recovery.py
+@@ -7,7 +7,9 @@
+ from .supplier_ledger import EvidenceInput,InvoiceInput,CreditInput,ApplicationInput
+ from .return_plans import ReturnPlanInput
+ from .invoice_matching import InvoiceInputV2,ApplicationInputV2
++from app.business_settings.pos_preferences import SaveSelling
+ INPUTS={
++ 'pos_selling_prefs':SaveSelling,
+  'supplier_invoice_v2':InvoiceInputV2,'supplier_application_v2':ApplicationInputV2,
+  'return_plan_create':ReturnPlanInput,'return_plan_review':schema.ReviewInput,'return_plan_approve':schema.VersionCommand,'return_plan_cancel':schema.ReviewInput,
+  "supplier_evidence":EvidenceInput,"supplier_invoice":InvoiceInput,"supplier_credit":CreditInput,"supplier_application":ApplicationInput,
+@@ -24,6 +26,8 @@
+     @atomic
+     async def cancel_uncommitted(self,data):
+         proof=await self.current_context(data.company_id)
++        if data.original_kind=='pos_selling_prefs':
++            self.authorize(data.company_id,'business_settings_manage',owner=True)
+         try:
+             if data.original_kind=='subscription_warning':
+                 from app.subscriptions.warnings import WarningPolicyInput,WarningService
+--- a/backoffice/src/pages/SettingsPage.tsx
++++ b/backoffice/src/pages/SettingsPage.tsx
+@@ -1,3 +1,4 @@
++import PosSellingPreferences from './PosSellingPreferences';
+ import SubscriptionWarningPolicy from "./SubscriptionWarningPolicy";
+ import {settingsGroup,filteredSettingsGroups,type SettingsWorkspace} from './settingsTaxonomy';
+ import {useBackofficeWorkspace} from '../../../pos-web/src/preferences/workspace';
+@@ -748,7 +749,7 @@
+       {section === "home"&&!group&&<section aria-label="Settings sections" className="settings-home-grid">{filteredSettingsGroups(settingsSearch).map(item=><button type="button" key={item.id} className="settings-home-card" onClick={()=>setGroup(item.id)}><strong>{item.title}</strong><span>{item.description}</span></button>)}{filteredSettingsGroups(settingsSearch).length===0&&<p role="status">No matching settings sections.</p>}</section>}
+       {section === "home"&&group&&<section className="settings-group-entries" aria-label={group.title}><p>Configuration links retain their existing forms and permissions. Stock, payment, reporting and recovery workflows stay in their operational menus.</p>{group.entries.map((item,index)=>item.section?<button className="settings-home-card" type="button" key={index} onClick={()=>setSection(item.section as SettingsSection)}><strong>{item.title}</strong><span>{item.description}</span></button>:item.workspace?<button className="settings-home-card" type="button" key={index} disabled={!onOpenWorkspace} onClick={()=>onOpenWorkspace?.(item.workspace!)}><strong>{item.title}</strong><span>{item.description}</span></button>:<article className="settings-card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</section>}
+
+-      {section === "presentation" && <PresentationPreferences key={companyId} companyId={companyId} client={api}/>}
++      {section === "presentation" && <><PresentationPreferences key={companyId} companyId={companyId} client={api}/><PosSellingPreferences key={`pos-selling:${companyId}`} companyId={companyId} client={api}/></>}
+       {section === "printers" && <PrinterManagement companyId={companyId} api={api} canManage />}
+       {section === "tips" && <><TipsSettingsPanel companyId={companyId} mode="configuration"/><p>Tip reports and original tip-request recovery remain in Sales &amp; Reports.</p><button type="button" onClick={()=>onOpenWorkspace?.({page:"tip-operations"})}>Open tip operations &amp; recovery</button></>}
+       {section === "fiscal" && <FiscalSettingsPanel key={companyId} companyId={companyId} />}
+--- a/backoffice/src/pages/StockWorkflowPanel.tsx
++++ b/backoffice/src/pages/StockWorkflowPanel.tsx
+@@ -1,3 +1,4 @@
++import CountWorkspace from './CountWorkspace';
+ import { useEffect, useRef, useState } from "react";
+ import InvoiceMatchingPanel from "./InvoiceMatchingPanel";
+ import SupplierLedgerPanel from "./SupplierLedgerPanel";
+@@ -28,7 +29,7 @@
+   const [product,setProduct]=useState<SelectionProduct|null>(null),[variant,setVariant]=useState(""),[variants,setVariants]=useState<any[]>([]),[quantity,setQuantity]=useState("1"),[unit,setUnit]=useState("each"),[cost,setCost]=useState("0");
+   const [received,setReceived]=useState<Record<string,string>>({}),[lotCodes,setLotCodes]=useState<Record<string,string>>({}),[expiries,setExpiries]=useState<Record<string,string>>({}),[reference,setReference]=useState("");
+   const [receipt,setReceipt]=useState(""),[returnLine,setReturnLine]=useState(""),[returnQty,setReturnQty]=useState("1"),[reason,setReason]=useState("");
+-  const [countScope,setCountScope]=useState("full"),[partial,setPartial]=useState<Array<{id:string;name:string}>>([]),[category,setCategory]=useState(""),[categories,setCategories]=useState<any[]>([]),[counts,setCounts]=useState<Record<string,string>>({}),[page,setPage]=useState(0);
++  const [categories,setCategories]=useState<any[]>([]);
+   const [paper,setPaper]=useState("80mm"),[title,setTitle]=useState("Business document"),[terms,setTerms]=useState(""),[previousTemplate,setPreviousTemplate]=useState(""),[templateId,setTemplateId]=useState(""),[sourceKind,setSourceKind]=useState("sale"),[sourceId,setSourceId]=useState(""),[preview,setPreview]=useState("");
+   const [logoId,setLogoId]=useState(""),[logoData,setLogoData]=useState(""),[logoType,setLogoType]=useState(""),[logoWidth,setLogoWidth]=useState("30"),[logoAlign,setLogoAlign]=useState("center"),[documentContact,setDocumentContact]=useState(""),[sourceLayout,setSourceLayout]=useState(false);
+   const [recipient,setRecipient]=useState(""),[consentId,setConsentId]=useState(""),[consentVersion,setConsentVersion]=useState(1),[consentConfirmed,setConsentConfirmed]=useState(false),[outboxId,setOutboxId]=useState(""),[deliveryOutputId,setDeliveryOutputId]=useState("");
+@@ -52,7 +53,7 @@
+       if(!current()||selectionVersion.current!==revision)return;setHistory(previous=>[...new Map([...previous,...data].map(entry=>[entry.request_id,entry])).values()]);setHistoryMore(data.length===100);
+     }catch{if(current())setMessage("Cannot load older actions. Original evidence remains retained.")}finally{if(current()){readLock.current=false;setPaging(false)}}
+   }
+-  useEffect(()=>{active.current=scope;readLock.current=false;selectionVersion.current++;setPaging(false);setMore({});setHistoryMore(false);const current=guard();setPurchaseApproval("");setRetentionInfo(null);setRecipient("");setConsentId("");setConsentConfirmed(false);setOutboxId("");setDeliveryOutputId("");setLogoId("");setLogoData("");setDocumentContact("");setSelected(null);setHistory([]);setCounts({});setLines([]);setPreview("");setPartial([]);setProduct(null);setCaps({});setMessage("");setBlocked(false);setLists({});setBusy(false);lock.current=false;
++  useEffect(()=>{active.current=scope;readLock.current=false;selectionVersion.current++;setPaging(false);setMore({});setHistoryMore(false);const current=guard();setPurchaseApproval("");setRetentionInfo(null);setRecipient("");setConsentId("");setConsentConfirmed(false);setOutboxId("");setDeliveryOutputId("");setLogoId("");setLogoData("");setDocumentContact("");setSelected(null);setHistory([]);setLines([]);setPreview("");setProduct(null);setCaps({});setMessage("");setBlocked(false);setLists({});setBusy(false);lock.current=false;
+     try{const old=JSON.parse(sessionStorage.getItem(key)||"null");if(old&&(!["post","put"].includes(old.method)||typeof old.path!=="string"||!isWorkflowPath(old.path)||!old.body||old.body.company_id!==companyId||typeof old.body.request_id!=="string"))throw Error();setPending(old)}catch{setBlocked(true);setMessage("Pending workflow evidence needs review. Nothing was removed.");}
+     if(!actor||!branchId)return;
+     void client.get(`${root}/capabilities/${companyId}/current`).then(({data})=>{if(current()){if(data.actor_id!==actor){setBlocked(true);setMessage("Sign in again to confirm the current business account.");}else setCaps(data)}}).catch(()=>{if(current())setMessage("Cannot verify workflow permissions. Reconnect and reload.")});
+@@ -60,7 +61,7 @@
+     void client.get(`/products/categories/${companyId}`).then(r=>{if(current())setCategories(r.data)}).catch(()=>{});
+     return ()=>{if(active.current===scope)active.current=""};
+   },[scope]);
+-  async function choose(id:string){const current=guard(),revision=++selectionVersion.current;try{const {data}=await client.get(`${root}/${companyId}/${id}`);const log=await client.get(`${root}/${companyId}/${id}/history`);if(!current()||selectionVersion.current!==revision)return;setPurchaseApproval("");setSelected(data);if(data.kind==="po"){setLines([]);setSupplier(data.payload.supplier_id)}setHistory(log.data);setHistoryMore(log.data.length===100);setPage(0);setCounts({});setReason("");setReceived({});setLotCodes({});setExpiries({});setReceipt("");setReturnLine("");}catch{if(current()&&selectionVersion.current===revision)setMessage("Cannot load this record with the current account.")}}
++  async function choose(id:string){const current=guard(),revision=++selectionVersion.current;try{const {data}=await client.get(`${root}/${companyId}/${id}`);const log=await client.get(`${root}/${companyId}/${id}/history`);if(!current()||selectionVersion.current!==revision)return;setPurchaseApproval("");setSelected(data);if(data.kind==="po"){setLines([]);setSupplier(data.payload.supplier_id)}setHistory(log.data);setHistoryMore(log.data.length===100);setReason("");setReceived({});setLotCodes({});setExpiries({});setReceipt("");setReturnLine("");}catch{if(current()&&selectionVersion.current===revision)setMessage("Cannot load this record with the current account.")}}
+   async function send(path:string,body:Record<string,unknown>,method:Pending["method"]="post",retry=false,originalReturn=false){
+     if(!navigator.onLine){setMessage("Reconnect before posting workflow commands. Original pending input stays retained.");return;}if(lock.current||blocked||!actor)return;if(pending&&!retry){setMessage("Resolve the retained request before starting another action.");return;}lock.current=true;setBusy(true);setMessage("");const current=guard(),selectionAtStart=selectionVersion.current;
+     try{const command=retry?pending!:{method,path:root+path,body:{...body,company_id:companyId,request_id:originalReturn?body.request_id:crypto.randomUUID()}};
+@@ -122,17 +123,7 @@
+       {caps.purchase_terms_available&&<InvoiceMatchingPanel key={`matching:${scope}`} companyId={companyId} branchId={branchId} client={client} selected={selected} history={history} disabled={disabled} send={send}/>}
+       {caps.purchase_terms_available&&<SupplierLedgerPanel key={`ledger:${scope}`} companyId={companyId} branchId={branchId} client={client} selected={selected} history={history} disabled={disabled} send={send} choose={choose}/>}
+     </>}
+-    {tab==="counts"&&<><h3>Start a durable count</h3><label>Count scope<select value={countScope} onChange={e=>setCountScope(e.target.value)}><option value="full">Full branch / selected category</option><option value="partial">Selected products</option></select></label><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">All categories</option>{categories.map(c=><option value={c.id} key={c.id}>{c.name}</option>)}</select></label>
+-      {countScope==="partial"&&<><ProductSelector companyId={companyId} branchId={branchId} scopeKey={actor} value={product?.id||""} onChange={(_,p)=>setProduct(p)} client={client} disabled={disabled}/><button type="button" disabled={disabled||!product} onClick={()=>{if(product)setPartial(current=>current.some(p=>p.id===product.id)?current:[...current,{id:product.id,name:product.name}])}}>Include product in scope</button>{partial.map(p=><button type="button" key={p.id} onClick={()=>setPartial(current=>current.filter(row=>row.id!==p.id))}>{p.name} · remove</button>)}</>}
+-      <button type="button" disabled={disabled||!caps.count||countScope==="partial"&&!partial.length} onClick={()=>void send("/counts",{branch_id:branchId,scope:countScope,category_id:category||null,product_ids:countScope==="partial"?partial.map(p=>p.id):[]})}>Save count draft</button>
+-      <h3>Saved counts</h3>{rows("count").map(row=><button type="button" key={row.id} onClick={()=>void choose(row.id)}>{row.state} · {row.payload.entered}/{row.payload.positions} counted · {row.id.slice(0,8)}</button>)}
+-      {selected?.kind==="count"&&<><h3>{selected.state} count · {selected.payload.opened_at}</h3><p>Blank means not counted. Any intervening movement requires an explicit recount before approval.</p><div style={{overflowX:"auto"}}><table><thead><tr><th>Position / lot</th><th>Baseline</th><th>Physical count</th><th>Variance / review</th></tr></thead><tbody>{selected.payload.rows.slice(page*50,(page+1)*50).map((row:any)=><tr key={row.key}><td>{row.name}{row.lot_code?` · ${row.lot_code}`:""} · {row.kind}</td><td>{row.baseline??"Unknown"}</td><td>{["draft","counting"].includes(selected.state)?<input aria-label={`Count ${row.name} ${row.kind}`} type="number" min="0" step="0.001" value={counts[row.key]??row.measured??""} disabled={disabled||row.blocked} onChange={e=>setCounts(current=>({...current,[row.key]:e.target.value}))}/>:row.measured??"Not counted"}</td><td>{row.blocked?"Needs stock/branch review":row.variance??(row.read_only?"Discrepancy requires inspection / assignment":"Not submitted")}</td></tr>)}</tbody></table></div>
+-        <button type="button" disabled={!page} onClick={()=>setPage(p=>p-1)}>Previous count rows</button><button type="button" disabled={(page+1)*50>=selected.payload.rows.length} onClick={()=>setPage(p=>p+1)}>Next count rows</button>
+-        {["draft","counting"].includes(selected.state)&&<><button type="button" disabled={disabled||!Object.values(counts).some(v=>v!=="")} onClick={()=>void send(`/counts/${selected.id}/measure`,{version:selected.version,measurements:Object.entries(counts).filter(([,value])=>value!=="").map(([key,quantity])=>({key,quantity}))})}>Save entered measurements</button><button type="button" disabled={disabled||selected.payload.rows.some((r:any)=>r.measured===null)||Object.keys(counts).length>0} onClick={()=>void send(`/counts/${selected.id}/submit`,{version:selected.version})}>Submit variance review</button></>}
+-        {["draft","counting","submitted","rejected"].includes(selected.state)&&<button type="button" disabled={disabled} onClick={()=>{const note=window.prompt("Reason for a fresh baseline and recount? Existing measurements remain in history; all new measurements start blank.");if(note?.trim())void send(`/counts/${selected.id}/recount`,{version:selected.version,reason:note})}}>Start explicit recount</button>}
+-        {selected.state==="submitted"&&caps.approve_count&&<><label>Variance review reason<input value={reason} maxLength={500} onChange={e=>setReason(e.target.value)}/></label><button type="button" disabled={disabled||!reason.trim()} onClick={()=>void send(`/counts/${selected.id}/approve`,{version:selected.version,reason})}>Approve and post reviewed variance once</button><button type="button" disabled={disabled||!reason.trim()} onClick={()=>void send(`/counts/${selected.id}/reject`,{version:selected.version,reason})}>Reject variance — no stock change</button></>}
+-      </>}
+-    </>}
++    {tab==="counts"&&<CountWorkspace key={`counts:${scope}`} companyId={companyId} branchId={branchId} actorId={actor} client={client} selected={selected} records={rows("count")} templates={rows("template")} categories={categories} disabled={disabled} canCount={Boolean(caps.count)} canApprove={Boolean(caps.approve_count)} send={send} choose={choose}/>}
+     {tab==="documents"&&<><h3>Retained logo archive</h3><button type="button" disabled={busy||!caps.templates} onClick={()=>void loadRetention()}>Review retained logos</button>{retentionInfo&&<><p>{retentionInfo.retained_count} / {retentionInfo.archive_limit} logos retained · {retentionInfo.retained_bytes} normalized bytes. Archive hides new selection; it neither deletes evidence nor reclaims quota.</p><ul>{retentionInfo.assets.map((asset:any)=><li key={asset.id}>{asset.id} · {asset.width}×{asset.height} · {asset.template_references} template references · {asset.archived?"Archived":"Active"}<button type="button" disabled={disabled||asset.archived} onClick={()=>setLogoId(asset.id)}>Select retained logo {asset.id.slice(0,8)}</button><button type="button" disabled={disabled} onClick={()=>{const reason=window.prompt("Reason for changing new-template logo selection? Historical bytes remain retained.");if(reason?.trim())void send("/retention/media",{media_id:asset.id,archived:!asset.archived,reason})}}>{asset.archived?"Reactivate":"Archive"} logo {asset.id.slice(0,8)}</button></li>)}</ul></>}<h3>Private business logo</h3><p>Supply your own PNG, JPEG or WebP, at most 512 KiB and 2048 pixels per side. Logos are validated private assets; no official artwork is supplied.</p><label>Logo upload<input type="file" accept="image/png,image/jpeg,image/webp" disabled={disabled} onChange={async e=>{const file=e.target.files?.[0];setLogoData("");if(!file)return;if(file.size>524288){setMessage("Logo exceeds 512 KiB.");return;}const current=guard();const bytes=new Uint8Array(await file.arrayBuffer());let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);if(current()){setLogoType(file.type);setLogoData(btoa(binary))}}}/></label><button type="button" disabled={disabled||!caps.templates||!logoData} onClick={()=>void send("/media",{branch_id:branchId,content_type:logoType,data_base64:logoData})}>Validate and save private logo</button><label>Saved logo ID<input value={logoId} onChange={e=>setLogoId(e.target.value)}/></label><label>Logo width in mm<input type="number" min="10" max="80" value={logoWidth} onChange={e=>setLogoWidth(e.target.value)}/></label><label>Logo alignment<select value={logoAlign} onChange={e=>setLogoAlign(e.target.value)}>{["left","center","right"].map(value=><option key={value}>{value}</option>)}</select></label><label>Document contact text<textarea maxLength={2000} value={documentContact} onChange={e=>setDocumentContact(e.target.value)}/></label><label><input type="checkbox" checked={sourceLayout} onChange={e=>setSourceLayout(e.target.checked)}/>Use source items, recorded tax and totals blocks</label><h3>Versioned text templates</h3><label>Previous template<select value={previousTemplate} onChange={e=>setPreviousTemplate(e.target.value)}><option value="">New template family</option>{rows("template").map(t=><option key={t.id} value={t.id}>Version {t.payload.document_version} · {t.payload.paper} · {t.id.slice(0,8)}</option>)}</select></label><label>Paper<select aria-label="Paper" value={paper} onChange={e=>setPaper(e.target.value)}>{["58mm","80mm","A4"].map(p=><option key={p}>{p}</option>)}</select></label><label>Business document title<input value={title} maxLength={2000} onChange={e=>setTitle(e.target.value)}/></label><label>Terms / footer text<textarea value={terms} maxLength={2000} onChange={e=>setTerms(e.target.value)}/></label><button type="button" disabled={disabled||!caps.templates||!title.trim()} onClick={()=>void send("/templates",{branch_id:previousTemplate?(rows("template").find(t=>t.id===previousTemplate)?.branch_id||null):branchId,previous_id:previousTemplate||null,paper,blocks:[...(logoId?[{kind:"logo",media_id:logoId,alignment:logoAlign,width_mm:Number(logoWidth)}]:[]),{kind:"title",text:title},...(documentContact.trim()?[{kind:"contact",text:documentContact}]:[]),...(sourceLayout?[{kind:"items"},{kind:"tax"},{kind:"totals"}]:[]),...(terms.trim()?[{kind:"terms",text:terms}]:[])]})}>Publish immutable template version</button>
+       <h3>Render an existing record</h3><label>Template<select aria-label="Template" value={templateId} onChange={e=>setTemplateId(e.target.value)}><option value="">Choose template version</option>{rows("template").filter(t=>!t.branch_id||t.branch_id===branchId).map(t=><option key={t.id} value={t.id}>Version {t.payload.document_version} · {t.payload.paper} · {t.id.slice(0,8)}</option>)}</select></label><label>Document type<select aria-label="Document type" value={sourceKind} onChange={e=>{setSourceKind(e.target.value);setSourceId("")}}>{["sale","quotation","purchase_order","supplier_receipt","supplier_return","count_sheet",...(caps.purchase_terms_available?["supplier_invoice","supplier_credit","supplier_application","supplier_invoice_v2","supplier_application_v2"]:[])].map(value=><option key={value}>{value}</option>)}</select></label>
+       {sourceOptions.length?<label>Source record<select aria-label="Source record" value={sourceId} onChange={e=>setSourceId(e.target.value)}><option value="">Choose source</option>{sourceOptions.map(source=><option key={source.id} value={source.id}>{source.label}</option>)}</select></label>:<label>Source record ID<input value={sourceId} onChange={e=>setSourceId(e.target.value)}/></label>}

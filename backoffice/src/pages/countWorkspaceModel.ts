@@ -1,0 +1,5 @@
+export type CountPosition={key:string;product_id:string;variant_id?:string|null;batch_id?:string|null;name:string;unit:string;kind:string;lot_code?:string;expires_on?:string;baseline:string|null;measured:string|null;variance?:string;blocked?:boolean;read_only?:boolean};
+export function validCountQuantity(value:string){return /^\d{1,9}(?:\.\d{1,3})?$/.test(value)}
+export function filterCountPositions(rows:readonly CountPosition[],query:string){const text=query.trim().toLocaleLowerCase();return text?rows.filter(r=>[r.name,r.lot_code,r.kind,r.key].filter(Boolean).join(' ').toLocaleLowerCase().includes(text)):[...rows]}
+export function enteredMeasurements(rows:readonly CountPosition[],draft:Record<string,string>){const eligible=new Set(rows.filter(r=>!r.blocked).map(r=>r.key));return Object.entries(draft).filter(([key,value])=>value!==''&&eligible.has(key)).map(([key,quantity])=>({key,quantity}))}
+export function countProgress(rows:readonly CountPosition[]){return {positions:rows.length,entered:rows.filter(r=>r.measured!=null).length,protected:rows.filter(r=>r.read_only).length,blocked:rows.filter(r=>r.blocked).length}}

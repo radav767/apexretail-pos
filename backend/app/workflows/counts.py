@@ -72,6 +72,36 @@ class CountService(WorkflowService):
         if not rows or len(rows)>5000:raise HTTPException(422,'Count scope is empty or exceeds 5000 positions; select a narrower scope')
         if products and {r['product_id'] for r in rows}!={str(value) for value in products}:raise HTTPException(422,'Partial count contains an unknown/nonphysical product')
         return sorted(rows,key=lambda r:r['key'])
+    async def scope_products(self,company,branch,category=None,search='',page=1,page_size=25):
+        """Physical count scope only, including retained inactive positions; no sale/admin authority."""
+        if len(search)>160 or page<1 or not 1<=page_size<=100:raise HTTPException(422,'Use bounded count scope pagination/search')
+        await self.current_context(company,branch);self.authorize(company,'inventory_count')
+        rows=await self.catalog(company,branch,category)
+        ids={UUID(r['product_id']) for r in rows};goods=(await self.db.execute(select(Product).where(Product.company_id==company,Product.id.in_(ids)).order_by(Product.name,Product.id))).scalars().all()
+        category_ids={p.category_id for p in goods if p.category_id is not None}
+        categories={c.id:c.name for c in (await self.db.execute(select(Category).where(Category.company_id==company,Category.id.in_(category_ids)))).scalars()}
+        query=search.strip().casefold();items=[];grouped={}
+        for entry in rows:grouped.setdefault(entry['product_id'],[]).append(entry)
+        for product in goods:
+            if query and not any(query in str(value or '').casefold() for value in [product.name,product.sku,product.barcode]):continue
+            positions=grouped[str(product.id)]
+            quantity=None if any(r['baseline'] is None for r in positions) else str(sum((Decimal(r['baseline']) for r in positions),Decimal(0)))
+            items.append({'id':str(product.id),'name':product.name,'sku':product.sku,'barcode':product.barcode,'unit':product.unit,'category_name':categories.get(product.category_id),'selling_price':None,'branch_stock_qty':quantity,'active':product.active,'track_inventory':product.track_inventory,'product_type':product.product_type,'physical_positions':len(positions),'blocked_positions':sum(bool(r['blocked']) for r in positions)})
+        await self.current_context(company,branch);self.authorize(company,'inventory_count')
+        total=len(items)
+        return {'selection_contract':'count-scope-selection-v1','purpose':'count_scope','items':items[(page-1)*page_size:page*page_size],'page':page,'total':total,'total_pages':max(1,(total+page_size-1)//page_size)}
+    async def scan_position(self,company,count_id,code):
+        """Resolve current labels only to original frozen keys; never count or select a lot."""
+        code=code.strip()
+        if not code or len(code)>160 or any(ord(c)<32 for c in code):raise HTTPException(422,'Use a bounded product/variant barcode or SKU')
+        await self.current_context(company);self.authorize(company,'inventory_count')
+        row=await self.record(company,count_id,'count');await self.check_scope(row)
+        entries=row.payload['rows'];products={UUID(r['product_id']) for r in entries};variants={UUID(r['variant_id']) for r in entries if r['variant_id']}
+        product_ids=set((await self.db.execute(select(Product.id).where(Product.company_id==company,Product.id.in_(products),or_(Product.barcode==code,Product.sku==code)))).scalars())
+        variant_ids=set((await self.db.execute(select(ProductVariant.id).where(ProductVariant.company_id==company,ProductVariant.id.in_(variants),or_(ProductVariant.barcode==code,ProductVariant.sku==code)))).scalars())
+        matches=[{k:value for k,value in entry.items() if k in {'key','name','unit','kind','variant_id','batch_id','lot_code','read_only','blocked'}} for entry in entries if UUID(entry['product_id']) in product_ids or entry['variant_id'] and UUID(entry['variant_id']) in variant_ids]
+        await self.current_context(company,row.branch_id);self.authorize(company,'inventory_count')
+        return {'count_id':str(row.id),'count_version':row.version,'matches':matches,'requires_position_choice':len(matches)!=1,'measures_nothing':True,'changes_stock':False}
     async def baseline(self,data):
         if data.scope=='partial' and not data.product_ids or data.scope=='full' and data.product_ids:raise HTTPException(422,'Partial counts need explicit products; full counts use branch/category scope')
         rows=await self.catalog(data.company_id,data.branch_id,data.category_id,data.product_ids)

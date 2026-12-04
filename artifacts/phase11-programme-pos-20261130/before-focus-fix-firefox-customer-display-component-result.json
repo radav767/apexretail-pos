@@ -1,0 +1,14 @@
+{
+  "component_only": true,
+  "browser": "159.0",
+  "explicit_window_no_opener": true,
+  "formatted_cart_updates": true,
+  "viewer_navigation_remains_read_only": true,
+  "identity_clear": true,
+  "heartbeat_stale_waiting": true,
+  "no_credentials_customer_fields_or_payment_status_forwarded": true,
+  "authenticated_API_calls": [],
+  "errors": [],
+  "physical_hardware_accepted": false,
+  "production_changed": false
+}

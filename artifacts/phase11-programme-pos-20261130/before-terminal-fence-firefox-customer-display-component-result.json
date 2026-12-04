@@ -1,0 +1,16 @@
+{
+  "component_only": true,
+  "browser": "159.0",
+  "explicit_window_no_opener": true,
+  "formatted_cart_updates": true,
+  "focus_refresh_does_not_clear_current_display": true,
+  "explicit_existing_sale_discount_display": true,
+  "viewer_navigation_remains_read_only": true,
+  "identity_clear": true,
+  "heartbeat_stale_waiting": true,
+  "no_credentials_customer_fields_or_payment_status_forwarded": true,
+  "authenticated_API_calls": [],
+  "errors": [],
+  "physical_hardware_accepted": false,
+  "production_changed": false
+}

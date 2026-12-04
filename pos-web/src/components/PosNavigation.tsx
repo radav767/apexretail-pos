@@ -1,3 +1,4 @@
+import {reorderDailyActions,type MenuAction} from '../presentation/selling';
 import SystemBrand from "../branding/SystemBrand";
 import {dailyPosDestinations,canLookupStock} from "../navigation/dailyPos";
 import type {NavigationActor} from "../navigation/salesReports";
@@ -23,6 +24,7 @@ type NavigationChild = {
 };
 
 type NavigationGroup = {
+  id:MenuAction;
   label: string;
   icon: ReactNode;
   feature?:string;
@@ -32,6 +34,7 @@ type NavigationGroup = {
 };
 
 type Props = {
+  menuOrder?:MenuAction[];
   canSell?: boolean;
   permissions?:NavigationActor["permissions"];
   open: boolean;
@@ -50,6 +53,7 @@ type Props = {
 };
 
 export default function PosNavigation({
+  menuOrder,
   canSell = true,
   permissions,
   open,
@@ -65,12 +69,12 @@ export default function PosNavigation({
   const [expanded,setExpanded]=useState<Record<string,boolean>>({"Sales activity":true,"Request recovery":true});
   useEffect(()=>{if(["Sales Management","Shift Management"].includes(activeModule))setExpanded(current=>({...current,"Sales activity":true,"Request recovery":true}))},[activeModule]);
   const groups:NavigationGroup[]=[
-    {label:"Sales",icon:<ShoppingCartIcon/>,module:"Sales",visible:canSell},
-    {label:"Business Operations",icon:<BuildingStorefrontIcon/>,module:"Business Operations"},
-    {label:"Sales activity",icon:<ClipboardDocumentListIcon/>,children:dailyPosDestinations({role:cashierRole,permissions}).map(item=>({label:item.title,module:item.module,feature:item.feature}))},
-    {label:"Request recovery",icon:<ClipboardDocumentListIcon/>,module:"Sales Management",feature:"request-recovery"},
-    {label:"Stock lookup",icon:<ArchiveBoxIcon/>,module:"Inventory",visible:canLookupStock({role:cashierRole,permissions})},
-    {label:"Device settings",icon:<Cog6ToothIcon/>,module:"Settings"},
+    {id:"sales",label:"Sales",icon:<ShoppingCartIcon/>,module:"Sales",visible:canSell},
+    {id:"business",label:"Business Operations",icon:<BuildingStorefrontIcon/>,module:"Business Operations"},
+    {id:"activity",label:"Sales activity",icon:<ClipboardDocumentListIcon/>,children:dailyPosDestinations({role:cashierRole,permissions}).map(item=>({label:item.title,module:item.module,feature:item.feature}))},
+    {id:"recovery",label:"Request recovery",icon:<ClipboardDocumentListIcon/>,module:"Sales Management",feature:"request-recovery"},
+    {id:"stock",label:"Stock lookup",icon:<ArchiveBoxIcon/>,module:"Inventory",visible:canLookupStock({role:cashierRole,permissions})},
+    {id:"device",label:"Device settings",icon:<Cog6ToothIcon/>,module:"Settings"},
   ];
 
   const isGroupActive = (group: NavigationGroup) =>
@@ -101,7 +105,7 @@ export default function PosNavigation({
       </div>
 
       <nav className="pos-menu-navigation" aria-label="POS navigation">
-        {groups.filter((group) => group.visible !== false).map((group) => {
+        {reorderDailyActions(groups.filter((group) => group.visible !== false),menuOrder||["sales","business","activity","recovery","stock","device"]).map((group) => {
           const active = Boolean(isGroupActive(group));
           if (!group.children) {
             return <button key={group.label} type="button" className={active ? "active" : ""} onClick={() => group.module && onNavigate(group.module,group.feature)}>

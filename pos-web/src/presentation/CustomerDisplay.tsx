@@ -1,0 +1,21 @@
+import {createPrintScope} from '../printing/context';
+import {useEffect,useRef,useState} from 'react';
+import SystemBrand from '../branding/SystemBrand';
+import {DISPLAY_PREFIX,DISPLAY_STALE_MS,displayTokenFromHash,safeDisplaySnapshot,type DisplaySnapshot} from './customerDisplayProtocol';
+export function CustomerDisplayView({token}:{token:string}){
+ const [value,setValue]=useState<DisplaySnapshot|null>(null),last=useRef(0),sequence=useRef(-1);
+ useEffect(()=>{if(typeof BroadcastChannel!=='function')return;const channel=new BroadcastChannel(DISPLAY_PREFIX+token),clear=()=>{last.current=0;setValue(null)};
+ channel.onmessage=event=>{const message=event.data;if(message?.kind==='clear'){clear();return}if(message?.kind!=='cart'||!Number.isSafeInteger(message.sequence)||message.sequence<=sequence.current)return;const snapshot=safeDisplaySnapshot(message.snapshot);if(!snapshot){clear();return}sequence.current=message.sequence;last.current=performance.now();setValue(snapshot)};channel.postMessage({kind:'request'});const timer=window.setInterval(()=>{if(last.current&&performance.now()-last.current>DISPLAY_STALE_MS)clear()},500);return()=>{window.clearInterval(timer);channel.close();clear()};},[token]);
+ return <main className="customer-display" aria-label="Customer display"><SystemBrand variant="login"/><h1>{value?'Current sale':'Waiting for checkout'}</h1>{value&&<><ul aria-label="Current sale items">{value.lines.map((line,index)=><li key={index}><span>{line.name}</span><span>{line.quantity}</span><strong>{line.amount}</strong></li>)}</ul><dl aria-live="polite"><div><dt>Sale discount</dt><dd>{value.discount}</dd></div><div><dt>Subtotal</dt><dd>{value.subtotal}</dd></div><div><dt>Tax</dt><dd>{value.tax}</dd></div><div className="customer-display-total"><dt>Total {value.currency}</dt><dd>{value.total}</dd></div></dl></>}</main>;
+}
+export function customerDisplayToken(){const explicit=displayTokenFromHash(location.hash);try{if(explicit)sessionStorage.setItem('apex_customer_display_v1',explicit);return explicit||displayTokenFromHash('#customer-display='+(sessionStorage.getItem('apex_customer_display_v1')||''))}catch{return explicit}}
+export function useCustomerDisplay(enabled:boolean,scope:string,snapshot:DisplaySnapshot){
+ const connection=useRef<{channel:BroadcastChannel;scope:string;sequence:number;stillCurrent:()=>boolean}|null>(null),latest=useRef(snapshot),[message,setMessage]=useState('');latest.current=snapshot;
+ function clear(){const live=connection.current;if(live){live.channel.postMessage({kind:'clear'});live.channel.close();connection.current=null;}}
+ function publish(){const live=connection.current;if(live&&!live.stillCurrent()){clear();return}if(live&&enabled&&live.scope===scope)live.channel.postMessage({kind:'cart',sequence:++live.sequence,snapshot:safeDisplaySnapshot(latest.current)});}
+ useEffect(()=>{clear();setMessage('');return clear},[scope,enabled]);
+ useEffect(()=>{publish()},[snapshot,enabled,scope]);
+ useEffect(()=>{const timer=window.setInterval(publish,1000);const invalidated=()=>clear();window.addEventListener('apex-session-invalidated',invalidated);window.addEventListener('pagehide',invalidated);return()=>{window.clearInterval(timer);window.removeEventListener('apex-session-invalidated',invalidated);window.removeEventListener('pagehide',invalidated);clear()}},[scope,enabled]);
+ function open(){if(!enabled||typeof BroadcastChannel!=='function'){setMessage('Customer display is unavailable for this device.');return}clear();const bytes=crypto.getRandomValues(new Uint8Array(16)),token=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join(''),channel=new BroadcastChannel(DISPLAY_PREFIX+token);const context=createPrintScope(),revision=localStorage.getItem('device_assignment_revision');connection.current={channel,scope,sequence:0,stillCurrent:()=>context.isCurrent()&&localStorage.getItem('device_assignment_revision')===revision};channel.onmessage=event=>{if(event.data?.kind==='request')publish()};const target=new URL(location.origin+location.pathname);target.hash='customer-display='+token;window.open(target.toString(),'_blank','noopener,noreferrer');publish();setMessage('Customer display opened. Allow the new window if it was blocked.');}
+ return {open,clear,message};
+}
