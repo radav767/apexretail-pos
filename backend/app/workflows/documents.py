@@ -14,6 +14,9 @@ def text(value):return html.escape('Unavailable' if value is None else str(value
 PERMISSIONS={'sale':'sales_receipt_reprint','quotation':'quotations_manage','purchase_order':'inventory_receive','supplier_receipt':'inventory_receive','supplier_return':'inventory_adjust','count_sheet':'inventory_count','supplier_invoice':'business_settings_manage','supplier_credit':'business_settings_manage','supplier_application':'business_settings_manage','supplier_invoice_v2':'business_settings_manage','supplier_application_v2':'business_settings_manage'}
 
 def render(template,snapshot):
+    if template.get("layout_version")==3:
+        from .design import render_design
+        return render_design(template,snapshot)
     if template.get('layout_version')==2:
         from .layout import render_layout
         return render_layout(template,snapshot)
@@ -167,7 +170,7 @@ class DocumentService(WorkflowService):
         if len(snapshot['rows'])>5000:raise HTTPException(422,'Document exceeds 5000 rows; use a narrower source')
         rendered=render(template.payload,snapshot)
         if len(rendered.encode('utf8'))>2_000_000:raise HTTPException(413,'Document exceeds safe rendering size')
-        payload={'renderer_version':5 if snapshot.get('payment_rows') else 4 if template.payload.get('layout_version')==2 else 1,'template_snapshot':template.payload,'template_id':str(template.id),'template_digest':template.payload['template_digest'],'template_version':template.payload['document_version'],
+        payload={'renderer_version':6 if template.payload.get('layout_version')==3 else 5 if snapshot.get('payment_rows') else 4 if template.payload.get('layout_version')==2 else 1,'template_snapshot':template.payload,'template_id':str(template.id),'template_digest':template.payload['template_digest'],'template_version':template.payload['document_version'],
             'source_kind':data.source_kind,'source_id':str(data.source_id),'source_snapshot':snapshot,'source_digest':digest(canonical(snapshot)),
             'html':rendered,'content_digest':digest(rendered)}
         row=WorkflowRecord(id=uuid4(),company_id=data.company_id,branch_id=branch,kind='document',state='rendered',payload=payload)

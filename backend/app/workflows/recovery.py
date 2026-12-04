@@ -10,7 +10,9 @@ from .invoice_matching import InvoiceInputV2,ApplicationInputV2
 from app.business_settings.pos_preferences import SaveSelling
 from app.communications.document_schema import MailConsentInput,MailEnqueueInput,MailVersionInput,MailCancelInput
 from app.accounting.foundation import MappingInput,PrepareInput
+from .design_schema import DesignInput
 INPUTS={
+ 'template_design_publish':DesignInput,
  'accounting_mapping':MappingInput,'accounting_intent':PrepareInput,
  'document_mail_consent':MailConsentInput,'document_mail_enqueue':MailEnqueueInput,'document_mail_revoke':MailVersionInput,'document_mail_cancel':MailCancelInput,
  'pos_selling_prefs':SaveSelling,
@@ -30,6 +32,8 @@ class RecoveryService(WorkflowService):
     @atomic
     async def cancel_uncommitted(self,data):
         proof=await self.current_context(data.company_id)
+        if data.original_kind=='template_design_publish':
+            self.authorize(data.company_id,'business_settings_manage',owner=True)
         if data.original_kind in {'accounting_mapping','accounting_intent'}:
             self.authorize(data.company_id,'revenue_view',owner=True)
         if data.original_kind.startswith('document_mail_'):
@@ -69,7 +73,7 @@ class RecoveryService(WorkflowService):
                 elif committed.kind=='po_receive':self.authorize(data.company_id,'inventory_receive');self.costs(data.company_id)
                 elif committed.kind=='supplier_return':self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
                 elif committed.kind.startswith('count_'):self.authorize(data.company_id,'inventory_count',owner=committed.kind in {'count_approve','count_reject'})
-                elif committed.kind in {'template_publish','media_upload','media_retention'}:self.authorize(data.company_id,'business_settings_manage',owner=True)
+                elif committed.kind in {'template_publish','template_design_publish','media_upload','media_retention'}:self.authorize(data.company_id,'business_settings_manage',owner=True)
                 elif committed.kind=='document_render':
                     self.document_authority(data.company_id,original.source_kind)
                 elif committed.kind=='document_output':

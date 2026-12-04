@@ -1,0 +1,17 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "actual_BO_auth_navigation_API_persistence": true,
+  "private_synthetic_logo_upload": true,
+  "styled58mm14pt_margin6_line180_right": true,
+  "original_pending_retained_across_real_logout_other_tenant": true,
+  "exact_original_body_and_response": true,
+  "real_iframe_embedded_font_preview": true,
+  "saved_new_pdf_sha256": "1663a0dd54dbb7a345a4a1f0fe761cc31040fb3ecc68d38203d6019bc2aad316",
+  "legacy_pdf_sha256": "36ce804b18160511755953091b6d376a9665c743f64b3caeb20fbca7364f64f6",
+  "legacy_HTML_PDF_unchanged": true,
+  "no_fiscal_or_physical_acceptance": true,
+  "errors": [],
+  "unexpected": []
+}

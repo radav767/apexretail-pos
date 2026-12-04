@@ -13,6 +13,7 @@ from app.workflows.return_plans import router as return_plans_router
 from app.workflows.invoice_matching import router as invoice_matching_router
 from app.workflows.media import router as document_media_router
 from app.workflows.outputs import router as document_outputs_router
+from app.workflows.design_service import router as document_design_router
 from app.workflows.delivery import router as document_delivery_router
 from app.communications.document_router import router as document_mail_router
 from app.workflows.retention import router as document_retention_router
@@ -114,6 +115,7 @@ app.include_router(return_plans_router, prefix="/api")
 app.include_router(supplier_ledger_router, prefix="/api")
 app.include_router(count_workspace_router, prefix="/api")
 app.include_router(document_mail_router, prefix="/api")
+app.include_router(document_design_router, prefix="/api")
 app.include_router(workflows_router, prefix="/api")
 app.include_router(document_media_router, prefix="/api")
 app.include_router(document_outputs_router, prefix="/api")

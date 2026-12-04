@@ -16,7 +16,10 @@ class DesignTests(unittest.TestCase):
         self.snapshot={'title':'Sale document','identity':'Synthetic original','notice':'Not payment confirmation','source_id':str(uuid4()),'rows':[{'name':'Café Ω','quantity':'2','amount':'10.00'}],'totals':{'Tax':'1.00','Total':'10.00'},'payment_rows':[['Cash tender','12.00'],['Cash change','2.00']]}
     def designed(self,**style):return {**self.template,'layout_version':3,'style':style_snapshot(DocumentStyle(**style))}
     def test_legacy_PDF_bytes_and_engine_remain_identical_to_frozen_programme_base(self):
-        old=subprocess.check_output(['git','show','f9242b1:backend/app/workflows/outputs.py'],text=True)
+        from pathlib import Path
+        frozen=(Path(__file__).parent/'fixtures/phase11_legacy_outputs_f9242b1.py').read_bytes()
+        self.assertEqual(hashlib.sha256(frozen).hexdigest(),'3a87a5d9d38ce5cc2c8f32a8a5741f14e4a5cc161c78fc45e7e68699ee85aa01')
+        old=frozen.decode('utf-8')
         tree=ast.parse(old);fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='pdf_bytes');namespace=outputs.__dict__.copy();exec(compile(ast.Module(body=[fn],type_ignores=[]),'<frozen-original>','exec'),namespace)
         for paper in ['58mm','80mm','A4']:
             for payment in [True,False]:

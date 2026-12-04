@@ -846,8 +846,8 @@
       "status": "U",
       "audit_row": "11L: document designer",
       "requirement": "Durable company/branch versioned templates and immutable historical outputs",
-      "evidence": "E09; workflows/documents.py",
-      "remaining": "Full supported document-type/config/editor acceptance",
+      "evidence": "E09 safe immutable templates; E36 actual versioned designer/parent publication/recovery and legacy HTML/PDF exact byte/engine preservation across3papers",
+      "remaining": "Complete required document-source purposes and final configured/operator acceptance; old immutable bytes never rewritten",
       "external_inputs": "X13",
       "completion_criterion": "New versions never alter old document/template/output bytes"
     },
@@ -856,8 +856,8 @@
       "status": "U",
       "audit_row": "11L: document designer",
       "requirement": "Private logo upload/resize/alignment/monochrome raster",
-      "evidence": "E09 validated media + fixed blocks",
-      "remaining": "Full BO upload/editor and actual thermal logo acceptance",
+      "evidence": "E09 private validation/retention; E36 actual private synthetic-logo upload, original response recovery and sized new styled HTML/PDF; SYSTEM art remains separate",
+      "remaining": "Full supported tenant-logo/thermal/physical output and operator acceptance; no physical rendering inferred from preview",
       "external_inputs": "X06 X07",
       "completion_criterion": "Tenant-private validated image renders requested size/alignment/monochrome safely"
     },
@@ -866,8 +866,8 @@
       "status": "U",
       "audit_row": "11L: document designer",
       "requirement": "Font/layout preview and A4/multi-document designer",
-      "evidence": "E09 bounded fixed vocabulary/Unicode/font/PDF",
-      "remaining": "Complete originally required invoice/quotation/credit note/delivery document coverage and editor parity",
+      "evidence": "E36 separately versioned bounded designer; pinned embedded DejaVu Sans/font-size/line-height/margin/alignment controls, actual Chromium/Firefox BO private-logo/upload/parent-version/lost-response/other-tenant/original HTML/PDF/font-preview acceptance",
+      "remaining": "Complete original invoice/quotation/credit-note/delivery-source semantic coverage and full operator/native/physical output acceptance; typography cannot invent fiscal/payment/delivery evidence",
       "external_inputs": "X06 X13",
       "completion_criterion": "Requested document types can be designed/previewed/rendered without scripts/remote fetch or missing financial evidence"
     },

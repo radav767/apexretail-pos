@@ -1,0 +1,16 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('Previous template', { exact: true })
+
+    at /tmp/apexpos-phase11/artifacts/phase11-programme-design-integration-20261204/shell.mjs:36:190 {
+  log: [
+    "  - waiting for getByLabel('Previous template', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2

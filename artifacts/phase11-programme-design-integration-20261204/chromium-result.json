@@ -1,0 +1,17 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "actual_BO_auth_navigation_API_persistence": true,
+  "private_synthetic_logo_upload": true,
+  "styled58mm14pt_margin6_line180_right": true,
+  "original_pending_retained_across_real_logout_other_tenant": true,
+  "exact_original_body_and_response": true,
+  "real_iframe_embedded_font_preview": true,
+  "saved_new_pdf_sha256": "274cae2459acec463c437803b2e6dbb1f9b98d08c3e44782c00027a363dc42a2",
+  "legacy_pdf_sha256": "7d93bb4288410ae68834a9efdef760c97a6c22f61a050f259bb7b5a0e2692d8e",
+  "legacy_HTML_PDF_unchanged": true,
+  "no_fiscal_or_physical_acceptance": true,
+  "errors": [],
+  "unexpected": []
+}

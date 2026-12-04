@@ -1,0 +1,13 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at login (/tmp/apexpos-phase11/artifacts/phase11-programme-design-integration-20261204/shell.mjs:29:447)
+    at async recover (/tmp/apexpos-phase11/artifacts/phase11-programme-design-integration-20261204/shell.mjs:31:648)
+    at async file:///tmp/apexpos-phase11/artifacts/phase11-programme-design-integration-20261204/shell.mjs:37:15 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2
