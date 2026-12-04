@@ -14,6 +14,13 @@ MAX_BYTES=2_000_000
 MAX_PAGES=100
 
 def pdf_bytes(template,snapshot):
+    style=None
+    if template.get('layout_version')==3:
+        from .design import validated_style,validate_source
+        style=validated_style(template);validate_source(template,snapshot)
+    return _pdf_bytes(template,snapshot,style)
+
+def _pdf_bytes(template,snapshot,style=None):
     import reportlab
     from reportlab.pdfgen.canvas import Canvas
     from reportlab.pdfbase import pdfmetrics
@@ -36,12 +43,21 @@ def pdf_bytes(template,snapshot):
     if any(ord(c) not in mapping or unicodedata.bidirectional(c) in {'R','AL','AN','RLE','RLO','LRE','LRO','PDF','RLI','LRI','FSI','PDI'} or unicodedata.category(c).startswith('M') for t in texts for c in unicodedata.normalize('NFC',t) if c not in '\n\r\t'):raise HTTPException(422,'PDF font does not cover source text; retain original HTML and review font support')
     width={'58mm':58,'80mm':80,'A4':210}[template['paper']]*72/25.4;height=297*72/25.4
     output=io.BytesIO();canvas=Canvas(output,pagesize=(width,height),pageCompression=1,invariant=1);canvas.setTitle('Recorded business document');canvas.setAuthor('');canvas.setCreator('ApexRetail document renderer 1')
-    margin=12;size=8;leading=11;y=height-margin;pages=1
+    margin=style.margin_mm*72/25.4 if style else 12
+    size=style.font_size_pt if style else 8
+    leading=size*style.line_height_percent/100 if style else 11
+    y=height-margin;pages=1
     def page():
         nonlocal y,pages
         if pages>=MAX_PAGES:raise HTTPException(413,'PDF exceeds 100 pages')
         canvas.showPage();pages+=1;y=height-margin;canvas.setFont(font,size)
     canvas.setFont(font,size)
+    def draw(row):
+        x=margin
+        if style and style.alignment!='left':
+            measured=pdfmetrics.stringWidth(row,font,size)
+            x=(width-measured)/2 if style.alignment=='center' else width-margin-measured
+        canvas.drawString(x,y,row)
     def line(value):
         nonlocal y
         for paragraph in unicodedata.normalize('NFC',str('Unavailable' if value is None else value)).replace('\t',' ').split('\n'):
@@ -50,10 +66,10 @@ def pdf_bytes(template,snapshot):
                 step=pdfmetrics.stringWidth(ch,font,size)
                 if row and used+step>width-2*margin:
                     if y<margin+leading:page()
-                    canvas.drawString(margin,y,row);y-=leading;row='';used=0
+                    draw(row);y-=leading;row='';used=0
                 row+=ch;used+=step
             if y<margin+leading:page()
-            canvas.drawString(margin,y,row);y-=leading
+            draw(row);y-=leading
     def items():
         line('Item / quantity / amount or review')
         for r in snapshot['rows']:line(str(r['name'])+' | '+str(r.get('quantity','Unavailable'))+' | '+str(r.get('amount','Unavailable')))
@@ -80,7 +96,7 @@ def pdf_bytes(template,snapshot):
     if 'totals' not in placed:totals()
     line('Document source '+snapshot['source_id']);canvas.save();raw=output.getvalue()
     if len(raw)>MAX_BYTES:raise HTTPException(413,'PDF exceeds two million bytes')
-    return raw,'reportlab-'+reportlab.Version+(';layout3-collection;' if snapshot.get('collection_accounting') else ';layout3-split;' if snapshot.get('payment_rows') else ';layout2;')+'DejaVuSans-'+font_hash
+    return raw,'reportlab-'+reportlab.Version+(';design-v1;'+hashlib.sha256(canonical(template['style']).encode('utf8')).hexdigest()+';' if style else ';layout3-collection;' if snapshot.get('collection_accounting') else ';layout3-split;' if snapshot.get('payment_rows') else ';layout2;')+'DejaVuSans-'+font_hash
 
 def qr_bytes(company,document):
     import qrcode

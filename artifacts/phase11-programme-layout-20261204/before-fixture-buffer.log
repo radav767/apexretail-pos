@@ -1,0 +1,25 @@
+vite v8.1.6 building client environment for production...
+
+transforming...✓ 14 modules transformed.
+rendering chunks...
+computing gzip size...
+../apex-phase11-design-component-PeaKDq/dist/fixture.iife.js  504.63 kB │ gzip: 95.39 kB
+
+✓ built in 362ms
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+null !== 0
+
+    at file:///tmp/apexpos-phase11-programme-docs/artifacts/phase11-programme-layout-20261204/component.mjs:7:685 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: 0,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

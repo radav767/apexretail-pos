@@ -1,0 +1,21 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "compiled_component": true,
+  "embedded_pinned_font_loaded": true,
+  "papers": [
+    "58mm",
+    "80mm",
+    "A4"
+  ],
+  "scope_auth_epoch_no_late_publish": true,
+  "validation_and_exact_versioned_body": true,
+  "software_layout_only": true,
+  "physical_and_native_AT_acceptance": false,
+  "source_sha256": {
+    "backend/app/workflows/design.py": "6f0426d7af728df921adbd2ac7afe42a1a752f1ac283d7815b9126937539d197",
+    "backoffice/src/documentDesign/DocumentStylePanel.tsx": "1bc3d5f62dceb6c9eed4fd30236419394d2f1c7585e7ac6051964bb7704e5d59"
+  },
+  "errors": [],
+  "unexpected": []
+}

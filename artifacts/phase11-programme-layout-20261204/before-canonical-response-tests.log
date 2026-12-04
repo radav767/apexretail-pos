@@ -1,0 +1,49 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+_ DesignerAPITests.test_original_response_lost_retry_frozen_HTML_PDF_and_stock_neutrality _
+
+self = <test_phase11_document_design_api.DesignerAPITests testMethod=test_original_response_lost_retry_frozen_HTML_PDF_and_stock_neutrality>
+
+    async def test_original_response_lost_retry_frozen_HTML_PDF_and_stock_neutrality(self):
+>       original=await self.publish();self.assertEqual((await self.publish()).content,original.content);template=original.json();self.assertEqual(template['payload']['layout_version'],3)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: b'{"i[76 chars]ed","payload":{"paper":"80mm","style":{"font":[680 chars]ca"}' != b'{"i[76 chars]ed","version":1,"company_id":"0fc3818a-3767-48[680 chars]ca"}'
+
+backend/tests/test_phase11_document_design_api.py:39: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-33' coro=<DesignerAPITests.asyncSetUp() running at /tmp/apex-phase11-design-runtime-yb7n4kv5/backend/tests/test_phase11_document_design_api.py:25> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.242 seconds
+___ DesignerAPITests.test_role_tenant_branch_license_and_post_flush_rollback ___
+
+self = <test_phase11_document_design_api.DesignerAPITests testMethod=test_role_tenant_branch_license_and_post_flush_rollback>
+
+    async def test_role_tenant_branch_license_and_post_flush_rollback(self):
+        employee=create_employee_access_token(employee_id=str(self.e),company_id=str(self.c),role='cashier');await self.publish(status=403,headers={'Authorization':'Bearer '+employee});await self.publish({**self.body,'company_id':str(uuid4())},403);await self.publish({**self.body,'branch_id':str(uuid4())},404)
+        finish=design_service.DesignService.finish
+        async def fail(svc,*args,**kwargs):await svc.db.flush();raise RuntimeError('synthetic designer proof failure')
+        with patch.object(design_service.DesignService,'finish',new=fail):await self.publish(status=500)
+        self.assertIsNone(await self.db.get(WorkflowCommand,UUID(self.body['request_id'])));self.assertEqual((await self.db.execute(select(func.count()).select_from(WorkflowRecord).where(WorkflowRecord.company_id==self.c,WorkflowRecord.kind=='template'))).scalar_one(),0)
+>       result=await self.publish();sub=(await self.db.execute(select(CompanySubscription).where(CompanySubscription.company_id==self.c))).scalar_one();sub.status='expired';await self.db.commit();self.assertEqual((await self.publish()).content,result.content);await self.publish({**self.body,'request_id':str(uuid4())},402);self.assertEqual(await self.stock(),100)
+                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: b'{"i[76 chars]ed","payload":{"paper":"80mm","style":{"font":[680 chars]4f"}' != b'{"i[76 chars]ed","version":1,"company_id":"aa4e13cc-8888-42[680 chars]4f"}'
+
+backend/tests/test_phase11_document_design_api.py:53: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-42' coro=<DesignerAPITests.asyncSetUp() running at /tmp/apex-phase11-design-runtime-yb7n4kv5/backend/tests/test_phase11_document_design_api.py:25> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.240 seconds
+=============================== warnings summary ===============================
+backend/app/core/config.py:25
+  /tmp/apex-phase11-design-runtime-yb7n4kv5/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+backend/app/sales/schema.py:48
+  /tmp/apex-phase11-design-runtime-yb7n4kv5/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+backend/app/sales/schema.py:108
+  /tmp/apex-phase11-design-runtime-yb7n4kv5/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_phase11_document_design_api.py::DesignerAPITests::test_original_response_lost_retry_frozen_HTML_PDF_and_stock_neutrality
+FAILED backend/tests/test_phase11_document_design_api.py::DesignerAPITests::test_role_tenant_branch_license_and_post_flush_rollback
+2 failed, 2 passed, 3 warnings in 5.27s
