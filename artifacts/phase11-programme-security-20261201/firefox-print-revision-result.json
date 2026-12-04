@@ -1,0 +1,31 @@
+{
+  "synthetic_queue_component_only": true,
+  "browser": "firefox",
+  "version": "159.0",
+  "actual_deliverJob_source_sha256": "91825d87a0425acfb7de932e92a42a4112c0da36eb95a2ae0045385e377c603b",
+  "print_context_sha256": "2f64804d412b8a1ab3d4cd3aedb705991a4fab86fbad16a19c1c1cbd11009caa",
+  "revision_only_changed_during": [
+    {
+      "stage": "claim",
+      "transport_invocations": 0,
+      "old_context_result_posts": 0,
+      "original_job_and_intents_unchanged": true
+    },
+    {
+      "stage": "ready",
+      "transport_invocations": 0,
+      "old_context_result_posts": 0,
+      "original_job_and_intents_unchanged": true
+    },
+    {
+      "stage": "transport",
+      "transport_invocations": 1,
+      "old_context_result_posts": 0,
+      "original_job_and_intents_unchanged": true
+    }
+  ],
+  "unchanged_context_positive_control": true,
+  "actual_cloud_or_hardware_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

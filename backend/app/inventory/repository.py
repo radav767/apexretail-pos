@@ -2,6 +2,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.auth.current_session import require_current_session
 
 from app.inventory.stock_repository import BranchStockRepository
 from app.models.inventory_movement import InventoryMovement
@@ -15,6 +16,7 @@ class InventoryRepository:
         self.stock = BranchStockRepository(db)
 
     async def authorize_command(self, data, actor, permission=None, *, new=False):
+        self.command_actor=actor
         from .command_policy import authorize
         return await authorize(self.db, data, actor, permission, new=new)
 
@@ -74,6 +76,7 @@ class InventoryRepository:
 
             from app.business_operations.batches import allocate_batch_movements
             await allocate_batch_movements(self.db, [movement])
+            await require_current_session(self.db,getattr(self,"command_actor",None))
             if self.commit_on_save: await self.db.commit()
             else: await self.db.flush()
             await self.db.refresh(movement)
@@ -100,6 +103,7 @@ class InventoryRepository:
             if count_receipt is not None:
                 count_receipt.details = {**count_receipt.details,"movement_ids":[str(m.id) for m in movements]}
                 self.db.add(count_receipt)
+            await require_current_session(self.db,getattr(self,"command_actor",None))
             if self.commit_on_save: await self.db.commit()
             else: await self.db.flush()
 

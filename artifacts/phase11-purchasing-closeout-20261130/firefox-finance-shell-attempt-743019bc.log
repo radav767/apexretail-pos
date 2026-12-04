@@ -1,0 +1,7 @@
+AssertionError Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Local route transport failed: /api/currencies/9fcd71ff-6de5-4837-a4cf-86ca6b374a20 Error'
++ ]
+- []

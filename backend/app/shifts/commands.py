@@ -1,4 +1,5 @@
 from fastapi import HTTPException
+from app.auth.current_session import require_current_session
 from sqlalchemy import select
 from app.models import CashierShift, ShiftCommandReceipt
 from app.inventory.command_policy import context, lock_request, verify_row
@@ -15,6 +16,7 @@ async def begin(db, data, actor, kind, shift=None):
     # already hold their one target shift lock; no code acquires another shift
     # while holding the shared key. Manager resolution holds sale identity first.
     await lock_request(db, 'shift-closing' if kind in {'close','manager_close'} else 'shift-'+kind, actor.company_id, key)
+    await require_current_session(db,actor)
     command_hash = fingerprint(data.model_copy(update={'idempotency_key':key}))
     old = await db.get(ShiftCommandReceipt, (actor.company_id, kind, key))
     if old:

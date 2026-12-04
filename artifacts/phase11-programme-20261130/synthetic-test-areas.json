@@ -1,0 +1,29 @@
+{
+  "synthetic_only": true,
+  "source_is_production": false,
+  "source_snapshot_sha256": "ff382ca5ac6ba53def869a6c4155f60a59b1d167afdf5cec4e319a72e7052830",
+  "source_snapshot_bytes": 4673440,
+  "areas": {
+    "pos": {
+      "private_state_path": "/tmp/apex-phase11-programme-tests-jvxw8_nw/pos-state.json",
+      "root": "/tmp/apex-phase11-programme-tests-jvxw8_nw/pos",
+      "port": 55448,
+      "same_synthetic_database_name": "apexretail_phase7c_test_phase7e",
+      "started": true
+    },
+    "documents": {
+      "private_state_path": "/tmp/apex-phase11-programme-tests-jvxw8_nw/documents-state.json",
+      "root": "/tmp/apex-phase11-programme-tests-jvxw8_nw/documents",
+      "port": 55449,
+      "same_synthetic_database_name": "apexretail_phase7c_test_phase7e",
+      "started": true
+    },
+    "integrations": {
+      "private_state_path": "/tmp/apex-phase11-programme-tests-jvxw8_nw/integrations-state.json",
+      "root": "/tmp/apex-phase11-programme-tests-jvxw8_nw/integrations",
+      "port": 55450,
+      "same_synthetic_database_name": "apexretail_phase7c_test_phase7e",
+      "started": true
+    }
+  }
+}

@@ -1,0 +1,164 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Inventory Management
+
+Live data from ApexPOS POS
+
+Refresh
+WORKING BRANCH
+Main Branch
+Select branch
+Main Shop — Main Branch
+Main Shop — Synthetic alternate purchasing branch
+Overview
+Goods Received
+Stock Adjustment
+Stock Take
+Purchasing & Counts
+Branches & Transfers
+Valuation
+History
+Refresh
+Purchasing, counts & documents
+
+Drafts and purchase approval do not change stock. Receiving, returns and reviewed count variances post through the stock ledger.
+
+purchasing
+counts
+documents
+Reload current records
+
+Action confirmed. Current records reloaded.
+
+Suppliers
+Supplier name
+Contact details
+Save supplier
+Synthetic closeout vendor · active
+Purchase order draft
+Supplier
+Choose supplier
+Synthetic closeout vendor
+Product: search name, SKU or barcode
+
+2 products · Page 1 of 1
+
+PRODUCT	SKU / BARCODE	CATEGORY	UNIT	PRICE	BRANCH STOCK	SELECT
+Later catalog return 0	APR-D98163A070
+—	—	each	5	4	Select
+Synthetic purchasing product	APR-53D717D746
+—	—	each	5	100	Select
+Previous products
+Next products
+Variant
+Base stock
+Order quantity
+Base / purchase unit
+Cost per ordered unit
+Add purchase line
+Save new PO draft
+Purchase tax, ETA and original currency
+
+Qualification mode only. Order values are commitment estimates. Choose the inventory basis explicitly; this does not decide tax recovery or record a supplier invoice/payment.
+
+Expected delivery dateDelivery date explicitly unknownOriginal purchase currency
+Choose configured currency
+PFC0 · 0 places
+USD · 2 places
+Purchase tax percentageOriginal price tax treatment
+Choose treatment
+Includes tax
+Tax added
+Inventory cost basis
+Choose approved basis
+Net of purchase tax
+Including purchase tax
+Review purchase terms and base costs
+Purchase orders
+Synthetic closeout vendor · received · a3f77bba
+Synthetic closeout vendor · received
+
+Synthetic return crate 0 × 3 crate · 4.00 USD
+
+Frozen purchasing terms
+
+ETA 2026-12-20; original PFC0 (0 places), rate 2; tax 17.5% included; inventory basis gross.
+
+Commitment net 20, tax 4, gross 24. This is not an invoice or payment.
+
+Return to supplier
+Original receipt
+Choose original receipt
+SYN-RET-0 · 1f2e5cf1
+Receipt line
+Choose received line
+Quantity returnedReturn reasonSave supplier-return draft — no stock change
+
+This records stock returned, not a supplier payment or credit confirmation.
+
+Supplier-return approval plans
+posted return · 1 · a471a6a0
+Partial supplied invoice matching & reviewed variances
+
+Qualification mode only. Match received quantities to an actual supplied invoice. Original receipt/stock values stay frozen; acknowledgement and credit application do not move money. Use the source upload above for a distinct actual invoice file.
+
+Versioned supplier accounting
+Versioned supplier action
+Match supplied partial invoice
+Versioned noncash credit application
+
+Original PO a3f77bba-c534-4930-9207-c3fee2432036; supplier Synthetic closeout vendor; saved PFC0 / rate 2.
+
+Partial invoice source IDPartial invoice source SHA256Partial invoice exact referencePartial invoice issue dateActual partial invoice original-currency totalReceived position to match
+Choose original receipt/line
+SYN-RET-0 · Synthetic return crate 0 · received 3
+Received quantity on this invoiceSupplier-stated original netSupplier-stated original taxThe supplied document states these net and tax amounts separatelyExplicit invoice variance reasonI explicitly reviewed any price/tax variance for this sliceAdd received invoice slice
+I reviewed the actual supplied partial invoice, reference, amount and source evidenceReview received matching and variance
+Supplier documents, credits and payable applications
+
+Qualification mode only. Choose an original valued PO to work with its supplier. An order estimate or stock return is not a supplier invoice or acknowledged credit. Applications are noncash accounting; no payment/provider action is available.
+
+Original PO a3f77bba-c534-4930-9207-c3fee2432036 · Synthetic closeout vendor. Saved PFC0, rate 2
+
+Retain actual supplied source
+Supplier source purpose
+Choose document purpose
+Supplier invoice
+Supplier credit note
+Private supplier source file
+
+Original bytes stay private and are downloaded as opaque attachments. They are never rendered here or represented as provider-verified. Customer receipt logos are separate.
+
+Retain supplied supplier document
+Review supplier accounting action
+Supplier action
+Acknowledge supplied invoice
+Acknowledge supplied credit note
+Apply acknowledged credit to payable
+Exact supplied document referenceSupplied document issue dateActual original-currency document amount
+
+Match whole original valued receipts. Price/quantity variances need a separate reviewed workflow and cannot be silently posted.
+
+SYN-RET-0 · original receipt 1f2e5cf1-913f-4c24-b7c4-e886ad953cd7I reviewed the actual supplied invoice and its original reference, amount and source evidenceReview supplier allocation
+Recorded supplier balances
+Reload supplier balances
+supplier_invoice_v2 · SYN-ORIGINAL-INVOICE-0: acknowledged 24, applied 0, remaining 24.0000 PFC0; open. This does not mean paid.
+Previous supplier balancesOlder supplier balances

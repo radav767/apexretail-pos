@@ -6,10 +6,12 @@ from app.sales.commands import actor_identity
 from app.financial_access import enforce_actor_branch
 from app.printing.service import permit
 from app.subscriptions.write_policy import require_new_write
+from app.auth.current_session import require_current_session
 
 
 async def context(db, actor, company_id, branch_id):
     identity = actor_identity(actor, company_id)
+    await require_current_session(db,actor)
     if branch_id is not None: enforce_actor_branch(actor, branch_id)
     device = None
     if actor.pos_session:

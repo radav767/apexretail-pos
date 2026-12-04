@@ -1,0 +1,16 @@
+{
+  "synthetic_only": true,
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "real_POS_restricted_PIN_and_Backoffice_owner_reauthentication": true,
+  "wrong_tenant_owner_cannot_open_or_take_over": true,
+  "cashier_token_unchanged_after_explicit_single_use_handoff": true,
+  "actual_synthetic_device_reassignment_revokes_original_POS_credential": true,
+  "Backoffice_owner_proof_never_rebound_to_register": true,
+  "original_body_lost_response_recovered_after_register_change": true,
+  "stock_return_once_financial_lot_proof_and_original_HTML_PDF_preserved": true,
+  "production_or_native_queue_clearance": false,
+  "provider_or_payment_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

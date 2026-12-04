@@ -147,7 +147,7 @@
       "audit_row": "11B: purchase orders",
       "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
       "evidence": "E24–E28 versioned terms/GRNs/lifecycle and0–4 native API; actual Chromium/Firefox four-place edits/pagination; E29 received-slice invoice/explicit variance/combined application backend and real-shell recovery, immutable original movement/unit/lot provenance; E30 real0–3 variant/lot/crate/catalog-change/tab recovery; default-disabled/test-only",
-      "remaining": "E30 real Chromium/Firefox0–3 explicit variants/lot/custom crate partial-final receipts/invoices after later catalog/rate changes and concurrent-tab logout recovery; complete supplier-return/credit/application native matrices, first-party restricted-actor/register/native-AT and operational qualification. E31 explicitly displays direct-conversion/source-rounding differences and freezes them in new documents without changing posting or original outputs; bounded evidence is not real-use release acceptance",
+      "remaining": "E32 completes bounded first-party0–3 supplier returns/partial-final credits/noncash applications with frozen rate/unit/lot/tax/ETA proof and role/branch/register/old-tab recovery; E31 explicit rounding/new documents retained. Remaining: production-supported availability/configuration, integrated full-candidate/operator/native acceptance; see finite purchasing closeout. No speculative unreceived/cross-native/settlement scope",
       "external_inputs": "X04 X13",
       "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
     },
@@ -206,8 +206,8 @@
       "status": "U",
       "audit_row": "11B: supplier returns",
       "requirement": "Explicit supplier-return approval/reasons and reviewed lifecycle",
-      "evidence": "E27 stock-neutral frozen original-request draft/review/owner approval/cancel, original atomic post, terminal cancellation fence; direct mixed races and real Chromium/Firefox recovery",
-      "remaining": "E28 adds actual pending-return logout/other-tenant/revoked-bearer recovery and revocation during in-flight posting; complete first-party employee/register/concurrent-tab, foreign/lot/variant/unit plan matrices and final frozen real-use configuration; default-disabled is not release acceptance",
+      "evidence": "E27–E31 stock-neutral original-request lifecycle/cancel/atomic post; E32 eight-connection mixed stock/partial invoice/credit/application races with rollback, real first-party native0–3 current-role/branch/register/handoff/revocation exact recovery and persisted lot attribution",
+      "remaining": "E32 closes bounded mixed eight-connection and real Chromium/Firefox native0–3 partial-final lot/variant/crate return, role/branch/old-tab/revocation/register-handoff recovery. No remaining domain defect in tested original scope; production-supported configuration path, integrated release/operator/native clearance remain. See finite purchasing closeout; default-disabled is not release acceptance",
       "external_inputs": "X13",
       "completion_criterion": "Only authorized approved return changes stock once; reasons/history immutable"
     },
@@ -217,7 +217,7 @@
       "audit_row": "11B: supplier returns",
       "requirement": "Supplier credit/refund financial ledger and reconciliation",
       "evidence": "E25–E28 supplied ledger/old evidence pagination; E29 separate versioned received-slice invoices, explicit owner variance review and combined legacy/v2 credit applications with independent races/rollback/actual Chromium-Firefox lost responses and frozen HTML/PDF; default-disabled",
-      "remaining": "E27 mixed receipt/return/credit/application race and E28 older credit-source pagination accepted within synthetic scope; complete role/register/tab/foreign application and archive operation matrices. E29 implements separately versioned received-slice partial invoices/explicit variances and combined legacy/v2 noncash applications, shared immutable capacities and source documents; cross-native conversion, return-claim-exceeding credits and actual settlement remain unavailable. No local entry proves supplier cash/provider payment",
+      "remaining": "E32 closes bounded independent mixed stock/new-contract races and actual first-party0–3 partial-final return/credit/application, current-role/branch/register/revocation/old-tab recovery; all original budgets/documents/lot attributions reconcile. Remaining production availability/integrated/operator/native qualification and actual supplier-refund instrument if applicable; unsupported cross-native/excess-claim/settlement stays unavailable. No local entry proves payment; finite closeout governs",
       "external_inputs": "X04 X13",
       "completion_criterion": "Return stock and financial evidence reconcile; no payout/provider success inferred from local credit"
     },

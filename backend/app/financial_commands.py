@@ -1,5 +1,6 @@
 """Durable request proof for new expenses and credit collections."""
 from fastapi import HTTPException
+from app.auth.current_session import require_current_session
 from sqlalchemy import text
 from app.models import Device
 from app.sales.commands import actor_identity, fingerprint
@@ -13,10 +14,12 @@ async def lock_command(db, kind, data, actor):
         raise HTTPException(422, 'Command identity must contain at least eight non-padding characters')
     await db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))'),
                      {'key': f'phase11-finance:{kind}:{data.company_id}:{data.idempotency_key}'})
+    await require_current_session(db,actor)
     return fingerprint(data)
 
 
 async def verify_replay(db, existing, data, actor, command_hash):
+    await require_current_session(db,actor)
     if not existing.command_hash:
         raise HTTPException(409, 'Historical command has no complete request proof; retrieve the original record')
     if (existing.command_actor_type != actor.actor_type or
@@ -35,6 +38,7 @@ async def verify_replay(db, existing, data, actor, command_hash):
 
 
 async def stamp(db, row, actor, command_hash):
+    await require_current_session(db,actor)
     row.command_hash = command_hash
     row.command_actor_type = actor.actor_type
     row.command_actor_id = actor_identity(actor, row.company_id)

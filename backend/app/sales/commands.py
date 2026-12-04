@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone, timedelta
 from decimal import Decimal
 from uuid import UUID
 from fastapi import HTTPException
+from app.auth.current_session import require_current_session
 from sqlalchemy import select, text
 from app.models import Sale, SaleCommandReceipt, Device, Product
 from app.financial_access import enforce_actor_branch
@@ -51,11 +52,13 @@ def actor_identity(actor, company_id):
 
 async def begin(db, data, actor):
     identity = actor_identity(actor, data.company_id)
+    await require_current_session(db,actor)
     command_hash = fingerprint(data)
     if data.client_sale_id:
         # Existing sales identities are globally unique. Equal keys serialize
         # across tenants too, without exposing another tenant's receipt.
         await db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))"), {'key': 'phase11-sale:' + str(data.client_sale_id)})
+        await require_current_session(db,actor)
         receipt = await db.get(SaleCommandReceipt, data.client_sale_id)
         if receipt:
             if receipt.company_id != data.company_id: raise HTTPException(409, 'Client transaction identity is already in use')

@@ -70,6 +70,8 @@ class WorkflowService:
     async def begin(self,data,kind,branch=None,record_id=None,license_required=True):
         proof=await self.current_context(data.company_id,branch)
         await self.db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key,0))'),{'key':'phase11-workflow:'+str(data.request_id)})
+        current=await self.current_context(data.company_id,branch)
+        if current!=proof:raise HTTPException(403,'Workflow actor/register changed while waiting; retain the original request')
         from app.models import WorkflowCancellation
         if await self.db.get(WorkflowCancellation,(data.request_id,data.company_id,self.actor.actor_type,proof['actor_id'])):raise HTTPException(409,'Workflow request was cancelled before posting; use reviewed replacement input')
         old=await self.db.get(WorkflowCommand,data.request_id)
@@ -90,6 +92,9 @@ class WorkflowService:
             actor_type=self.actor.actor_type,actor_id=proof['actor_id'],device_id=proof['device_id'],assignment_revision=proof['assignment_revision'],payload_hash=fingerprint(data),result=result))
         self.db.add(AuditEvent(company_id=data.company_id,actor_user_id=proof['actor_id'] if self.actor.actor_type=='user' else None,
             actor_employee_id=proof['actor_id'] if self.actor.actor_type=='employee' else None,device_id=proof['device_id'],action='workflow_'+kind,details={'record_id':str(row.id),'request_id':str(data.request_id)}))
+        current=await self.current_context(data.company_id,row.branch_id)
+        if current!=proof:raise HTTPException(403,'Workflow actor/register changed before finalization; retain the original request')
+        self.authorize_record(row)
         await self.db.commit();return result
     def version(self,row,data,states):
         if row.version!=data.version or row.state not in states:raise HTTPException(409,'Workflow changed or is locked; reload before a new command')

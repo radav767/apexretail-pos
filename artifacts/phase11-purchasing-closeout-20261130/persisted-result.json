@@ -1,0 +1,167 @@
+{
+  "synthetic_only": true,
+  "read_only_transaction_verified": true,
+  "companies_with_complete_native_workflows": [
+    {
+      "synthetic_company_id": "604df08a-a487-4d94-9465-04db9ab507d4",
+      "native_cases": [
+        {
+          "precision": 0,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 1,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 2,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 3,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        }
+      ]
+    },
+    {
+      "synthetic_company_id": "9fcd71ff-6de5-4837-a4cf-86ca6b374a20",
+      "native_cases": [
+        {
+          "precision": 0,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 1,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 2,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 3,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        }
+      ]
+    },
+    {
+      "synthetic_company_id": "bedbd1af-7b1f-4dd3-9fd4-fbb83d62dcb4",
+      "native_cases": [
+        {
+          "precision": 0,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 1,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 2,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        },
+        {
+          "precision": 3,
+          "original_rate": "2",
+          "batch_original_attribution_deltas": [
+            "6",
+            "-2",
+            "-4"
+          ],
+          "batch_and_variant_final_quantity": "0",
+          "original_receipt_movement_unchanged": true,
+          "native_tax_base_inventory_credit_application_residuals_conserved": true
+        }
+      ]
+    }
+  ],
+  "browser_run_acceptance_inferred_from_this_audit": false,
+  "production_changed": false
+}

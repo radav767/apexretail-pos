@@ -1,4 +1,5 @@
 from fastapi import HTTPException
+from app.auth.current_session import require_current_session
 from sqlalchemy import select, text
 from app.models import Device, RefundCommandReceipt, Sale
 from app.financial_access import enforce_actor_branch
@@ -8,12 +9,14 @@ from .commands import actor_identity, fingerprint
 
 async def begin(db, data, actor):
     identity = actor_identity(actor, data.company_id)
+    await require_current_session(db,actor)
     command_hash = fingerprint(data)
     if data.request_id:
         # Shared with sale client IDs: refunds also use the existing historical
         # by-client lookup. Never let a purpose/key collision become a sale.
         await db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))'),
                          {'key':'phase11-sale:'+str(data.request_id)})
+        await require_current_session(db,actor)
         receipt = await db.get(RefundCommandReceipt, data.request_id)
         if receipt:
             if receipt.company_id != data.company_id: raise HTTPException(409, 'Transaction identity is already in use')

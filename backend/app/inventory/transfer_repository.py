@@ -3,6 +3,7 @@ import hashlib
 import json
 from uuid import UUID
 from fastapi import HTTPException
+from app.auth.current_session import require_current_session
 from sqlalchemy import select, text
 from app.models import AuditEvent, InventoryMovement
 from .command_policy import context, audit_proof, verify_audit
@@ -15,6 +16,7 @@ class TransferRepository:
         self.request_record = None
 
     async def authorize_command(self, data, actor, *, new=False):
+        self.command_actor=actor
         from app.printing.service import permit
         from app.subscriptions.write_policy import require_new_write
         await context(self.db, actor, data.company_id, data.source_branch_id)
@@ -117,6 +119,7 @@ class TransferRepository:
             if self.request_record is not None:
                 self.request_record.details = {**self.request_record.details,"movement_ids":[str(m.id) for m in movements]}
                 self.db.add(self.request_record)
+            await require_current_session(self.db,getattr(self,"command_actor",None))
             await self.db.commit()
 
             for movement in movements:

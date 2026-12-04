@@ -1,5 +1,6 @@
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.auth.current_session import require_current_session
 
 from app.inventory.stock_repository import BranchStockRepository
 from app.models.device import Device
@@ -26,6 +27,7 @@ class SalesRepository:
             CreditReceivable.sale_id == sale_id).with_for_update().execution_options(populate_existing=True))).scalar_one_or_none()
 
     async def begin_refund_command(self, data, actor):
+        self.command_actor=actor
         from .refund_commands import begin
         return await begin(self.db, data, actor)
 
@@ -34,6 +36,7 @@ class SalesRepository:
         record(self.db, data, proof, refund, device)
 
     async def begin_command(self, data, actor):
+        self.command_actor=actor
         from app.sales.commands import begin
         return await begin(self.db, data, actor)
 
@@ -243,6 +246,7 @@ class SalesRepository:
 
             from app.business_operations.batches import allocate_batch_movements
             await allocate_batch_movements(self.db, inventory_movements)
+            await require_current_session(self.db,getattr(self,"command_actor",None))
             if self.commit_on_save:
                 await self.db.commit()
             else:
@@ -279,6 +283,7 @@ class SalesRepository:
             self.db.add(audit_event)
             from app.business_operations.batches import allocate_batch_movements
             await allocate_batch_movements(self.db, inventory_movements)
+            await require_current_session(self.db,getattr(self,"command_actor",None))
             if self.commit_on_save:
                 await self.db.commit()
             else:

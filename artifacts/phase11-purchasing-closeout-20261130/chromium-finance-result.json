@@ -1,0 +1,69 @@
+{
+  "synthetic_only": true,
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "real_first_party_native_return_credit_application": [
+    {
+      "precision": 0,
+      "actual_return_original_crates": [
+        1,
+        2
+      ],
+      "lot_variant_base_stock_after_full_return": 0,
+      "supplier_credit_partial_final_notes": 3,
+      "noncash_applications": 3,
+      "cumulative_original_tax_gross_inventory_and_credit_payable_base_budgets_conserved": true,
+      "original_receipt_and_document_output_unchanged": true,
+      "current_catalog_rate99_preserves_original_rate2_and_unit2": true
+    },
+    {
+      "precision": 1,
+      "actual_return_original_crates": [
+        1,
+        2
+      ],
+      "lot_variant_base_stock_after_full_return": 0,
+      "supplier_credit_partial_final_notes": 3,
+      "noncash_applications": 3,
+      "cumulative_original_tax_gross_inventory_and_credit_payable_base_budgets_conserved": true,
+      "original_receipt_and_document_output_unchanged": true,
+      "current_catalog_rate99_preserves_original_rate2_and_unit2": true
+    },
+    {
+      "precision": 2,
+      "actual_return_original_crates": [
+        1,
+        2
+      ],
+      "lot_variant_base_stock_after_full_return": 0,
+      "supplier_credit_partial_final_notes": 3,
+      "noncash_applications": 3,
+      "cumulative_original_tax_gross_inventory_and_credit_payable_base_budgets_conserved": true,
+      "original_receipt_and_document_output_unchanged": true,
+      "current_catalog_rate99_preserves_original_rate2_and_unit2": true
+    },
+    {
+      "precision": 3,
+      "actual_return_original_crates": [
+        1,
+        2
+      ],
+      "lot_variant_base_stock_after_full_return": 0,
+      "supplier_credit_partial_final_notes": 3,
+      "noncash_applications": 3,
+      "cumulative_original_tax_gross_inventory_and_credit_payable_base_budgets_conserved": true,
+      "original_receipt_and_document_output_unchanged": true,
+      "current_catalog_rate99_preserves_original_rate2_and_unit2": true
+    }
+  ],
+  "current_role_demotion_blocks_exact_committed_retry_and_new_login": true,
+  "original_pending_preserved_after_branch_switch_and_other_tenant": true,
+  "another_tab_logout_revokes_original_bearer_before_exact_recovery": true,
+  "stale_application_review_after_branch_change_discarded": true,
+  "all_lost_responses_recover_original_bodies_and_results": true,
+  "money_moved": false,
+  "provider_accepted": false,
+  "production_changed": false,
+  "errors": [],
+  "unexpected": []
+}

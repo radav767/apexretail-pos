@@ -1,0 +1,11 @@
+
+ WARN  inlineDynamicImports option is ignored because codeSplitting: false is set.
+
+file:///tmp/apexpos-phase11/artifacts/phase11-programme-security-20261201/print-revision.mjs:17
+const bundle=await build({configFile:false,envFile:false,root:temp,logLevel:'silent',resolve:{alias:[{find:'../api/client',replacement:mockApi},{find:'./printerConfig',replacement:mockTransport}]},build:{write:false,minify:false,target:'es2022',lib:{entry:join(temp,'fixture.ts'),name:'PrintRevisionFixture',formats:['iife']},rollupOptions:{output:{inlineDynamicImports:true}}}});const chunk=bundle.output.find(v=>v.type==='chunk');assert.ok(chunk);const js=chunk.code;
+                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'find')
+    at file:///tmp/apexpos-phase11/artifacts/phase11-programme-security-20261201/print-revision.mjs:17:407
+
+Node.js v20.20.2
