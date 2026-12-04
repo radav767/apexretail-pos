@@ -82,7 +82,7 @@ class LocalBridgeTests(unittest.TestCase):
         body={'grant_id':str(uuid4()),'token':TOKEN}
         recovered=self.bridge.execute('/recover-output',body,ORIGIN)
         self.assertEqual(base64.b64decode(recovered['raw_data_base64']),RAW)
-        self.assertEqual(recovered['attempts'][0]['attempt_id'],original['attempt_id'])
+        self.assertEqual(recovered['attempts'][0]['attempt_id'],original['attempt_id']);self.assertEqual(recovered['attempts'][0]['claim_hash'],'c'*64)
         self.assertEqual(recovered['attempts'][0]['status'],'submitted');self.assertEqual(len(self.spool.calls),1)
         self.cloud.alter['payload_hash']='e'*64
         with self.assertRaises(Conflict):self.bridge.execute('/status',{'grant_id':str(uuid4()),'token':TOKEN},ORIGIN)

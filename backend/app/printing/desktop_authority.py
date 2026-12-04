@@ -8,6 +8,7 @@ from pydantic import Field,model_validator,field_validator
 from pydantic_settings import BaseSettings,SettingsConfigDict
 from fastapi import APIRouter,Depends,HTTPException,Request,Response
 from fastapi.routing import APIRoute
+from fastapi.encoders import jsonable_encoder
 from sqlalchemy import select,text
 from sqlalchemy.exc import DBAPIError
 from app.auth.dependencies import AuthActor,get_auth_actor,bearer_scheme
@@ -210,3 +211,14 @@ async def issue(data:IssueInput,request:Request,db=Depends(get_db),actor=Depends
     return await run(Authority(db,actor).issue(data,request.headers.get('origin',''),credential_expiry(actor,credentials.credentials)))
 @router.post('/redeem')
 async def redeem(data:RedeemInput,db=Depends(get_db)):return await run(Authority(db).redeem(data))
+
+@router.get('/jobs/{job_id}')
+async def original_job(job_id:UUID,db=Depends(get_db),actor=Depends(get_auth_actor)):
+    # Exact original source discovery has no 100-row history truncation and no
+    # authority to claim, rerender, redirect or submit an output.
+    from types import SimpleNamespace
+    enabled();svc=PrintingService(db,actor);job=await svc.job(job_id)
+    station=await svc.station(job.station_id)
+    proof=await actor_snapshot(db,actor,job.company_id,station.branch_id)
+    await restore_actor(db,SimpleNamespace(actor_snapshot=proof,company_id=job.company_id,branch_id=station.branch_id))
+    return Response(json.dumps(jsonable_encoder(svc.job_out(job)),sort_keys=True,separators=(',',':')),media_type='application/json',headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})

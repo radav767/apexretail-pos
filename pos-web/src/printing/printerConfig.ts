@@ -284,6 +284,9 @@ export async function sendReceiptToPrinter(options: {
   }
 
   if (options.config.connectionType === "system") {
+    if(options.config.selectedPrinterId.startsWith("desktop:")) {
+      throw new Error("Desktop bridge output requires an original authenticated print job and claim. Use the retained printer queue; no system-dialog fallback is allowed.");
+    }
     if (isNativeAndroid()) {
       await verifyNativePrinterBridge();
       await printerBridge.launchSystemPrint({

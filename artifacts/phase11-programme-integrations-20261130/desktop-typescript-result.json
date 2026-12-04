@@ -1,0 +1,15 @@
+{
+  "owned_source": "/tmp/apex-phase11-desktop-build-rylmfo_b/source",
+  "production_deployed": false,
+  "source_sha256": {
+    "backoffice/src/desktopPrinting/BackofficeDesktopConnection.tsx": "1519db3b8ac376c9ff4f8540a8ed0e0781c656b3176b1ffbc5a69afde5fc884e",
+    "pos-web/src/printing/DesktopConnectionPanel.tsx": "25c27f48f51bd5849a2732c4e472808a31b5ce93fe13697256115ee0367f0edc",
+    "pos-web/src/printing/PosDesktopConnection.tsx": "e912dc55776e434306c958716dd1f5d9a7874fe748a17088bed131006a644198",
+    "pos-web/src/printing/desktopBridge.ts": "3941a56572f1134d9d4b4f27c9586860ffd7a28754ffd07c1da9dd5f9521b7db",
+    "pos-web/src/printing/desktopConnection.ts": "5b9ba729052aadab303b7da0c0f4158ed968c7aaea3c14792dbf82b1b0d80fa3",
+    "pos-web/src/printing/desktopDelivery.ts": "2ff24b21d174f733a960ce26aa824ddc710f72d0cb361870cd109e10a918c2b3",
+    "pos-web/src/printing/printerConfig.ts": "180ddcc901b463b8574fd6915e499e7c6d79f7c510d562ac72b5926e82b7f910",
+    "pos-web/src/printing/queue.ts": "b87853662ce2f410eb6ed16daa84b19170da34201fedbe2f4c16b38e29ca4afb"
+  },
+  "typescript": "pass"
+}

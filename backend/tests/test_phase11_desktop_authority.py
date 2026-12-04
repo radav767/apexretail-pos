@@ -117,3 +117,27 @@ class DesktopAuthorityTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(DBAPIError):
             async with self.db.begin_nested():await self.db.execute(text("DELETE FROM desktop_print_grants WHERE id=:id"),{'id':UUID(grant['grant_id'])})
         await self.call('/grants',{**body,'pairing_id':str(uuid4())},403)
+
+    async def test_saved_source_exact_lookup_ignores_history_page_and_preserves_current_scope(self):
+        path='/api/printing/desktop/jobs/'+self.job['id']
+        result=await self.client.get(path);self.assertEqual(result.status_code,200,result.text);self.assertEqual(result.json()['payload_hash'],self.job['payload_hash']);self.assertEqual(result.json()['payload'],self.job['payload']);self.assertEqual(result.json()['status'],'sending');self.assertEqual(result.headers['cache-control'],'no-store')
+        other=create_employee_access_token(employee_id=str(self.e),company_id=str(uuid4()),role='cashier')
+        denied=await self.client.get(path,headers={'Authorization':'Bearer '+other});self.assertIn(denied.status_code,[401,403,404])
+        with patch.object(settings(),'mode','disabled'):self.assertEqual((await self.client.get(path)).status_code,503)
+        await self.client.post('/api/auth/logout-all');self.assertEqual((await self.client.get(path)).status_code,401)
+
+    async def test_cashier_unlock_uses_only_own_original_job_and_current_selling_permission(self):
+        from app.auth.security import hash_session_token
+        token='synthetic-desktop-cashier-'+uuid4().hex
+        self.session.token_hash=hash_session_token(token);self.session.session_version=self.employee.session_version;await self.db.commit()
+        headers={'Authorization':'Bearer '+token,'Origin':ORIGIN}
+        sale=await self.client.post('/api/sales',headers=headers,json={'company_id':str(self.c),'branch_id':str(self.b),'device_id':str(self.did),'assignment_revision':self.revision,'client_sale_id':str(uuid4()),'payment_method':'cash','amount_received':'12','items':[{'product_id':str(self.p),'quantity':'1'}]});self.assertEqual(sale.status_code,200,sale.text)
+        queued=await self.client.post(f'/api/printing/station/{self.station_id}/jobs',headers=headers,json={'sale_id':sale.json()['id'],'kind':'receipt','request_key':str(uuid4())});self.assertEqual(queued.status_code,200,queued.text);job=queued.json()
+        source=await self.client.get('/api/printing/desktop/jobs/'+job['id'],headers=headers);self.assertEqual(source.status_code,200,source.text)
+        status={**self.body('status'),'job_id':job['id']};grant=await self.call('/grants',status,Authorization='Bearer '+token)
+        self.assertEqual((await self.call('/redeem',self.redeem(grant.json()))).json()['purpose'],'status')
+        await self.call('/grants',self.body('enumerate'),403,Authorization='Bearer '+token)
+        claim='K'*40;claimed=await self.client.post('/api/printing/jobs/'+job['id']+'/claim',headers=headers,json={'token':claim});self.assertEqual(claimed.status_code,200,claimed.text)
+        await self.call('/grants',{**self.body(),'job_id':job['id'],'claim_token':claim,'payload_hash':job['payload_hash']},Authorization='Bearer '+token)
+        self.employee.permissions={**self.employee.permissions,'sales_process':False};await self.db.commit()
+        await self.call('/redeem',self.redeem(grant.json()),403)

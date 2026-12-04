@@ -1,0 +1,8 @@
+vite v8.1.6 building client environment for production...
+[2Ktransforming...✓ 81 modules transformed.
+rendering chunks...
+computing gzip size...
+../apex-phase11-desktop-component-JsIonX/dist/fixture.iife.js  725.83 kB │ gzip: 151.85 kB
+
+✓ built in 330ms
+firefox desktop connection component passed

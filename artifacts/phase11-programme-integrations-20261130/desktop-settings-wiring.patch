@@ -1,0 +1,38 @@
+--- a/backoffice/src/pages/SettingsPage.tsx
++++ b/backoffice/src/pages/SettingsPage.tsx
+@@ -9,6 +9,7 @@
+ import ShopsDevicesPage from "./ShopsDevicesPage";
+ import CurrencySettingsPanel from "./CurrencySettingsPanel";
+ import PrinterManagement from "../../../pos-web/src/printing/PrinterManagement";
++import BackofficeDesktopConnection from '../desktopPrinting/BackofficeDesktopConnection';
+ import TipsSettingsPanel from "./TipsSettingsPanel";
+ import CommercialBillingPanel from './CommercialBillingPanel';
+ import FiscalSettingsPanel from './FiscalSettingsPanel';
+@@ -750,7 +751,7 @@
+       {section === "home"&&group&&<section className="settings-group-entries" aria-label={group.title}><p>Configuration links retain their existing forms and permissions. Stock, payment, reporting and recovery workflows stay in their operational menus.</p>{group.entries.map((item,index)=>item.section?<button className="settings-home-card" type="button" key={index} onClick={()=>setSection(item.section as SettingsSection)}><strong>{item.title}</strong><span>{item.description}</span></button>:item.workspace?<button className="settings-home-card" type="button" key={index} disabled={!onOpenWorkspace} onClick={()=>onOpenWorkspace?.(item.workspace!)}><strong>{item.title}</strong><span>{item.description}</span></button>:<article className="settings-card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</section>}
+
+       {section === "presentation" && <><PresentationPreferences key={companyId} companyId={companyId} client={api}/><PosSellingPreferences key={`pos-selling:${companyId}`} companyId={companyId} client={api}/></>}
+-      {section === "printers" && <PrinterManagement companyId={companyId} api={api} canManage />}
++      {section === "printers" && <><PrinterManagement companyId={companyId} api={api} canManage /><BackofficeDesktopConnection companyId={companyId} api={api} canConfigure /></>}
+       {section === "tips" && <><TipsSettingsPanel companyId={companyId} mode="configuration"/><p>Tip reports and original tip-request recovery remain in Sales &amp; Reports.</p><button type="button" onClick={()=>onOpenWorkspace?.({page:"tip-operations"})}>Open tip operations &amp; recovery</button></>}
+       {section === "fiscal" && <FiscalSettingsPanel key={companyId} companyId={companyId} />}
+
+--- a/pos-web/src/printing/PrinterPanel.tsx
++++ b/pos-web/src/printing/PrinterPanel.tsx
+@@ -2,6 +2,7 @@
+ import { api } from "../api/client";
+ import ManagerApprovalDialog, { type ManagerApprovalRequest } from "../components/ManagerApprovalDialog";
+ import PrinterManagement from "./PrinterManagement";
++import PosDesktopConnection from './PosDesktopConnection';
+ import { deliverJob, getOfflinePrintReviews, resolveOfflinePrintReview } from "./queue";
+
+ export default function PrinterPanel({ companyId, canManage }: { companyId: string; canManage: boolean }) {
+@@ -12,7 +13,7 @@
+   const [, setReviewVersion] = useState(0);
+   let reviews: ReturnType<typeof getOfflinePrintReviews> = [];
+   try { reviews = getOfflinePrintReviews(companyId); } catch { /* Raw outbox is retained for recovery. */ }
+-  return <>{reviews.length > 0 && <aside className="printer-notice" role="status"><strong>{reviews.length} offline sale print reviews</strong><p>No automatic receipt or delayed kitchen ticket was sent after synchronization. Inspect existing paper output before reprinting.</p><details><summary>Review sale references</summary><label>Review reason<input value={reviewReason} onChange={e => setReviewReason(e.target.value)} maxLength={240}/></label>{reviewError && <p role="alert">{reviewError}</p>}{reviews.map(r => <div key={r.sale}><p>{r.sale}</p><button disabled={reviewReason.trim().length < 5} onClick={() => {
++  return <><PosDesktopConnection companyId={companyId} canConfigure={canManage}/>{reviews.length > 0 && <aside className="printer-notice" role="status"><strong>{reviews.length} offline sale print reviews</strong><p>No automatic receipt or delayed kitchen ticket was sent after synchronization. Inspect existing paper output before reprinting.</p><details><summary>Review sale references</summary><label>Review reason<input value={reviewReason} onChange={e => setReviewReason(e.target.value)} maxLength={240}/></label>{reviewError && <p role="alert">{reviewError}</p>}{reviews.map(r => <div key={r.sale}><p>{r.sale}</p><button disabled={reviewReason.trim().length < 5} onClick={() => {
+     void resolveOfflinePrintReview(companyId, r.sale, "already_printed", reviewReason).then(() => setReviewVersion(v => v + 1)).catch(() => setReviewError("Review could not be saved. Nothing was removed."));
+   }}>Confirm already printed</button></div>)}</details></aside>}<PrinterManagement companyId={companyId} api={api} deviceId={localStorage.getItem("device_id") || undefined} canManage={canManage} deliver={deliverJob} approve={(request, done) => { callback.current = done; setApproval(request); }}/>{approval && <ManagerApprovalDialog companyId={companyId} request={approval} onCancel={() => setApproval(null)} onApproved={token => { setApproval(null); callback.current(token); }}/>}</>;
+ }

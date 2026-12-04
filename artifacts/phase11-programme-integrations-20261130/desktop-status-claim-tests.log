@@ -1,0 +1,6 @@
+test_current_status_recovers_saved_bytes_without_OS_or_rerender (test_phase11_desktop_bridge.LocalBridgeTests.test_current_status_recovers_saved_bytes_without_OS_or_rerender) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.100s
+
+OK

@@ -1,0 +1,19 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_component_only": true,
+  "default_disabled": true,
+  "public_profile_scope_check": true,
+  "pairing_memory_only": true,
+  "real_OS_or_printer": false,
+  "real_cloud_API": false,
+  "explicit_queue_selection": true,
+  "actual_deliverJob_desktop_only": true,
+  "exact_saved_result_retry_no_reprint": true,
+  "changed_target_fenced": true,
+  "late_logout_response_fenced": true,
+  "restricted_role_no_secret_control": true,
+  "cashier_status_only_unlock": true,
+  "unexpected": [],
+  "errors": []
+}

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: lost local response recovery reads original receipt, never re-renders/reclaims/reprints
+ok 1 - lost local response recovery reads original receipt, never re-renders/reclaims/reprints
+  ---
+  duration_ms: 53.962282
+  type: 'test'
+  ...
+# Subtest: lost result acknowledgement retries exact original token and no local operation
+ok 2 - lost result acknowledgement retries exact original token and no local operation
+  ---
+  duration_ms: 4.27352
+  type: 'test'
+  ...
+# Subtest: lost claim retains original token and output; a conflicting claim is fenced by readiness
+ok 3 - lost claim retains original token and output; a conflicting claim is fenced by readiness
+  ---
+  duration_ms: 3.127373
+  type: 'test'
+  ...
+# Subtest: actor/revision/logout changes preserve pending evidence and cannot hand off or inherit frame
+ok 4 - actor/revision/logout changes preserve pending evidence and cannot hand off or inherit frame
+  ---
+  duration_ms: 2.489948
+  type: 'test'
+  ...
+# Subtest: changed source, unknown/no local outcome or storage failure never creates replacement output
+ok 5 - changed source, unknown/no local outcome or storage failure never creates replacement output
+  ---
+  duration_ms: 2.668189
+  type: 'test'
+  ...
+# Subtest: only explicit server-authorized retry archives original attempt and reuses saved bytes
+ok 6 - only explicit server-authorized retry archives original attempt and reuses saved bytes
+  ---
+  duration_ms: 4.310961
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.642464

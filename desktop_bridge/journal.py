@@ -77,13 +77,13 @@ class Journal:
             return row[0]
     def history(self,authority,recover=False):
         with self.connect() as db:
-            rows=db.execute('SELECT attempt_id,state,spool_reference,raw_sha256,authority_json,raw_data FROM attempts WHERE job_id=? ORDER BY rowid LIMIT 20',(authority['job_id'],)).fetchall()
+            rows=db.execute('SELECT attempt_id,state,spool_reference,raw_sha256,authority_json,raw_data,claim_hash FROM attempts WHERE job_id=? ORDER BY rowid LIMIT 20',(authority['job_id'],)).fetchall()
         result=[]
-        for attempt,state,reference,sha,encoded,raw in rows:
+        for attempt,state,reference,sha,encoded,raw,claim_hash in rows:
             original=json.loads(encoded)
             if any(original.get(k)!=authority.get(k) for k in ['company_id','branch_id','device_id','payload_hash']):raise Conflict('Retained output belongs to different source/context')
             if hashlib.sha256(raw).hexdigest()!=sha:raise Conflict('Original persisted output integrity differs')
-            result.append({'attempt_id':attempt,'status':state,'spool_reference':reference,'output_sha256':sha,'original_assignment_revision':original['assignment_revision'],'physical_output_confirmed':False})
+            result.append({'attempt_id':attempt,'claim_hash':claim_hash,'status':state,'spool_reference':reference,'output_sha256':sha,'original_assignment_revision':original['assignment_revision'],'physical_output_confirmed':False})
         value={'attempts':result,'physical_output_confirmed':False}
         if recover and rows:
             import base64

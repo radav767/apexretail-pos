@@ -3,6 +3,7 @@ import { buildReceiptHtml, buildEscPosPayload, encodeBase64 } from "./receiptFor
 import { sendReceiptToPrinter } from "./printerConfig";
 import type { PrinterConfig, ReceiptSnapshot } from "./types";
 import { createPrintScope } from "./context";
+import {deliverDesktopJob} from "./desktopDelivery";
 
 export type Station = {
   id: string; name: string; purpose: "receipt" | "kitchen" | "bar";
@@ -38,7 +39,8 @@ export function renderTicket(payload: Record<string, unknown>, width: "58mm" | "
 }
 const busy = new Set<string>();
 export async function deliverJob(job: PrintJob, dependencies?: { transport?: typeof sendReceiptToPrinter; client?: Pick<typeof api, "post"> }) {
-  if (busy.has(job.id) || job.status !== "pending") return;
+  const desktop=job.payload.printer.transport === "system" && job.payload.printer.address.startsWith("desktop:");
+  if (busy.has(job.id) || (!desktop && job.status !== "pending")) return;
   busy.add(job.id);
   const token = crypto.randomUUID();
   let claimed = false;
@@ -46,6 +48,20 @@ export async function deliverJob(job: PrintJob, dependencies?: { transport?: typ
   const transport = dependencies?.transport || sendReceiptToPrinter;
   const scope = createPrintScope();
   try {
+    if(desktop){
+      await deliverDesktopJob(job,client,scope.isCurrent,()=>{
+        const p=job.payload.printer;
+        const config:PrinterConfig={enabled:true,connectionType:'system',selectedPrinterId:p.address,selectedPrinterName:p.name,paperWidth:p.paper_width,copies:1,autoPrint:false,cutPaper:false};
+        if(job.kind==='receipt'){
+          const clean=JSON.parse(JSON.stringify(job.payload,(_key,value)=>typeof value==='string'?safePrintText(value):value)) as ReceiptSnapshot;
+          return buildEscPosPayload(clean,config);
+        }
+        const columns=p.paper_width==='58mm'?32:48;
+        const wrapped=ticketLines(job.payload).flatMap(line=>{const chars=Array.from(line),lines:string[]=[];while(chars.length)lines.push(chars.splice(0,columns).join(''));return lines;}).join('\n');
+        return new TextEncoder().encode(`\x1b@${wrapped}\n\n\n`);
+      });
+      return;
+    }
     // A claim response timeout is NOT permission to print or claim again.
     await client.post(`/printing/jobs/${job.id}/claim`, { token });
     claimed = true;

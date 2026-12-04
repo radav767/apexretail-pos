@@ -33,7 +33,7 @@ export function createDesktopBridge(options: Options) {
    * silently renews or re-renders a possibly submitted job.
    */
   function prepare(operation: DesktopOperation, data: {
-    jobId?: string; claimToken?: string; payloadHash?: string;
+    requestId?: string; jobId?: string; claimToken?: string; payloadHash?: string;
     printerId?: string; output?: Uint8Array;
   } = {}) {
     check();
@@ -41,7 +41,8 @@ export function createDesktopBridge(options: Options) {
     if ((operation==='select' || operation==='print') && !data.printerId) throw new DesktopUnavailable('Select the original approved queue');
     if ((operation==='status' || operation==='recover-output' || operation==='print') && (!data.jobId || !uuidPattern.test(data.jobId))) throw new DesktopUnavailable('Original job identity required');
     if (operation==='print' && (!data.claimToken || data.claimToken.length<32 || data.claimToken.length>120 || !data.payloadHash || !hashPattern.test(data.payloadHash) || !data.output || data.output.length<1 || data.output.length>2*1024*1024)) throw new DesktopUnavailable('Exact original claim, source and bounded bytes required');
-    const original=data.output?.slice(), requestId=newUuid();
+    const original=data.output?.slice(), requestId=data.requestId ?? newUuid();
+    if(!uuidPattern.test(requestId))throw new DesktopUnavailable('Original request identity is invalid');
     const base=Object.freeze({contract_version:'desktop-print-grant-v1',request_id:requestId,
       company_id:scope.companyId,branch_id:scope.branchId,device_id:scope.deviceId,
       assignment_revision:revision,pairing_id:scope.pairingId,
