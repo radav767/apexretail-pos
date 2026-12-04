@@ -1,0 +1,21 @@
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createHash,webcrypto} from 'node:crypto';
+import {File} from 'node:buffer';
+import assert from 'node:assert/strict';
+globalThis.File??=File;globalThis.crypto??=webcrypto;
+const target=mkdtempSync('/tmp/apex-phase11-original-share-');writeFileSync(join(target,'package.json'),'{"type":"module"}');
+const compile=spawnSync('/tmp/apex-phase11-finite-candidate-257lzilw/source/backoffice/node_modules/.bin/tsc',['--ignoreConfig','--target','ES2023','--module','NodeNext','--moduleResolution','NodeNext','--skipLibCheck','--outDir',target,resolve('backoffice/src/documentSharing/originalCopy.ts')],{encoding:'utf8'});assert.equal(compile.status,0,compile.stdout+compile.stderr);
+const {validateOriginal,verifyOriginal,whatsappIntent,samePreparedScope}=await import(join(target,'originalCopy.js'));
+const C='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222222222',O='33333333-3333-4333-8333-333333333333',bytes=Buffer.from('%PDF-1.4\nSynthetic immutable original\n%%EOF'),hash=createHash('sha256').update(bytes).digest('hex');
+const original={id:O,company_id:C,branch_id:B,kind:'document_output',payload:{format:'pdf',content_type:'application/pdf',content_digest:hash,size_bytes:bytes.length}};
+let assertions=0;const ok=(fn)=>{fn();assertions++};
+ok(()=>assert.equal(validateOriginal(original,C,B).filename,`apexpos-document-${O}.pdf`));
+for(const changed of [{company_id:B},{branch_id:C},{id:'../secret'},{kind:'document'},{payload:{...original.payload,format:'authenticated_lookup_qr'}},{payload:{...original.payload,content_type:'text/html'}},{payload:{...original.payload,content_digest:'bad'}},{payload:{...original.payload,size_bytes:2_000_001}},{payload:{...original.payload,size_bytes:4}},{payload:{...original.payload,size_bytes:1.2}}])ok(()=>assert.throws(()=>validateOriginal({...original,...changed},C,B)));
+ok(()=>assert.equal(validateOriginal({...original,branch_id:null},C,B).id,O));
+const saved=await verifyOriginal(new Blob([bytes]),validateOriginal(original,C,B));ok(()=>assert.equal(saved.type,'application/pdf'));ok(()=>assert.equal(saved.name,`apexpos-document-${O}.pdf`));assert.deepEqual(Buffer.from(await saved.arrayBuffer()),bytes);assertions++;
+for(const blob of [new Blob([bytes.subarray(1)]),new Blob([Buffer.alloc(bytes.length,120)]),new Blob([Buffer.from(bytes).fill(120,8,9)])]){await assert.rejects(verifyOriginal(blob,validateOriginal(original,C,B)));assertions++}
+const intent=new URL(whatsappIntent());ok(()=>assert.equal(intent.origin,'https://wa.me'));ok(()=>assert.equal(intent.pathname,'/'));ok(()=>assert.deepEqual([...intent.searchParams.keys()],['text']));ok(()=>assert.equal(intent.hash,''));ok(()=>assert.ok(!intent.href.includes(O)&&!intent.href.includes(C)&&!intent.href.includes(B)&&!intent.href.includes('Bearer')));
+const ticket={scope:'company:branch:output:digest',epoch:3,revision:8};ok(()=>assert.equal(samePreparedScope(ticket,{...ticket}),true));for(const changed of [{scope:'other'},{epoch:4},{revision:9}])ok(()=>assert.equal(samePreparedScope(ticket,{...ticket,...changed}),false));
+writeFileSync('artifacts/phase11-programme-documents-20261130/share-tests.log',`${assertions} original sharing scope/type/resource/digest/bytes/fixed-intent/identity-revision assertions passed. No network, real recipient or provider message.\n`);console.log(`${assertions} original share contract assertions passed`);

@@ -1,0 +1,22 @@
+{
+  "synthetic_component_only": true,
+  "source_sha256": {
+    "backoffice/src/documentSharing/DocumentSharePanel.tsx": "08edafd5d03760310456b315c3daa06f1ac887fe64eee1b98ddfa8edef253124",
+    "backoffice/src/documentSharing/originalCopy.ts": "056008035c81fdeda4294f4e03f9142b7a84025682f54c68be9455fb3ec5d934",
+    "backoffice/src/api/businessSession.ts": "ae631bffcd8149821798d78b1d1d6601904580131728d891b2815afe2011efa9"
+  },
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "original_bytes_scope_and_consent": true,
+  "current_server_reauthorization_before_file_handoff": true,
+  "download_original_bytes": true,
+  "manual_compose_fixed_no_phone_or_credentials": true,
+  "after_logout_before_parent_rerender_no_handoff": true,
+  "late_prepare_after_identity_change_discarded": true,
+  "revoked_authorization_no_handoff": true,
+  "cancelled_share_no_success": true,
+  "provider_navigation_or_messages": false,
+  "first_party_shell_integration_pending": true,
+  "errors": [],
+  "unexpected": []
+}

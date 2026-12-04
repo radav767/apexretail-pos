@@ -101,7 +101,12 @@ class SMTPTransport:
     def submit(self,envelope:Envelope,*,provider_delivery_authorized=False):
         if provider_delivery_authorized is not True:
             raise PermissionError('Explicit provider-delivery authorization required')
-        config=self.config;message_id,raw=render(config,envelope)
+        return self._submit_rendered(envelope,render(self.config,envelope),provider_delivery_authorized=True)
+
+    def _submit_rendered(self,envelope,rendered,*,provider_delivery_authorized=False):
+        if provider_delivery_authorized is not True:
+            raise PermissionError('Explicit provider-delivery authorization required')
+        config=self.config;message_id,raw=rendered
         checksum=hashlib.sha256(raw).hexdigest();client=None;data_started=False
         def result(state,reason,code=None):return Outcome(state,reason,message_id,checksum,code)
         def response(code):

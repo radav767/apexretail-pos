@@ -1,0 +1,17 @@
+{
+  "synthetic_component_only": true,
+  "browser": "firefox",
+  "version": "159.0",
+  "original_bytes_scope_and_consent": true,
+  "current_server_reauthorization_before_file_handoff": true,
+  "download_original_bytes": true,
+  "manual_compose_fixed_no_phone_or_credentials": true,
+  "after_logout_before_parent_rerender_no_handoff": true,
+  "late_prepare_after_identity_change_discarded": true,
+  "revoked_authorization_no_handoff": true,
+  "cancelled_share_no_success": true,
+  "provider_navigation_or_messages": false,
+  "first_party_shell_integration_pending": true,
+  "errors": [],
+  "unexpected": []
+}

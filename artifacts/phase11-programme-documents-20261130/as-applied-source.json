@@ -1,0 +1,7 @@
+{
+  "revision": "p11as_document_mail",
+  "down_revision": "p11ar_accounting_outbox",
+  "sha256": "04bb1225273318273843efc01eaa4f18299a8b745f6aa20047fad4bd586eef54",
+  "destination": "dedicated synthetic documents UTF8 cluster",
+  "production_changed": false
+}

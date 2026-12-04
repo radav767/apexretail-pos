@@ -1,0 +1,137 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -13,6 +13,7 @@
+ from app.workflows.media import router as document_media_router
+ from app.workflows.outputs import router as document_outputs_router
+ from app.workflows.delivery import router as document_delivery_router
++from app.communications.document_router import router as document_mail_router
+ from app.workflows.retention import router as document_retention_router
+ from app.reports.credit_reconciliation import router as credit_reconciliation_router
+ from app.sales.split import router as split_checkout_router
+@@ -106,6 +107,7 @@
+ app.include_router(invoice_matching_router, prefix="/api")
+ app.include_router(return_plans_router, prefix="/api")
+ app.include_router(supplier_ledger_router, prefix="/api")
++app.include_router(document_mail_router, prefix="/api")
+ app.include_router(workflows_router, prefix="/api")
+ app.include_router(document_media_router, prefix="/api")
+ app.include_router(document_outputs_router, prefix="/api")
+--- a/backend/app/models/__init__.py
++++ b/backend/app/models/__init__.py
+@@ -66,3 +66,5 @@
+ from .collection_refund_result import CollectionRefundResult
+ from .supplier_ledger import SupplierLedgerEntry,SupplierInvoiceReceipt,SupplierCreditApplication
+ from .supplier_invoice_v2 import SupplierInvoiceV2,SupplierInvoiceMatch,SupplierApplicationV2
++
++from .document_mail import DocumentMailConsent, DocumentMailJob, DocumentMailEvent
+--- a/backend/app/core/config.py
++++ b/backend/app/core/config.py
+@@ -61,6 +61,7 @@
+     business_email_smtp_username: SecretStr | None = None
+     business_email_smtp_password: SecretStr | None = None
+     business_email_sender: str | None = None
++    document_email_mode: Literal['disabled','smtp'] = 'disabled'
+     document_delivery_mode: Literal['disabled','sink'] = 'disabled'
+     document_delivery_key: SecretStr | None = None
+     split_checkout_mode: Literal['disabled','test'] = 'disabled'
+@@ -87,6 +88,9 @@
+                 raise ValueError('SMTP mode requires approved endpoint, sender and explicit protected credentials')
+             SMTPConfig(self.business_email_smtp_host,self.business_email_smtp_port,self.business_email_smtp_security,
+                 self.business_email_sender,self.business_email_smtp_username.get_secret_value(),self.business_email_smtp_password.get_secret_value())
++        if self.document_email_mode=='smtp':
++            from app.communications.document_settings import configured
++            configured(self)
+         if self.document_delivery_mode=='sink':
+             if self.app_env!='test' or not self.document_delivery_key:raise ValueError('Document sink requires APP_ENV=test and an explicit test encryption key')
+             from cryptography.fernet import Fernet
+--- a/backend/app/workflows/recovery.py
++++ b/backend/app/workflows/recovery.py
+@@ -7,7 +7,9 @@
+ from .supplier_ledger import EvidenceInput,InvoiceInput,CreditInput,ApplicationInput
+ from .return_plans import ReturnPlanInput
+ from .invoice_matching import InvoiceInputV2,ApplicationInputV2
++from app.communications.document_schema import MailConsentInput,MailEnqueueInput,MailVersionInput,MailCancelInput
+ INPUTS={
++ 'document_mail_consent':MailConsentInput,'document_mail_enqueue':MailEnqueueInput,'document_mail_revoke':MailVersionInput,'document_mail_cancel':MailCancelInput,
+  'supplier_invoice_v2':InvoiceInputV2,'supplier_application_v2':ApplicationInputV2,
+  'return_plan_create':ReturnPlanInput,'return_plan_review':schema.ReviewInput,'return_plan_approve':schema.VersionCommand,'return_plan_cancel':schema.ReviewInput,
+  "supplier_evidence":EvidenceInput,"supplier_invoice":InvoiceInput,"supplier_credit":CreditInput,"supplier_application":ApplicationInput,
+@@ -24,6 +26,9 @@
+     @atomic
+     async def cancel_uncommitted(self,data):
+         proof=await self.current_context(data.company_id)
++        if data.original_kind.startswith('document_mail_'):
++            from app.communications.document_outbox import DocumentMailService
++            await DocumentMailService(self.db,self.actor).authority(data.company_id)
+         try:
+             if data.original_kind=='subscription_warning':
+                 from app.subscriptions.warnings import WarningPolicyInput,WarningService
+@@ -37,6 +42,8 @@
+         if original.company_id!=data.company_id or original.request_id!=data.request_id:raise HTTPException(409,'Original workflow identities differ')
+         if not data.reason.strip():raise HTTPException(422,'Request cancellation reason is required')
+         await self.db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key,0))'),{'key':'phase11-workflow:'+str(data.request_id)})
++        if data.original_kind.startswith('document_mail_'):
++            await DocumentMailService(self.db,self.actor).authority(data.company_id)
+         key=(data.request_id,data.company_id,self.actor.actor_type,proof['actor_id'])
+         cancelled=await self.db.get(WorkflowCancellation,key)
+         if not cancelled:
+@@ -55,6 +62,12 @@
+                     self.document_authority(data.company_id,original.source_kind)
+                 elif committed.kind=='document_output':
+                     record=await self.record(data.company_id,committed.record_id,'document_output');self.authorize_record(record)
++                elif committed.kind.startswith('document_mail_'):
++                    self.authorize(data.company_id,'business_settings_manage',owner=True)
++                    record=await self.record(data.company_id,committed.record_id)
++                    if record.kind=='delivery_mail_job':
++                        from uuid import UUID
++                        output=await self.record(data.company_id,UUID(record.payload['output_id']),'document_output');self.authorize_record(output)
+                 elif committed.kind.startswith('delivery_'):
+                     record=await self.record(data.company_id,committed.record_id);self.authorize_record(record)
+                 if (committed.device_id,committed.assignment_revision)!=(proof['device_id'],proof['assignment_revision']):raise HTTPException(403,'Recover using the original authorized register assignment')
+--- a/backoffice/src/pages/workflowCommands.ts
++++ b/backoffice/src/pages/workflowCommands.ts
+@@ -1,12 +1,12 @@
+ const root='/inventory/workflows';
+ // Retained legacy URLs remain valid; read-only reviews never become durable writes.
+ export function isWorkflowPath(path:string){
+-  return new RegExp('^'+root+'/(?:(suppliers|purchase-orders|counts|templates|documents|media|outputs)(/[0-9a-f-]{36}(/(approve|receive|returns|cancel|measure|submit|recount|reject))?)?|purchase-orders/v2|purchase-orders/[0-9a-f-]{36}/terms-v2|return-plans(/[0-9a-f-]{36}/(review|approve|cancel))?|supplier-matching/(invoices|applications)|supplier-ledger/(evidence|invoices|credits|applications)|retention/media|delivery/(consents|outbox)(/[0-9a-f-]{36}/(revoke|capture|cancel))?)$').test(path);
++  return new RegExp('^'+root+'/(?:(suppliers|purchase-orders|counts|templates|documents|media|outputs)(/[0-9a-f-]{36}(/(approve|receive|returns|cancel|measure|submit|recount|reject))?)?|purchase-orders/v2|purchase-orders/[0-9a-f-]{36}/terms-v2|return-plans(/[0-9a-f-]{36}/(review|approve|cancel))?|supplier-matching/(invoices|applications)|supplier-ledger/(evidence|invoices|credits|applications)|retention/media|document-mail/(consents(/[0-9a-f-]{36}/revoke)?|outbox(/[0-9a-f-]{36}/cancel)?)|delivery/(consents|outbox)(/[0-9a-f-]{36}/(revoke|capture|cancel))?)$').test(path);
+ }
+ export function workflowReviewIdentity(path:string){
+   if(!isWorkflowPath(path))throw Error('Unrecognized retained workflow path');
+   const parts=path.slice(root.length+1).split('/'),[group,record,action]=parts;
+-  const original_kind=group==='supplier-matching'?(record==='invoices'?'supplier_invoice_v2':'supplier_application_v2'):group==='return-plans'?(action?'return_plan_'+action:'return_plan_create'):group==='supplier-ledger'?({evidence:'supplier_evidence',invoices:'supplier_invoice',credits:'supplier_credit',applications:'supplier_application'}[record]):group==='retention'?'media_retention':group==='delivery'?(record==='consents'?(parts[3]==='revoke'?'delivery_revoke':'delivery_consent'):parts[3]==='capture'?'delivery_capture':parts[3]==='cancel'?'delivery_cancel':'delivery_enqueue'):group==='suppliers'?(record?'supplier_update':'supplier_create'):group==='purchase-orders'?(record==='v2'?'po_create':action==='terms-v2'?'po_edit':action==='returns'?'supplier_return':action?'po_'+action:record?'po_edit':'po_create'):group==='counts'?(action?'count_'+action:'count_create'):group==='templates'?'template_publish':group==='media'?'media_upload':group==='outputs'?'document_output':'document_render';
+-  const record_id=group==='supplier-matching'||group==='supplier-ledger'||group==='retention'||record==='v2'?null:group==='delivery'?(parts[2]||null):(record||null);
++  const original_kind=group==='document-mail'?(record==='consents'?(parts[3]==='revoke'?'document_mail_revoke':'document_mail_consent'):parts[3]==='cancel'?'document_mail_cancel':'document_mail_enqueue'):group==='supplier-matching'?(record==='invoices'?'supplier_invoice_v2':'supplier_application_v2'):group==='return-plans'?(action?'return_plan_'+action:'return_plan_create'):group==='supplier-ledger'?({evidence:'supplier_evidence',invoices:'supplier_invoice',credits:'supplier_credit',applications:'supplier_application'}[record]):group==='retention'?'media_retention':group==='delivery'?(record==='consents'?(parts[3]==='revoke'?'delivery_revoke':'delivery_consent'):parts[3]==='capture'?'delivery_capture':parts[3]==='cancel'?'delivery_cancel':'delivery_enqueue'):group==='suppliers'?(record?'supplier_update':'supplier_create'):group==='purchase-orders'?(record==='v2'?'po_create':action==='terms-v2'?'po_edit':action==='returns'?'supplier_return':action?'po_'+action:record?'po_edit':'po_create'):group==='counts'?(action?'count_'+action:'count_create'):group==='templates'?'template_publish':group==='media'?'media_upload':group==='outputs'?'document_output':'document_render';
++  const record_id=group==='document-mail'?(parts[2]||null):group==='supplier-matching'||group==='supplier-ledger'||group==='retention'||record==='v2'?null:group==='delivery'?(parts[2]||null):(record||null);
+   return {original_kind,record_id};
+ }
+--- a/backoffice/src/pages/StockWorkflowPanel.tsx
++++ b/backoffice/src/pages/StockWorkflowPanel.tsx
+@@ -1,4 +1,6 @@
+ import { useEffect, useRef, useState } from "react";
++import DocumentSharePanel from "../documentSharing/DocumentSharePanel";
++import DocumentMailPanel from "../documentSharing/DocumentMailPanel";
+ import InvoiceMatchingPanel from "./InvoiceMatchingPanel";
+ import SupplierLedgerPanel from "./SupplierLedgerPanel";
+ import PurchaseTermsEditor from "./PurchaseTermsEditor";
+@@ -7,7 +9,7 @@
+ import { contextGeneration } from "../api/businessSession";
+ import ProductSelector from "../../../pos-web/src/components/ProductSelector";
+ import type { SelectionProduct } from "../../../pos-web/src/components/ProductSelector";
+-type RecordRow={id:string;kind:string;state:string;version:number;branch_id:string|null;payload:any};
++type RecordRow={id:string;company_id:string;kind:string;state:string;version:number;branch_id:string|null;payload:any};
+ type Pending={method:"post"|"put";path:string;body:Record<string,unknown>};
+ type Client={get:(path:string,options?:any)=>Promise<{data:any}>;post:(path:string,body:unknown)=>Promise<{data:any}>;put:(path:string,body:unknown)=>Promise<{data:any}>};
+ type Line={line_id:string;product_id:string;variant_id:string|null;quantity:string;unit:string;unit_cost:string;name:string};
+@@ -137,7 +139,9 @@
+       <h3>Render an existing record</h3><label>Template<select aria-label="Template" value={templateId} onChange={e=>setTemplateId(e.target.value)}><option value="">Choose template version</option>{rows("template").filter(t=>!t.branch_id||t.branch_id===branchId).map(t=><option key={t.id} value={t.id}>Version {t.payload.document_version} · {t.payload.paper} · {t.id.slice(0,8)}</option>)}</select></label><label>Document type<select aria-label="Document type" value={sourceKind} onChange={e=>{setSourceKind(e.target.value);setSourceId("")}}>{["sale","quotation","purchase_order","supplier_receipt","supplier_return","count_sheet",...(caps.purchase_terms_available?["supplier_invoice","supplier_credit","supplier_application","supplier_invoice_v2","supplier_application_v2"]:[])].map(value=><option key={value}>{value}</option>)}</select></label>
+       {sourceOptions.length?<label>Source record<select aria-label="Source record" value={sourceId} onChange={e=>setSourceId(e.target.value)}><option value="">Choose source</option>{sourceOptions.map(source=><option key={source.id} value={source.id}>{source.label}</option>)}</select></label>:<label>Source record ID<input value={sourceId} onChange={e=>setSourceId(e.target.value)}/></label>}
+       <button type="button" disabled={disabled||!templateId||!sourceId} onClick={()=>void send("/documents",{template_id:templateId,source_kind:sourceKind,source_id:sourceId})}>Render snapshot — no stock or payment</button><h3>Saved documents</h3>{rows("document").map(doc=><div key={doc.id}><button type="button" onClick={async()=>{const current=guard();try{const {data}=await client.get(`${root}/documents/${companyId}/${doc.id}/html`);if(current())setPreview(data)}catch{if(current())setMessage("Cannot read the saved document with this account.")}}}>{doc.payload.source_kind} · {doc.id.slice(0,8)}</button><button type="button" disabled={disabled} onClick={()=>void send("/outputs",{document_id:doc.id,format:"pdf"})}>Prepare PDF {doc.id.slice(0,8)}</button><button type="button" disabled={disabled} onClick={()=>void send("/outputs",{document_id:doc.id,format:"authenticated_lookup_qr"})}>Prepare lookup QR {doc.id.slice(0,8)}</button></div>)}{selected?.kind==="document_output"&&<><p>Saved {selected.payload.format} output · {selected.id}. Lookup QR requires authenticated document access; it is not a payment or fiscal QR.</p><button type="button" disabled={busy} onClick={()=>void downloadOutput(selected.id)}>Download saved output</button></>}
+-      <h3>Consent-aware test delivery</h3><p>Test sink only. Captured means retained in the private test sink; it does not mean an email or provider delivery occurred. Only synthetic example/invalid recipients are accepted.</p><label>Synthetic recipient<input type="email" value={recipient} onChange={e=>setRecipient(e.target.value)}/></label><label><input type="checkbox" checked={consentConfirmed} onChange={e=>setConsentConfirmed(e.target.checked)}/>I attest consent for this document copy</label><button type="button" disabled={disabled||!caps.templates||!recipient||!consentConfirmed} onClick={()=>void send("/delivery/consents",{branch_id:branchId,recipient,purpose:"document_copy",confirmed:true})}>Record test consent</button><label>Consent ID<input value={consentId} onChange={e=>setConsentId(e.target.value)}/></label><label>Consent version<input type="number" min="1" value={consentVersion} onChange={e=>setConsentVersion(Number(e.target.value))}/></label><button type="button" disabled={disabled||!consentId} onClick={()=>void send(`/delivery/consents/${consentId}/revoke`,{version:consentVersion})}>Revoke test consent</button><label>Saved output ID<input value={deliveryOutputId} onChange={e=>setDeliveryOutputId(e.target.value)}/></label><button type="button" disabled={disabled||!consentId||!deliveryOutputId} onClick={()=>void send("/delivery/outbox",{output_id:deliveryOutputId,consent_id:consentId})}>Queue saved output to test sink</button><label>Outbox ID<input value={outboxId} onChange={e=>setOutboxId(e.target.value)}/></label><button type="button" disabled={disabled||!outboxId} onClick={()=>void send(`/delivery/outbox/${outboxId}/capture`,{reason:"Operator requested synthetic document capture"})}>Capture once in test sink</button><button type="button" disabled={disabled||!outboxId} onClick={()=>void send(`/delivery/outbox/${outboxId}/cancel`,{reason:"Operator cancelled queued document copy"})}>Cancel queued copy</button>{selected?.kind==="delivery_outbox"&&<p>Document copy state: {selected.state}. No real delivery transport is configured.</p>}
++            <DocumentSharePanel key={`document-share:${scope}`} companyId={companyId} branchId={branchId} output={selected?.kind==="document_output"?selected:null} client={client} disabled={disabled}/>
++      <DocumentMailPanel key={`document-mail:${scope}`} companyId={companyId} branchId={branchId} output={selected?.kind==="document_output"?selected:null} selected={selected} client={client} disabled={disabled} send={send}/>
++<h3>Consent-aware test delivery</h3><p>Test sink only. Captured means retained in the private test sink; it does not mean an email or provider delivery occurred. Only synthetic example/invalid recipients are accepted.</p><label>Synthetic recipient<input type="email" value={recipient} onChange={e=>setRecipient(e.target.value)}/></label><label><input type="checkbox" checked={consentConfirmed} onChange={e=>setConsentConfirmed(e.target.checked)}/>I attest consent for this document copy</label><button type="button" disabled={disabled||!caps.templates||!recipient||!consentConfirmed} onClick={()=>void send("/delivery/consents",{branch_id:branchId,recipient,purpose:"document_copy",confirmed:true})}>Record test consent</button><label>Consent ID<input value={consentId} onChange={e=>setConsentId(e.target.value)}/></label><label>Consent version<input type="number" min="1" value={consentVersion} onChange={e=>setConsentVersion(Number(e.target.value))}/></label><button type="button" disabled={disabled||!consentId} onClick={()=>void send(`/delivery/consents/${consentId}/revoke`,{version:consentVersion})}>Revoke test consent</button><label>Saved output ID<input value={deliveryOutputId} onChange={e=>setDeliveryOutputId(e.target.value)}/></label><button type="button" disabled={disabled||!consentId||!deliveryOutputId} onClick={()=>void send("/delivery/outbox",{output_id:deliveryOutputId,consent_id:consentId})}>Queue saved output to test sink</button><label>Outbox ID<input value={outboxId} onChange={e=>setOutboxId(e.target.value)}/></label><button type="button" disabled={disabled||!outboxId} onClick={()=>void send(`/delivery/outbox/${outboxId}/capture`,{reason:"Operator requested synthetic document capture"})}>Capture once in test sink</button><button type="button" disabled={disabled||!outboxId} onClick={()=>void send(`/delivery/outbox/${outboxId}/cancel`,{reason:"Operator cancelled queued document copy"})}>Cancel queued copy</button>{selected?.kind==="delivery_outbox"&&<p>Document copy state: {selected.state}. No real delivery transport is configured.</p>}
+       {preview&&<iframe title="Saved document preview" sandbox="" srcDoc={preview} style={{width:"100%",height:600,border:"1px solid #cbd5e1"}}/>}<p>These are stored HTML snapshots. No email, supplier payment, fiscal transaction or physical print is invoked.</p>
+     </>}
+     {(tab==="purchasing"?["supplier","po","return_plan"]:tab==="counts"?["count"]:["template","document"]).filter(kind=>more[kind]).map(kind=><button type="button" key={kind} disabled={busy||paging} onClick={()=>void older(kind)}>Load older {kind} records</button>)}

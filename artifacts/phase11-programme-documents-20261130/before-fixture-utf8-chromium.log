@@ -1,0 +1,24 @@
+vite v8.1.6 building client environment for production...
+
+transforming...✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+../apex-phase11-share-component-iRe8c3/dist/fixture.iife.js  510.25 kB │ gzip: 97.03 kB
+
+✓ built in 332ms
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Open WhatsApp compose — attach PDF manually', exact: true })
+
+    at /tmp/apexpos-phase11-programme-docs/artifacts/phase11-programme-documents-20261130/share-component.mjs:16:303 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Open WhatsApp compose — attach PDF manually', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2
