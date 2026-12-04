@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/apex-phase11-dispatch-integrated-bupm5cdz",
+  "lead_head": "8a50800b4176820e3ac6eaaa1066e4f6cbdc6123",
+  "synthetic_only": true,
+  "schema_changed": false,
+  "exit_code": 0,
+  "shared_worktree_edited": false,
+  "selection": "permission_removed_during_recovery_wait"
+}

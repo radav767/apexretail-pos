@@ -1,0 +1,16 @@
+{
+  "lead_head": "8a50800b4176820e3ac6eaaa1066e4f6cbdc6123",
+  "source": "/tmp/apex-phase11-dispatch-build-ieh7dt6q",
+  "exit_code": 0,
+  "typescript_only": true,
+  "new_files": {
+    "backoffice/src/dispatch/DispatchNavigation.tsx": "40bbc38866bde377fc99915c4f853d46e0eeb669516d5884fa903aee48a1d1a8",
+    "backoffice/src/dispatch/DispatchSettings.tsx": "b83d10dde1dc583a3ae3be64be600609333f47b89f99ea55696af49c58a3e251",
+    "backoffice/src/dispatch/DispatchWorkspace.tsx": "29209dc668791f523d4e83ac6c50dedf22fa252a0fcade2cb0ae8cbb2d846b3f",
+    "backoffice/src/dispatch/DispatchPage.tsx": "96ebd0586c00bb5f46cdaf2854a3af12a7b0e9897d2fdca970771d3bcea39ee4",
+    "backoffice/src/dispatch/dispatch.css": "c530f44f01031315d21a54eede6373e8e2da217eef8ff336e3112a7e86500ebd"
+  },
+  "shared_source_edited": false,
+  "npm_install_run": false,
+  "production_artifacts_built": false
+}

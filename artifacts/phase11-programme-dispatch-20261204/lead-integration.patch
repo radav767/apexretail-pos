@@ -1,0 +1,218 @@
+--- a/backend/app/core/config.py
++++ b/backend/app/core/config.py
+@@ -23,6 +23,7 @@
+
+
+ class Settings(BaseSettings):
++    dispatch_mode: str = "disabled"  # Unfinished optional fulfillment remains test-only.
+     app_name: str = "ApexRetail POS"
+     app_env: str = "production"
+     database_url: str
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -107,6 +107,8 @@
+     allow_headers=["*"],
+ )
+
++from app.dispatch.router import router as delivery_dispatch
++app.include_router(delivery_dispatch, prefix="/api")
+ app.include_router(auth.router, prefix="/api")
+ app.include_router(products.router, prefix="/api")
+ app.include_router(dashboard.router, prefix="/api")
+--- a/backend/app/workflows/core.py
++++ b/backend/app/workflows/core.py
+@@ -19,6 +19,8 @@
+         from app.products.router import can_view_product_cost
+         if not can_view_product_cost(self.actor):raise HTTPException(403,'Product cost visibility is required for this purchasing workflow')
+     def authorize_record(self,row):
++        if row.kind=='dispatch':return self.authorize(row.company_id,'dispatch_manage')
++        if row.kind=='dispatch_policy':return self.authorize(row.company_id,'business_settings_manage',owner=True)
+         if row.kind in {'accounting_mapping','accounting_intent'}:
+             self.authorize(row.company_id,'revenue_view',owner=True)
+         elif row.kind=='pos_selling_prefs':
+@@ -105,9 +107,11 @@
+         if row.version!=data.version or row.state not in states:raise HTTPException(409,'Workflow changed or is locked; reload before a new command')
+     async def list(self,company,kind,branch=None,limit=100,offset=0):
+         if not 1<=limit<=100 or offset<0:raise HTTPException(422,'Workflow page must have limit 1–100 and a nonnegative offset')
++        if kind=='dispatch':self.authorize(company,'dispatch_manage')
++        if kind=='dispatch_policy':self.authorize(company,'business_settings_manage',owner=True)
+         if kind=='return_plan':self.authorize(company,'inventory_adjust');self.costs(company)
+         if kind.startswith('supplier_'):self.authorize(company,owner=True);self.costs(company)
+-        self.authorize(company,'inventory_receive' if kind in {'supplier','po'} else 'inventory_adjust' if kind=='return_plan' else 'inventory_count' if kind=='count' else 'business_settings_manage')
++        self.authorize(company,'inventory_receive' if kind in {'supplier','po'} else 'inventory_adjust' if kind=='return_plan' else 'inventory_count' if kind=='count' else 'dispatch_manage' if kind=='dispatch' else 'business_settings_manage')
+         if kind=='po':self.costs(company)
+         query=select(WorkflowRecord).where(WorkflowRecord.company_id==company,WorkflowRecord.kind==kind)
+         if kind!='supplier' and self.actor.employee and self.actor.role not in {'owner','administrator'}:branch=self.actor.employee.branch_id
+--- a/backend/app/workflows/recovery.py
++++ b/backend/app/workflows/recovery.py
+@@ -12,7 +12,9 @@
+ from app.accounting.foundation import MappingInput,PrepareInput
+ from .design_schema import DesignInput
+ from .presentation_schema import PresentationInput
++from app.dispatch.schema import Create as DispatchCreate,Transition as DispatchTransition,Enable as DispatchEnable
+ INPUTS={
++ 'dispatch_policy':DispatchEnable,'dispatch_create':DispatchCreate,**{'dispatch_'+action:DispatchTransition for action in ('pick','pack','assign','dispatch','deliver','cancel')},
+  'document_presentation':PresentationInput,
+  'template_design_publish':DesignInput,
+  'accounting_mapping':MappingInput,'accounting_intent':PrepareInput,
+@@ -34,6 +36,8 @@
+     @atomic
+     async def cancel_uncommitted(self,data):
+         proof=await self.current_context(data.company_id)
++        if data.original_kind=='dispatch_policy':self.authorize(data.company_id,'business_settings_manage',owner=True)
++        elif data.original_kind.startswith('dispatch_'):self.authorize(data.company_id,'dispatch_manage')
+         if data.original_kind=='template_design_publish':
+             self.authorize(data.company_id,'business_settings_manage',owner=True)
+         if data.original_kind in {'accounting_mapping','accounting_intent'}:
+@@ -58,6 +62,9 @@
+             await PresentationService(self.db,self.actor).authority(original)
+         if original.company_id!=data.company_id or original.request_id!=data.request_id:raise HTTPException(409,'Original workflow identities differ')
+         if not data.reason.strip():raise HTTPException(422,'Request cancellation reason is required')
++        if data.original_kind.startswith('dispatch_'):
++            from app.dispatch.recovery import authority as dispatch_recovery_authority
++            await dispatch_recovery_authority(self,data,original)
+         await self.db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key,0))'),{'key':'phase11-workflow:'+str(data.request_id)})
+         if data.original_kind.startswith('document_mail_'):
+             await DocumentMailService(self.db,self.actor).authority(data.company_id)
+@@ -65,6 +72,7 @@
+             await PresentationService(self.db,self.actor).authority(original)
+         current=await self.current_context(data.company_id)
+         if current!=proof:raise HTTPException(403,'Workflow actor/register changed while waiting; retain the original request')
++        if data.original_kind.startswith('dispatch_'):await dispatch_recovery_authority(self,data,original)
+         key=(data.request_id,data.company_id,self.actor.actor_type,proof['actor_id'])
+         cancelled=await self.db.get(WorkflowCancellation,key)
+         if not cancelled:
+@@ -95,6 +103,8 @@
+                         output=await self.record(data.company_id,UUID(record.payload['output_id']),'document_output');self.authorize_record(output)
+                 elif committed.kind.startswith('delivery_'):
+                     record=await self.record(data.company_id,committed.record_id);self.authorize_record(record)
++                if committed.kind=='dispatch_policy':self.authorize(data.company_id,'business_settings_manage',owner=True)
++                elif committed.kind.startswith('dispatch_'):self.authorize(data.company_id,'dispatch_manage')
+                 if (committed.device_id,committed.assignment_revision)!=(proof['device_id'],proof['assignment_revision']):raise HTTPException(403,'Recover using the original authorized register assignment')
+                 record=await self.record(data.company_id,committed.record_id)
+                 if record.branch_id:await self.current_context(data.company_id,record.branch_id)
+--- a/backend/app/employees/permissions.py
++++ b/backend/app/employees/permissions.py
+@@ -5,6 +5,7 @@
+
+ PERMISSION_GROUPS: dict[str, dict[str, str]] = {
+     "business_operations": {
++        "dispatch_manage": "Manage delivery fulfillment of posted sources",
+         "restaurant_manage": "Manage restaurant tables and bills",
+         "orders_manage": "Create and edit own open orders",
+         "orders_send": "Send kitchen and bar tickets",
+@@ -112,7 +113,7 @@
+     "administrator": _permissions(*ALL),
+     "branch_manager": _permissions(
+         *(key for key in ALL if key not in {
+-            "roles_manage", "devices_manage", "business_settings_manage",
++            "roles_manage", "devices_manage", "business_settings_manage", "dispatch_manage",
+         })
+     ),
+     "supervisor": _permissions(
+--- a/backend/app/subscriptions/commercial_schema.py
++++ b/backend/app/subscriptions/commercial_schema.py
+@@ -4,7 +4,7 @@
+ from uuid import UUID
+ from pydantic import BaseModel, Field, field_validator, model_validator
+
+-FEATURES=('restaurant','hospitality','pharmacy','wholesale','variants','composites','kitchen_printing','advanced_reports')
++FEATURES=('restaurant','hospitality','pharmacy','wholesale','variants','composites','kitchen_printing','advanced_reports','dispatch')
+
+ class PlanInput(BaseModel):
+     name:str=Field(min_length=1,max_length=80)
+--- a/backend/app/sales/service.py
++++ b/backend/app/sales/service.py
+@@ -1024,6 +1024,10 @@
+         if actor is not None:
+             enforce_actor_branch(actor, original_sale.branch_id)
+             enforce_actor_branch(actor, data.branch_id or original_sale.branch_id)
++
++        # Same original-sale mutex as fulfillment; no stock return bypass.
++        from app.dispatch.sources import assert_source_refundable
++        await assert_source_refundable(self.repo.db, data.company_id, original_sale.id)
+
+         if (original_sale.payment_method=='split')!=is_split_refund:raise HTTPException(409,'Split originals require only the versioned original tender refund path')
+
+--- a/backoffice/src/App.tsx
++++ b/backoffice/src/App.tsx
+@@ -29,8 +29,11 @@
+ import ShiftReportsPage from "./pages/ShiftReportsPage";
+ import { AppIcon } from "./components/AppIcon";
+ import BusinessOperations from "../../pos-web/src/business/BusinessOperations";
++import DispatchPage from "./dispatch/DispatchPage";
++import DispatchNavigation from "./dispatch/DispatchNavigation";
+
+ type BackofficePage =
++  | "dispatch"
+   | "tip-operations"
+   | "sales-reports-hub"
+   | "business-operations"
+@@ -49,7 +52,7 @@
+
+ function initialBackofficePage(): BackofficePage {
+   const requested = new URLSearchParams(window.location.search).get("page");
+-  return (["tip-operations","sales-reports-hub","dashboard", "sales", "products", "inventory", "devices", "employees", "reports", "customers", "credit-settlements", "expenses", "shift-reports", "settings", "business-operations"] as BackofficePage[])
++  return (["dispatch","tip-operations","sales-reports-hub","dashboard", "sales", "products", "inventory", "devices", "employees", "reports", "customers", "credit-settlements", "expenses", "shift-reports", "settings", "business-operations"] as BackofficePage[])
+     .includes(requested as BackofficePage) ? requested as BackofficePage : "dashboard";
+ }
+
+@@ -685,6 +688,7 @@
+           >
+             <AppIcon name="settings" /> <span>Settings</span>
+           </button>
++          <DispatchNavigation companyId={companyId} active={page === "dispatch"} onOpen={()=>navigateTo("dispatch")}/>
+           <button className={page === "business-operations" ? "active" : ""} onClick={() => navigateTo("business-operations")}><AppIcon name="dashboard"/><span>Business Operations</span></button>
+           <button
+             className="logout-nav-button"
+@@ -841,6 +845,7 @@
+           />
+         )}
+
++        {page === "dispatch" && <DispatchPage key={companyId} companyId={companyId}/>}
+         {page === "business-operations" && <BusinessOperations companyId={companyId} api={api} />}
+
+         {page === "devices" && (
+--- a/backoffice/src/pages/SettingsPage.tsx
++++ b/backoffice/src/pages/SettingsPage.tsx
+@@ -1,4 +1,5 @@
+ import PosSellingPreferences from './PosSellingPreferences';
++import DispatchSettings from '../dispatch/DispatchSettings';
+ import SubscriptionWarningPolicy from "./SubscriptionWarningPolicy";
+ import {settingsGroup,filteredSettingsGroups,type SettingsWorkspace} from './settingsTaxonomy';
+ import {useBackofficeWorkspace} from '../../../pos-web/src/preferences/workspace';
+@@ -26,6 +27,7 @@
+   | "printers"
+   | "tips"
+   | "fiscal"
++  | "dispatch"
+   | "presentation";
+
+ type AggregateSettings = {
+@@ -233,7 +235,7 @@
+   onDataChanged?: () => void;
+   onOpenWorkspace?:(target:SettingsWorkspace)=>void;
+ }) {
+-  const validSections = ["home","company","currencies","shops","receipts","subscription","devices","printers","tips","fiscal","presentation"];
++  const validSections = ["home","company","currencies","shops","receipts","subscription","devices","printers","tips","fiscal","presentation","dispatch"];
+   function fromLocation():SettingsSection{const value=new URLSearchParams(window.location.search).get("settings_section")||"home";return validSections.includes(value)?value as SettingsSection:"home"}
+   const [section, changeSection] = useState<SettingsSection>(fromLocation);
+   const [group,changeGroup]=useState(()=>settingsGroup(new URLSearchParams(location.search).get('settings_group')));
+@@ -751,6 +753,7 @@
+       {section === "home"&&group&&<section className="settings-group-entries" aria-label={group.title}><p>Configuration links retain their existing forms and permissions. Stock, payment, reporting and recovery workflows stay in their operational menus.</p>{group.entries.map((item,index)=>item.section?<button className="settings-home-card" type="button" key={index} onClick={()=>setSection(item.section as SettingsSection)}><strong>{item.title}</strong><span>{item.description}</span></button>:item.workspace?<button className="settings-home-card" type="button" key={index} disabled={!onOpenWorkspace} onClick={()=>onOpenWorkspace?.(item.workspace!)}><strong>{item.title}</strong><span>{item.description}</span></button>:<article className="settings-card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</section>}
+
+       {section === "presentation" && <><PresentationPreferences key={companyId} companyId={companyId} client={api}/><PosSellingPreferences key={`pos-selling:${companyId}`} companyId={companyId} client={api}/></>}
++      {section === "dispatch" && <DispatchSettings key={companyId} companyId={companyId} actorId={sessionStorage.getItem("backoffice_user_id")||""} client={api}/>}
+       {section === "printers" && <><PrinterManagement companyId={companyId} api={api} canManage /><BackofficeDesktopConnection companyId={companyId} api={api} canConfigure /></>}
+       {section === "tips" && <><TipsSettingsPanel companyId={companyId} mode="configuration"/><p>Tip reports and original tip-request recovery remain in Sales &amp; Reports.</p><button type="button" onClick={()=>onOpenWorkspace?.({page:"tip-operations"})}>Open tip operations &amp; recovery</button></>}
+       {section === "fiscal" && <FiscalSettingsPanel key={companyId} companyId={companyId} />}
+--- a/backoffice/src/pages/settingsTaxonomy.ts
++++ b/backoffice/src/pages/settingsTaxonomy.ts
+@@ -16,6 +16,7 @@
+   {title:'Price levels',description:'Existing configured pricing levels.',workspace:{page:'products',feature:'price-levels'}},
+   {title:'Inventory operations',description:'Receiving, returns, transfers, counts and their recovery remain in Inventory. Recipes remain disabled.'}]},
+  {id:'sales-checkout',title:'Sales & Checkout',description:'Existing checkout, tax and service-charge policies.',entries:[
++  {title:'Optional delivery dispatch',description:'Business opt-in only; explicit entitlement, roles and release qualification remain required. Fulfillment stays in its operational menu.',section:'dispatch'},
+   {title:'Receipt, tax & payment policy',description:'Original receipt settings form and values.',section:'receipts'},
+   {title:'Tips & Service Charges',description:'Existing tip and service-charge configuration.',section:'tips'},
+   {title:'Selling profile',description:'Existing business profile configuration.',workspace:{page:'business-operations',businessView:'profile'}}]},

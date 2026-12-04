@@ -1,0 +1,195 @@
+{
+  "baseline": "b6a0f2856cdf9f6485e364c32e424254d5bcc27e",
+  "patch_baseline": "00240249434bd069add87b6179a2e8c388e2ad25",
+  "source_and_evidence": {
+    "artifacts/phase11-programme-dispatch-20261204/CLOSEOUT.md": {
+      "sha256": "154c047a606a4853dcfeb5f507ec29bc2d4f0b8096a3911057cfcaea50191ebd",
+      "bytes": 7387
+    },
+    "artifacts/phase11-programme-dispatch-20261204/CONTRACT.md": {
+      "sha256": "fe1c57fa1712626dd5760ada520050a181c436c5af78d24dba083e88ccf27ee0",
+      "bytes": 6368
+    },
+    "artifacts/phase11-programme-dispatch-20261204/chromium-component-result.json": {
+      "sha256": "afa09fe66d21753a6e9bb127ac71d860fe5e46cf0a16fdc7dd2772cb36ec8b58",
+      "bytes": 527
+    },
+    "artifacts/phase11-programme-dispatch-20261204/chromium-component.log": {
+      "sha256": "499af970bfa9057ca85dfe60a3538a502375cc9ffac1b08c742b649c54ef2065",
+      "bytes": 97
+    },
+    "artifacts/phase11-programme-dispatch-20261204/chromium-vite.log": {
+      "sha256": "ded595403e2099065411d9bef89cc0eb3d140efe934f72bdccd502eaa18d7692",
+      "bytes": 73
+    },
+    "artifacts/phase11-programme-dispatch-20261204/component-build.py": {
+      "sha256": "d50daa2331447c5313e8013415d9421ffadfc87d88e3df3ca8ea34afa2bf8343",
+      "bytes": 2097
+    },
+    "artifacts/phase11-programme-dispatch-20261204/component.mjs": {
+      "sha256": "c0d29fcd03069977336883885c8cc5306b184bbc06185875fac52a4defe7bda5",
+      "bytes": 4437
+    },
+    "artifacts/phase11-programme-dispatch-20261204/component.py": {
+      "sha256": "0105f9eeb7671e230a11e30d391f01a0dc5ac4c40dc889b598f2ba9a462cc74d",
+      "bytes": 4529
+    },
+    "artifacts/phase11-programme-dispatch-20261204/environment-checkpoint.json": {
+      "sha256": "31b3e59f01042beab4ed9ac771583c68f50e89205a31b4fe1d19a02320166c12",
+      "bytes": 276
+    },
+    "artifacts/phase11-programme-dispatch-20261204/firefox-component-result.json": {
+      "sha256": "3f0cb40ca8b15321e1030b562915c6d979a29b50532a04e2ac56205e82451038",
+      "bytes": 459
+    },
+    "artifacts/phase11-programme-dispatch-20261204/firefox-component.log": {
+      "sha256": "499af970bfa9057ca85dfe60a3538a502375cc9ffac1b08c742b649c54ef2065",
+      "bytes": 97
+    },
+    "artifacts/phase11-programme-dispatch-20261204/firefox-vite.log": {
+      "sha256": "4c8b9fc3227bf79c2a1c84fc223f5bc85ab18b718baf40876babcb65e02e9cc1",
+      "bytes": 73
+    },
+    "artifacts/phase11-programme-dispatch-20261204/initial-tests.log": {
+      "sha256": "623fa5d61ec280d3dcdca2a51acea62f355f89f0fcf4302b17583f3063c12706",
+      "bytes": 17349
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integrated-source.json": {
+      "sha256": "c6edb6d58045e648cc9df027cd34f7537f07049408da2e4f496bfa6fcd6902e3",
+      "bytes": 399
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integrated-tests.log": {
+      "sha256": "16f0ad127cfded20a52467b4fcc8f7a50d12b022c1226e8e9031c85fe667cfdc",
+      "bytes": 1515
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integrated-typescript-result.json": {
+      "sha256": "190ae37a35c4e02706797e89673ce99e148f9f145fec771695e6be8d0e7c148d",
+      "bytes": 876
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integrated-typescript.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integrated-wait-source.json": {
+      "sha256": "dbf773f401fe8038b2abe4170dc98236039d7dd73744d2b10f28a4d6d3e7f8d8",
+      "bytes": 288
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integrated-wait-tests.log": {
+      "sha256": "ddd25e33bb7084974499c24b0e33a29adc9d55b711d3d6f48322eae151f5ea70",
+      "bytes": 1527
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integration-baseline.json": {
+      "sha256": "bc14025ffe48f7d326a6148f06801bdd519c59ea88c290e472c03c44c7759d09",
+      "bytes": 1284
+    },
+    "artifacts/phase11-programme-dispatch-20261204/integration-patch.py": {
+      "sha256": "b46b9dc0db41ce7533bfa557335affaef632e46fb8a8cde7288336bde06ab95b",
+      "bytes": 7906
+    },
+    "artifacts/phase11-programme-dispatch-20261204/lead-integration.patch": {
+      "sha256": "11a7d90ecd2c848a7f8f1b8c37f28116e1a5c0901cbced796541a49aa4a07f90",
+      "bytes": 14958
+    },
+    "artifacts/phase11-programme-dispatch-20261204/proof.log": {
+      "sha256": "c8fe7c42c80057327557ad89010a961bc823f3a56902c8536c74035cc9332c2d",
+      "bytes": 1485
+    },
+    "artifacts/phase11-programme-dispatch-20261204/qualify-integrated.py": {
+      "sha256": "aa35885516186bfba9bf5095c354562e58b0e6771a851417dc619ddf8665d58b",
+      "bytes": 3057
+    },
+    "artifacts/phase11-programme-dispatch-20261204/qualify-ui-integration.py": {
+      "sha256": "9df61fee728e2732d1fabe1da3204cf7ed75f4d282b8271c19bdefd2d7dd4b52",
+      "bytes": 2503
+    },
+    "artifacts/phase11-programme-dispatch-20261204/qualify.py": {
+      "sha256": "74dcb543c200f600d8e7a63be93d682664e29d754ebc241d49bd166097f9ad1e",
+      "bytes": 2127
+    },
+    "artifacts/phase11-programme-dispatch-20261204/start.log": {
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+      "bytes": 52
+    },
+    "artifacts/phase11-programme-dispatch-20261204/stop.log": {
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+      "bytes": 56
+    },
+    "artifacts/phase11-programme-dispatch-20261204/tests.log": {
+      "sha256": "16d7f51255b59722d4781b16d0158fa0d05deff3b9d7a39ed8af1d6862acca35",
+      "bytes": 1473
+    },
+    "artifacts/phase11-programme-dispatch-20261204/typescript-result.json": {
+      "sha256": "737961209fcceab904cfd5de6b91410986357fa4ae066e2eb24c4bfff25a9e4a",
+      "bytes": 855
+    },
+    "artifacts/phase11-programme-dispatch-20261204/typescript.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "backend/app/dispatch/__init__.py": {
+      "sha256": "51f92444c6c36c96c92e1a119846d99fb263deb6fa015fd85b55c0b4e1e93256",
+      "bytes": 92
+    },
+    "backend/app/dispatch/domain.py": {
+      "sha256": "b32cab2a5e1f02519ad5663fdc9b0df0f065885944ccf0ef863effe937a90f9d",
+      "bytes": 2517
+    },
+    "backend/app/dispatch/mode.py": {
+      "sha256": "c0f4042c524939825c23b538ab839f9d251abb077ca8cb092dd0cae30a214c99",
+      "bytes": 416
+    },
+    "backend/app/dispatch/recovery.py": {
+      "sha256": "bf5c2a8c85bf6d7ae8827170ee83f07cb23ba76ca23b7003628bb4a83090642d",
+      "bytes": 953
+    },
+    "backend/app/dispatch/router.py": {
+      "sha256": "83ac92aacb6d85da7bb7cb0efb868b1f6d1d52c49d8b03a1ebf223c85caf6dd6",
+      "bytes": 1931
+    },
+    "backend/app/dispatch/schema.py": {
+      "sha256": "dc2eaae666efc0d1670663f1b541e5253d83e4ab52af22988615d8eb104e4c56",
+      "bytes": 1626
+    },
+    "backend/app/dispatch/service.py": {
+      "sha256": "e54125a504bd98b28b06463653e98e20c23e2e8bce676c6250c363770160337a",
+      "bytes": 10028
+    },
+    "backend/app/dispatch/sources.py": {
+      "sha256": "29b1457c57422fc7d73047d181ecb689f5ce26825a46be5804b9669b7bfdab81",
+      "bytes": 6874
+    },
+    "backend/tests/test_phase11_dispatch_domain.py": {
+      "sha256": "f2165e3cff09aa95609801dbe50a9d56a72b674ce675b30e249ff078ad4831d0",
+      "bytes": 3439
+    },
+    "backend/tests/test_phase11_dispatch_integration.py": {
+      "sha256": "ad03a4fe0a20d21df1c13a110adcda35f2710bd7e2ab24df1306248093bed70f",
+      "bytes": 6207
+    },
+    "backend/tests/test_phase11_dispatch_persistence.py": {
+      "sha256": "1af76fc9284743c65f3cca65a32664049c4e02ab9d723954004184bf17872fc3",
+      "bytes": 15870
+    },
+    "backoffice/src/dispatch/DispatchNavigation.tsx": {
+      "sha256": "40bbc38866bde377fc99915c4f853d46e0eeb669516d5884fa903aee48a1d1a8",
+      "bytes": 948
+    },
+    "backoffice/src/dispatch/DispatchPage.tsx": {
+      "sha256": "96ebd0586c00bb5f46cdaf2854a3af12a7b0e9897d2fdca970771d3bcea39ee4",
+      "bytes": 1771
+    },
+    "backoffice/src/dispatch/DispatchSettings.tsx": {
+      "sha256": "b83d10dde1dc583a3ae3be64be600609333f47b89f99ea55696af49c58a3e251",
+      "bytes": 5315
+    },
+    "backoffice/src/dispatch/DispatchWorkspace.tsx": {
+      "sha256": "29209dc668791f523d4e83ac6c50dedf22fa252a0fcade2cb0ae8cbb2d846b3f",
+      "bytes": 12870
+    },
+    "backoffice/src/dispatch/dispatch.css": {
+      "sha256": "c530f44f01031315d21a54eede6373e8e2da217eef8ff336e3112a7e86500ebd",
+      "bytes": 944
+    }
+  },
+  "production_deployed": false
+}

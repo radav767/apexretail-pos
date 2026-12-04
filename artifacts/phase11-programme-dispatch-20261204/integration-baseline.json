@@ -1,0 +1,17 @@
+{
+  "lead_head": "00240249434bd069add87b6179a2e8c388e2ad25",
+  "original_files": {
+    "backend/app/core/config.py": "4281b41af11f044411975abd5480a83e09185cd9128aa8b2542357471e06e5f8",
+    "backend/app/main.py": "34313031955ab5d4aedb4cfd2d71b0775ab6506f82828e8e744f7495f8bfbfac",
+    "backend/app/workflows/core.py": "a6134e4b03571473b982ca17a9cd5e8f2e240ce4fca792ef679d2330f56d749d",
+    "backend/app/workflows/recovery.py": "a11cf0c21ffd7a1ab4e378ab41a2b03479d6cb0b4e12f55a09469444057579a3",
+    "backend/app/employees/permissions.py": "6623a26cbd7e3ec980319d2aed93d35f000c9d29d0daa5f51ac8ec6d738ad7a0",
+    "backend/app/subscriptions/commercial_schema.py": "39a1f742bf11154412eddb13d91e2719406e143f50d48472cdb9fcb930341214",
+    "backend/app/sales/service.py": "2aff996c5d242e319d7d62fd2d1a8f88e694f07d50195b31b40eeef98b795eb9",
+    "backoffice/src/App.tsx": "3e53b6314dbdd479f118a64f58db1743df3d25bcb40f5c31b85d395b2b01f78e",
+    "backoffice/src/pages/SettingsPage.tsx": "1162d892998f1318edf8c8130543962a5d9350e8d73b8e47bd368aab3af12556",
+    "backoffice/src/pages/settingsTaxonomy.ts": "4dd4b848ce1be7b98e9740e6259d54dd49e37cc550f0093c8b2caa533ceeec01"
+  },
+  "shared_files_modified": false,
+  "patch_sha256": "11a7d90ecd2c848a7f8f1b8c37f28116e1a5c0901cbced796541a49aa4a07f90"
+}

@@ -1,0 +1,22 @@
+"""Isolated component checks only; mocked transport is NOT first-party acceptance."""
+import json,subprocess,signal,os,sys,time,urllib.request
+from pathlib import Path
+repo=Path(__file__).resolve().parents[2];state=json.loads(Path('/tmp/phase11-dispatch-build.json').read_text());source=Path(state['source']);assert str(source).startswith('/tmp/apex-phase11-dispatch-build-');kind=sys.argv[1] if len(sys.argv)>1 else 'chromium';assert kind in ['chromium','firefox']
+(source/'tsconfig.json').write_text('{"compilerOptions":{"jsx":"react-jsx"}}')
+(source/'index.html').write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div><script type="module" src="/component.tsx"></script></body></html>')
+(source/'component.tsx').write_text('''import React,{useState} from 'react';import {createRoot} from 'react-dom/client';import Workspace from './src/dispatch/DispatchWorkspace';import {clearBusinessContext} from './src/api/businessSession';
+const c='11111111-1111-4111-8111-111111111111',b='22222222-2222-4222-8222-222222222222',id='33333333-3333-4333-8333-333333333333',line='44444444-4444-4444-8444-444444444444';const controls=window as any;controls.sent=[];controls.hold=false;let row:any=null,loss=true;const results=new Map(),events:any[]=[];const original={source_kind:'sale',source_id:id,reference:'SYN-ORIGINAL',ownership_digest:'frozen',lines:[{line_id:line,name:'Original physical item',quantity:'4',unit:'each'}]};const client={async get(path:string){if(path.includes('/source/')){if(controls.hold){controls.entered=true;await new Promise<void>(r=>controls.release=r);controls.hold=false}return {data:structuredClone(original)}}if(path.endsWith('/history'))return {data:structuredClone(events)};if(path.endsWith('/'+c))return {data:row?[structuredClone(row)]:[]};return {data:structuredClone(row)}},async post(path:string,body:any){controls.sent.push(structuredClone(body));if(results.has(body.request_id))return {data:structuredClone(results.get(body.request_id))};if(path==='/dispatch'){row={id,branch_id:b,state:'draft',version:1,payload:{source:structuredClone(original),lines:structuredClone(original.lines),stock_owner:'original_sale',moves_stock:false}}}else{row={...row,state:({pick:'picked',pack:'packed',assign:'assigned',dispatch:'dispatched',deliver:'delivered',cancel:'cancelled'} as any)[body.action],version:row.version+1,payload:{...row.payload,...(body.action==='assign'?{assignment:{driver:body.driver,vehicle:body.vehicle}}:{})}}}const result={...structuredClone(row),request_id:body.request_id};results.set(body.request_id,structuredClone(result));events.push({request_id:body.request_id,kind:'dispatch_'+(body.action||'create'),actor_id:'synthetic-actor',recorded_at:'2026-12-04T00:00:00Z',original_result:structuredClone(result)});if(loss){loss=false;throw Error('Synthetic lost response')}return {data:result}}};function Test(){const [actor,setActor]=useState('synthetic-actor');return <><button onClick={()=>setActor('replacement-actor')}>Change fixture actor</button><button onClick={()=>clearBusinessContext()}>Retire fixture identity</button><Workspace companyId={c} branchId={b} actorId={actor} client={client} postingQualified={true}/></>};createRoot(document.getElementById('root')!).render(<Test/>);
+''')
+server=None
+try:
+ with (repo/f'artifacts/phase11-programme-dispatch-20261204/{kind}-vite.log').open('w') as log:server=subprocess.Popen([state['node'],str(source/'node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port','18159','--strictPort'],cwd=source,env={'PATH':'/usr/local/bin:/usr/bin:/bin','HOME':'/tmp'},stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+ for _ in range(100):
+  assert server.poll() is None
+  try:
+   with urllib.request.urlopen('http://127.0.0.1:18159',timeout=1) as r:
+    if r.status==200:break
+  except OSError:time.sleep(.1)
+ else:raise AssertionError('Owned component server timeout')
+ r=subprocess.run([state['node'],str(repo/'artifacts/phase11-programme-dispatch-20261204/component.mjs'),kind],cwd=repo,env={'PATH':'/usr/local/bin:/usr/bin:/bin','HOME':'/tmp','PLAYWRIGHT_BROWSERS_PATH':'/tmp/apex-phase11-browser-cache-20261129'},capture_output=True,text=True,timeout=120);(repo/f'artifacts/phase11-programme-dispatch-20261204/{kind}-component.log').write_text(r.stdout+r.stderr);print(r.stdout+r.stderr);assert r.returncode==0
+finally:
+ if server and server.poll() is None:os.killpg(server.pid,signal.SIGINT);server.wait(timeout=10)

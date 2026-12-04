@@ -1,0 +1,16 @@
+{
+  "component_only": true,
+  "mocked_transport": true,
+  "browser": "153.0.8010.12",
+  "lost_response_original_body_retained": true,
+  "exact_retry_body": true,
+  "ordered_actions_and_operator_assignment": true,
+  "no_cancel_after_dispatch": true,
+  "stale_actor_response_ignored": true,
+  "retired_identity_clears_and_disables": true,
+  "storage_event_cannot_repopulate_retired_identity": true,
+  "errors": [],
+  "first_party_shell_acceptance": false,
+  "physical_provider_acceptance": false,
+  "production_changed": false
+}
