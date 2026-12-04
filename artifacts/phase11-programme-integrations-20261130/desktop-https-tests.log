@@ -1,0 +1,7 @@
+test_actual_TLS_requires_trust_and_exact_origin_host_local_pairing (test_phase11_desktop_https.HTTPSBoundaryTests.test_actual_TLS_requires_trust_and_exact_origin_host_local_pairing) ... ok
+test_private_network_preflight_is_origin_limited_and_no_unbounded_or_ambiguous_body (test_phase11_desktop_https.HTTPSBoundaryTests.test_private_network_preflight_is_origin_limited_and_no_unbounded_or_ambiguous_body) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.218s
+
+OK

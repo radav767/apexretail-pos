@@ -1,0 +1,414 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ DesktopAuthorityTests.test_exact_issue_and_redemption_recovery_preserve_one_attempt_no_raw_credential _
+
+self = <test_phase11_desktop_authority.DesktopAuthorityTests testMethod=test_exact_issue_and_redemption_recovery_preserve_one_attempt_no_raw_credential>
+
+    async def asyncSetUp(self):
+        await fixtures.ProcurementTests.asyncSetUp(self)
+        mode=patch.object(settings(),'mode','grant');mode.start();self.addCleanup(mode.stop)
+        self.owner.authenticated_session_version=self.user.session_version
+        station=await self.db.get(PrinterStation,self.station_id);station.address='desktop:'+'a'*64;await self.db.commit()
+        svc=PrintingService(self.db,self.owner)
+        self.job=await svc.enqueue(self.station_id,JobInput(sale_id=self.sale.id,request_key=str(uuid4())))
+>       self.claim='C'*40;await svc.claim(UUID(self.job['id']),ClaimInput(token=self.claim));self.pair=uuid4()
+                                          ^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[AttributeError("'UUID' object has no attribute 'int'") raised in repr()] UUID object at 0x7f595cc4a980>
+hex = UUID('d0cef74e-200b-4a91-9393-2fe8309241e4'), bytes = None
+bytes_le = None, fields = None, int = None, version = None
+is_safe = <SafeUUID.unknown: None>
+
+    def __init__(self, hex=None, bytes=None, bytes_le=None, fields=None,
+                       int=None, version=None,
+                       *, is_safe=SafeUUID.unknown):
+        r"""Create a UUID from either a string of 32 hexadecimal digits,
+        a string of 16 bytes as the 'bytes' argument, a string of 16 bytes
+        in little-endian order as the 'bytes_le' argument, a tuple of six
+        integers (32-bit time_low, 16-bit time_mid, 16-bit time_hi_version,
+        8-bit clock_seq_hi_variant, 8-bit clock_seq_low, 48-bit node) as
+        the 'fields' argument, or a single 128-bit integer as the 'int'
+        argument.  When a string of hex digits is given, curly braces,
+        hyphens, and a URN prefix are all optional.  For example, these
+        expressions all yield the same UUID:
+
+        UUID('{12345678-1234-5678-1234-567812345678}')
+        UUID('12345678123456781234567812345678')
+        UUID('urn:uuid:12345678-1234-5678-1234-567812345678')
+        UUID(bytes='\x12\x34\x56\x78'*4)
+        UUID(bytes_le='\x78\x56\x34\x12\x34\x12\x78\x56' +
+                      '\x12\x34\x56\x78\x12\x34\x56\x78')
+        UUID(fields=(0x12345678, 0x1234, 0x5678, 0x12, 0x34, 0x567812345678))
+        UUID(int=0x12345678123456781234567812345678)
+
+        Exactly one of 'hex', 'bytes', 'bytes_le', 'fields', or 'int' must
+        be given.  The 'version' argument is optional; if given, the resulting
+        UUID will have its variant and version set according to RFC 4122,
+        overriding the given 'hex', 'bytes', 'bytes_le', 'fields', or 'int'.
+
+        is_safe is an enum exposed as an attribute on the instance.  It
+        indicates whether the UUID has been generated in a way that is safe
+        for multiprocessing applications, via uuid_generate_time_safe(3).
+        """
+
+        if [hex, bytes, bytes_le, fields, int].count(None) != 4:
+            raise TypeError('one of the hex, bytes, bytes_le, fields, '
+                            'or int arguments must be given')
+        if hex is not None:
+>           hex = hex.replace('urn:', '').replace('uuid:', '')
+                  ^^^^^^^^^^^
+E           AttributeError: 'UUID' object has no attribute 'replace'
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/uuid.py:175: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<DesktopAuthorityTests.asyncSetUp() running at /tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:23> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.244 seconds
+_ DesktopAuthorityTests.test_failed_commit_rolls_back_new_grant_and_status_keeps_original_payload _
+
+self = <test_phase11_desktop_authority.DesktopAuthorityTests testMethod=test_failed_commit_rolls_back_new_grant_and_status_keeps_original_payload>
+
+    async def asyncSetUp(self):
+        await fixtures.ProcurementTests.asyncSetUp(self)
+        mode=patch.object(settings(),'mode','grant');mode.start();self.addCleanup(mode.stop)
+        self.owner.authenticated_session_version=self.user.session_version
+        station=await self.db.get(PrinterStation,self.station_id);station.address='desktop:'+'a'*64;await self.db.commit()
+        svc=PrintingService(self.db,self.owner)
+        self.job=await svc.enqueue(self.station_id,JobInput(sale_id=self.sale.id,request_key=str(uuid4())))
+>       self.claim='C'*40;await svc.claim(UUID(self.job['id']),ClaimInput(token=self.claim));self.pair=uuid4()
+                                          ^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[AttributeError("'UUID' object has no attribute 'int'") raised in repr()] UUID object at 0x7f595c541fc0>
+hex = UUID('0e948655-4039-41ad-b9b8-7573ab0fded2'), bytes = None
+bytes_le = None, fields = None, int = None, version = None
+is_safe = <SafeUUID.unknown: None>
+
+    def __init__(self, hex=None, bytes=None, bytes_le=None, fields=None,
+                       int=None, version=None,
+                       *, is_safe=SafeUUID.unknown):
+        r"""Create a UUID from either a string of 32 hexadecimal digits,
+        a string of 16 bytes as the 'bytes' argument, a string of 16 bytes
+        in little-endian order as the 'bytes_le' argument, a tuple of six
+        integers (32-bit time_low, 16-bit time_mid, 16-bit time_hi_version,
+        8-bit clock_seq_hi_variant, 8-bit clock_seq_low, 48-bit node) as
+        the 'fields' argument, or a single 128-bit integer as the 'int'
+        argument.  When a string of hex digits is given, curly braces,
+        hyphens, and a URN prefix are all optional.  For example, these
+        expressions all yield the same UUID:
+
+        UUID('{12345678-1234-5678-1234-567812345678}')
+        UUID('12345678123456781234567812345678')
+        UUID('urn:uuid:12345678-1234-5678-1234-567812345678')
+        UUID(bytes='\x12\x34\x56\x78'*4)
+        UUID(bytes_le='\x78\x56\x34\x12\x34\x12\x78\x56' +
+                      '\x12\x34\x56\x78\x12\x34\x56\x78')
+        UUID(fields=(0x12345678, 0x1234, 0x5678, 0x12, 0x34, 0x567812345678))
+        UUID(int=0x12345678123456781234567812345678)
+
+        Exactly one of 'hex', 'bytes', 'bytes_le', 'fields', or 'int' must
+        be given.  The 'version' argument is optional; if given, the resulting
+        UUID will have its variant and version set according to RFC 4122,
+        overriding the given 'hex', 'bytes', 'bytes_le', 'fields', or 'int'.
+
+        is_safe is an enum exposed as an attribute on the instance.  It
+        indicates whether the UUID has been generated in a way that is safe
+        for multiprocessing applications, via uuid_generate_time_safe(3).
+        """
+
+        if [hex, bytes, bytes_le, fields, int].count(None) != 4:
+            raise TypeError('one of the hex, bytes, bytes_le, fields, '
+                            'or int arguments must be given')
+        if hex is not None:
+>           hex = hex.replace('urn:', '').replace('uuid:', '')
+                  ^^^^^^^^^^^
+E           AttributeError: 'UUID' object has no attribute 'replace'
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/uuid.py:175: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-7' coro=<DesktopAuthorityTests.asyncSetUp() running at /tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:23> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.272 seconds
+_ DesktopAuthorityTests.test_independent_concurrent_redemptions_have_one_original_identity _
+
+self = <test_phase11_desktop_authority.DesktopAuthorityTests testMethod=test_independent_concurrent_redemptions_have_one_original_identity>
+
+    async def asyncSetUp(self):
+        await fixtures.ProcurementTests.asyncSetUp(self)
+        mode=patch.object(settings(),'mode','grant');mode.start();self.addCleanup(mode.stop)
+        self.owner.authenticated_session_version=self.user.session_version
+        station=await self.db.get(PrinterStation,self.station_id);station.address='desktop:'+'a'*64;await self.db.commit()
+        svc=PrintingService(self.db,self.owner)
+        self.job=await svc.enqueue(self.station_id,JobInput(sale_id=self.sale.id,request_key=str(uuid4())))
+>       self.claim='C'*40;await svc.claim(UUID(self.job['id']),ClaimInput(token=self.claim));self.pair=uuid4()
+                                          ^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[AttributeError("'UUID' object has no attribute 'int'") raised in repr()] UUID object at 0x7f595c468380>
+hex = UUID('281e3b0a-65d7-4988-9d40-8fe1d9fb6ad4'), bytes = None
+bytes_le = None, fields = None, int = None, version = None
+is_safe = <SafeUUID.unknown: None>
+
+    def __init__(self, hex=None, bytes=None, bytes_le=None, fields=None,
+                       int=None, version=None,
+                       *, is_safe=SafeUUID.unknown):
+        r"""Create a UUID from either a string of 32 hexadecimal digits,
+        a string of 16 bytes as the 'bytes' argument, a string of 16 bytes
+        in little-endian order as the 'bytes_le' argument, a tuple of six
+        integers (32-bit time_low, 16-bit time_mid, 16-bit time_hi_version,
+        8-bit clock_seq_hi_variant, 8-bit clock_seq_low, 48-bit node) as
+        the 'fields' argument, or a single 128-bit integer as the 'int'
+        argument.  When a string of hex digits is given, curly braces,
+        hyphens, and a URN prefix are all optional.  For example, these
+        expressions all yield the same UUID:
+
+        UUID('{12345678-1234-5678-1234-567812345678}')
+        UUID('12345678123456781234567812345678')
+        UUID('urn:uuid:12345678-1234-5678-1234-567812345678')
+        UUID(bytes='\x12\x34\x56\x78'*4)
+        UUID(bytes_le='\x78\x56\x34\x12\x34\x12\x78\x56' +
+                      '\x12\x34\x56\x78\x12\x34\x56\x78')
+        UUID(fields=(0x12345678, 0x1234, 0x5678, 0x12, 0x34, 0x567812345678))
+        UUID(int=0x12345678123456781234567812345678)
+
+        Exactly one of 'hex', 'bytes', 'bytes_le', 'fields', or 'int' must
+        be given.  The 'version' argument is optional; if given, the resulting
+        UUID will have its variant and version set according to RFC 4122,
+        overriding the given 'hex', 'bytes', 'bytes_le', 'fields', or 'int'.
+
+        is_safe is an enum exposed as an attribute on the instance.  It
+        indicates whether the UUID has been generated in a way that is safe
+        for multiprocessing applications, via uuid_generate_time_safe(3).
+        """
+
+        if [hex, bytes, bytes_le, fields, int].count(None) != 4:
+            raise TypeError('one of the hex, bytes, bytes_le, fields, '
+                            'or int arguments must be given')
+        if hex is not None:
+>           hex = hex.replace('urn:', '').replace('uuid:', '')
+                  ^^^^^^^^^^^
+E           AttributeError: 'UUID' object has no attribute 'replace'
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/uuid.py:175: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-13' coro=<DesktopAuthorityTests.asyncSetUp() running at /tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:23> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.246 seconds
+_ DesktopAuthorityTests.test_managed_session_retirement_and_expiry_while_waiting_prevent_authority _
+
+self = <test_phase11_desktop_authority.DesktopAuthorityTests testMethod=test_managed_session_retirement_and_expiry_while_waiting_prevent_authority>
+
+    async def asyncSetUp(self):
+        await fixtures.ProcurementTests.asyncSetUp(self)
+        mode=patch.object(settings(),'mode','grant');mode.start();self.addCleanup(mode.stop)
+        self.owner.authenticated_session_version=self.user.session_version
+        station=await self.db.get(PrinterStation,self.station_id);station.address='desktop:'+'a'*64;await self.db.commit()
+        svc=PrintingService(self.db,self.owner)
+        self.job=await svc.enqueue(self.station_id,JobInput(sale_id=self.sale.id,request_key=str(uuid4())))
+>       self.claim='C'*40;await svc.claim(UUID(self.job['id']),ClaimInput(token=self.claim));self.pair=uuid4()
+                                          ^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[AttributeError("'UUID' object has no attribute 'int'") raised in repr()] UUID object at 0x7f595c4cdd40>
+hex = UUID('4391321f-49bd-403e-ac02-c4b93b0c7932'), bytes = None
+bytes_le = None, fields = None, int = None, version = None
+is_safe = <SafeUUID.unknown: None>
+
+    def __init__(self, hex=None, bytes=None, bytes_le=None, fields=None,
+                       int=None, version=None,
+                       *, is_safe=SafeUUID.unknown):
+        r"""Create a UUID from either a string of 32 hexadecimal digits,
+        a string of 16 bytes as the 'bytes' argument, a string of 16 bytes
+        in little-endian order as the 'bytes_le' argument, a tuple of six
+        integers (32-bit time_low, 16-bit time_mid, 16-bit time_hi_version,
+        8-bit clock_seq_hi_variant, 8-bit clock_seq_low, 48-bit node) as
+        the 'fields' argument, or a single 128-bit integer as the 'int'
+        argument.  When a string of hex digits is given, curly braces,
+        hyphens, and a URN prefix are all optional.  For example, these
+        expressions all yield the same UUID:
+
+        UUID('{12345678-1234-5678-1234-567812345678}')
+        UUID('12345678123456781234567812345678')
+        UUID('urn:uuid:12345678-1234-5678-1234-567812345678')
+        UUID(bytes='\x12\x34\x56\x78'*4)
+        UUID(bytes_le='\x78\x56\x34\x12\x34\x12\x78\x56' +
+                      '\x12\x34\x56\x78\x12\x34\x56\x78')
+        UUID(fields=(0x12345678, 0x1234, 0x5678, 0x12, 0x34, 0x567812345678))
+        UUID(int=0x12345678123456781234567812345678)
+
+        Exactly one of 'hex', 'bytes', 'bytes_le', 'fields', or 'int' must
+        be given.  The 'version' argument is optional; if given, the resulting
+        UUID will have its variant and version set according to RFC 4122,
+        overriding the given 'hex', 'bytes', 'bytes_le', 'fields', or 'int'.
+
+        is_safe is an enum exposed as an attribute on the instance.  It
+        indicates whether the UUID has been generated in a way that is safe
+        for multiprocessing applications, via uuid_generate_time_safe(3).
+        """
+
+        if [hex, bytes, bytes_le, fields, int].count(None) != 4:
+            raise TypeError('one of the hex, bytes, bytes_le, fields, '
+                            'or int arguments must be given')
+        if hex is not None:
+>           hex = hex.replace('urn:', '').replace('uuid:', '')
+                  ^^^^^^^^^^^
+E           AttributeError: 'UUID' object has no attribute 'replace'
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/uuid.py:175: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-19' coro=<DesktopAuthorityTests.asyncSetUp() running at /tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:23> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.246 seconds
+_ DesktopAuthorityTests.test_register_change_while_job_waits_denies_before_redemption_commit _
+
+self = <test_phase11_desktop_authority.DesktopAuthorityTests testMethod=test_register_change_while_job_waits_denies_before_redemption_commit>
+
+    async def asyncSetUp(self):
+        await fixtures.ProcurementTests.asyncSetUp(self)
+        mode=patch.object(settings(),'mode','grant');mode.start();self.addCleanup(mode.stop)
+        self.owner.authenticated_session_version=self.user.session_version
+        station=await self.db.get(PrinterStation,self.station_id);station.address='desktop:'+'a'*64;await self.db.commit()
+        svc=PrintingService(self.db,self.owner)
+        self.job=await svc.enqueue(self.station_id,JobInput(sale_id=self.sale.id,request_key=str(uuid4())))
+>       self.claim='C'*40;await svc.claim(UUID(self.job['id']),ClaimInput(token=self.claim));self.pair=uuid4()
+                                          ^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[AttributeError("'UUID' object has no attribute 'int'") raised in repr()] UUID object at 0x7f595c33fc40>
+hex = UUID('1a2f8ae0-a53f-4426-be4f-93d831f239c5'), bytes = None
+bytes_le = None, fields = None, int = None, version = None
+is_safe = <SafeUUID.unknown: None>
+
+    def __init__(self, hex=None, bytes=None, bytes_le=None, fields=None,
+                       int=None, version=None,
+                       *, is_safe=SafeUUID.unknown):
+        r"""Create a UUID from either a string of 32 hexadecimal digits,
+        a string of 16 bytes as the 'bytes' argument, a string of 16 bytes
+        in little-endian order as the 'bytes_le' argument, a tuple of six
+        integers (32-bit time_low, 16-bit time_mid, 16-bit time_hi_version,
+        8-bit clock_seq_hi_variant, 8-bit clock_seq_low, 48-bit node) as
+        the 'fields' argument, or a single 128-bit integer as the 'int'
+        argument.  When a string of hex digits is given, curly braces,
+        hyphens, and a URN prefix are all optional.  For example, these
+        expressions all yield the same UUID:
+
+        UUID('{12345678-1234-5678-1234-567812345678}')
+        UUID('12345678123456781234567812345678')
+        UUID('urn:uuid:12345678-1234-5678-1234-567812345678')
+        UUID(bytes='\x12\x34\x56\x78'*4)
+        UUID(bytes_le='\x78\x56\x34\x12\x34\x12\x78\x56' +
+                      '\x12\x34\x56\x78\x12\x34\x56\x78')
+        UUID(fields=(0x12345678, 0x1234, 0x5678, 0x12, 0x34, 0x567812345678))
+        UUID(int=0x12345678123456781234567812345678)
+
+        Exactly one of 'hex', 'bytes', 'bytes_le', 'fields', or 'int' must
+        be given.  The 'version' argument is optional; if given, the resulting
+        UUID will have its variant and version set according to RFC 4122,
+        overriding the given 'hex', 'bytes', 'bytes_le', 'fields', or 'int'.
+
+        is_safe is an enum exposed as an attribute on the instance.  It
+        indicates whether the UUID has been generated in a way that is safe
+        for multiprocessing applications, via uuid_generate_time_safe(3).
+        """
+
+        if [hex, bytes, bytes_le, fields, int].count(None) != 4:
+            raise TypeError('one of the hex, bytes, bytes_le, fields, '
+                            'or int arguments must be given')
+        if hex is not None:
+>           hex = hex.replace('urn:', '').replace('uuid:', '')
+                  ^^^^^^^^^^^
+E           AttributeError: 'UUID' object has no attribute 'replace'
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/uuid.py:175: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-25' coro=<DesktopAuthorityTests.asyncSetUp() running at /tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:23> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.240 seconds
+_ DesktopAuthorityTests.test_scope_claim_origin_pair_permission_and_disabled_are_enforced _
+
+self = <test_phase11_desktop_authority.DesktopAuthorityTests testMethod=test_scope_claim_origin_pair_permission_and_disabled_are_enforced>
+
+    async def asyncSetUp(self):
+        await fixtures.ProcurementTests.asyncSetUp(self)
+        mode=patch.object(settings(),'mode','grant');mode.start();self.addCleanup(mode.stop)
+        self.owner.authenticated_session_version=self.user.session_version
+        station=await self.db.get(PrinterStation,self.station_id);station.address='desktop:'+'a'*64;await self.db.commit()
+        svc=PrintingService(self.db,self.owner)
+        self.job=await svc.enqueue(self.station_id,JobInput(sale_id=self.sale.id,request_key=str(uuid4())))
+>       self.claim='C'*40;await svc.claim(UUID(self.job['id']),ClaimInput(token=self.claim));self.pair=uuid4()
+                                          ^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <[AttributeError("'UUID' object has no attribute 'int'") raised in repr()] UUID object at 0x7f595c2bd840>
+hex = UUID('2599e02c-710e-4a8e-abbd-fd1c4649e6c0'), bytes = None
+bytes_le = None, fields = None, int = None, version = None
+is_safe = <SafeUUID.unknown: None>
+
+    def __init__(self, hex=None, bytes=None, bytes_le=None, fields=None,
+                       int=None, version=None,
+                       *, is_safe=SafeUUID.unknown):
+        r"""Create a UUID from either a string of 32 hexadecimal digits,
+        a string of 16 bytes as the 'bytes' argument, a string of 16 bytes
+        in little-endian order as the 'bytes_le' argument, a tuple of six
+        integers (32-bit time_low, 16-bit time_mid, 16-bit time_hi_version,
+        8-bit clock_seq_hi_variant, 8-bit clock_seq_low, 48-bit node) as
+        the 'fields' argument, or a single 128-bit integer as the 'int'
+        argument.  When a string of hex digits is given, curly braces,
+        hyphens, and a URN prefix are all optional.  For example, these
+        expressions all yield the same UUID:
+
+        UUID('{12345678-1234-5678-1234-567812345678}')
+        UUID('12345678123456781234567812345678')
+        UUID('urn:uuid:12345678-1234-5678-1234-567812345678')
+        UUID(bytes='\x12\x34\x56\x78'*4)
+        UUID(bytes_le='\x78\x56\x34\x12\x34\x12\x78\x56' +
+                      '\x12\x34\x56\x78\x12\x34\x56\x78')
+        UUID(fields=(0x12345678, 0x1234, 0x5678, 0x12, 0x34, 0x567812345678))
+        UUID(int=0x12345678123456781234567812345678)
+
+        Exactly one of 'hex', 'bytes', 'bytes_le', 'fields', or 'int' must
+        be given.  The 'version' argument is optional; if given, the resulting
+        UUID will have its variant and version set according to RFC 4122,
+        overriding the given 'hex', 'bytes', 'bytes_le', 'fields', or 'int'.
+
+        is_safe is an enum exposed as an attribute on the instance.  It
+        indicates whether the UUID has been generated in a way that is safe
+        for multiprocessing applications, via uuid_generate_time_safe(3).
+        """
+
+        if [hex, bytes, bytes_le, fields, int].count(None) != 4:
+            raise TypeError('one of the hex, bytes, bytes_le, fields, '
+                            'or int arguments must be given')
+        if hex is not None:
+>           hex = hex.replace('urn:', '').replace('uuid:', '')
+                  ^^^^^^^^^^^
+E           AttributeError: 'UUID' object has no attribute 'replace'
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/uuid.py:175: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-31' coro=<DesktopAuthorityTests.asyncSetUp() running at /tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py:23> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.239 seconds
+=============================== warnings summary ===============================
+apexpos-phase11-programme-integrations/backend/app/core/config.py:25
+  /tmp/apexpos-phase11-programme-integrations/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11-programme-integrations/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11-programme-integrations/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11-programme-integrations/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11-programme-integrations/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py::DesktopAuthorityTests::test_exact_issue_and_redemption_recovery_preserve_one_attempt_no_raw_credential
+FAILED apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py::DesktopAuthorityTests::test_failed_commit_rolls_back_new_grant_and_status_keeps_original_payload
+FAILED apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py::DesktopAuthorityTests::test_independent_concurrent_redemptions_have_one_original_identity
+FAILED apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py::DesktopAuthorityTests::test_managed_session_retirement_and_expiry_while_waiting_prevent_authority
+FAILED apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py::DesktopAuthorityTests::test_register_change_while_job_waits_denies_before_redemption_commit
+FAILED apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_authority.py::DesktopAuthorityTests::test_scope_claim_origin_pair_permission_and_disabled_are_enforced
+6 failed, 3 warnings in 6.08s

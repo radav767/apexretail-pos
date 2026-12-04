@@ -1,0 +1,29 @@
+test_actual_TLS_requires_trust_and_exact_origin_host_local_pairing (test_phase11_desktop_https.HTTPSBoundaryTests.test_actual_TLS_requires_trust_and_exact_origin_host_local_pairing) ... ERROR
+test_private_network_preflight_is_origin_limited_and_no_unbounded_or_ambiguous_body (test_phase11_desktop_https.HTTPSBoundaryTests.test_private_network_preflight_is_origin_limited_and_no_unbounded_or_ambiguous_body) ... ERROR
+
+======================================================================
+ERROR: test_actual_TLS_requires_trust_and_exact_origin_host_local_pairing (test_phase11_desktop_https.HTTPSBoundaryTests.test_actual_TLS_requires_trust_and_exact_origin_host_local_pairing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_https.py", line 23, in setUp
+    with socket.socket() as probe:probe.bind(('127.0.0.1',0));port=probe.getsockname()[1]
+         ^^^^^^^^^^^^^^^
+  File "/tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_private_network_preflight_is_origin_limited_and_no_unbounded_or_ambiguous_body (test_phase11_desktop_https.HTTPSBoundaryTests.test_private_network_preflight_is_origin_limited_and_no_unbounded_or_ambiguous_body)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/apexpos-phase11-programme-integrations/backend/tests/test_phase11_desktop_https.py", line 23, in setUp
+    with socket.socket() as probe:probe.bind(('127.0.0.1',0));port=probe.getsockname()[1]
+         ^^^^^^^^^^^^^^^
+  File "/tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.203s
+
+FAILED (errors=2)

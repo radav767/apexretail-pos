@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: exact lost local response recovery retains original grant, bytes and request with no cloud bearer
+ok 1 - exact lost local response recovery retains original grant, bytes and request with no cloud bearer
+  ---
+  duration_ms: 39.060427
+  type: 'test'
+  ...
+# Subtest: lost cloud response reuses exact envelope, changed revision fences local handoff
+ok 2 - lost cloud response reuses exact envelope, changed revision fences local handoff
+  ---
+  duration_ms: 4.689544
+  type: 'test'
+  ...
+# Subtest: old-tab/logout during deferred local response cannot publish result or renew authority
+ok 3 - old-tab/logout during deferred local response cannot publish result or renew authority
+  ---
+  duration_ms: 1.34992
+  type: 'test'
+  ...
+# Subtest: expired, false physical success and unbounded local responses fail without reissue
+ok 4 - expired, false physical success and unbounded local responses fail without reissue
+  ---
+  duration_ms: 112.174815
+  type: 'test'
+  ...
+# Subtest: recover-output is explicit read authority, never re-renders or submits
+ok 5 - recover-output is explicit read authority, never re-renders or submits
+  ---
+  duration_ms: 1.223058
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.457121
