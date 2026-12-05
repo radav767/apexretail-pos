@@ -1,0 +1,18 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "actual_POS_login_PIN_shift_and_minimal_device_navigation": true,
+  "restricted_cashier_status_unlock_no_admin_enumeration_or_selection": true,
+  "actual_grant_claim_ACK_API_and_local_TLS_SQLite": true,
+  "recording_OS_boundary_only": true,
+  "owned_submissions": 1,
+  "server_attempts": 1,
+  "exact_retained_employee_scope_bytes_and_payload": true,
+  "synthetic_cash_shift_closed_with_recorded5": true,
+  "actual_logout_revocation401": true,
+  "output_sha256": "1cabd1f0141cb78117c8e4b86ee4da25fd13ca728c1c3eabe3378e1235aad914",
+  "physical_native_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

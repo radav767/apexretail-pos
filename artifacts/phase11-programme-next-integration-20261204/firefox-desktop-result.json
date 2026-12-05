@@ -1,0 +1,19 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "actual_BO_auth_navigation_API_persistence": true,
+  "actual_local_TLS_handler_and_SQLite_journal": true,
+  "lab_cloud_connector_calls_actual_API_HTTP_not_production_TLS": true,
+  "OS_boundary_recording_fixture_only": true,
+  "lost_committed_ack_exact_original_recovery": true,
+  "owned_submissions": 1,
+  "source_payload_unchanged": true,
+  "server_attempts": 1,
+  "output_sha256": "f2d5f3c5d0dd4a1813ab2ef48a4ae8590d88a79b7893c596a1de5cf68da666a6",
+  "logout_keeps_evidence_no_new_submit": true,
+  "pairing_not_in_retained_request": true,
+  "physical_native_commissioning_accepted": false,
+  "errors": [],
+  "unexpected": []
+}

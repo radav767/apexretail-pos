@@ -5,6 +5,7 @@ from collections.abc import Mapping
 
 PERMISSION_GROUPS: dict[str, dict[str, str]] = {
     "business_operations": {
+        "dispatch_manage": "Manage delivery fulfillment of posted sources",
         "restaurant_manage": "Manage restaurant tables and bills",
         "orders_manage": "Create and edit own open orders",
         "orders_send": "Send kitchen and bar tickets",
@@ -112,7 +113,7 @@ ROLE_TEMPLATES: dict[str, dict[str, bool]] = {
     "administrator": _permissions(*ALL),
     "branch_manager": _permissions(
         *(key for key in ALL if key not in {
-            "roles_manage", "devices_manage", "business_settings_manage",
+            "roles_manage", "devices_manage", "business_settings_manage", "dispatch_manage",
         })
     ),
     "supervisor": _permissions(

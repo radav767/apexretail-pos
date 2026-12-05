@@ -1,0 +1,135 @@
+F.................                                                  [100%]
+=================================== FAILURES ===================================
+_ CollectionShiftPrecisionTests.test_same_code_distinct_original_precisions_cannot_hide_in_target_shift_map _
+
+self = <test_phase11_collection_shift_precision.CollectionShiftPrecisionTests testMethod=test_same_code_distinct_original_precisions_cannot_hide_in_target_shift_map>
+
+    async def test_same_code_distinct_original_precisions_cannot_hide_in_target_shift_map(self):
+        foreign=await self.foreign(0);collections=[]
+        for places in [0,1]:
+            foreign.decimal_places=places;await self.db.commit()
+            r=await self.client.post('/api/credit/settlements',json={'company_id':str(self.company_id),'branch_id':str(self.branch_id),'receivable_id':str(self.receivable.id),'payment_method':'cash','payment_currency_code':foreign.code,'original_amount':'10','idempotency_key':str(uuid4())});self.assertEqual(r.status_code,200,r.text);self.assertEqual(r.json()['payment_places_snapshot'],places);collections.append(r.json())
+        employee=await self.db.get(Employee,self.employee.id);employee.permissions={**employee.permissions,'sales_refund':True,'shifts_open':True,'shifts_close':True};token='synthetic-mixed-precision-'+uuid4().hex;self.session.token_hash=hash_session_token(token);await self.db.commit();headers={'Authorization':'Bearer '+token}
+        opened=await self.client.post('/api/shifts/open',headers=headers,json={'opening_balances':[{'currency_code':'USD','amount':'0'},{'currency_code':foreign.code,'amount':'0'}],'idempotency_key':str(uuid4())});self.assertEqual(opened.status_code,200,opened.text);shift=opened.json();self.assertEqual(next(c for c in shift['currencies'] if c['currency_code']==foreign.code)['decimal_places'],1)
+        item=(await self.db.execute(select(SaleItem.id).where(SaleItem.sale_id==self.original.id))).scalar_one()
+        body={'contract_version':'collection-refund-v1','request_id':str(uuid4()),'company_id':str(self.company_id),'branch_id':str(self.branch_id),'device_id':str(self.device.id),'assignment_revision':1,'shift_id':shift['id'],'original_sale_id':str(self.original.id),'reason':'Synthetic original precision mismatch review','items':[{'sale_item_id':str(item),'quantity':'3'}]}
+        quantity=lambda: self.db.execute(select(InventoryBalance.quantity).where(InventoryBalance.company_id==self.company_id,InventoryBalance.product_id==self.product.id))
+        before=(await quantity()).scalar_one();count=(await self.db.execute(select(func.count()).select_from(InventoryMovement).where(InventoryMovement.company_id==self.company_id))).scalar_one()
+        with patch.object(collection_refunds.settings,'collection_refund_mode','test'):
+            review=await self.client.post('/api/sales/v3/collection-refunds/review',headers=headers,json=body);self.assertEqual(review.status_code,409,review.text)
+>           proposed={**body,'expected_total':'30','expected_debt_reduction':'10','allocations':[{'collection_id':c['id'],'payment_currency_code':foreign.code,'payment_places_snapshot':p,'exchange_rate_snapshot':'1','amount_base':'10','amount_original':'10'} for p,c in zip([0,1],collections)]}
+                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_phase11_collection_shift_precision.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_phase11_collection_shift_precision.py:31: in <listcomp>
+    proposed={**body,'expected_total':'30','expected_debt_reduction':'10','allocations':[{'collection_id':c['id'],'payment_currency_code':foreign.code,'payment_places_snapshot':p,'exchange_rate_snapshot':'1','amount_base':'10','amount_original':'10'} for p,c in zip([0,1],collections)]}
+                                                                                                                                          ^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:569: in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1096: in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1126: in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/state.py:828: in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:1674: in load_scalar_attributes
+    result = load_on_ident(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:510: in load_on_ident
+    return load_on_pk_identity(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:695: in load_on_pk_identity
+    session.execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2373: in execute
+    return self._execute_internal(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2261: in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2113: in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:2: in _connection_for_bind
+    ???
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:1240: in _connection_for_bind
+    transaction = conn.begin_nested()
+                  ^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:943: in begin_nested
+    return NestedTransaction(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2812: in __init__
+    self._savepoint = self.connection._savepoint_impl()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1158: in _savepoint_impl
+    self.engine.dialect.do_savepoint(self, name)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:768: in do_savepoint
+    connection.execute(expression.SavepointClause(name))
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1421: in execute
+    return meth(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1848: in _execute_context
+    return self._exec_single_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2368: in _handle_dbapi_exception
+    raise exc_info[1].with_traceback(exc_info[2])
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = <coroutine object AsyncAdapt_asyncpg_cursor._prepare_and_execute at 0x7f7f132b7be0>
+
+    def await_only(awaitable: Awaitable[_T]) -> _T:
+        """Awaits an async function in a sync method.
+    
+        The sync method must be inside a :func:`greenlet_spawn` context.
+        :func:`await_only` calls cannot be nested.
+    
+        :param awaitable: The coroutine to call.
+    
+        """
+        # this is called in the context greenlet while running fn
+        current = getcurrent()
+        if not getattr(current, "__sqlalchemy_greenlet_provider__", False):
+            _safe_cancel_awaitable(awaitable)
+    
+>           raise exc.MissingGreenlet(
+                "greenlet_spawn has not been called; can't call await_only() "
+                "here. Was IO attempted in an unexpected place?"
+            )
+E           sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:123: MissingGreenlet
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.227 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CollectionPrecisionTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_precision.py:24> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.248 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-3' coro=<CollectionShiftPrecisionTests.test_same_code_distinct_original_precisions_cannot_hide_in_target_shift_map() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_shift_precision.py:22> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.326 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-3' coro=<CollectionShiftPrecisionTests.test_same_code_distinct_original_precisions_cannot_hide_in_target_shift_map() running at /tmp/apexpos-phase11/backend/tests/test_phase11_collection_shift_precision.py:22> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181, WorkerThread.stop()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.189 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_collection_shift_precision.py::CollectionShiftPrecisionTests::test_same_code_distinct_original_precisions_cannot_hide_in_target_shift_map
+1 failed, 17 passed, 3 warnings, 5 subtests passed in 33.37s

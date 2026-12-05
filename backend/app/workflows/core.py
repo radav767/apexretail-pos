@@ -19,6 +19,8 @@ class WorkflowService:
         from app.products.router import can_view_product_cost
         if not can_view_product_cost(self.actor):raise HTTPException(403,'Product cost visibility is required for this purchasing workflow')
     def authorize_record(self,row):
+        if row.kind=='dispatch':return self.authorize(row.company_id,'dispatch_manage')
+        if row.kind=='dispatch_policy':return self.authorize(row.company_id,'business_settings_manage',owner=True)
         if row.kind in {'accounting_mapping','accounting_intent'}:
             self.authorize(row.company_id,'revenue_view',owner=True)
         elif row.kind=='pos_selling_prefs':
@@ -105,9 +107,11 @@ class WorkflowService:
         if row.version!=data.version or row.state not in states:raise HTTPException(409,'Workflow changed or is locked; reload before a new command')
     async def list(self,company,kind,branch=None,limit=100,offset=0):
         if not 1<=limit<=100 or offset<0:raise HTTPException(422,'Workflow page must have limit 1–100 and a nonnegative offset')
+        if kind=='dispatch':self.authorize(company,'dispatch_manage')
+        if kind=='dispatch_policy':self.authorize(company,'business_settings_manage',owner=True)
         if kind=='return_plan':self.authorize(company,'inventory_adjust');self.costs(company)
         if kind.startswith('supplier_'):self.authorize(company,owner=True);self.costs(company)
-        self.authorize(company,'inventory_receive' if kind in {'supplier','po'} else 'inventory_adjust' if kind=='return_plan' else 'inventory_count' if kind=='count' else 'business_settings_manage')
+        self.authorize(company,'inventory_receive' if kind in {'supplier','po'} else 'inventory_adjust' if kind=='return_plan' else 'inventory_count' if kind=='count' else 'dispatch_manage' if kind=='dispatch' else 'business_settings_manage')
         if kind=='po':self.costs(company)
         query=select(WorkflowRecord).where(WorkflowRecord.company_id==company,WorkflowRecord.kind==kind)
         if kind!='supplier' and self.actor.employee and self.actor.role not in {'owner','administrator'}:branch=self.actor.employee.branch_id

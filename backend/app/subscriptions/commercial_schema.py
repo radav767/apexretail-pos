@@ -4,7 +4,7 @@ from typing import Literal
 from uuid import UUID
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-FEATURES=('restaurant','hospitality','pharmacy','wholesale','variants','composites','kitchen_printing','advanced_reports')
+FEATURES=('restaurant','hospitality','pharmacy','wholesale','variants','composites','kitchen_printing','advanced_reports','dispatch')
 
 class PlanInput(BaseModel):
     name:str=Field(min_length=1,max_length=80)

@@ -14,6 +14,7 @@ from app.workflows.invoice_matching import router as invoice_matching_router
 from app.workflows.media import router as document_media_router
 from app.workflows.outputs import router as document_outputs_router
 from app.workflows.design_service import router as document_design_router
+from app.workflows.presentation_service import router as presentation_router
 from app.workflows.delivery import router as document_delivery_router
 from app.communications.document_router import router as document_mail_router
 from app.workflows.retention import router as document_retention_router
@@ -106,6 +107,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from app.dispatch.router import router as delivery_dispatch
+app.include_router(delivery_dispatch, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(products.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")
@@ -116,6 +119,7 @@ app.include_router(supplier_ledger_router, prefix="/api")
 app.include_router(count_workspace_router, prefix="/api")
 app.include_router(document_mail_router, prefix="/api")
 app.include_router(document_design_router, prefix="/api")
+app.include_router(presentation_router, prefix="/api")
 app.include_router(workflows_router, prefix="/api")
 app.include_router(document_media_router, prefix="/api")
 app.include_router(document_outputs_router, prefix="/api")

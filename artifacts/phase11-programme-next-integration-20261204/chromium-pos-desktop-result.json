@@ -1,0 +1,18 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "actual_POS_login_PIN_shift_and_minimal_device_navigation": true,
+  "restricted_cashier_status_unlock_no_admin_enumeration_or_selection": true,
+  "actual_grant_claim_ACK_API_and_local_TLS_SQLite": true,
+  "recording_OS_boundary_only": true,
+  "owned_submissions": 1,
+  "server_attempts": 1,
+  "exact_retained_employee_scope_bytes_and_payload": true,
+  "synthetic_cash_shift_closed_with_recorded5": true,
+  "actual_logout_revocation401": true,
+  "output_sha256": "850893206a65b349206f550d378ed53306aaae9777599e3d20fe9537f1fc5b8b",
+  "physical_native_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

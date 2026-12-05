@@ -1,0 +1,18 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "explicit_fixture_entitlement_and_opt_in": true,
+  "test_only_mode_not_production_enablement": true,
+  "actual_BO_auth_navigation_API_persistence": true,
+  "real_logout_other_tenant_original_recovery": true,
+  "original_policy_and_transition_body_response_bytes": true,
+  "draft_pick_pack_assign_dispatch_operator_POD": true,
+  "immutable_events": 6,
+  "final_stock": "97",
+  "no_second_stock_or_payment_writer": true,
+  "postdispatch_refund_gate_409": true,
+  "real_delivery_provider_or_operator_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+409 !== 200
+
+    at recover (file:///tmp/apexpos-phase11/artifacts/phase11-programme-next-integration-20261204/business-shell.mjs:31:195)
+    at async file:///tmp/apexpos-phase11/artifacts/phase11-programme-next-integration-20261204/business-shell.mjs:34:193 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 409,
+  expected: 200,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

@@ -1,4 +1,5 @@
 import PosSellingPreferences from './PosSellingPreferences';
+import DispatchSettings from '../dispatch/DispatchSettings';
 import SubscriptionWarningPolicy from "./SubscriptionWarningPolicy";
 import {settingsGroup,filteredSettingsGroups,type SettingsWorkspace} from './settingsTaxonomy';
 import {useBackofficeWorkspace} from '../../../pos-web/src/preferences/workspace';
@@ -9,6 +10,7 @@ import { api } from "../api/client";
 import ShopsDevicesPage from "./ShopsDevicesPage";
 import CurrencySettingsPanel from "./CurrencySettingsPanel";
 import PrinterManagement from "../../../pos-web/src/printing/PrinterManagement";
+import BackofficeDesktopConnection from '../desktopPrinting/BackofficeDesktopConnection';
 import TipsSettingsPanel from "./TipsSettingsPanel";
 import CommercialBillingPanel from './CommercialBillingPanel';
 import FiscalSettingsPanel from './FiscalSettingsPanel';
@@ -25,6 +27,7 @@ type SettingsSection =
   | "printers"
   | "tips"
   | "fiscal"
+  | "dispatch"
   | "presentation";
 
 type AggregateSettings = {
@@ -232,7 +235,7 @@ export default function SettingsPage({
   onDataChanged?: () => void;
   onOpenWorkspace?:(target:SettingsWorkspace)=>void;
 }) {
-  const validSections = ["home","company","currencies","shops","receipts","subscription","devices","printers","tips","fiscal","presentation"];
+  const validSections = ["home","company","currencies","shops","receipts","subscription","devices","printers","tips","fiscal","presentation","dispatch"];
   function fromLocation():SettingsSection{const value=new URLSearchParams(window.location.search).get("settings_section")||"home";return validSections.includes(value)?value as SettingsSection:"home"}
   const [section, changeSection] = useState<SettingsSection>(fromLocation);
   const [group,changeGroup]=useState(()=>settingsGroup(new URLSearchParams(location.search).get('settings_group')));
@@ -750,7 +753,8 @@ export default function SettingsPage({
       {section === "home"&&group&&<section className="settings-group-entries" aria-label={group.title}><p>Configuration links retain their existing forms and permissions. Stock, payment, reporting and recovery workflows stay in their operational menus.</p>{group.entries.map((item,index)=>item.section?<button className="settings-home-card" type="button" key={index} onClick={()=>setSection(item.section as SettingsSection)}><strong>{item.title}</strong><span>{item.description}</span></button>:item.workspace?<button className="settings-home-card" type="button" key={index} disabled={!onOpenWorkspace} onClick={()=>onOpenWorkspace?.(item.workspace!)}><strong>{item.title}</strong><span>{item.description}</span></button>:<article className="settings-card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</section>}
 
       {section === "presentation" && <><PresentationPreferences key={companyId} companyId={companyId} client={api}/><PosSellingPreferences key={`pos-selling:${companyId}`} companyId={companyId} client={api}/></>}
-      {section === "printers" && <PrinterManagement companyId={companyId} api={api} canManage />}
+      {section === "dispatch" && <DispatchSettings key={companyId} companyId={companyId} actorId={sessionStorage.getItem("backoffice_user_id")||""} client={api}/>}
+      {section === "printers" && <><PrinterManagement companyId={companyId} api={api} canManage /><BackofficeDesktopConnection companyId={companyId} api={api} canConfigure /></>}
       {section === "tips" && <><TipsSettingsPanel companyId={companyId} mode="configuration"/><p>Tip reports and original tip-request recovery remain in Sales &amp; Reports.</p><button type="button" onClick={()=>onOpenWorkspace?.({page:"tip-operations"})}>Open tip operations &amp; recovery</button></>}
       {section === "fiscal" && <FiscalSettingsPanel key={companyId} companyId={companyId} />}
 

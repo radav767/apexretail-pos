@@ -23,6 +23,7 @@ def validate_jwt_secret(value: str, algorithm: str = 'HS256') -> str:
 
 
 class Settings(BaseSettings):
+    dispatch_mode: Literal['disabled','test'] = 'disabled'  # Unfinished optional fulfillment remains test-only.
     app_name: str = "ApexRetail POS"
     app_env: str = "production"
     database_url: str
@@ -96,6 +97,7 @@ class Settings(BaseSettings):
             from cryptography.fernet import Fernet
             try:Fernet(self.document_delivery_key.get_secret_value().encode())
             except (ValueError,TypeError):raise ValueError('DOCUMENT_DELIVERY_KEY must be a valid Fernet key') from None
+        if self.dispatch_mode=='test' and self.app_env!='test':raise ValueError('Dispatch test mode requires APP_ENV=test; production posting remains disabled')
         if self.split_checkout_mode=='test' and self.app_env!='test':raise ValueError('Split checkout test mode requires APP_ENV=test; production acceptance remains disabled')
         if self.purchase_terms_mode=='test' and self.app_env!='test':raise ValueError('Purchase terms test mode requires APP_ENV=test; production posting remains disabled')
         if self.collection_refund_mode=='test' and self.app_env!='test':raise ValueError('Collection refund test mode requires APP_ENV=test; production posting remains disabled')

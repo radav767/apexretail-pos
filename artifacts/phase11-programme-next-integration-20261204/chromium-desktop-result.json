@@ -1,0 +1,19 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "actual_BO_auth_navigation_API_persistence": true,
+  "actual_local_TLS_handler_and_SQLite_journal": true,
+  "lab_cloud_connector_calls_actual_API_HTTP_not_production_TLS": true,
+  "OS_boundary_recording_fixture_only": true,
+  "lost_committed_ack_exact_original_recovery": true,
+  "owned_submissions": 1,
+  "source_payload_unchanged": true,
+  "server_attempts": 1,
+  "output_sha256": "b96b61093f2bf4ba289efff43c7d3c08f09048c4a149678cdd28617deccd8cbc",
+  "logout_keeps_evidence_no_new_submit": true,
+  "pairing_not_in_retained_request": true,
+  "physical_native_commissioning_accepted": false,
+  "errors": [],
+  "unexpected": []
+}

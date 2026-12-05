@@ -1,0 +1,69 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Business Settings
+
+Live data from ApexPOS POS
+
+Refresh
+Printers & kitchen
+
+Manage one settings page at a time and return to the hub when finished.
+
+Back to Settings
+SETTINGS
+Printers & kitchen
+Printer stations
+Receipt · Kitchen · Bar
+Product routing
+Products & categories
+Print queue
+Delivery & recovery
+Local workstation printer
+
+Administration remains in Backoffice. Only explicitly paired workstation queues can use silent desktop printing. Existing devices and printer stations are preserved.
+
+Current authorized register
+Choose register
+Main Device · revision 1
+Synthetic desktop register · revision 1
+Refresh authorized registers
+Desktop printer connection
+
+Requires a commissioned local HTTPS bridge and explicit server enablement. No printer or TLS trust is installed here. Pairing expires from memory when this business context changes.
+
+Register b2e0bf28-6a13-4a99-b320-614113088c59 · revision 1
+
+Public local profile.json
+Private local pairing (this session only)
+Existing original job reference
+Retry original enumerationDisconnect local session
+Approved OS queue
+Choose a queue
+SYNTHETIC-NO-HARDWARE · status unknown
+Select local queue
+System station address for future jobs
+Print original pending jobInspect original local statusResume original retained request
+I inspected actual output and obtained the existing server retry authorization
+Retry saved bytes after server authorization
+
+Resume uses only this actor/register's saved original bytes/claim. A started attempt is inspected without a new print; uncertain output requires review. No new claim or output is fabricated.
+
+Original delivery acknowledgement recovered. OS submission does not confirm paper output.

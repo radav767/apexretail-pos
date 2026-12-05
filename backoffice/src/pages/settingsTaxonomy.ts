@@ -16,6 +16,7 @@ export const settingsGroups:readonly {id:string;title:string;description:string;
   {title:'Price levels',description:'Existing configured pricing levels.',workspace:{page:'products',feature:'price-levels'}},
   {title:'Inventory operations',description:'Receiving, returns, transfers, counts and their recovery remain in Inventory. Recipes remain disabled.'}]},
  {id:'sales-checkout',title:'Sales & Checkout',description:'Existing checkout, tax and service-charge policies.',entries:[
+  {title:'Optional delivery dispatch',description:'Business opt-in only; explicit entitlement, roles and release qualification remain required. Fulfillment stays in its operational menu.',section:'dispatch'},
   {title:'Receipt, tax & payment policy',description:'Original receipt settings form and values.',section:'receipts'},
   {title:'Tips & Service Charges',description:'Existing tip and service-charge configuration.',section:'tips'},
   {title:'Selling profile',description:'Existing business profile configuration.',workspace:{page:'business-operations',businessView:'profile'}}]},

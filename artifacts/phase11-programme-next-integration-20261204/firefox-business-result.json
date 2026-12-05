@@ -1,0 +1,23 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "actual_BO_auth_navigation_API_persistence": true,
+  "original_invoice_and_partial_final_credit_note": true,
+  "current_catalog_not_used": true,
+  "explicit_unretained_refund_discount": true,
+  "exact_lost_body_response_recovery": true,
+  "real_logout_other_tenant_original_owner_recovery": true,
+  "invoice_original_HTML_PDF_unchanged": true,
+  "final_stock": "100",
+  "original_sale_total": "10",
+  "credit_note_total": "-10",
+  "invoice_pdf_sha256": "bc286917b10c414c1efe6adec171d9fa27a47ee442943d6205cab18b623caca1",
+  "credit_note_pdf_sha256": [
+    "f0cff787c761928343d201a4a50d57bcf8c6f3f8af2cfc1f5106c4cdbde63113",
+    "e42b37a6bb936d31dd36d3db3637666fa5399f5f9cb276b50b3eee2116e5bc66"
+  ],
+  "real_payment_fiscal_physical_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

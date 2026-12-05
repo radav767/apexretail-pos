@@ -1025,6 +1025,10 @@ class SalesService:
             enforce_actor_branch(actor, original_sale.branch_id)
             enforce_actor_branch(actor, data.branch_id or original_sale.branch_id)
 
+        # Same original-sale mutex as fulfillment; no stock return bypass.
+        from app.dispatch.sources import assert_source_refundable
+        await assert_source_refundable(self.repo.db, data.company_id, original_sale.id)
+
         if (original_sale.payment_method=='split')!=is_split_refund:raise HTTPException(409,'Split originals require only the versioned original tender refund path')
 
         sale_items = {

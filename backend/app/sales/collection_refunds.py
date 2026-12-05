@@ -58,7 +58,13 @@ async def plan(db,repo,data,original,total,shift):
         collections=[{c.name:getattr(row,c.name) for c in CreditSettlement.__table__.columns} for row in rows],
         payouts=[{c.name:getattr(row,c.name) for c in CreditCollectionRefund.__table__.columns} for row in old])
     from app.shifts.split_accounting import require_cash_snapshots
-    await require_cash_snapshots(db,shift,{r['payment_currency_code']:r['payment_places_snapshot'] for r in result['allocations']})
+    codes={}
+    for allocation in result['allocations']:
+        code,places=allocation['payment_currency_code'],allocation['payment_places_snapshot']
+        if code in codes and codes[code]!=places:
+            raise HTTPException(409,'Original cash collections have different saved precision for one currency; review the target shift before payout')
+        codes[code]=places
+    await require_cash_snapshots(db,shift,codes)
     return recv,result,{str(r.id):r for r in rows}
 
 class CollectionRefundRepository(SalesRepository):

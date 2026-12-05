@@ -1,0 +1,137 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Inventory Management
+
+Live data from ApexPOS POS
+
+Refresh
+WORKING BRANCH
+Main Branch
+Select branch
+Main Shop — Main Branch
+Overview
+Goods Received
+Stock Adjustment
+Stock Take
+Purchasing & Counts
+Branches & Transfers
+Valuation
+History
+Refresh
+Purchasing, counts & documents
+
+Drafts and purchase approval do not change stock. Receiving, returns and reviewed count variances post through the stock ledger.
+
+purchasing
+counts
+documents
+Reload current records
+
+Action not confirmed. Original request retained; retry it or request authorized review. No replacement request was created.
+
+Unconfirmed action retained
+
+Retry uses the original quantities, version and request identity.
+
+Retry original actionReview / cancel uncommitted request
+Retained logo archive
+Review retained logos
+Private business logo
+
+Supply your own PNG, JPEG or WebP, at most 512 KiB and 2048 pixels per side. Logos are validated private assets; no official artwork is supplied.
+
+Logo uploadValidate and save private logoSaved logo IDLogo width in mmLogo alignment
+left
+center
+right
+Document contact textUse source items, recorded tax and totals blocks
+Versioned text templates
+Previous template
+New template family
+Version 1 · 80mm · 379eeec7
+Paper
+58mm
+80mm
+A4
+Business document titleTerms / footer textPublish immutable template version
+Font and layout for a new template version
+
+The packaged DejaVu Sans font supports a bounded set of scripts. Unsupported text requires review. This changes a new version only. Preview and PDF retain original source amounts; physical printer acceptance is separate.
+
+Document typography
+
+Font: DejaVu Sans · locally packaged and embedded
+
+Body font size in pointsLine height percentPage margin in millimetresText alignment
+left
+center
+right
+
+Use the paper, source blocks, private logo and text controls above. A previous version becomes the parent of this new version; it is never overwritten.
+
+Publish styled immutable template version
+Render an existing record
+Template
+Choose template version
+Version 1 · 80mm · 379eeec7
+Document type
+sale
+quotation
+purchase_order
+supplier_receipt
+supplier_return
+count_sheet
+Source record IDRender snapshot — no stock or payment
+Original customer invoice or credit note
+
+Choose an original sale for an invoice copy, or an actual committed refund for a credit note. Original command, item, stock, tax and allocation proofs are required. A legacy source without those proofs is unavailable. This creates no sale, debt, return or payout and supplies no fiscal or provider confirmation.
+
+Business document purpose
+Customer invoice — original business copy
+Customer credit note — original refund
+
+Use the selected template and source record ID above. The first confirmed copy freezes its template and original evidence; later copy requests reuse it. Follow the shared pending-request controls after an unconfirmed response.
+
+Prepare original business document copy
+Saved documents
+Share original document
+
+Use the saved PDF. You choose the receiving application and recipient; ApexPOS does not send or confirm a WhatsApp message. Download first when manual attachment is required.
+
+Explicit manual sharing
+Prepare original PDF for sharingI have permission to share this original document with the intended recipientShare verified original PDFDownload verified PDF for attachmentOpen WhatsApp compose — attach PDF manually
+Email original document
+
+Only an approved configured SMTP channel can queue a real original PDF copy. A relay submission is not inbox delivery, payment or fiscal confirmation. Test sinks stay separate.
+
+Email provider/worker commissioning is pending. This panel does not send messages.
+
+Recipient permission and original copy
+
+Original PDF: Choose a saved PDF output.
+
+Document-copy email recipientI have explicit permission to email business-document copies to this recipientRecord recipient permissionExisting email recipient permission
+Choose an explicitly granted recipient
+Older recipient permissionsQueue original PDF email — no delivery claim
+Reload original mail status
+Previous mail historyOlder mail history
+
+These are stored HTML snapshots. No email, supplier payment, fiscal transaction or physical print is invoked.

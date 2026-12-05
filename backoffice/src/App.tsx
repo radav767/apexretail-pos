@@ -29,8 +29,11 @@ import ExpensesPage from "./pages/ExpensesPage";
 import ShiftReportsPage from "./pages/ShiftReportsPage";
 import { AppIcon } from "./components/AppIcon";
 import BusinessOperations from "../../pos-web/src/business/BusinessOperations";
+import DispatchPage from "./dispatch/DispatchPage";
+import DispatchNavigation from "./dispatch/DispatchNavigation";
 
 type BackofficePage =
+  | "dispatch"
   | "tip-operations"
   | "sales-reports-hub"
   | "business-operations"
@@ -49,7 +52,7 @@ type BackofficePage =
 
 function initialBackofficePage(): BackofficePage {
   const requested = new URLSearchParams(window.location.search).get("page");
-  return (["tip-operations","sales-reports-hub","dashboard", "sales", "products", "inventory", "devices", "employees", "reports", "customers", "credit-settlements", "expenses", "shift-reports", "settings", "business-operations"] as BackofficePage[])
+  return (["dispatch","tip-operations","sales-reports-hub","dashboard", "sales", "products", "inventory", "devices", "employees", "reports", "customers", "credit-settlements", "expenses", "shift-reports", "settings", "business-operations"] as BackofficePage[])
     .includes(requested as BackofficePage) ? requested as BackofficePage : "dashboard";
 }
 
@@ -685,6 +688,7 @@ function App() {
           >
             <AppIcon name="settings" /> <span>Settings</span>
           </button>
+          <DispatchNavigation companyId={companyId} active={page === "dispatch"} onOpen={()=>navigateTo("dispatch")}/>
           <button className={page === "business-operations" ? "active" : ""} onClick={() => navigateTo("business-operations")}><AppIcon name="dashboard"/><span>Business Operations</span></button>
           <button
             className="logout-nav-button"
@@ -841,6 +845,7 @@ function App() {
           />
         )}
 
+        {page === "dispatch" && <DispatchPage key={companyId} companyId={companyId}/>}
         {page === "business-operations" && <BusinessOperations companyId={companyId} api={api} />}
 
         {page === "devices" && (
