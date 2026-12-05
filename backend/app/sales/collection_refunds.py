@@ -156,4 +156,6 @@ async def availability(company_id:UUID,db=Depends(get_db),actor=Depends(get_auth
         actor.role=actor.employee.role;actor.permissions=normalize_permissions(actor.role,actor.employee.permissions)
         try:permit(actor,'sales_refund');allowed=True
         except HTTPException:pass
-    return {'posting_available':allowed and settings.app_env=='test' and settings.collection_refund_mode=='test','release_enabled':False,'recorded_cash_only':True}
+    from app.currencies.financial_precision import financial_precision_profile
+    precision=await financial_precision_profile(db,company_id)
+    return {'financial_precision':precision,'posting_available':precision['supported'] and allowed and settings.app_env=='test' and settings.collection_refund_mode=='test','release_enabled':False,'recorded_cash_only':True}

@@ -1,0 +1,16 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: /auth/register: 422 {"detail":"Value error, The decimal precision for USD must be 2","message":"Value error, The decimal precision for USD must be 2","field_errors":[{"field":"","m
+    at api (file:///tmp/apexpos-phase11/artifacts/phase11-financial-precision-20261205/shell.mjs:9:239)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///tmp/apexpos-phase11/artifacts/phase11-financial-precision-20261205/shell.mjs:11:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v20.20.2

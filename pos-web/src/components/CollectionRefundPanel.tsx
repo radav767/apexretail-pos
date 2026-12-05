@@ -10,11 +10,12 @@ export default function CollectionRefundPanel({company,sale,branch,reason,items,
   const activeCommands=useRef(commands);activeCommands.current=commands;
   const deviceContext=useMemo(()=>({device:localStorage.getItem('device_id'),revision:localStorage.getItem('device_assignment_revision')}),[commands]);
   const scope=useMemo(()=>createBootstrapScope(),[commands]);const alive=useRef(true),busyRef=useRef(false);
+  const [precisionReason,setPrecisionReason]=useState('');
   const [blocked,setBlocked]=useState(false),[available,setAvailable]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[preview,setPreview]=useState<{body:Omit<CollectionCommand,'expected_total'|'expected_debt_reduction'|'allocations'>;quote:Preview;input:string}|null>(null),[pending,setPending]=useState<CollectionCommand|null>(null),[generation,setGeneration]=useState(0);
   const input=JSON.stringify({reason,items});
   function current(){return Boolean(actor)&&alive.current&&activeCommands.current===commands&&scope.isCurrent()&&localActor()===actor&&localStorage.getItem('device_id')===deviceContext.device&&localStorage.getItem('device_assignment_revision')===deviceContext.revision;}
   useEffect(()=>{alive.current=true;try{const f=commands.load();setGeneration(f.generation);if(f.pending){if(f.pending.actor!==actor)throw Error('Another account owns this pending request. Return to the original account.');setPending(f.pending.body);}}catch(e){setBlocked(true);setError(String((e as Error).message));}
-    void api.get(`/sales/v3/collection-refunds/availability/${company}`).then(r=>{if(current())setAvailable(r.data.posting_available===true)}).catch(()=>{if(current())setAvailable(false)});
+    void api.get(`/sales/v3/collection-refunds/availability/${company}`).then(r=>{if(current()){setAvailable(r.data.posting_available===true);setPrecisionReason(r.data.financial_precision?.reason||'')}}).catch(()=>{if(current())setAvailable(false)});
     return ()=>{alive.current=false};
   },[commands,scope,company,actor]);
   async function review(){if(busyRef.current||!current())return;busyRef.current=true;setBusy(true);setError('');try{
@@ -33,6 +34,7 @@ export default function CollectionRefundPanel({company,sale,branch,reason,items,
   }catch(e){if(current())setError(getApiErrorMessage(e,'Refund not confirmed. Retain and retry the original request.'));}finally{busyRef.current=false;if(current())setBusy(false);}}
   return <section aria-label="Collected-credit refund"><h3>Collected-credit refund</h3><p>Original debt and cash allocations. Recorded accounting does not confirm an external payout.</p>
     {error&&<p role="alert">{error}</p>}
+    {precisionReason&&<p role="status">{precisionReason}</p>}
     {!available&&!pending&&<p>Collected-credit posting is unavailable pending release qualification. Original unpaid-debt refunds use the existing refund action.</p>}
     {available&&!pending&&!blocked&&<button type="button" disabled={busy} onClick={()=>void review()}>Review collected-credit refund</button>}
     {preview&&!pending&&!blocked&&<><dl><dt>Original base refund</dt><dd>{preview.quote.requested_base} {preview.quote.base_currency_code}</dd><dt>Debt reduction</dt><dd>{preview.quote.debt_reduction_base} {preview.quote.base_currency_code}</dd><dt>Recorded cash refund</dt><dd>{preview.quote.cash_payout_base} {preview.quote.base_currency_code}</dd>{preview.quote.allocations.map(r=><div key={r.collection_id}><dt>Original {r.payment_currency_code} cash</dt><dd>{r.amount_original}</dd></div>)}</dl><button type="button" disabled={busy||preview.input!==input} onClick={()=>void submit()}>Record reviewed collected-credit refund</button></>}

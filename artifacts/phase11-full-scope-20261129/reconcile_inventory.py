@@ -130,6 +130,10 @@ programme_updates['C08'] = {
     'evidence': 'E05; E37 immutable business copies; E39/E40 saved-tax-cost basis across summary/trend/ranked/grouped/paged/export APIs and actual Chromium/Firefox navigation/download, inclusive/exclusive/exempt/discount/refund/unknown-cost/boundary/scope evidence',
     'remaining': 'Exact assembled production-qualified configuration and actual operator/accounting/AT/fiscal acceptance; preserve original billed semantics and unavailable history, read-only export is not live integration',
 }
+programme_updates['C12'] = {
+    'evidence': 'E05 frozen foreign/native0–4 source and shift evidence; E41 current precision capabilities and real Chromium/Firefox JPY0/USD2 Backoffice administration, original legacy entry points retained',
+    'remaining': 'Exact production-qualified availability/configuration, final supported currency/operator/installed acceptance; unsupported new base precision remains unavailable, never rewrite tenant currency or original amounts',
+}
 for row in rows:
     row.update(programme_updates.get(row['id'],{}))
 
@@ -169,6 +173,7 @@ The approved settings sections remain **BACKOFFICE ONLY**: Business & Branches; 
 - **E19:** [Original collection allocation math](../artifacts/phase11-collection-allocation-20261129/COMMANDS.md); debt-first/cash-budget/cumulative native rounding review calculator only, with frozen-provenance checks. No atomic payout ledger/API/stock/debt writes or real/provider acceptance; At E19 C11 was missing; E23 records the later atomic implementation.
 - **E18:** [Collection precision/rounding contract and synthetic qualification](../artifacts/phase11-collection-precision-20261129/COMMANDS.md); immutable new base/payment precision, unknown legacy preservation, zero-native-unit collection rejection, API/replay/rollback/stale-session/concurrency and financial regressions, one additive migration on retained restored clone. Collection-backed payouts remain missing/guarded; no provider or production acceptance.
 - **E17:** [Warning role/offline/cross-tab and Chromium/Firefox acceptance](../artifacts/phase11-warning-acceptance-20261129/COMMANDS.md). Fixes real enlarged-text settings-grid/warning-panel overflow; actual one-version competing saves, original losing request/cancellation, restricted cashier scope, stale disconnect response, cross-tab logout/retention and sale/stock/user controls pass in both engines. Native AT/installed offline and other feature browser coverage remain unaccepted.
+- **E41:** [Truthful current financial precision availability](../artifacts/phase11-financial-precision-20261205/COMMANDS.md). Real base0–4 capability/identity API and JPY0/USD2 two-browser journeys preserve legacy workflows; no new posting enablement.
 - **E40:** [Detailed saved basis and export agreement](../artifacts/phase11-tax-detail-basis-20261205/COMMANDS.md). Original tax-mode ranking discrepancy fixed only in new basis; actual two-browser detail/trend/ranking/download journeys, paged totals and unknown blank/false exports.
 - **E39:** [Explicit saved tax/cost reporting basis](../artifacts/phase11-tax-basis-20261205/COMMANDS.md). Additive current summaries preserve billed legacy fields; actual two-browser dashboard/reports sale/refund parity, unknown evidence stays unavailable. Remaining ranked/trend/export/operator qualification is explicit.
 - **E38:** [Observed C11 precision-collapse regression](../artifacts/phase11-collection-shift-precision-20261205/COMMANDS.md). Genuine source0/1 snapshots and target shift1 reproduced incorrect acceptance; narrow no-effects denial/debt-only control/unchanged original replay.

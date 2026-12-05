@@ -49,7 +49,9 @@ class BusinessService(PrintingService):
         if licensed is not None:features={f for f in features if licensed.get('features',{}).get(f,False)}
         from app.core.config import get_settings
         config=get_settings()
-        return {"quotation_pricing_enabled":config.app_env=="test" and config.quotation_pricing_mode=="test", "profile": key, "name": PROFILES[key]["name"], "features": sorted(features),
+        from app.currencies.financial_precision import financial_precision_profile
+        precision=await financial_precision_profile(self.db,self.actor.company_id)
+        return {"financial_precision":precision,"quotation_pricing_enabled":precision['supported'] and config.app_env=="test" and config.quotation_pricing_mode=="test", "profile": key, "name": PROFILES[key]["name"], "features": sorted(features),
             "employee_id": self.actor.employee.id if self.actor.employee else None,
             "tips_enabled": bool(tips and tips.enabled),
             "separate_tips": tips is not None,

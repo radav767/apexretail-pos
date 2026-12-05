@@ -376,8 +376,8 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Multi-currency precision, cash change/FX and settlement date boundaries",
-      "evidence": "E04 foreign shift/concurrency; E05 accounting planner",
-      "remaining": "Complete originally supported base/foreign precisions and all payment/refund paths",
+      "evidence": "E05 frozen foreign/native0–4 source and shift evidence; E41 current precision capabilities and real Chromium/Firefox JPY0/USD2 Backoffice administration, original legacy entry points retained",
+      "remaining": "Exact production-qualified availability/configuration, final supported currency/operator/installed acceptance; unsupported new base precision remains unavailable, never rewrite tenant currency or original amounts",
       "external_inputs": "X04",
       "completion_criterion": "Totals and final residuals reconcile in original/base currencies without hidden fees or join multiplication"
     },

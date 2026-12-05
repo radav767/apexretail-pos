@@ -1,0 +1,12 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "real_BO_login_navigation_API_persistence": true,
+  "current_zero_base_v2_unavailable_reason": true,
+  "legacy_draft_entry_preserved": true,
+  "real_logout_then_two_base_v2_available_test_only": true,
+  "no_financial_posting_or_currency_mutation": true,
+  "errors": [],
+  "unexpected": []
+}
