@@ -214,3 +214,16 @@ test("shop choices remain available while metrics are loading", () => {
   assert.ok(!markup.includes("Z$150.00"));
   assert.ok(!markup.includes('type="date"'));
 });
+
+
+test("saved tax basis is separate from legacy billed metrics and unknown profit remains unavailable", () => {
+  const known = {...summary, tax_basis: {contract_version: "saved-tax-cost-basis-v1" as const, tax_billed: available("15.00"), net_sales_ex_tax: available("105.00"), cost_of_sales: available("72.00"), gross_profit_ex_tax: available("33.00")}};
+  const html = renderToStaticMarkup(<DashboardPanel {...analyticsProps} summary={known} rangeKey="custom" customDateFrom="2026-08-01" customDateTo="2026-08-31" selectedShopId="shop-2" onRangeChange={() => undefined} onDateFromChange={() => undefined} onDateToChange={() => undefined} onShopChange={() => undefined} />);
+  assert.match(html, /Net Sales \(including tax\)/);
+  assert.match(html, /Net sales excluding tax/);
+  assert.match(html, /Z\$105.00/);
+  assert.match(html, /Z\$120.00/);
+  const unknown = {...known, tax_basis: {...known.tax_basis, gross_profit_ex_tax: {available: false, value: null, reason: "Saved cost unavailable", missing_persistence: "sale_items.cost_snapshot_available"}}};
+  const unavailableHtml = renderToStaticMarkup(<DashboardPanel {...analyticsProps} summary={unknown} rangeKey="today" customDateFrom="" customDateTo="" selectedShopId="" onRangeChange={() => undefined} onDateFromChange={() => undefined} onDateToChange={() => undefined} onShopChange={() => undefined} />);
+  assert.match(unavailableHtml, /Saved cost unavailable/);
+});

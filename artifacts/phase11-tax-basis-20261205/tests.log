@@ -1,0 +1,507 @@
+FF..........F.................F.F.......F                                [100%]
+=================================== FAILURES ===================================
+_ TaxBasisTests.test_real_inclusive_exclusive_exempt_discount_partial_final_and_unknown_evidence _
+
+self = <test_phase11_tax_basis.TaxBasisTests testMethod=test_real_inclusive_exclusive_exempt_discount_partial_final_and_unknown_evidence>
+
+    async def test_real_inclusive_exclusive_exempt_discount_partial_final_and_unknown_evidence(self):
+        # The original fixture explicitly represents known zero-tax/zero-cost.
+        # This changes only new synthetic fixture evidence, never live history.
+        self.item.tax_amount=0; self.item.tax_rate_snapshot=0; self.item.tax_exempt_snapshot=False; self.item.cost_snapshot_available=True
+        self.item.line_cost=0; await self.db.commit()
+        exempt=Product(company_id=self.company.id,name='Synthetic exempt cost',selling_price='.05',cost_price='.01',tax_exempt=True,track_inventory=False,product_type='service')
+        self.db.add(exempt);await self.db.commit()
+        for inclusive in (False,True):
+            self.settings.tax_inclusive=inclusive;await self.db.commit()
+            sale,items=await self.sell(items=[SaleItemCreate(product_id=self.product.id,quantity=3,discount_amount='.01'),SaleItemCreate(product_id=exempt.id,quantity=1)])
+            await self.sales.create_refund(self.refund(sale,items[0],1),actor=self.owner)
+>           dash,report=await self.summaries();self.assertEqual(dash['tax_basis'],report['tax_basis'])
+                        ^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_phase11_tax_basis.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_phase11_tax_basis.py:25: in summaries
+    report = await ReportsService(ReportsRepository(self.db)).financial_summary(self.company.id, date_from=today, date_to=today, shop_id=self.shop.id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/app/reports/service.py:90: in financial_summary
+    return {key: money(value) for key, value in row.items()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/app/reports/service.py:90: in <dictcomp>
+    return {key: money(value) for key, value in row.items()}
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'contract_version': 'saved-tax-cost-basis-v1', 'tax_billed': {'available': True, 'value': Decimal('0.01'), 'reason': ...one}, 'cost_of_sales': {'available': True, 'value': Decimal('0.03'), 'reason': None, 'missing_persistence': None}, ...}
+
+    def money(value: Any) -> Decimal:
+>       return Decimal(str(value or 0)).quantize(MONEY_QUANTUM, rounding=ROUND_HALF_UP)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+apexpos-phase11/backend/app/reports/accounting.py:15: InvalidOperation
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<TaxCreditRefundTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:29> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.234 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<TaxCreditRefundTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:29> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.245 seconds
+____ TaxBasisTests.test_tenant_shop_empty_range_and_current_http_role_scope ____
+
+self = <test_phase11_tax_basis.TaxBasisTests testMethod=test_tenant_shop_empty_range_and_current_http_role_scope>
+
+    async def test_tenant_shop_empty_range_and_current_http_role_scope(self):
+>       dash,report=await self.summaries();self.assertFalse(dash['tax_basis']['gross_profit_ex_tax']['available'])
+                    ^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_phase11_tax_basis.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_phase11_tax_basis.py:25: in summaries
+    report = await ReportsService(ReportsRepository(self.db)).financial_summary(self.company.id, date_from=today, date_to=today, shop_id=self.shop.id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/app/reports/service.py:90: in financial_summary
+    return {key: money(value) for key, value in row.items()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/app/reports/service.py:90: in <dictcomp>
+    return {key: money(value) for key, value in row.items()}
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'contract_version': 'saved-tax-cost-basis-v1', 'tax_billed': {'available': False, 'value': None, 'reason': 'One or mo...ack explicit saved tax or cost evidence.', 'missing_persistence': 'sale_items.cost_snapshot_available/line_cost'}, ...}
+
+    def money(value: Any) -> Decimal:
+>       return Decimal(str(value or 0)).quantize(MONEY_QUANTUM, rounding=ROUND_HALF_UP)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+apexpos-phase11/backend/app/reports/accounting.py:15: InvalidOperation
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-9' coro=<TaxCreditRefundTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:29> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.240 seconds
+__ DashboardPhase2ApiTest.test_authenticated_request_forwards_dates_and_shop ___
+
+self = <test_dashboard_phase2.DashboardPhase2ApiTest testMethod=test_authenticated_request_forwards_dates_and_shop>
+
+    async def test_authenticated_request_forwards_dates_and_shop(self):
+        self.set_actor()
+>       response = await self.request(
+            f"/api/dashboard/summary-v2/{self.company_id}",
+            params={
+                "range_key": "custom",
+                "date_from": "2026-08-01",
+                "date_to": "2026-08-31",
+                "shop_id": str(self.shop_id),
+            },
+            headers={"Authorization": "Bearer dashboard-test"},
+        )
+
+apexpos-phase11/backend/tests/test_dashboard_phase2.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_dashboard_phase2.py:292: in request
+    return await client.get(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1814: in get
+    return await self.request(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1585: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1674: in send
+    response = await self._send_handling_auth(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1702: in _send_handling_auth
+    response = await self._send_handling_redirects(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1739: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1776: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_transports/asgi.py:157: in handle_async_request
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/cors.py:88: in __call__
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:2683: in app
+    await route.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1753: in handle
+    await self.original_router.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:2738: in handle
+    await included_router._handle_selected(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1773: in _handle_selected
+    await original_route.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1264: in handle
+    await app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:150: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:136: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:711: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = ModelField(field_info=FieldInfo(annotation=DashboardPhase2Summary, required=True), name='Response_dashboard_summary_phase2_api_dashboard_summary_v2__company_id__get', mode='serialization', config=None)
+response_content = {'range_key': 'custom', 'date_from': '2026-08-01', 'date_to': '2026-08-31', 'reporting_timezone': 'Africa/Harare', ...}
+include = None, exclude = None, by_alias = True, exclude_unset = False
+exclude_defaults = False, exclude_none = False, is_coroutine = True
+endpoint_ctx = {'file': '/tmp/apexpos-phase11/backend/app/dashboard/router.py', 'line': 66, 'function': 'dashboard_summary_phase2', 'path': 'GET /api/dashboard/summary-v2/{company_id}'}
+dump_json = True
+
+    async def serialize_response(
+        *,
+        field: ModelField | None = None,
+        response_content: Any,
+        include: IncEx | None = None,
+        exclude: IncEx | None = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+        endpoint_ctx: EndpointContext | None = None,
+        dump_json: bool = False,
+    ) -> Any:
+        if field:
+            if is_coroutine:
+                value, errors = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if errors:
+                ctx = endpoint_ctx or EndpointContext()
+>               raise ResponseValidationError(
+                    errors=errors,
+                    body=response_content,
+                    endpoint_ctx=ctx,
+                )
+E               fastapi.exceptions.ResponseValidationError: 1 validation error:
+E                 {'type': 'missing', 'loc': ('response', 'tax_basis'), 'msg': 'Field required', 'input': {'range_key': 'custom', 'date_from': '2026-08-01', 'date_to': '2026-08-31', 'reporting_timezone': 'Africa/Harare', 'shop_id': '79daee14-48c6-4232-b777-6258ae30eacc', 'currency_symbol': '$', 'decimal_places': 2, 'shops': [{'id': '79daee14-48c6-4232-b777-6258ae30eacc', 'name': 'Main Shop'}], 'metrics': {'gross_sales': {'available': True, 'value': '150.00', 'reason': None, 'missing_persistence': None}, 'net_sales': {'available': True, 'value': '120.00', 'reason': None, 'missing_persistence': None}, 'cost_of_sales': {'available': True, 'value': '72.00', 'reason': None, 'missing_persistence': None}, 'gross_profit': {'available': True, 'value': '48.00', 'reason': None, 'missing_persistence': None}, 'discounts': {'available': True, 'value': '5.00', 'reason': None, 'missing_persistence': None}, 'refunds': {'available': True, 'value': '30.00', 'reason': None, 'missing_persistence': None}}}}
+E               
+E                 File "/tmp/apexpos-phase11/backend/app/dashboard/router.py", line 66, in dashboard_summary_phase2
+E                   GET /api/dashboard/summary-v2/{company_id}
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:316: ResponseValidationError
+_ DashboardPhase3ApiSecurityTest.test_analytics_drilldown_and_export_are_authorized _
+
+self = <test_dashboard_phase3.DashboardPhase3ApiSecurityTest testMethod=test_analytics_drilldown_and_export_are_authorized>
+
+    async def test_analytics_drilldown_and_export_are_authorized(self):
+        self.set_actor()
+        for suffix in ("", "/sales", "/sales.csv", "/export.csv"):
+>           response = await self.request(f"/api/dashboard/analytics-v3/{self.company_id}{suffix}")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_dashboard_phase3.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_dashboard_phase3.py:174: in request
+    return await client.get(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1814: in get
+    return await self.request(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1585: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1674: in send
+    response = await self._send_handling_auth(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1702: in _send_handling_auth
+    response = await self._send_handling_redirects(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1739: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1776: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_transports/asgi.py:157: in handle_async_request
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/cors.py:88: in __call__
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:2683: in app
+    await route.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1753: in handle
+    await self.original_router.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:2738: in handle
+    await included_router._handle_selected(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1773: in _handle_selected
+    await original_route.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1264: in handle
+    await app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:150: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:136: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:711: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = ModelField(field_info=FieldInfo(annotation=DashboardPhase3Summary, required=True), name='Response_dashboard_analytics_phase3_api_dashboard_analytics_v3__company_id__get', mode='serialization', config=None)
+response_content = {'range_key': 'today', 'date_from': '2026-08-10', 'date_to': '2026-08-10', 'reporting_timezone': 'Africa/Harare', ...}
+include = None, exclude = None, by_alias = True, exclude_unset = False
+exclude_defaults = False, exclude_none = False, is_coroutine = True
+endpoint_ctx = {'file': '/tmp/apexpos-phase11/backend/app/dashboard/router.py', 'line': 96, 'function': 'dashboard_analytics_phase3', 'path': 'GET /api/dashboard/analytics-v3/{company_id}'}
+dump_json = True
+
+    async def serialize_response(
+        *,
+        field: ModelField | None = None,
+        response_content: Any,
+        include: IncEx | None = None,
+        exclude: IncEx | None = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+        endpoint_ctx: EndpointContext | None = None,
+        dump_json: bool = False,
+    ) -> Any:
+        if field:
+            if is_coroutine:
+                value, errors = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if errors:
+                ctx = endpoint_ctx or EndpointContext()
+>               raise ResponseValidationError(
+                    errors=errors,
+                    body=response_content,
+                    endpoint_ctx=ctx,
+                )
+E               fastapi.exceptions.ResponseValidationError: 1 validation error:
+E                 {'type': 'missing', 'loc': ('response', 'tax_basis'), 'msg': 'Field required', 'input': {'range_key': 'today', 'date_from': '2026-08-10', 'date_to': '2026-08-10', 'reporting_timezone': 'Africa/Harare', 'shop_id': None, 'currency_symbol': '$', 'decimal_places': 2, 'shops': [], 'metrics': {'gross_sales': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'net_sales': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'cost_of_sales': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'gross_profit': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'discounts': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'refunds': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}}, 'granularity': 'day', 'comparison': {'date_from': '2026-08-09', 'date_to': '2026-08-09', 'metrics': {'gross_sales': {'available': True, 'amount': '0.00', 'percentage': None, 'reason': None}, 'net_sales': {'available': True, 'amount': '0.00', 'percentage': None, 'reason': None}, 'cost_of_sales': {'available': True, 'amount': '0.00', 'percentage': None, 'reason': None}, 'gross_profit': {'available': True, 'amount': '0.00', 'percentage': None, 'reason': None}, 'discounts': {'available': True, 'amount': '0.00', 'percentage': None, 'reason': None}, 'refunds': {'available': True, 'amount': '0.00', 'percentage': None, 'reason': None}}}, 'trends': [], 'top_products': [], 'top_categories': [], 'payment_methods': [], 'shop_breakdown': [], 'cashier_breakdown': [], 'discount_breakdown': [], 'refund_breakdown': []}}
+E               
+E                 File "/tmp/apexpos-phase11/backend/app/dashboard/router.py", line 96, in dashboard_analytics_phase3
+E                   GET /api/dashboard/analytics-v3/{company_id}
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:316: ResponseValidationError
+_ DashboardPhase3ApiSecurityTest.test_drilldown_forwards_paginated_dimension_filters _
+
+self = <test_dashboard_phase3.DashboardPhase3ApiSecurityTest testMethod=test_drilldown_forwards_paginated_dimension_filters>
+
+    async def test_drilldown_forwards_paginated_dimension_filters(self):
+        self.set_actor()
+>       response = await self.request(
+            f"/api/dashboard/analytics-v3/{self.company_id}/sales",
+            params={
+                "range_key": "custom", "date_from": "2026-08-01",
+                "date_to": "2026-08-31", "metric": "gross_profit",
+                "dimension": "payment", "dimension_key": "cash",
+                "limit": 25, "offset": 50,
+            },
+        )
+
+apexpos-phase11/backend/tests/test_dashboard_phase3.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/tests/test_dashboard_phase3.py:174: in request
+    return await client.get(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1814: in get
+    return await self.request(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1585: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1674: in send
+    response = await self._send_handling_auth(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1702: in _send_handling_auth
+    response = await self._send_handling_redirects(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1739: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_client.py:1776: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/httpx/_transports/asgi.py:157: in handle_async_request
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/cors.py:88: in __call__
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:2683: in app
+    await route.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1753: in handle
+    await self.original_router.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:2738: in handle
+    await included_router._handle_selected(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1773: in _handle_selected
+    await original_route.handle(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:1264: in handle
+    await app(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:150: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:136: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:711: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = ModelField(field_info=FieldInfo(annotation=DashboardDrilldown, required=True), name='Response_dashboard_analytics_drilldown_api_dashboard_analytics_v3__company_id__sales_get', mode='serialization', config=None)
+response_content = {'total': 0, 'limit': 50, 'offset': 0, 'metrics': {'gross_sales': {'available': True, 'value': '0.00', 'reason': None,...': None}, 'gross_profit': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, ...}, ...}
+include = None, exclude = None, by_alias = True, exclude_unset = False
+exclude_defaults = False, exclude_none = False, is_coroutine = True
+endpoint_ctx = {'file': '/tmp/apexpos-phase11/backend/app/dashboard/router.py', 'line': 115, 'function': 'dashboard_analytics_drilldown', 'path': 'GET /api/dashboard/analytics-v3/{company_id}/sales'}
+dump_json = True
+
+    async def serialize_response(
+        *,
+        field: ModelField | None = None,
+        response_content: Any,
+        include: IncEx | None = None,
+        exclude: IncEx | None = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+        endpoint_ctx: EndpointContext | None = None,
+        dump_json: bool = False,
+    ) -> Any:
+        if field:
+            if is_coroutine:
+                value, errors = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if errors:
+                ctx = endpoint_ctx or EndpointContext()
+>               raise ResponseValidationError(
+                    errors=errors,
+                    body=response_content,
+                    endpoint_ctx=ctx,
+                )
+E               fastapi.exceptions.ResponseValidationError: 1 validation error:
+E                 {'type': 'missing', 'loc': ('response', 'tax_basis'), 'msg': 'Field required', 'input': {'total': 0, 'limit': 50, 'offset': 0, 'metrics': {'gross_sales': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'net_sales': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'cost_of_sales': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'gross_profit': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'discounts': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}, 'refunds': {'available': True, 'value': '0.00', 'reason': None, 'missing_persistence': None}}, 'rows': []}}
+E               
+E                 File "/tmp/apexpos-phase11/backend/app/dashboard/router.py", line 115, in dashboard_analytics_drilldown
+E                   GET /api/dashboard/analytics-v3/{company_id}/sales
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/fastapi/routing.py:316: ResponseValidationError
+_ TaxCreditRefundTests.test_unpaid_credit_note_preserves_original_debt_collections_history_and_replay _
+
+self = <test_phase11_tax_credit_refunds.TaxCreditRefundTests testMethod=test_unpaid_credit_note_preserves_original_debt_collections_history_and_replay>
+
+    async def test_unpaid_credit_note_preserves_original_debt_collections_history_and_replay(self):
+        self.settings.tax_inclusive=False;await self.db.commit();sale,items=await self.sell('credit');debt=await self.debt(sale)
+        await self.collect(debt,'.05');command=self.refund(sale,items[0]);refund=await self.sales.create_refund(command,actor=self.owner)
+        self.assertEqual(refund.total_amount,Decimal('-.06'));self.assertEqual(refund.customer_id,self.customer.id)
+        self.assertEqual((debt.original_amount,debt.amount_settled,debt.amount_credited,debt.outstanding_balance),(Decimal('.17'),Decimal('.05'),Decimal('.06'),Decimal('.06')))
+        history=await CustomerService(CustomerRepository(self.db)).history(self.company.id,self.customer.id)
+        self.assertEqual(sum(row['amount'] for row in history),debt.outstanding_balance)
+        self.assertEqual({row['transaction_type'] for row in history},{'credit_sale','settlement','credit_refund'})
+        response=await self.client.get(f'/api/credit/{self.company.id}/receivables/{debt.id}');self.assertEqual(response.status_code,200,response.text);self.assertEqual(Decimal(response.json()['amount_credited']),Decimal('.06'))
+        license=(await self.db.execute(select(CompanySubscription).where(CompanySubscription.company_id==self.company.id))).scalar_one();license.status='expired';await self.db.commit()
+        repeated=await self.sales.create_refund(command,actor=self.owner);self.assertEqual(refund.id,repeated.id)
+        self.assertEqual((await self.db.execute(select(func.count(CreditRefundAdjustment.id)).where(CreditRefundAdjustment.receivable_id==debt.id))).scalar_one(),1)
+        self.assertEqual(self.balance.quantity,98)
+        from app.reports.service import ReportsService
+        from app.reports.repository import ReportsRepository
+        from app.reports.accounting import REPORTING_TIMEZONE_NAME
+        from zoneinfo import ZoneInfo
+        today=datetime.now(ZoneInfo(REPORTING_TIMEZONE_NAME)).date()
+>       summary=await ReportsService(ReportsRepository(self.db)).financial_summary(self.company.id,date_from=today,date_to=today)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apexpos-phase11/backend/app/reports/service.py:90: in financial_summary
+    return {key: money(value) for key, value in row.items()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apexpos-phase11/backend/app/reports/service.py:90: in <dictcomp>
+    return {key: money(value) for key, value in row.items()}
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'contract_version': 'saved-tax-cost-basis-v1', 'tax_billed': {'available': False, 'value': None, 'reason': 'One or mo...ack explicit saved tax or cost evidence.', 'missing_persistence': 'sale_items.cost_snapshot_available/line_cost'}, ...}
+
+    def money(value: Any) -> Decimal:
+>       return Decimal(str(value or 0)).quantize(MONEY_QUANTUM, rounding=ROUND_HALF_UP)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+apexpos-phase11/backend/app/reports/accounting.py:15: InvalidOperation
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-167' coro=<TaxCreditRefundTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:29> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.298 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-169' coro=<TaxCreditRefundTests.test_unpaid_credit_note_preserves_original_debt_collections_history_and_replay() running at /tmp/apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:84> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.467 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_tax_basis.py::TaxBasisTests::test_real_inclusive_exclusive_exempt_discount_partial_final_and_unknown_evidence
+FAILED apexpos-phase11/backend/tests/test_phase11_tax_basis.py::TaxBasisTests::test_tenant_shop_empty_range_and_current_http_role_scope
+FAILED apexpos-phase11/backend/tests/test_dashboard_phase2.py::DashboardPhase2ApiTest::test_authenticated_request_forwards_dates_and_shop
+FAILED apexpos-phase11/backend/tests/test_dashboard_phase3.py::DashboardPhase3ApiSecurityTest::test_analytics_drilldown_and_export_are_authorized
+FAILED apexpos-phase11/backend/tests/test_dashboard_phase3.py::DashboardPhase3ApiSecurityTest::test_drilldown_forwards_paginated_dimension_filters
+FAILED apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py::TaxCreditRefundTests::test_unpaid_credit_note_preserves_original_debt_collections_history_and_replay
+6 failed, 35 passed, 3 warnings in 15.15s

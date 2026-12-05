@@ -73,8 +73,8 @@ export function DashboardPanel(props: Props) {
   ];
   const coreCards = summary ? [
     ["Gross Sales", "gross_sales", summary.metrics.gross_sales],
-    ["Net Sales", "net_sales", summary.metrics.net_sales],
-    ["Gross Profit", "gross_profit", summary.metrics.gross_profit],
+    ["Net Sales (including tax)", "net_sales", summary.metrics.net_sales],
+    ["Gross Profit (including tax)", "gross_profit", summary.metrics.gross_profit],
   ] as Array<[string, DashboardMetricKey, DashboardMetric]> : [];
 
   const filters = (showGranularity = false) => <section className="dashboard-filters panel" aria-labelledby="dashboard-filters-title">
@@ -90,8 +90,12 @@ export function DashboardPanel(props: Props) {
     {filters()}
     <section className="summary-grid dashboard-core-summary" aria-label="Financial summary">
       {coreCards.map(([title, key, metric]) => <button type="button" className="summary-card dashboard-drilldown-trigger" key={title} onClick={() => onOpenDrilldown({ title: `${title} contributing sales`, metric: key })}><span>{title}</span><strong>{formatDashboardMoney(metric, summary?.currency_symbol || "$", summary?.decimal_places ?? 2)}</strong></button>)}
-      <article className="summary-card summary-card-static"><span>Net Profit</span><strong>{summary ? money(summary.financial_summary.net_profit, summary) : "—"}</strong></article>
+      <article className="summary-card summary-card-static"><span>Net Profit (including tax)</span><strong>{summary ? money(summary.financial_summary.net_profit, summary) : "—"}</strong></article>
     </section>
+    {summary?.tax_basis && <section className="summary-grid" aria-label="Saved tax and cost basis">
+      {([ ["Net tax billed", summary.tax_basis.tax_billed], ["Net sales excluding tax", summary.tax_basis.net_sales_ex_tax], ["Gross profit excluding tax", summary.tax_basis.gross_profit_ex_tax] ] as Array<[string, DashboardMetric]>).map(([label, metric]) => <article className="summary-card summary-card-static" key={label}><span>{label}</span><strong>{formatDashboardMoney(metric, summary.currency_symbol, summary.decimal_places)}</strong>{!metric.available && <small>{metric.reason}</small>}</article>)}
+      <p>Saved sale tax less returned tax. Collections and cash movement are separate measures.</p>
+    </section>}
     <section className="dashboard-feature-grid" aria-label="Dashboard features">
       {featureButtons.map((item) => <button type="button" key={item.title} onClick={() => item.feature ? onFeatureChange(item.feature) : item.page && onNavigatePage(item.page)}><span className="dashboard-feature-icon"><AppIcon name={item.icon} /></span><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}
     </section>

@@ -21,6 +21,14 @@ class DashboardMetric(BaseModel):
     missing_persistence: str | None = None
 
 
+class DashboardTaxBasis(BaseModel):
+    contract_version: Literal["saved-tax-cost-basis-v1"]
+    tax_billed: DashboardMetric
+    net_sales_ex_tax: DashboardMetric
+    cost_of_sales: DashboardMetric
+    gross_profit_ex_tax: DashboardMetric
+
+
 class DashboardShopOption(BaseModel):
     id: UUID
     name: str
@@ -36,6 +44,7 @@ class DashboardPhase2Metrics(BaseModel):
 
 
 class DashboardPhase2Summary(BaseModel):
+    tax_basis: DashboardTaxBasis
     range_key: Literal[
         "today",
         "yesterday",
@@ -123,6 +132,7 @@ class DashboardSaleRow(BaseModel):
 
 
 class DashboardDrilldown(BaseModel):
+    tax_basis: DashboardTaxBasis
     total: int
     limit: int
     offset: int

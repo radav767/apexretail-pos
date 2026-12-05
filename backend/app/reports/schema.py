@@ -4,6 +4,7 @@ from typing import Any, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field
+from app.dashboard.schema import DashboardTaxBasis
 
 
 SalesHistoryView = Literal[
@@ -80,6 +81,7 @@ class InventoryValuationResponse(BaseModel):
 
 
 class FinancialSummaryResponse(BaseModel):
+    tax_basis: DashboardTaxBasis
     tax_collected: Decimal
     net_sales_ex_tax: Decimal
     gross_profit_ex_tax: Decimal

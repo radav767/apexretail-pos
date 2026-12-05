@@ -12,6 +12,7 @@ from app.dashboard.accounting import (
     REPORTING_TIMEZONE_NAME,
     available_metric,
     build_metrics,
+    build_tax_basis,
     percentage_change,
     preceding_period,
     quantize_money,
@@ -219,6 +220,7 @@ class DashboardRepository:
                 }
                 for shop in shops
             ],
+            "tax_basis": build_tax_basis(summary),
             "metrics": build_phase2_metrics(
                 gross_sales=summary.get("gross_sales"),
                 refunds=summary.get("refunds"),
@@ -523,7 +525,10 @@ class DashboardRepository:
                     COALESCE(SUM(gross_profit), 0) AS gross_profit,
                     COALESCE(SUM(discounts), 0) AS discounts,
                     COALESCE(SUM(original_sale_count), 0) AS original_sale_count,
-                    COALESCE(SUM(known_discount_count), 0) AS known_discount_count
+                    COALESCE(SUM(known_discount_count), 0) AS known_discount_count,
+                    COALESCE(SUM(tax_collected), 0) AS tax_collected,
+                    COALESCE(SUM(known_tax_count), 0) AS known_tax_count,
+                    COALESCE(SUM(known_cost_count), 0) AS known_cost_count
                 FROM transaction_population tp WHERE {condition}
             """), params
         )
@@ -563,5 +568,6 @@ class DashboardRepository:
             "limit": limit,
             "offset": offset,
             "metrics": build_metrics(totals),
+            "tax_basis": build_tax_basis(totals),
             "rows": rows,
         }

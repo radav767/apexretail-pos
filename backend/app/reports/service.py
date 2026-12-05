@@ -87,7 +87,7 @@ class ReportsService:
             raise HTTPException(404, f"Selected {invalid.removesuffix('_id')} was not found for this company")
         start_at, end_at = utc_bounds(date_from, date_to)
         row = await self.repo.financial_summary(company_id, start_at, end_at, branch_id, shop_id)
-        return {key: money(value) for key, value in row.items()}
+        return {key: value if key == "tax_basis" else money(value) for key, value in row.items()}
 
     async def inventory_valuation(self, company_id, *, branch_id=None, category_id=None, product_id=None, limit=50, offset=0, export=False):
         invalid = await self.repo.validate_dimensions(company_id, {"branch_id": branch_id, "category_id": category_id, "product_id": product_id})

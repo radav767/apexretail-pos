@@ -58,3 +58,10 @@ No independent code defect was found in the E32-supported purchasing acknowledge
 4. Existing **printers/installed-device/native AT** and genuine device/queue/open-shift/write-pause/fresh-backup/restore/cutover gates remain coordinator-owned. Printers are unpurchased, physical acceptance pending; approved system branding is resolved. Do not request logo transfer, another VPS or a laptop key ceremony.
 
 Super Admin stays deferred/closed. No real provider/messages/charges/payouts or APK publication is authorized by this audit. Full requested scope and genuine release clearance remain necessary; no acceptance receipt or production identity is fabricated here.
+
+
+## Coordinated FIN04 software checkpoint —5December2026 UTC
+
+[E39](../artifacts/phase11-tax-basis-20261205/COMMANDS.md) adds `saved-tax-cost-basis-v1` to current dashboard summaries/drilldown totals and financial summaries. Original billed numeric fields remain unchanged. Explicit saved item tax/rate/exemption must agree with the saved header; every cost must have explicit availability and a saved amount. Empty populations have known zero; missing evidence yields unavailable, never inferred zero. Backoffice dashboard and financial reports now present the separate basis; the retained minimal POS sales-report leaf clarifies billed amounts and points detailed reconciliation to Backoffice.
+
+Actual Chromium/Firefox login→dashboard→Financial Reports→logout, real isolated APIs and persisted original17.25/partial refund−5.75 yield tax1.50/revenue excluding tax10/profit excluding tax8. Direct cases additionally cover inclusive/exclusive/exempt/discount, partial/final residuals, later catalogue edits, missing evidence, tenant/shop/role and half-open date boundaries. This is bounded software acceptance, not fiscal/operator/full-release acceptance. FIN04 still requires explicit basis across legacy ranked/trend/drilldown row/export surfaces and changed assembled/operational acceptance; FIN01/02/03/06 remain open under their contracts. No configuration enablement, migration or real money movement occurred.

@@ -1,3 +1,4 @@
+from app.dashboard.accounting import build_tax_basis
 import unittest
 from datetime import date
 from decimal import Decimal
@@ -233,6 +234,7 @@ def dashboard_response(company_id, shop_id):
         "range_key": "custom",
         "date_from": "2026-08-01",
         "date_to": "2026-08-31",
+        "tax_basis": build_tax_basis({}),
         "reporting_timezone": "Africa/Harare",
         "shop_id": str(shop_id),
         "currency_symbol": "$",

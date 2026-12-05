@@ -1,3 +1,4 @@
+from app.dashboard.accounting import build_tax_basis
 import unittest
 from datetime import date
 from decimal import Decimal
@@ -119,6 +120,7 @@ def phase3_response(company_id):
     )}
     return {
         "range_key": "today", "date_from": "2026-08-10", "date_to": "2026-08-10",
+        "tax_basis": build_tax_basis({}),
         "reporting_timezone": "Africa/Harare", "shop_id": None,
         "currency_symbol": "$", "decimal_places": 2, "shops": [], "metrics": metrics,
         "granularity": "day",
@@ -142,7 +144,7 @@ class DashboardPhase3ApiSecurityTest(unittest.IsolatedAsyncioTestCase):
             }),
             get_phase3_summary=AsyncMock(return_value=phase3_response(self.company_id)),
             get_drilldown=AsyncMock(return_value={
-                "total": 0, "limit": 50, "offset": 0,
+                "total": 0, "limit": 50, "offset": 0, "tax_basis": build_tax_basis({}),
                 "metrics": phase3_response(self.company_id)["metrics"], "rows": [],
             }),
             export_phase3=AsyncMock(return_value="period_start,period_end\n"),

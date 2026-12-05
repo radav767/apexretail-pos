@@ -251,6 +251,19 @@ class ReportsRepository:
                    {branch_sale} {shop_sale}
                    AND ((s.original_sale_id IS NULL AND lower(s.status) IN ('completed','partially_refunded','refunded'))
                      OR (s.original_sale_id IS NOT NULL AND lower(s.status)='refunded'))
+            ), sale_evidence AS (
+                SELECT es.id,
+                       COUNT(si.id)>0 AND BOOL_AND(si.cost_snapshot_available IS TRUE AND si.line_cost IS NOT NULL) cost_known,
+                       COUNT(si.id)>0 AND BOOL_AND(si.tax_amount IS NOT NULL AND si.tax_rate_snapshot IS NOT NULL
+                           AND si.tax_exempt_snapshot IS NOT NULL)
+                           AND SUM(si.tax_amount)=MAX(es.tax_amount) tax_known
+                  FROM eligible_sales es LEFT JOIN sale_items si ON si.sale_id=es.id
+                 GROUP BY es.id
+            ), evidence_totals AS (
+                SELECT COUNT(*) transaction_count,
+                       COUNT(*) FILTER (WHERE tax_known) known_tax_count,
+                       COUNT(*) FILTER (WHERE cost_known) known_cost_count
+                  FROM sale_evidence
             ), sale_costs AS (
                 SELECT COALESCE(SUM(si.line_cost),0) cost_of_sales
                   FROM sale_items si JOIN eligible_sales es ON es.id=si.sale_id
@@ -283,7 +296,8 @@ class ReportsRepository:
                   FROM credit_receivables cr WHERE cr.company_id=:company_id
                    {branch_receivable} {shop_receivable}
             )
-            SELECT st.gross_sales,st.net_sales,sc.cost_of_sales,
+            SELECT ev.transaction_count,ev.known_tax_count,ev.known_cost_count,
+                   st.gross_sales,st.net_sales,sc.cost_of_sales,
                    st.tax_collected,st.net_sales-st.tax_collected net_sales_ex_tax,
                    st.net_sales-st.tax_collected-sc.cost_of_sales gross_profit_ex_tax,
                    st.net_sales-st.tax_collected-sc.cost_of_sales-et.operating_expenses net_profit_ex_tax,
@@ -297,8 +311,13 @@ class ReportsRepository:
                    st.cash_sales+sett.cash_settlements-et.cash_expenses expected_cash_movement,
                    sett.card_settlements,sett.mobile_settlements,
                    et.card_expenses,et.mobile_expenses
-              FROM sale_totals st CROSS JOIN sale_costs sc
+              FROM sale_totals st CROSS JOIN sale_costs sc CROSS JOIN evidence_totals ev
               CROSS JOIN expense_totals et CROSS JOIN settlement_totals sett
               CROSS JOIN receivable_totals rt
         """), params)
-        return dict(result.mappings().one())
+        from app.dashboard.accounting import build_tax_basis
+        row = dict(result.mappings().one())
+        row["tax_basis"] = build_tax_basis(row)
+        for key in ("transaction_count", "known_tax_count", "known_cost_count"):
+            row.pop(key)
+        return row

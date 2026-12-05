@@ -13,7 +13,16 @@ export type DashboardMetric = {
   missing_persistence: string | null;
 };
 
+export type SavedTaxBasis = {
+  contract_version: "saved-tax-cost-basis-v1";
+  tax_billed: DashboardMetric;
+  net_sales_ex_tax: DashboardMetric;
+  cost_of_sales: DashboardMetric;
+  gross_profit_ex_tax: DashboardMetric;
+};
+
 export type DashboardPhase2Summary = {
+  tax_basis?: SavedTaxBasis;
   range_key: DashboardRangeKey;
   date_from: string;
   date_to: string;
@@ -33,6 +42,7 @@ export type DashboardPhase2Summary = {
 };
 
 export type DashboardFinancialSummary = {
+  tax_basis?: SavedTaxBasis;
   gross_sales: string | number;
   net_sales: string | number;
   cost_of_sales: string | number;

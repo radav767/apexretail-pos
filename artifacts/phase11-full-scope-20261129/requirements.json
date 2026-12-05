@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "reviewed_source": "b026763 plus subsequent coherent programme source/evidence manifests",
   "application_evidence_source": "9983502",
   "production_deployed": false,
@@ -336,8 +336,8 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Revenue/cost/profit/discount/tax/refund/credit-note metrics",
-      "evidence": "E05; tax/credit/refund/accounting modules",
-      "remaining": "Complete required dashboard/report/UI parity and unknown historical-evidence presentation",
+      "evidence": "E05; E37 immutable business copies; E39 additive saved-tax-cost basis across actual dashboard/report API and Chromium/Firefox navigation, inclusive/exclusive/exempt/discount/partial/final/refund/cost availability and boundary/scope tests",
+      "remaining": "Finish explicit saved-basis presentation for legacy ranked/trend/drilldown/export paths, exact assembled production-qualified configuration and actual operator accounting/fiscal acceptance; preserve old billed field semantics and unavailable history",
       "external_inputs": "X04 X13",
       "completion_criterion": "Every requested report reconciles original evidence and never invents missing tax/cost history"
     },

@@ -65,6 +65,29 @@ def build_metrics(row: dict[str, Any]) -> dict[str, dict[str, Any]]:
     }
 
 
+def build_tax_basis(row: dict[str, Any]) -> dict[str, Any]:
+    """Explicit saved-snapshot basis; never backfill history from current catalog."""
+    count = int(row.get("transaction_count") or 0)
+    tax_known = count == int(row.get("known_tax_count") or 0)
+    cost_known = count == int(row.get("known_cost_count") or 0)
+    def metric(value, known, missing):
+        if known:
+            return available_metric(value)
+        return unavailable_metric(
+            reason="One or more transactions lack explicit saved tax or cost evidence.",
+            missing_persistence=missing,
+        )
+    tax = quantize_money(row.get("tax_collected"))
+    revenue = quantize_money(row.get("net_sales")) - tax
+    return {
+        "contract_version": "saved-tax-cost-basis-v1",
+        "tax_billed": metric(tax, tax_known, "sale_items.tax_amount/tax_rate_snapshot/tax_exempt_snapshot"),
+        "net_sales_ex_tax": metric(revenue, tax_known, "sale_items.tax_amount/tax_rate_snapshot/tax_exempt_snapshot"),
+        "cost_of_sales": metric(row.get("cost_of_sales"), cost_known, "sale_items.cost_snapshot_available/line_cost"),
+        "gross_profit_ex_tax": metric(revenue - quantize_money(row.get("cost_of_sales")), tax_known and cost_known, "sale_items.tax_amount/cost_snapshot_available/line_cost"),
+    }
+
+
 def resolve_date_range(
     range_key: str,
     *,
@@ -127,7 +150,11 @@ def transaction_population_cte(filters: str) -> str:
         WITH eligible_sales AS (
             SELECT s.* FROM sales AS s WHERE {filters}
         ), item_costs AS (
-            SELECT si.sale_id, COALESCE(SUM(si.line_cost), 0) AS cost_of_sales
+            SELECT si.sale_id, COALESCE(SUM(si.line_cost), 0) AS cost_of_sales,
+                BOOL_AND(si.cost_snapshot_available IS TRUE AND si.line_cost IS NOT NULL) AS cost_known,
+                SUM(si.tax_amount) AS item_tax_amount,
+                BOOL_AND(si.tax_amount IS NOT NULL AND si.tax_rate_snapshot IS NOT NULL
+                         AND si.tax_exempt_snapshot IS NOT NULL) AS tax_known
             FROM sale_items AS si
             INNER JOIN eligible_sales AS eligible ON eligible.id = si.sale_id
             GROUP BY si.sale_id
@@ -143,6 +170,11 @@ def transaction_population_cte(filters: str) -> str:
                 CASE WHEN s.original_sale_id IS NOT NULL
                     THEN -s.total_amount ELSE 0 END AS refunds,
                 s.total_amount AS net_sales,
+                s.tax_amount AS tax_collected,
+                CASE WHEN item_costs.tax_known IS TRUE AND s.tax_amount IS NOT NULL
+                          AND item_costs.item_tax_amount = s.tax_amount
+                     THEN 1 ELSE 0 END AS known_tax_count,
+                CASE WHEN item_costs.cost_known IS TRUE THEN 1 ELSE 0 END AS known_cost_count,
                 COALESCE(item_costs.cost_of_sales, 0) AS cost_of_sales,
                 s.total_amount - COALESCE(item_costs.cost_of_sales, 0)
                     AS gross_profit,
@@ -185,6 +217,9 @@ AGGREGATE_SELECT = """
         COALESCE(SUM(discounts), 0) AS discounts,
         COALESCE(SUM(original_sale_count), 0) AS original_sale_count,
         COALESCE(SUM(known_discount_count), 0) AS known_discount_count,
+        COALESCE(SUM(tax_collected), 0) AS tax_collected,
+        COALESCE(SUM(known_tax_count), 0) AS known_tax_count,
+        COALESCE(SUM(known_cost_count), 0) AS known_cost_count,
         COUNT(*) AS transaction_count
     FROM transaction_population
 """
