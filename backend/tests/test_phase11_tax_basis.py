@@ -75,6 +75,51 @@ class TaxBasisTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(excluded['net_sales'],0)
         self.assertEqual(excluded['tax_basis']['gross_profit_ex_tax']['value'],0)
 
+    async def test_ranked_trend_breakdowns_pagination_and_csv_use_saved_basis(self):
+        import csv, io
+        from app.dashboard.service import DashboardService
+        self.item.tax_amount=0;self.item.tax_rate_snapshot=0;self.item.tax_exempt_snapshot=False;self.item.cost_snapshot_available=True;self.item.line_cost=0
+        self.product.name='=Synthetic source name';self.item.product_name='=Synthetic source name';await self.db.commit()
+        sale,items=await self.sell(quantity=3)
+        await self.sales.create_refund(self.refund(sale,items[0],1),actor=self.owner)
+        today=datetime.now(ZoneInfo('Africa/Harare')).date()
+        filters=dict(range_key='custom',date_from=today,date_to=today,shop_id=self.shop.id)
+        repo=DashboardRepository(self.db);svc=DashboardService(repo)
+        dash=await repo.get_phase3_summary(self.company.id,granularity='day',**filters)
+        self.assertEqual(dash['trends'][0]['tax_basis'],dash['tax_basis'])
+        for section in ['top_products','top_categories','payment_methods','shop_breakdown','cashier_breakdown']:
+            values=dash[section]
+            self.assertEqual(sum(row['tax_basis']['tax_billed']['value'] for row in values),dash['tax_basis']['tax_billed']['value'])
+            content=await svc.export_phase3(self.company.id,section=section,granularity='day',**filters)
+            exported=list(csv.DictReader(io.StringIO(content)))
+            self.assertTrue(all(row['saved_basis_contract']=='saved-tax-cost-basis-v1' for row in exported))
+            self.assertEqual(sum(Decimal(row['saved_net_sales_ex_tax']) for row in exported),dash['tax_basis']['net_sales_ex_tax']['value'])
+        first=await repo.get_drilldown(self.company.id,limit=1,offset=0,**filters)
+        second=await repo.get_drilldown(self.company.id,limit=1,offset=1,**filters)
+        self.assertEqual(first['tax_basis'],second['tax_basis']);self.assertEqual(first['tax_basis'],dash['tax_basis']);self.assertNotEqual(first['rows'][0]['id'],second['rows'][0]['id'])
+        totals=list(csv.DictReader(io.StringIO(await svc.export_drilldown(self.company.id,**filters))))[-1]
+        self.assertEqual(Decimal(totals['saved_gross_profit_ex_tax']),dash['tax_basis']['gross_profit_ex_tax']['value'])
+        self.assertEqual(totals['saved_gross_profit_ex_tax_available'],'True')
+        product_csv=await svc.export_phase3(self.company.id,section='top_products',granularity='day',**filters);self.assertIn("'=Synthetic source name",product_csv)
+        self.item.cost_snapshot_available=None;await self.db.commit()
+        unknown=await repo.get_drilldown(self.company.id,limit=1,offset=0,**filters);self.assertIsNone(unknown['tax_basis']['gross_profit_ex_tax']['value'])
+        totals=list(csv.DictReader(io.StringIO(await svc.export_drilldown(self.company.id,**filters))))[-1]
+        self.assertEqual(totals['saved_gross_profit_ex_tax'],'');self.assertEqual(totals['saved_gross_profit_ex_tax_available'],'False')
+
+    async def test_detail_inclusive_exclusive_exempt_multiple_positions_and_discount(self):
+        self.item.tax_amount=0;self.item.tax_rate_snapshot=0;self.item.tax_exempt_snapshot=False;self.item.cost_snapshot_available=True;self.item.line_cost=0
+        exempt=Product(company_id=self.company.id,name='Synthetic detail exempt',selling_price='.05',cost_price='.01',tax_exempt=True,track_inventory=False,product_type='service')
+        self.db.add(exempt);await self.db.commit()
+        for inclusive in (False,True):
+            self.settings.tax_inclusive=inclusive;await self.db.commit()
+            sale,items=await self.sell(items=[SaleItemCreate(product_id=self.product.id,quantity=3,discount_amount='.01'),SaleItemCreate(product_id=exempt.id,quantity=1)])
+            await self.sales.create_refund(self.refund(sale,items[0],1),actor=self.owner)
+            dash,report=await self.summaries()
+            for section in ['top_products','top_categories','payment_methods','shop_breakdown','cashier_breakdown']:
+                for metric in ('tax_billed','net_sales_ex_tax','gross_profit_ex_tax'):
+                    self.assertTrue(all(row['tax_basis'][metric]['available'] for row in dash[section]))
+                    self.assertEqual(sum(row['tax_basis'][metric]['value'] for row in dash[section]),report['tax_basis'][metric]['value'])
+
 class BasisPolicyTests(unittest.TestCase):
     def test_zero_tax_requires_saved_evidence_and_empty_population_is_known_zero(self):
         empty=build_tax_basis({});self.assertEqual(empty['tax_billed']['value'],0)

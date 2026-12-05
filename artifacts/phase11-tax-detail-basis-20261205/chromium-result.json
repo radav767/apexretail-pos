@@ -1,0 +1,17 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "real_BO_login_navigation_API_persistence": true,
+  "original_sale": "17.25",
+  "original_partial_refund": "-5.75",
+  "net_tax": "1.50",
+  "net_ex_tax": "10.00",
+  "profit_ex_tax": "8.00",
+  "dashboard_reports_parity": true,
+  "ranked_trend_drilldown_and_actual_csv_download": true,
+  "actual_logout": true,
+  "physical_fiscal_provider_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

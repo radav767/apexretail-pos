@@ -336,8 +336,8 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Revenue/cost/profit/discount/tax/refund/credit-note metrics",
-      "evidence": "E05; E37 immutable business copies; E39 additive saved-tax-cost basis across actual dashboard/report API and Chromium/Firefox navigation, inclusive/exclusive/exempt/discount/partial/final/refund/cost availability and boundary/scope tests",
-      "remaining": "Finish explicit saved-basis presentation for legacy ranked/trend/drilldown/export paths, exact assembled production-qualified configuration and actual operator accounting/fiscal acceptance; preserve old billed field semantics and unavailable history",
+      "evidence": "E05; E37 immutable business copies; E39/E40 saved-tax-cost basis across summary/trend/ranked/grouped/paged/export APIs and actual Chromium/Firefox navigation/download, inclusive/exclusive/exempt/discount/refund/unknown-cost/boundary/scope evidence",
+      "remaining": "Exact assembled production-qualified configuration and actual operator/accounting/AT/fiscal acceptance; preserve original billed semantics and unavailable history, read-only export is not live integration",
       "external_inputs": "X04 X13",
       "completion_criterion": "Every requested report reconciles original evidence and never invents missing tax/cost history"
     },

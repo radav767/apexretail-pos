@@ -3,7 +3,7 @@ import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
-  formatDashboardMoney,
+  formatDashboardMoney, formatSavedBasis,
   type DashboardMetric,
   type DashboardPhase3Summary,
 } from "../src/dashboard.js";
@@ -226,4 +226,11 @@ test("saved tax basis is separate from legacy billed metrics and unknown profit 
   const unknown = {...known, tax_basis: {...known.tax_basis, gross_profit_ex_tax: {available: false, value: null, reason: "Saved cost unavailable", missing_persistence: "sale_items.cost_snapshot_available"}}};
   const unavailableHtml = renderToStaticMarkup(<DashboardPanel {...analyticsProps} summary={unknown} rangeKey="today" customDateFrom="" customDateTo="" selectedShopId="" onRangeChange={() => undefined} onDateFromChange={() => undefined} onDateToChange={() => undefined} onShopChange={() => undefined} />);
   assert.match(unavailableHtml, /Saved cost unavailable/);
+});
+
+
+test("detailed saved basis formats signed stored values and unavailable fields explicitly", () => {
+  const basis={contract_version: "saved-tax-cost-basis-v1" as const, tax_billed: available("-0.75"), net_sales_ex_tax: available("-5.00"), cost_of_sales: available("-1.00"), gross_profit_ex_tax: available("-4.00")};
+  assert.equal(formatSavedBasis(basis, "tax_billed", "$", 2), "$-0.75");
+  assert.equal(formatSavedBasis(undefined, "net_sales_ex_tax", "$", 2), "Unavailable");
 });

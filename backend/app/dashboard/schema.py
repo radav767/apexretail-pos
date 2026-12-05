@@ -76,12 +76,14 @@ class DashboardComparison(BaseModel):
 
 
 class DashboardTrendPoint(BaseModel):
+    tax_basis: DashboardTaxBasis
     period_start: date
     period_end: date
     metrics: DashboardPhase2Metrics
 
 
 class DashboardRankedRow(BaseModel):
+    tax_basis: DashboardTaxBasis
     id: UUID | None = None
     name: str
     revenue: Decimal
@@ -90,6 +92,7 @@ class DashboardRankedRow(BaseModel):
 
 
 class DashboardBreakdownRow(BaseModel):
+    tax_basis: DashboardTaxBasis
     key: str
     name: str
     transactions: int
@@ -114,6 +117,7 @@ class DashboardPhase3Summary(DashboardPhase2Summary):
 
 
 class DashboardSaleRow(BaseModel):
+    tax_basis: DashboardTaxBasis
     id: UUID
     receipt_number: str
     created_at: datetime

@@ -1,0 +1,56 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ TaxBasisTests.test_ranked_trend_breakdowns_pagination_and_csv_use_saved_basis _
+
+self = <test_phase11_tax_basis.TaxBasisTests testMethod=test_ranked_trend_breakdowns_pagination_and_csv_use_saved_basis>
+
+    async def test_ranked_trend_breakdowns_pagination_and_csv_use_saved_basis(self):
+        import csv, io
+        from app.dashboard.service import DashboardService
+        self.item.tax_amount=0;self.item.tax_rate_snapshot=0;self.item.tax_exempt_snapshot=False;self.item.cost_snapshot_available=True;self.item.line_cost=0
+        self.product.name='=Synthetic source name';await self.db.commit()
+        sale,items=await self.sell(quantity=3)
+        await self.sales.create_refund(self.refund(sale,items[0],1),actor=self.owner)
+        today=datetime.now(ZoneInfo('Africa/Harare')).date()
+        filters=dict(range_key='custom',date_from=today,date_to=today,shop_id=self.shop.id)
+        repo=DashboardRepository(self.db);svc=DashboardService(repo)
+        dash=await repo.get_phase3_summary(self.company.id,granularity='day',**filters)
+        self.assertEqual(dash['trends'][0]['tax_basis'],dash['tax_basis'])
+        for section in ['top_products','top_categories','payment_methods','shop_breakdown','cashier_breakdown']:
+            values=dash[section]
+            self.assertEqual(sum(row['tax_basis']['tax_billed']['value'] for row in values),dash['tax_basis']['tax_billed']['value'])
+            content=await svc.export_phase3(self.company.id,section=section,granularity='day',**filters)
+            exported=list(csv.DictReader(io.StringIO(content)))
+            self.assertTrue(all(row['saved_basis_contract']=='saved-tax-cost-basis-v1' for row in exported))
+            self.assertEqual(sum(Decimal(row['saved_net_sales_ex_tax']) for row in exported),dash['tax_basis']['net_sales_ex_tax']['value'])
+        first=await repo.get_drilldown(self.company.id,limit=1,offset=0,**filters)
+        second=await repo.get_drilldown(self.company.id,limit=1,offset=1,**filters)
+        self.assertEqual(first['tax_basis'],second['tax_basis']);self.assertEqual(first['tax_basis'],dash['tax_basis']);self.assertNotEqual(first['rows'][0]['id'],second['rows'][0]['id'])
+        totals=list(csv.DictReader(io.StringIO(await svc.export_drilldown(self.company.id,**filters))))[-1]
+        self.assertEqual(Decimal(totals['saved_gross_profit_ex_tax']),dash['tax_basis']['gross_profit_ex_tax']['value'])
+        self.assertEqual(totals['saved_gross_profit_ex_tax_available'],'True')
+>       product_csv=await svc.export_phase3(self.company.id,section='top_products',granularity='day',**filters);self.assertIn("'=Synthetic source name",product_csv)
+                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: "'=Synthetic source name" not found in 'id,name,revenue,quantity,gross_profit,saved_basis_contract,saved_tax_billed,saved_tax_billed_available,saved_net_sales_ex_tax,saved_net_sales_ex_tax_available,saved_cost_of_sales,saved_cost_of_sales_available,saved_gross_profit_ex_tax,saved_gross_profit_ex_tax_available\n5833177b-7dcc-42eb-b6bb-6378249b5ef3,Synthetic meal,12.10,5.000,12.08,saved-tax-cost-basis-v1,0.01,True,12.10,True,0.02,True,12.08,True\n'
+
+apexpos-phase11/backend/tests/test_phase11_tax_basis.py:103: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<TaxCreditRefundTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:29> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.217 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<TaxCreditRefundTests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_tax_credit_refunds.py:29> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.237 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_tax_basis.py::TaxBasisTests::test_ranked_trend_breakdowns_pagination_and_csv_use_saved_basis
+1 failed, 3 warnings in 4.27s

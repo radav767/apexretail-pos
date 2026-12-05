@@ -73,6 +73,7 @@ export type DashboardChange = {
 };
 
 export type DashboardRankedRow = {
+  tax_basis?: SavedTaxBasis;
   id: string | null;
   name: string;
   revenue: string;
@@ -81,6 +82,7 @@ export type DashboardRankedRow = {
 };
 
 export type DashboardBreakdownRow = {
+  tax_basis?: SavedTaxBasis;
   key: string;
   name: string;
   transactions: number;
@@ -100,6 +102,7 @@ export type DashboardPhase3Summary = DashboardPhase2Summary & {
     metrics: Record<string, DashboardChange>;
   };
   trends: Array<{
+    tax_basis?: SavedTaxBasis;
     period_start: string;
     period_end: string;
     metrics: DashboardPhase2Summary["metrics"];
@@ -134,11 +137,13 @@ export type DashboardDrilldownRequest = {
 };
 
 export type DashboardDrilldown = {
+  tax_basis?: SavedTaxBasis;
   total: number;
   limit: number;
   offset: number;
   metrics: DashboardPhase2Summary["metrics"];
   rows: Array<{
+    tax_basis?: SavedTaxBasis;
     id: string;
     receipt_number: string;
     created_at: string;
@@ -176,4 +181,9 @@ export function formatDashboardMoney(
   }
 
   return `${currencySymbol}${Number(metric.value).toFixed(decimalPlaces)}`;
+}
+
+
+export function formatSavedBasis(basis: SavedTaxBasis | undefined, key: "tax_billed" | "net_sales_ex_tax" | "gross_profit_ex_tax", symbol: string, places: number): string {
+  return basis ? formatDashboardMoney(basis[key], symbol, places) : "Unavailable";
 }

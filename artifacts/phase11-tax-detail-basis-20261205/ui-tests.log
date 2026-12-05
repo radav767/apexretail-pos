@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: dashboard home renders the compact financial summary and feature navigation
+ok 1 - dashboard home renders the compact financial summary and feature navigation
+  ---
+  duration_ms: 13.323417
+  ...
+# Subtest: dashboard analytics features render only their selected content
+ok 2 - dashboard analytics features render only their selected content
+  ---
+  duration_ms: 37.199226
+  ...
+# Subtest: drill-down renders totals, rows, pagination, empty, loading, and errors
+ok 3 - drill-down renders totals, rows, pagination, empty, loading, and errors
+  ---
+  duration_ms: 10.610795
+  ...
+# Subtest: unknown metrics never format as zero
+ok 4 - unknown metrics never format as zero
+  ---
+  duration_ms: 0.193651
+  ...
+# Subtest: shop choices remain available while metrics are loading
+ok 5 - shop choices remain available while metrics are loading
+  ---
+  duration_ms: 3.367998
+  ...
+# Subtest: saved tax basis is separate from legacy billed metrics and unknown profit remains unavailable
+ok 6 - saved tax basis is separate from legacy billed metrics and unknown profit remains unavailable
+  ---
+  duration_ms: 9.032953
+  ...
+# Subtest: detailed saved basis formats signed stored values and unavailable fields explicitly
+ok 7 - detailed saved basis formats signed stored values and unavailable fields explicitly
+  ---
+  duration_ms: 0.277162
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.128746

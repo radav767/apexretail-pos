@@ -298,7 +298,11 @@ class DashboardRepository:
                     SUM(net_sales) AS net_sales, SUM(cost_of_sales) AS cost_of_sales,
                     SUM(gross_profit) AS gross_profit, SUM(discounts) AS discounts,
                     SUM(original_sale_count) AS original_sale_count,
-                    SUM(known_discount_count) AS known_discount_count
+                    SUM(known_discount_count) AS known_discount_count,
+                    SUM(tax_collected) AS tax_collected,
+                    SUM(known_tax_count) AS known_tax_count,
+                    SUM(known_cost_count) AS known_cost_count,
+                    COUNT(*) AS transaction_count
                 FROM transaction_population GROUP BY bucket_start
             ), buckets AS (
                 SELECT generate_series(
@@ -315,7 +319,11 @@ class DashboardRepository:
                 COALESCE(gross_profit, 0) AS gross_profit,
                 COALESCE(discounts, 0) AS discounts,
                 COALESCE(original_sale_count, 0) AS original_sale_count,
-                COALESCE(known_discount_count, 0) AS known_discount_count
+                COALESCE(known_discount_count, 0) AS known_discount_count,
+                COALESCE(tax_collected, 0) AS tax_collected,
+                COALESCE(known_tax_count, 0) AS known_tax_count,
+                COALESCE(known_cost_count, 0) AS known_cost_count,
+                COALESCE(transaction_count, 0) AS transaction_count
             FROM buckets LEFT JOIN bucketed USING (bucket_start)
             ORDER BY buckets.bucket_start
         """), params)
@@ -335,6 +343,7 @@ class DashboardRepository:
                 "period_start": max(bucket_start, params["report_date_from"]),
                 "period_end": min(bucket_end, params["report_date_to"]),
                 "metrics": build_metrics(row),
+                "tax_basis": build_tax_basis(row),
             })
         return points
 
@@ -352,7 +361,14 @@ class DashboardRepository:
             SELECT {identity} AS id, {name} AS name,
                 COALESCE(SUM(si.line_total), 0) AS revenue,
                 COALESCE(SUM(si.quantity), 0) AS quantity,
-                COALESCE(SUM(si.line_total - si.line_cost), 0) AS gross_profit
+                COALESCE(SUM(si.line_total - si.line_cost), 0) AS gross_profit,
+                COALESCE(SUM(si.line_total + CASE WHEN tp.tax_inclusive THEN 0 ELSE si.tax_amount END), 0) AS net_sales,
+                COALESCE(SUM(si.line_cost), 0) AS cost_of_sales,
+                COALESCE(SUM(si.tax_amount), 0) AS tax_collected,
+                COUNT(*) AS transaction_count,
+                COUNT(*) FILTER (WHERE tp.known_tax_count=1 AND tp.line_basis_known=1 AND si.tax_amount IS NOT NULL
+                   AND si.tax_rate_snapshot IS NOT NULL AND si.tax_exempt_snapshot IS NOT NULL) AS known_tax_count,
+                COUNT(*) FILTER (WHERE si.cost_snapshot_available IS TRUE AND si.line_cost IS NOT NULL) AS known_cost_count
             FROM transaction_population tp
             JOIN sale_items si ON si.sale_id = tp.id {joins}
             GROUP BY {identity}
@@ -363,6 +379,7 @@ class DashboardRepository:
             "revenue": quantize_money(row["revenue"]),
             "quantity": quantize_quantity(row["quantity"]),
             "gross_profit": quantize_money(row["gross_profit"]),
+            "tax_basis": build_tax_basis(dict(row)),
         } for row in result.mappings().all()]
 
     async def _breakdown(self, params, kind):
@@ -379,7 +396,10 @@ class DashboardRepository:
                 SUM(net_sales) AS net_sales, SUM(gross_profit) AS gross_profit,
                 SUM(discounts) AS discounts,
                 SUM(original_sale_count) AS original_sale_count,
-                SUM(known_discount_count) AS known_discount_count
+                SUM(known_discount_count) AS known_discount_count,
+                SUM(cost_of_sales) AS cost_of_sales, SUM(tax_collected) AS tax_collected,
+                SUM(known_tax_count) AS known_tax_count, SUM(known_cost_count) AS known_cost_count,
+                COUNT(*) AS transaction_count
             FROM transaction_population tp {join}
             GROUP BY {key} ORDER BY net_sales DESC, name ASC
         """), params)
@@ -390,6 +410,7 @@ class DashboardRepository:
         return {
             "key": str(row["key"]), "name": row["name"],
             "transactions": int(row.get("transactions") or 0),
+            "tax_basis": build_tax_basis(row),
             "gross_sales": quantize_money(row.get("gross_sales")),
             "refunds": quantize_money(row.get("refunds")),
             "net_sales": quantize_money(row.get("net_sales")),
@@ -419,7 +440,10 @@ class DashboardRepository:
                 SUM(refunds) AS refunds, SUM(net_sales) AS net_sales,
                 SUM(gross_profit) AS gross_profit, SUM(discounts) AS discounts,
                 SUM(original_sale_count) AS original_sale_count,
-                SUM(known_discount_count) AS known_discount_count
+                SUM(known_discount_count) AS known_discount_count,
+                SUM(cost_of_sales) AS cost_of_sales, SUM(tax_collected) AS tax_collected,
+                SUM(known_tax_count) AS known_tax_count, SUM(known_cost_count) AS known_cost_count,
+                COUNT(*) AS transaction_count
             FROM transaction_population WHERE original_sale_id IS NULL
             GROUP BY key, name ORDER BY key
         """), params)
@@ -433,7 +457,10 @@ class DashboardRepository:
                 COUNT(*) AS transactions, 0 AS gross_sales,
                 SUM(refunds) AS refunds, SUM(net_sales) AS net_sales,
                 SUM(gross_profit) AS gross_profit, 0 AS discounts,
-                0 AS original_sale_count, 0 AS known_discount_count
+                0 AS original_sale_count, 0 AS known_discount_count,
+                SUM(cost_of_sales) AS cost_of_sales, SUM(tax_collected) AS tax_collected,
+                SUM(known_tax_count) AS known_tax_count, SUM(known_cost_count) AS known_cost_count,
+                COUNT(*) AS transaction_count
             FROM transaction_population WHERE original_sale_id IS NOT NULL
             GROUP BY key, name ORDER BY refunds DESC, name ASC
         """), params)
@@ -550,6 +577,7 @@ class DashboardRepository:
                     "shop_name", "payment_method", "status", "original_sale_id",
                 )},
                 "cashier_name": row.get("cashier_name") or "Unassigned cashier",
+                "tax_basis": build_tax_basis({**row, "transaction_count": 1}),
                 **{key: quantize_money(row.get(key)) for key in (
                     "gross_sales", "refunds", "net_sales", "cost_of_sales", "gross_profit",
                 )},

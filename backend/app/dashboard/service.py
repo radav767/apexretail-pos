@@ -6,6 +6,17 @@ from fastapi import HTTPException
 from app.dashboard.repository import DashboardRepository
 
 
+BASIS_KEYS = ("tax_billed", "net_sales_ex_tax", "cost_of_sales", "gross_profit_ex_tax")
+BASIS_HEADERS = ["saved_basis_contract"] + [column for key in BASIS_KEYS for column in ("saved_" + key, "saved_" + key + "_available")]
+
+
+def basis_csv(basis):
+    basis = basis or {}
+    return [basis.get("contract_version", "")] + [value for key in BASIS_KEYS for value in (
+        basis.get(key, {}).get("value"), basis.get(key, {}).get("available", False)
+    )]
+
+
 class DashboardService:
     DRILLDOWN_EXPORT_LIMIT = 10_000
     def __init__(self, repo: DashboardRepository):
@@ -56,7 +67,7 @@ class DashboardService:
                 "period_start", "period_end", "gross_sales", "refunds",
                 "net_sales", "cost_of_sales", "gross_profit", "discounts",
                 "discounts_available",
-            ])
+            ] + BASIS_HEADERS)
             for point in summary["trends"]:
                 metrics = point["metrics"]
                 writer.writerow([
@@ -65,25 +76,25 @@ class DashboardService:
                     metrics["net_sales"]["value"], metrics["cost_of_sales"]["value"],
                     metrics["gross_profit"]["value"], metrics["discounts"]["value"],
                     metrics["discounts"]["available"],
-                ])
+                ] + basis_csv(point.get("tax_basis")))
         elif section in {"top_products", "top_categories"}:
-            writer.writerow(["id", "name", "revenue", "quantity", "gross_profit"])
+            writer.writerow(["id", "name", "revenue", "quantity", "gross_profit"] + BASIS_HEADERS)
             for row in summary[section]:
                 writer.writerow([self._safe_csv(row.get(key)) for key in (
                     "id", "name", "revenue", "quantity", "gross_profit"
-                )])
+                )] + basis_csv(row.get("tax_basis")))
         else:
             writer.writerow([
                 "key", "name", "transactions", "gross_sales", "refunds",
                 "net_sales", "gross_profit", "discounts", "discounts_available",
-            ])
+            ] + BASIS_HEADERS)
             for row in summary[section]:
                 writer.writerow([
                     self._safe_csv(row.get("key")), self._safe_csv(row.get("name")),
                     row["transactions"], row["gross_sales"], row["refunds"],
                     row["net_sales"], row["gross_profit"],
                     row["discounts"]["value"], row["discounts"]["available"],
-                ])
+                ] + basis_csv(row.get("tax_basis")))
         return output.getvalue()
 
     async def export_drilldown(self, company_id, **filters):
@@ -109,7 +120,7 @@ class DashboardService:
             "payment_method", "status", "gross_sales", "refunds",
             "net_sales", "cost_of_sales", "gross_profit", "discounts",
             "discounts_available",
-        ])
+        ] + BASIS_HEADERS)
         for row in drilldown["rows"]:
             writer.writerow([
                 self._safe_csv(row.get("id")), self._safe_csv(row.get("receipt_number")),
@@ -119,7 +130,7 @@ class DashboardService:
                 row.get("gross_sales"), row.get("refunds"), row.get("net_sales"),
                 row.get("cost_of_sales"), row.get("gross_profit"),
                 row["discounts"]["value"], row["discounts"]["available"],
-            ])
+            ] + basis_csv(row.get("tax_basis")))
         totals = drilldown["metrics"]
         writer.writerow([
             "TOTAL", "", "", "", "", "", "",
@@ -127,5 +138,5 @@ class DashboardService:
             totals["net_sales"]["value"], totals["cost_of_sales"]["value"],
             totals["gross_profit"]["value"], totals["discounts"]["value"],
             totals["discounts"]["available"],
-        ])
+        ] + basis_csv(drilldown.get("tax_basis")))
         return output.getvalue()

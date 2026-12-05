@@ -151,6 +151,7 @@ def transaction_population_cte(filters: str) -> str:
             SELECT s.* FROM sales AS s WHERE {filters}
         ), item_costs AS (
             SELECT si.sale_id, COALESCE(SUM(si.line_cost), 0) AS cost_of_sales,
+                SUM(si.line_total) AS line_amount,
                 BOOL_AND(si.cost_snapshot_available IS TRUE AND si.line_cost IS NOT NULL) AS cost_known,
                 SUM(si.tax_amount) AS item_tax_amount,
                 BOOL_AND(si.tax_amount IS NOT NULL AND si.tax_rate_snapshot IS NOT NULL
@@ -164,7 +165,10 @@ def transaction_population_cte(filters: str) -> str:
                 s.receipt_number, s.cashier_name, s.shop_name_snapshot,
                 s.payment_method,
                 s.refund_method, s.refund_reason, s.status,
-                s.original_sale_id, s.discount_amount, s.created_at,
+                s.original_sale_id, s.discount_amount, s.created_at, s.tax_inclusive,
+                CASE WHEN item_costs.line_amount + CASE WHEN s.tax_inclusive
+                     THEN 0 ELSE item_costs.item_tax_amount END = s.total_amount
+                     THEN 1 ELSE 0 END AS line_basis_known,
                 CASE WHEN s.original_sale_id IS NULL
                     THEN s.total_amount ELSE 0 END AS gross_sales,
                 CASE WHEN s.original_sale_id IS NOT NULL

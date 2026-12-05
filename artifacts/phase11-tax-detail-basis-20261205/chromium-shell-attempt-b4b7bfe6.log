@@ -1,0 +1,12 @@
+chromium actual tax basis dashboard/report journey passes
+node:internal/process/promises:391
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+route.fulfill: Fetch response has been disposed
+    at /tmp/apexpos-phase11/artifacts/phase11-tax-detail-basis-20261205/shell.mjs:26:114 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v20.20.2
