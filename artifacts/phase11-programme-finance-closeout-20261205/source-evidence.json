@@ -1,0 +1,285 @@
+{
+  "reference_worktree": "/tmp/apexpos-phase11",
+  "reference_head": "95657eb8600464d9d0d019c6359a958d6c990f3c",
+  "reference_has_uncommitted_integration": true,
+  "files": {
+    "docs/PHASE11-AUDIT-2026-11-18.md": {
+      "sha256": "314adc93e1201b981ec491985571e1b7bcd830b56537e592a758c343faeeb06b",
+      "bytes": 32384
+    },
+    "docs/PHASE11-ACCEPTANCE-INVENTORY.md": {
+      "sha256": "1dea54f83723bb64568a4d04f28f23adf634a5d575e65ed3f7a73abeb96de0b8",
+      "bytes": 54324
+    },
+    "docs/PHASE11-PURCHASING-CLOSEOUT.md": {
+      "sha256": "e9e63e8f58c28073440906acd133003ed07e646bfc4a7e2da08dc9731a4a8ebf",
+      "bytes": 10326
+    },
+    "docs/PHASE11-PURCHASE-TERMS-CONTRACT.md": {
+      "sha256": "b804422d9848628f1aad97c762647fdfc8f89575be1325a67eec1ac627334c58",
+      "bytes": 9239
+    },
+    "docs/PHASE11-PARTIAL-INVOICE-V2.md": {
+      "sha256": "1e2f07bb8d23f18369dafc634e0e15b31cb5bbcd7d4e32f130d86ad1f5aac2e5",
+      "bytes": 4765
+    },
+    "docs/PHASE11-SPLIT-TENDER-POLICY.md": {
+      "sha256": "9d96f3b364d702e2ab23d55e181979df56abfddc915b1f1d6c1aeba8b0b1ae4f",
+      "bytes": 10415
+    },
+    "docs/PHASE11-SAVED-QUOTATION-PRICING.md": {
+      "sha256": "43e5afacacdd366b366df0705f4516b2d4fbf73fbb32e55be6320ed2bbfd611f",
+      "bytes": 6398
+    },
+    "docs/PHASE11-COLLECTION-REFUND-CONTRACT.md": {
+      "sha256": "a6bad576f8c7d01b7378d8dfac9021299117c7ed318bbd715c3f9c7af6d331fb",
+      "bytes": 8792
+    },
+    "backend/app/core/config.py": {
+      "sha256": "dd52b44a2f35b24a63c11184fa06b5962b8a560e3e70196a79b5d55b2141e3bf",
+      "bytes": 9830
+    },
+    "backend/app/sales/split.py": {
+      "sha256": "c47398046913ea57fbecc0fd9d8241ff0d72ddf1cbb2a10a84c93f14e2f5c16c",
+      "bytes": 7952
+    },
+    "backend/app/sales/split_refunds.py": {
+      "sha256": "a684ca87520a7e4de69c3787018e7ae18c6bdf64a06e54c9ef4c6045613ed80d",
+      "bytes": 6821
+    },
+    "backend/app/sales/split_schema.py": {
+      "sha256": "80d18b11e1b235107b8fb4a5961e2c17cf8a022593b1702d80224eaaed75dbea",
+      "bytes": 3627
+    },
+    "backend/app/sales/collection_refunds.py": {
+      "sha256": "10525aa8b8e7155d4b6a8c59d17441c5773459ac155e6e1248a2b6756cbfb013",
+      "bytes": 11920
+    },
+    "backend/app/sales/service.py": {
+      "sha256": "00971eb4ee41325bc6c8b9edcb9b81457f86ecd79ba04e574b539aa120139d11",
+      "bytes": 68607
+    },
+    "backend/app/accounting/planning.py": {
+      "sha256": "5c7b950e1e27e154a0bfe2d4201cc17026ead69c7571dc47d3865d8b488e8618",
+      "bytes": 8864
+    },
+    "backend/app/workflows/purchase_terms.py": {
+      "sha256": "6baec79074adeb2d404b429c18704daafa42f0e0c057cae3b3ac17c399244933",
+      "bytes": 9998
+    },
+    "backend/app/workflows/supplier_ledger.py": {
+      "sha256": "cfb895f4d5b21da4e22c4d45ed2b36869257b379192a27c4247dd31cd98e8a88",
+      "bytes": 21365
+    },
+    "backend/app/workflows/invoice_matching.py": {
+      "sha256": "859a070269bc2a13c7f6fc55b4d69bc246d72afbc744385a597315d7cdeb070b",
+      "bytes": 16224
+    },
+    "backend/app/workflows/return_plans.py": {
+      "sha256": "7a67416a89a0876c53b39fcea505b68d04efd3cb5fa48904cfe29b9da19b3853",
+      "bytes": 8593
+    },
+    "backend/app/workflows/router.py": {
+      "sha256": "ed4989a32c2d6c24400ad0298249852c209209ee28ffbf2d8eafbe6a6fc21aff",
+      "bytes": 7699
+    },
+    "backend/app/business_operations/saved_pricing.py": {
+      "sha256": "afd9b5ba37dec3f30e561254e1ca636f8340a3aba90264f06ff332c262d6b8b5",
+      "bytes": 11400
+    },
+    "backend/app/business_operations/quotations.py": {
+      "sha256": "b94335f1bbc876cf6727907d930ceb017cacdc8d6c3fef200d2e35049589bd0d",
+      "bytes": 12618
+    },
+    "backend/app/currencies/service.py": {
+      "sha256": "a8939086b4c0c22c82f70862e84b916975e8230f66459e8d2a5a0b2e9e97bc88",
+      "bytes": 18340
+    },
+    "backend/app/currencies/schema.py": {
+      "sha256": "60f2dc04cd1b8b3660eff191e2c9d7ce0c58d24f9dc1dc51a0d60816b787187d",
+      "bytes": 3763
+    },
+    "backend/app/dashboard/accounting.py": {
+      "sha256": "e41305b60aa435aceadb31070025b928127cfc7e6023cca279cebdcff54d540f",
+      "bytes": 7305
+    },
+    "backend/app/dashboard/schema.py": {
+      "sha256": "9aaec0697eb804710601bd33352ff7921634fbd9a70e8772d5edcfa45c2858a1",
+      "bytes": 3024
+    },
+    "backend/app/reports/schema.py": {
+      "sha256": "e4777f4e3c0aa7397462ffc08633868d9cea8b03b1feb969315df9eebebda57f",
+      "bytes": 2759
+    },
+    "backend/app/reports/repository.py": {
+      "sha256": "ccd54c89ba6137ff0f1942036af16b64a3d94af57a239d9d9ec401cd5cc20a56",
+      "bytes": 19659
+    },
+    "backend/migrations/versions/p11ah_collection_refund_journal.py": {
+      "sha256": "ed6f8a7f9e0a8005df59bca78a1f9490df05ed710f5e9e5a539b4aa3002822a7",
+      "bytes": 11773
+    },
+    "backoffice/src/pages/ReportsPage.tsx": {
+      "sha256": "3068518c67cc4690cacfaf050544c248046f126bb307353e250656ff22655d20",
+      "bytes": 18464
+    },
+    "backoffice/src/pages/StockWorkflowPanel.tsx": {
+      "sha256": "6a920c63b5d0da245473f027d84dac4779a0fc22d37ca02bf7ae00c0d3bd8377",
+      "bytes": 39368
+    },
+    "pos-web/src/App.tsx": {
+      "sha256": "8c952a3cc1c339e492b6efc2ba9b68e3a11f6af0361b21fa89ebcf317cee4aa5",
+      "bytes": 169881
+    },
+    "ops/phase11/release_guard.py": {
+      "sha256": "e619aed69f6ffc21cbc6348ef2b56691061b7326480aa677b94b9e1db998c1f6",
+      "bytes": 16915
+    },
+    "ops/phase11/test_release_guard.py": {
+      "sha256": "b702015933eeb0b4f919bab2ae009506c3d17861f1875f2defcba25eb21e09bd",
+      "bytes": 8859
+    },
+    "artifacts/phase11-full-scope-20261129/requirements.json": {
+      "sha256": "d5bffc83b3de77eeb352462d06acd7346e3ff2150de9fd0619e834481fee59dc",
+      "bytes": 53402
+    },
+    "artifacts/phase11-purchasing-closeout-20261130/COMMANDS.md": {
+      "sha256": "aa8f18b7e41d6bb5e4c0ac56f57294f181d594e531552856cd6964a4bb779f4a",
+      "bytes": 7813
+    },
+    "artifacts/phase11-collection-atomic-20261129/COMMANDS.md": {
+      "sha256": "a1ca9459aa6cee39b5a2f1cdf3483414007ba2bec1fd86a67eef6955f036900c",
+      "bytes": 10443
+    },
+    "artifacts/phase11-quotation-acceptance-20261126/COMMANDS.md": {
+      "sha256": "789efb61d23632ed961f27816182622f895ec9bedcad3c2426c11f7aa7c63a3d",
+      "bytes": 12111
+    },
+    "artifacts/phase11-programme-dispatch-20261204/CONTRACT.md": {
+      "sha256": "fe1c57fa1712626dd5760ada520050a181c436c5af78d24dba083e88ccf27ee0",
+      "bytes": 6368
+    },
+    "artifacts/phase11-programme-security-20261201/COMMANDS.md": {
+      "sha256": "d8e730084668a935faea45a936dbcb1c4f143e42c06d24e775625637d9756eb5",
+      "bytes": 3820
+    }
+  },
+  "static_findings": {
+    "split_checkout_mode": {
+      "configuration_values": [
+        "disabled",
+        "test"
+      ],
+      "default": "disabled",
+      "production_supported_value_present": false,
+      "evidence": {
+        "path": "backend/app/core/config.py",
+        "line": 68,
+        "excerpt": "split_checkout_mode: Literal['disabled','test'] = 'disabled'"
+      }
+    },
+    "collection_refund_mode": {
+      "configuration_values": [
+        "disabled",
+        "test"
+      ],
+      "default": "disabled",
+      "production_supported_value_present": false,
+      "evidence": {
+        "path": "backend/app/core/config.py",
+        "line": 69,
+        "excerpt": "collection_refund_mode: Literal['disabled','test'] = 'disabled'"
+      }
+    },
+    "purchase_terms_mode": {
+      "configuration_values": [
+        "disabled",
+        "test"
+      ],
+      "default": "disabled",
+      "production_supported_value_present": false,
+      "evidence": {
+        "path": "backend/app/core/config.py",
+        "line": 70,
+        "excerpt": "purchase_terms_mode: Literal['disabled','test'] = 'disabled'"
+      }
+    },
+    "quotation_pricing_mode": {
+      "configuration_values": [
+        "disabled",
+        "test"
+      ],
+      "default": "disabled",
+      "production_supported_value_present": false,
+      "evidence": {
+        "path": "backend/app/core/config.py",
+        "line": 71,
+        "excerpt": "quotation_pricing_mode: Literal['disabled','test'] = 'disabled'"
+      }
+    },
+    "split_collected_excess_denied": {
+      "path": "backend/app/accounting/planning.py",
+      "line": 83,
+      "excerpt": "if remaining:raise HTTPException(409,'Refund exceeds eligible original budgets; collected-credit payout needs reviewed collection allocations')"
+    },
+    "C11_credit_original_only_API": {
+      "path": "backend/app/sales/collection_refunds.py",
+      "line": 44,
+      "excerpt": "if original.payment_method!='credit' or original.original_sale_id or original.branch_id!=data.branch_id or original.base_currency_code is None:"
+    },
+    "C11_credit_original_only_SQL": {
+      "path": "backend/migrations/versions/p11ah_collection_refund_journal.py",
+      "line": 70,
+      "excerpt": "OR original.payment_method IS DISTINCT FROM 'credit' OR recv.id IS NULL"
+    },
+    "cash_credit_only_split_DTO": {
+      "path": "backend/app/sales/split_schema.py",
+      "line": 10,
+      "excerpt": "method:Literal['cash','credit']"
+    },
+    "saved_quote_exact_two_place_base": {
+      "path": "backend/app/business_operations/saved_pricing.py",
+      "line": 28,
+      "excerpt": "if result['minor_unit_places']!=2:raise HTTPException(409,'Non-two-decimal base checkout requires separate acceptance')"
+    },
+    "base_configuration_permits_zero_or_one_places": {
+      "path": "backend/app/currencies/service.py",
+      "line": 200,
+      "excerpt": "if selected.decimal_places > 2:"
+    },
+    "dashboard_billed_basis": {
+      "path": "backend/app/dashboard/accounting.py",
+      "line": 145,
+      "excerpt": "s.total_amount AS net_sales,"
+    },
+    "financial_report_explicit_tax_exclusive": {
+      "path": "backend/app/reports/schema.py",
+      "line": 84,
+      "excerpt": "net_sales_ex_tax: Decimal"
+    },
+    "quotation_sent_freezes_terms_without_delivery_proof": {
+      "path": "backend/app/business_operations/quotations.py",
+      "line": 106,
+      "excerpt": "if data.action=='sent':"
+    },
+    "full_scope_gate": {
+      "path": "ops/phase11/release_guard.py",
+      "line": 102,
+      "excerpt": "def full_scope_acceptance(plan):"
+    },
+    "no_test_only_substitution": {
+      "path": "ops/phase11/release_guard.py",
+      "line": 126,
+      "excerpt": "need(receipt.get('requested_behavior_accepted') is True and receipt.get('test_only_substitute') is False,'Sinks/exports/previews/disabled posting cannot substitute for requested acceptance')"
+    },
+    "exact_sale_refund_mutex": {
+      "path": "backend/app/sales/service.py",
+      "line": 1030,
+      "excerpt": "await assert_source_refundable(self.repo.db, data.company_id, original_sale.id)"
+    }
+  },
+  "runtime_or_production_settings_imported": false,
+  "production_database_or_configuration_inspected": false,
+  "application_tests_or_builds_run": false,
+  "provider_actions": false
+}

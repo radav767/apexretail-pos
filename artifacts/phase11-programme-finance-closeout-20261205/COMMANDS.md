@@ -1,0 +1,7 @@
+# Read-only finance closeout evidence
+
+5December2026 UTC. Baseline audit branch95657eb; source reference `/tmp/apexpos-phase11` at the same HEAD plus coordinator's uncommitted integration. Owned writes are only this directory and `docs/PHASE11-FINANCE-PRODUCTION-CLOSEOUT-2026-12-05.md`.
+
+`python3 artifacts/phase11-programme-finance-closeout-20261205/audit.py` exit0:40 public repository source/evidence hashes, all25 original B/C inventory rows, explicit mode/SQL/source/metric/static findings with line references. No Settings import, application test/build, live environment/database inspection, external network/provider or production action. Existing E23/E32/quotation0–4 evidence was read, not rerun or promoted to real-use acceptance. The script refuses a reference HEAD change during collection and records uncommitted-integration provenance.
+
+[Finite findings/ownership/completion criteria](../../docs/PHASE11-FINANCE-PRODUCTION-CLOSEOUT-2026-12-05.md). FIN-01 combined split-collected-credit cash refund is independently implementable after its new contract is reviewed; existing AH SQL intentionally rejects split originals. FIN-02 production-qualified mode needs real code/configuration support and the existing protected full-scope deployment review, not APP_ENV changes, guard removal, a new key/recovery framework, or a mode flip claimed as acceptance. No shared source, central checklist/progress, settings, financial journal or guards were edited.

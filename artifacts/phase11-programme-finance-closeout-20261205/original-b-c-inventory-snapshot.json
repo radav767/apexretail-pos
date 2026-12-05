@@ -1,0 +1,257 @@
+{
+  "reference_head": "95657eb8600464d9d0d019c6359a958d6c990f3c",
+  "inventory_sha256": "d5bffc83b3de77eeb352462d06acd7346e3ff2150de9fd0619e834481fee59dc",
+  "requirements": [
+    {
+      "id": "B01",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "Supplier records and PO drafts: selection, lines and unit costs",
+      "evidence": "E03; workflows/procurement.py",
+      "remaining": "Required field/tax/currency completeness and operational review; current core drafts exist",
+      "external_inputs": "X13",
+      "completion_criterion": "All requested PO fields persist with tenant/role scope and no stock/payment effect"
+    },
+    {
+      "id": "B13",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "PO tax/ETA and explicit frozen currency/financial terms",
+      "evidence": "E24\u2013E28 versioned terms/GRNs/lifecycle and0\u20134 native API; actual Chromium/Firefox four-place edits/pagination; E29 received-slice invoice/explicit variance/combined application backend and real-shell recovery, immutable original movement/unit/lot provenance; E30 real0\u20133 variant/lot/crate/catalog-change/tab recovery; default-disabled/test-only",
+      "remaining": "E32 completes bounded first-party0\u20133 supplier returns/partial-final credits/noncash applications with frozen rate/unit/lot/tax/ETA proof and role/branch/register/old-tab recovery; E31 explicit rounding/new documents retained. Remaining: production-supported availability/configuration, integrated full-candidate/operator/native acceptance; see finite purchasing closeout. No speculative unreceived/cross-native/settlement scope",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Approved PO preserves all requested tax/currency/ETA terms through partial receipts and supplier credits"
+    },
+    {
+      "id": "B02",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "PO approval/cancellation, version/recovery and outstanding quantities",
+      "evidence": "E03; StockWorkflowPanel.tsx",
+      "remaining": "Full configuration/role/concurrent cancel/receive acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Approval/cancel moves no stock; original recovery and remaining budget stay exact"
+    },
+    {
+      "id": "B03",
+      "status": "M",
+      "audit_row": "11B: purchase orders",
+      "requirement": "PO send/issued document and supplier communication lifecycle",
+      "evidence": "Draft/approved/receiving states exist; delivery only sink",
+      "remaining": "Implement issued/sent evidence and permitted real share/delivery with retry/recovery",
+      "external_inputs": "X02 X13",
+      "completion_criterion": "Actual requested sending path works; no sent claim from draft/save/sink"
+    },
+    {
+      "id": "B04",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "Atomic partial/final receiving through existing GRNs",
+      "evidence": "E03; E01 procurement tests",
+      "remaining": "Full business/variant/lot/unit/cost and partial failure/rollback acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Each receipt owns exactly one stock effect, no overreceipt or duplicate GRN"
+    },
+    {
+      "id": "B05",
+      "status": "U",
+      "audit_row": "11B: purchase orders",
+      "requirement": "Older receipt pagination, pending discovery, lost responses and role scopes",
+      "evidence": "E03; E01 transfer/count/workflow shells",
+      "remaining": "Final full-config large-history and accessibility acceptance",
+      "external_inputs": "X07",
+      "completion_criterion": "Older original receipts and pending requests remain discoverable, scoped and recoverable"
+    },
+    {
+      "id": "B06",
+      "status": "U",
+      "audit_row": "11B: supplier returns",
+      "requirement": "Original receipt/line-bound supplier return and exact stock budget",
+      "evidence": "E03; procurement.py supplier_return",
+      "remaining": "Complete return approval/state presentation and valuation acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "No overreturn; one atomic original-linked stock movement under concurrency"
+    },
+    {
+      "id": "B07",
+      "status": "U",
+      "audit_row": "11B: supplier returns",
+      "requirement": "Explicit supplier-return approval/reasons and reviewed lifecycle",
+      "evidence": "E27\u2013E31 stock-neutral original-request lifecycle/cancel/atomic post; E32 eight-connection mixed stock/partial invoice/credit/application races with rollback, real first-party native0\u20133 current-role/branch/register/handoff/revocation exact recovery and persisted lot attribution",
+      "remaining": "E32 closes bounded mixed eight-connection and real Chromium/Firefox native0\u20133 partial-final lot/variant/crate return, role/branch/old-tab/revocation/register-handoff recovery. No remaining domain defect in tested original scope; production-supported configuration path, integrated release/operator/native clearance remain. See finite purchasing closeout; default-disabled is not release acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Only authorized approved return changes stock once; reasons/history immutable"
+    },
+    {
+      "id": "B08",
+      "status": "U",
+      "audit_row": "11B: supplier returns",
+      "requirement": "Supplier credit/refund financial ledger and reconciliation",
+      "evidence": "E25\u2013E28 supplied ledger/old evidence pagination; E29 separate versioned received-slice invoices, explicit owner variance review and combined legacy/v2 credit applications with independent races/rollback/actual Chromium-Firefox lost responses and frozen HTML/PDF; default-disabled",
+      "remaining": "E32 closes bounded independent mixed stock/new-contract races and actual first-party0\u20133 partial-final return/credit/application, current-role/branch/register/revocation/old-tab recovery; all original budgets/documents/lot attributions reconcile. Remaining production availability/integrated/operator/native qualification and actual supplier-refund instrument if applicable; unsupported cross-native/excess-claim/settlement stays unavailable. No local entry proves payment; finite closeout governs",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Return stock and financial evidence reconcile; no payout/provider success inferred from local credit"
+    },
+    {
+      "id": "B09",
+      "status": "U",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Durable full/partial/category count drafts and resume",
+      "evidence": "E03; workflows/counts.py",
+      "remaining": "Scale/category/selected unavailable positions and full form acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Saved scope/measurements survive reload/identity safely; draft changes no stock"
+    },
+    {
+      "id": "B10",
+      "status": "U",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Movement revisions/cutoff, stale counts, recount and approval",
+      "evidence": "E03; E01 durable-count tests",
+      "remaining": "Operational movement-cutoff/recount approval acceptance in final config",
+      "external_inputs": "X13",
+      "completion_criterion": "Concurrent movement forces review/recount; approved variance posts once"
+    },
+    {
+      "id": "B11",
+      "status": "U",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Branch/warehouse/variant/batch isolation and valuation",
+      "evidence": "Existing branch/variant/batch count coverage; E03",
+      "remaining": "Map warehouse semantics to actual locations; finish held/unassigned/valuation acceptance",
+      "external_inputs": "X13",
+      "completion_criterion": "Every requested supported location/position reconciles stock and value without fabricated attribution"
+    },
+    {
+      "id": "B12",
+      "status": "U",
+      "audit_row": "11B: complete stock take",
+      "requirement": "Scanning/count sheets and complete operational count workflow",
+      "evidence": "E34 scoped count catalog/scan and durable first-party count workspace; Chromium/Firefox real authentication, response-lost draft/measurement/review/approval, saved count-sheet PDF and unchanged original bytes",
+      "remaining": "Final integrated configuration/operator/scanner/native AT/installed-device acceptance; do not treat software PDF as physical sheets",
+      "external_inputs": "X07 X13",
+      "completion_criterion": "Requested full/partial stock take can be performed and audited end to end"
+    },
+    {
+      "id": "C01",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Draft/sent/accepted/rejected/expired lifecycle and validity",
+      "evidence": "E04; quotations.py; QuotationLifecycle.tsx",
+      "remaining": "Real sent/share evidence, expiry and full operational lifecycle acceptance",
+      "external_inputs": "X02 X13",
+      "completion_criterion": "All requested states have truthful evidence; draft/revision never changes stock/payment/revenue"
+    },
+    {
+      "id": "C02",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Accepted-only conversion, stock/credit checks, exact request recovery",
+      "evidence": "E04; E01 sales/replay coverage",
+      "remaining": "Full-config conversion/revision/replay/concurrency across supported catalog changes",
+      "external_inputs": "X13",
+      "completion_criterion": "One accepted quotation creates one sale; no oversell or stale accepted terms"
+    },
+    {
+      "id": "C03",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Frozen tax/discount/unit/currency, variants/tiers/multiple positions",
+      "evidence": "E04 saved-pricing implementation is test-only",
+      "remaining": "Complete supported parity/precision and release qualification; retain gates meanwhile",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Saved acceptance and conversion agree on rounding/stock/tax/discount; no test-mode enablement shortcut"
+    },
+    {
+      "id": "C04",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Quotation documents and real email/share",
+      "evidence": "E04; E09 private snapshots/PDF; sink only",
+      "remaining": "Complete requested document presentation and actual allowed sharing/delivery",
+      "external_inputs": "X02 X03 X06",
+      "completion_criterion": "Full quotation reaches chosen recipient through commissioned path without posting a sale"
+    },
+    {
+      "id": "C05",
+      "status": "U",
+      "audit_row": "11C: quotations",
+      "requirement": "Source-name/catalog changes, older pagination and pending discovery",
+      "evidence": "E04 real-shell bounded variant/tier/catalog fixtures",
+      "remaining": "Complete all supported unit/base precision/repeated-position contracts and old-request acceptance",
+      "external_inputs": "X07 X13",
+      "completion_criterion": "Stable accepted names/amounts/proofs; unsupported cases explicitly implemented before release claims"
+    },
+    {
+      "id": "C06",
+      "status": "U",
+      "audit_row": "11C: credit checkout",
+      "requirement": "Inline customer creation preserves checkout cart/progress",
+      "evidence": "E04; checkout customer shared form",
+      "remaining": "Final full-config cancel/failure/retry/stale-context acceptance",
+      "external_inputs": "\u2014",
+      "completion_criterion": "One scoped customer after retry; cart unchanged on failure/cancel"
+    },
+    {
+      "id": "C07",
+      "status": "U",
+      "audit_row": "11C: credit checkout",
+      "requirement": "Collision-safe customer code and credit limits/approval",
+      "evidence": "Existing customer command and permission checks; E04",
+      "remaining": "Full direct API/UI/role/concurrency and credit-limit review",
+      "external_inputs": "X13",
+      "completion_criterion": "Cashier cannot grant unlimited credit or bypass limits; partial/full settlements replay once"
+    },
+    {
+      "id": "C08",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Revenue/cost/profit/discount/tax/refund/credit-note metrics",
+      "evidence": "E05; tax/credit/refund/accounting modules",
+      "remaining": "Complete required dashboard/report/UI parity and unknown historical-evidence presentation",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Every requested report reconciles original evidence and never invents missing tax/cost history"
+    },
+    {
+      "id": "C09",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Dated original tender/collection/refund, debt and shift reconciliation",
+      "evidence": "E01 ordinary real-shell persistence; E05 tender flows",
+      "remaining": "Full supported currency/shift/cutoff/returned-after-close and operator accounting acceptance",
+      "external_inputs": "X04 X13",
+      "completion_criterion": "Revenue, debt reductions, cash/change and FX remain distinct at exact report boundaries"
+    },
+    {
+      "id": "C10",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Split-tender one-sale posting and refunds/credit notes",
+      "evidence": "E05 cash/credit synthetic-only implementation; split.py503 outside test",
+      "remaining": "Implement/qualify requested cash/card/mobile/credit combinations and UI; preserve atomic proof and original-leg budgets",
+      "external_inputs": "X04",
+      "completion_criterion": "One sale owns all legs/stock; partial/final refunds after collections reconcile without duplicates"
+    },
+    {
+      "id": "C11",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Collected-credit refund/payout allocation",
+      "evidence": "E18\u2013E22 foundations; E23 actual atomic stock/debt/cash/response API and POS/BO recovery/receipt/report/shift/PDF software acceptance; default-disabled",
+      "remaining": "Release-qualify exact runtime/configuration and applicable operator/historical proof; finish approved provider/card/mobile payout contracts where required; qualify native/physical/old-client scope. Do not promote test mode",
+      "external_inputs": "X04 X07 X12 X13",
+      "completion_criterion": "One original item/stock/debt/cash owner, exact original response/receipt recovery and frozen residuals under current scope; real movement/provider/operational acceptance remains distinct"
+    },
+    {
+      "id": "C12",
+      "status": "U",
+      "audit_row": "11C: reports",
+      "requirement": "Multi-currency precision, cash change/FX and settlement date boundaries",
+      "evidence": "E04 foreign shift/concurrency; E05 accounting planner",
+      "remaining": "Complete originally supported base/foreign precisions and all payment/refund paths",
+      "external_inputs": "X04",
+      "completion_criterion": "Totals and final residuals reconcile in original/base currencies without hidden fees or join multiplication"
+    }
+  ],
+  "statuses_are_existing_authoritative_classifications_not_new_acceptance": true
+}

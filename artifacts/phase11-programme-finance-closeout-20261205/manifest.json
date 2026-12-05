@@ -1,0 +1,12 @@
+{
+  "audit_only": true,
+  "runtime_tests_or_builds_run": false,
+  "production_actions": false,
+  "files": {
+    "artifacts/phase11-programme-finance-closeout-20261205/audit.py": "8fe2645f4804e3eb616992e9b0a5dbf011bdc011b8034d3f2c6396a82e95ce7f",
+    "artifacts/phase11-programme-finance-closeout-20261205/COMMANDS.md": "0088edceb5a68ee3e09161efbbfcf05167eea3e899a06643a2d0f9cff7ab8ebd",
+    "artifacts/phase11-programme-finance-closeout-20261205/original-b-c-inventory-snapshot.json": "4f900b34f1a7f07e26e94ff8704d25d9204564b491f42e246f91e92fd31c2228",
+    "artifacts/phase11-programme-finance-closeout-20261205/source-evidence.json": "5ef2c31740b7b3266b936e8b8274d5fa4c69d6f4fe0c56dae9a8d083238e8f93",
+    "docs/PHASE11-FINANCE-PRODUCTION-CLOSEOUT-2026-12-05.md": "5ef2f603e5a7180b2ee0918f18d875a15708c789a1ab891e0f5cef19b6e52810"
+  }
+}
