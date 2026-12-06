@@ -1,0 +1,6 @@
+{
+  "synthetic_only": true,
+  "stopped_exact_retained_cluster": "/tmp/apex-phase11-release-pg-maam60hz",
+  "data_logs_original_keys_retained": true,
+  "production_changed": false
+}

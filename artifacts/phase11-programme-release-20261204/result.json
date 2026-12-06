@@ -1,0 +1,67 @@
+{
+  "actual_live_maintenance_devices_queues_clearance": false,
+  "application_peer_principal": "OSnobody / DBapex_user",
+  "final_frozen_candidate_acceptance": false,
+  "first_interruption": "after AR exit75 under genuine strict owner peer",
+  "forward_revisions": [
+    "p11as_document_mail",
+    "p11at_print_bridge_grants"
+  ],
+  "fresh_forward_service_evidence": {
+    "controls": {
+      "collections": 1,
+      "collections_amount": "4.00",
+      "debt": "8.00",
+      "net_revenue": "30.00",
+      "print_jobs": 1,
+      "retained_queues": 1,
+      "sales": 3,
+      "stock": "97.500",
+      "stock_movements": 3
+    },
+    "forward_application_accepted": true,
+    "fresh_PIN_session_does_not_resurrect_revoked_session": true,
+    "immutable_output_and_original_print_payload_identical": true,
+    "newer_sale_refund_collection_replay_exact": true,
+    "old_owner_and_cashier_credentials_still_rejected": true,
+    "production_changed": false,
+    "retained_queue_bytes_identical": true,
+    "stock_finance_controls_unchanged": true,
+    "synthetic_only": true
+  },
+  "graph_nodes": 96,
+  "head": "p11at_print_bridge_grants",
+  "newer_service_evidence": {
+    "actual_service_newer_state": true,
+    "closed_shift_cash": "47.00",
+    "controls": {
+      "collections": 1,
+      "collections_amount": "4.00",
+      "debt": "8.00",
+      "net_revenue": "30.00",
+      "print_jobs": 1,
+      "retained_queues": 1,
+      "sales": 3,
+      "stock": "97.500",
+      "stock_movements": 3
+    },
+    "immutable_pdf_sha256": "d5d329bda32da7635c6c001ebe67ce4feb29b584dec34423fdc2512d2fca853d",
+    "old_owner_and_cashier_credentials_rejected": true,
+    "real_provider_or_print_actions": false,
+    "retained_queue_sha256": "345dc4c1e6a67d33ae2b59cf5927083a9285b068ff8b74c5bf0a75d0b9f4d164",
+    "synthetic_only": true
+  },
+  "newer_state_tables_preserved": 106,
+  "old_restore_or_downgrade_performed": false,
+  "original_AQ_dump_restored_again": false,
+  "original_failed_fixture_retained": true,
+  "owner_peer_principal": "OSpostgres / DBpostgres",
+  "owner_worker_sha256": "034bf36dfe0c017c09855f0422b2140f890af02a598c421ea0e45484e84a57ba",
+  "payload_manifest_sha256": "59dc5407d75205e36f04c5bd1ff0892717d7e0f2329e75adc441c2ca5aef84d1",
+  "production_changed": false,
+  "root_owner_mapping_added": false,
+  "runner_sha256": "97f560b9a82796d6a768f4683af7a64fbc333ee378006141b226b1985399de45",
+  "snapshot_sha256": "fc11a5568852736c28def7130823189938cc75182ca49ebf8174185c48dbefa4",
+  "source_commit": "5187aee75fc57924f588eae674a58239189406bf",
+  "synthetic_only": true
+}

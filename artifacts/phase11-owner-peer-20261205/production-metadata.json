@@ -1,0 +1,24 @@
+{
+  "metadata_only": true,
+  "verified_read_only_transaction": true,
+  "database_owner_is_postgres": true,
+  "schema_owner_is_postgres": true,
+  "owner_local_rules": [
+    {
+      "method": "peer",
+      "has_explicit_user_map": false,
+      "parse_error": false
+    },
+    {
+      "method": "peer",
+      "has_explicit_user_map": false,
+      "parse_error": false
+    }
+  ],
+  "explicit_root_to_postgres_ident_mapping_present": false,
+  "ident_regex_or_parse_requires_review": false,
+  "schema_revision": "p10a_platform_management",
+  "business_rows_read": false,
+  "credentials_or_authentication_changed": false,
+  "production_deployment_performed": false
+}

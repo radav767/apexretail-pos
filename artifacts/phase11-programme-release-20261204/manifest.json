@@ -1,0 +1,21 @@
+{
+  "files": {
+    "COMMANDS.md": "2f01e2bde73318399264d041856ba41fa04a28008dd673d941050b8b166234d3",
+    "EXECUTION-HANDOFF.md": "d65aec2ea0e2d879a40a424f67be6c2557d620c5f4bcdbba4fa46267382dfb6a",
+    "RESUME-HANDOFF.md": "28f4f4b9db5735a1fb235fd8ed45003ecd1ab42e08466c73ecf4ade945c111c5",
+    "cleanup.json": "bb55bef2ebb3c865e63e0b975b8c842f8dcdb2ab6926deb5b471c10f82f643b7",
+    "newer-services.py": "0c985e81ed7d83c2f6ac7983269fda6b6ed5764b0d1ddb14f457296760cddf21",
+    "prepared-source.json": "30a109fd1cc8f08d9dfc0c9ec08f7301ca1b81693b12ec29a51667cf05c23729",
+    "qualify.py": "6fd2c3ee255c7e865c7a84282b8eb3f92127a91e26efd47c29abb4b41f2d6e23",
+    "result.json": "a9b8fe53cddf45e54cd9c0c56529ffff74b2e0b13be4c27310bc100586c791ca",
+    "resume-cleanup.json": "ec4d61c79608cc73c111deca2568dd3788e1153fd5bcfd7685eef85a5d346dcb",
+    "resume-inspect.json": "11cbdcc5d3d5a985c1c10ec21b6692d967bfba8ebff2b306feee44e0edb44834",
+    "resume-start-inspect.json": "ed8239797a01506a838f7be286319f1620df9f1d1716f38e23930ee225926d47",
+    "resume.py": "1bba8b7a8dcc74af6c1642d031776b7772aa82e1d6119e8df655db73271f2308",
+    "source-binding.json": "8768bc70813fa82ef79287ee30d659b6f679f4b5eafef6aa64165cdee03598f0"
+  },
+  "interim_rehearsal_passed": true,
+  "release_readiness_claimed": false,
+  "source_commit": "5187aee75fc57924f588eae674a58239189406bf",
+  "synthetic_only": true
+}

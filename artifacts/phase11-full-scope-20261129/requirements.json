@@ -626,8 +626,8 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Ordered populated upgrade/interruption and compatible forward recovery",
-      "evidence": "E02 earlier interruption/newer-data proof; E34 genuine restored AQ→AR→AS→AT preserves104/109prior tables/rows/guards; E37 new independent strict-peer rehearsal active",
-      "remaining": "Resolve protected root-parent/Postgres-owner peer-principal compatibility without broader HBA/privileges; prove updated ordered interruption/newer sale/refund/stock/credit/shift/revocation/output/queue forward recovery, final full candidate/runtime/static cutover and genuine live clearance",
+      "evidence": "E02 earlier forward proof; E34 genuine same-host restored-data preservation; E42 actual production metadata confirms peer-only owner boundary, protected OSpostgres worker plus strict-peer synthetic AR interruption/ASAT forward recovery preserves106CURRENT tables/newer financial/stock/shift/revocation/queue/output evidence",
+      "remaining": "Final exact assembled source/schema including AU, production-supported config/runtime/artifacts, genuine fresh recovery and live maintenance/device/queue/open-shift/write-pause/cutover/postchecks; interim5187/AT synthetic rehearsal is not final clearance",
       "external_inputs": "X12",
       "completion_criterion": "All newest sales/revocations/stock/immutable evidence survive interruption/forward repair"
     },

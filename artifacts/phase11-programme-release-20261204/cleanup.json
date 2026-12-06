@@ -1,0 +1,7 @@
+{
+  "synthetic_only": true,
+  "stopped_exact_new_cluster": "/tmp/apex-phase11-release-pg-maam60hz",
+  "original_dump_preserved": true,
+  "files_retained_for_review": true,
+  "production_services_changed": false
+}

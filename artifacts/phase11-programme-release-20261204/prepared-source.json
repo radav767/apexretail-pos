@@ -1,0 +1,15 @@
+{
+  "synthetic_only": true,
+  "execution_owner": "root coordinating agent",
+  "source_commit": "5187aee",
+  "privileged_child_execution_pending": false,
+  "rehearsal_completed": false,
+  "known_stage": "AR interruption passed; fixture bootstrap failed; exact cluster stopped",
+  "files": {
+    "qualify.py": "6fd2c3ee255c7e865c7a84282b8eb3f92127a91e26efd47c29abb4b41f2d6e23",
+    "resume.py": "1bba8b7a8dcc74af6c1642d031776b7772aa82e1d6119e8df655db73271f2308",
+    "newer-services.py": "0c985e81ed7d83c2f6ac7983269fda6b6ed5764b0d1ddb14f457296760cddf21",
+    "EXECUTION-HANDOFF.md": "d65aec2ea0e2d879a40a424f67be6c2557d620c5f4bcdbba4fa46267382dfb6a",
+    "RESUME-HANDOFF.md": "28f4f4b9db5735a1fb235fd8ed45003ecd1ab42e08466c73ecf4ade945c111c5"
+  }
+}

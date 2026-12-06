@@ -33,7 +33,7 @@ class ReleaseGuardTests(unittest.TestCase):
    root=Path(name);binary=root/'python';binary.write_text('synthetic executable')
    manifest=root/'PAYLOAD.sha256';manifest.write_text(hashlib.sha256(binary.read_bytes()).hexdigest()+'  python\n')
    plan={'payload':name,'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest()}
-   for key,path in [('runner',Path(release_guard.__file__)),('snapshot',Path(release_guard.__file__).with_name('snapshot.py')),('python',binary)]:plan[key]=str(path);plan[key+'_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+   for key,path in [('runner',Path(release_guard.__file__)),('snapshot',Path(release_guard.__file__).with_name('snapshot.py')),('owner_worker',Path(release_guard.__file__).with_name('owner_worker.py')),('python',binary)]:plan[key]=str(path);plan[key+'_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
    self.assertEqual(payload(plan),root)
    (root/'nested').mkdir();extra=root/'nested/PAYLOAD.sha256';extra.write_text('unlisted')
    with self.assertRaises(GateError):payload(plan)

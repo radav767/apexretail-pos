@@ -1,0 +1,8 @@
+{
+  "synthetic_only": true,
+  "root_to_postgres_peer_denied": false,
+  "root_to_postgres_peer_explicit_mapping_allows": true,
+  "verified_read_only": true,
+  "credentials_or_hba_changed": false,
+  "production_contacted": false
+}

@@ -1,0 +1,27 @@
+{
+  "exact_retained_cluster_stopped_evidence": "resume-cleanup.json (root execution includes absent postmaster.pid assertion)",
+  "existing_test_keys_reused_not_rotated": true,
+  "final_frozen_candidate_accepted": false,
+  "graph_nodes_verified": 96,
+  "head": "p11at_print_bridge_grants",
+  "initial_fixture_TypeError_retained_and_corrected": true,
+  "live_operational_clearance_asserted": false,
+  "old_snapshot_restored_over_newer_rows": false,
+  "owner_candidate_overlay_is_separately_pinned": true,
+  "owner_worker_sha256": "034bf36dfe0c017c09855f0422b2140f890af02a598c421ea0e45484e84a57ba",
+  "payload_manifest_sha256": "59dc5407d75205e36f04c5bd1ff0892717d7e0f2329e75adc441c2ca5aef84d1",
+  "private_state_reference": "/tmp/phase11-programme-release-state.json",
+  "production_changed": false,
+  "python_sha256": "428cc232ebb52ea6a05e1f9e5ba088ec1189dde47891dfcf824651df0c43a2ef",
+  "revisions_executed": [
+    "p11ar_accounting_outbox",
+    "p11as_document_mail",
+    "p11at_print_bridge_grants"
+  ],
+  "runner_sha256": "97f560b9a82796d6a768f4683af7a64fbc333ee378006141b226b1985399de45",
+  "scope": "interim synthetic strict-owner protected interruption and current-state forward preservation",
+  "snapshot_sha256": "fc11a5568852736c28def7130823189938cc75182ca49ebf8174185c48dbefa4",
+  "source_commit": "5187aee75fc57924f588eae674a58239189406bf",
+  "starting_snapshot_revision": "p11aq_supplier_match_source",
+  "synthetic_input_dump_sha256_verified_by_initial_root_qualifier": "ff382ca5ac6ba53def869a6c4155f60a59b1d167afdf5cec4e319a72e7052830"
+}

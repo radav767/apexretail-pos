@@ -1,0 +1,11 @@
+{
+  "synthetic_only": true,
+  "exact_retained_cluster_started_for_next_reviewed_step": true,
+  "revision": "p11ar_accounting_outbox",
+  "failed_bootstrap_left_original_rows_controls_unchanged": true,
+  "original_tables_checked": 104,
+  "AR_preparation_tables_empty": true,
+  "owner_peer_and_read_only_verified": true,
+  "original_keys_unchanged": true,
+  "production_changed": false
+}

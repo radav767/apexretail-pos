@@ -3,10 +3,9 @@
 Production execution requires protected, hash-bound evidence and actual writer fence.
 Rehearsal is restricted to a private Unix socket and synthetic database prefix.
 """
-import argparse,fcntl,hashlib,json,os,re,stat,subprocess,sys
+import argparse,fcntl,hashlib,json,os,re,stat,subprocess,sys,selectors,signal,time
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
-import psycopg2
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 from snapshot import capture,compare,PreservationError
@@ -59,11 +58,13 @@ def payload(plan):
     actual={str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() and p!=manifest}
     need(actual==expected,'Unexpected/missing payload files')
     # The runner, snapshot implementation and migration interpreter are externally pinned.
-    for field in ['runner','snapshot','python']:
+    for field in ['runner','snapshot','owner_worker','python']:
+        need(field in plan and field+'_sha256' in plan,'Pinned '+field+' identity required')
         p=Path(plan[field]);protected(p)
         need(hashlib.sha256(p.read_bytes()).hexdigest()==plan[field+'_sha256'],'Pinned executable mismatch')
     need(Path(plan['runner']).resolve()==Path(__file__).resolve(),'Wrong runner identity')
     need(Path(plan['snapshot']).resolve()==Path(__file__).with_name('snapshot.py').resolve(),'Wrong snapshot identity')
+    need(Path(plan['owner_worker']).resolve()==Path(__file__).with_name('owner_worker.py').resolve(),'Wrong owner worker identity')
     return root
 
 def recovery(plan):
@@ -129,6 +130,86 @@ def write_private(path,data):
     fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
     with os.fdopen(fd,'w') as f:json.dump(data,f,indent=2,default=str);f.flush();os.fsync(f.fileno())
 
+
+class OwnerSession:
+    """Root owns evidence/clearance; the fixed worker alone holds owner DB rights."""
+    def __init__(self, plan, production, out):
+        self.plan=plan;self.production=production;self.out=out;self.process=None;self.log=None
+
+    def request(self, value):
+        raw=json.dumps(value,separators=(',', ':')).encode()+b'\n'
+        need(len(raw)<=8*1024*1024,'Owner request resource bound exceeded')
+        need(self.process is not None and self.process.poll() is None,'Owner worker unavailable')
+        self.process.stdin.write(raw);self.process.stdin.flush()
+        result=bytearray();deadline=time.monotonic()+300
+        with selectors.DefaultSelector() as selector:
+            selector.register(self.process.stdout,selectors.EVENT_READ)
+            while True:
+                remaining=deadline-time.monotonic()
+                need(remaining>0,'Owner snapshot timeout; preserve state and inspect private evidence')
+                need(selector.select(remaining),'Owner snapshot timeout; preserve state')
+                block=os.read(self.process.stdout.fileno(),65536)
+                need(bool(block),'Owner worker closed unexpectedly; inspect private evidence')
+                result.extend(block)
+                need(len(result)<=128*1024*1024,'Owner response resource bound exceeded')
+                if b'\n' in block:
+                    need(result.endswith(b'\n') and result.count(b'\n')==1,'Invalid owner framing')
+                    reply=json.loads(result)
+                    need(isinstance(reply,dict),'Invalid owner response')
+                    need('error' not in reply,'Owner worker blocked: '+str(reply.get('error','unknown')))
+                    return reply
+
+    def __enter__(self):
+        self.log=(self.out/'owner-worker.log').open('x');os.chmod(self.log.name,0o600)
+        command=['/usr/sbin/runuser','-u','postgres','--','/usr/bin/env','-i',
+                 'PATH=/usr/local/bin:/usr/bin:/bin','HOME=/tmp','PYTHONDONTWRITEBYTECODE=1',
+                 self.plan['python'],self.plan['owner_worker']]
+        try:
+            self.process=subprocess.Popen(command,cwd='/tmp',stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                                          stderr=self.log,start_new_session=True)
+            self.before=self.request({'operation':'start','connection':{
+                'scope':'production' if self.production else 'rehearsal',
+                **{key:self.plan[key] for key in ['database','socket','port']}}})['snapshot']
+            return self
+        except BaseException:
+            self.__exit__(*sys.exc_info());raise
+
+    def capture(self, columns):
+        return self.request({'operation':'capture','columns':columns})['snapshot']
+
+    def __exit__(self, *_):
+        if self.process is not None:
+            if self.process.stdin:
+                try:self.process.stdin.close()
+                except (BrokenPipeError,OSError):pass
+            try:self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                os.killpg(self.process.pid,signal.SIGTERM)
+                try:self.process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    os.killpg(self.process.pid,signal.SIGKILL);self.process.wait(timeout=5)
+            if self.process.stdout:self.process.stdout.close()
+        if self.log:self.log.close()
+
+
+def owner_migration(plan, root, env, log, timeout):
+    # Both rehearsal and production use the production owner principal. Never
+    # widen pg_ident/HBA or grant root/application ownership to make a test pass.
+    command=['/usr/sbin/runuser','-u','postgres','--','/usr/bin/env','-i',
+             *[f'{key}={value}' for key,value in env.items()],plan['python'],'-m','alembic',
+             'upgrade',plan['_target_revision']]
+    process=subprocess.Popen(command,cwd=root/'backend',env={'PATH':'/usr/bin:/bin','HOME':'/tmp'},
+                             stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    try:
+        return process.wait(timeout=timeout)
+    except BaseException:
+        if process.poll() is None:
+            os.killpg(process.pid,signal.SIGTERM)
+            try:process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=5)
+        raise
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plan',required=True);p.add_argument('--plan-sha256',required=True);p.add_argument('--clearance',required=True);p.add_argument('--output',required=True);p.add_argument('--rehearse',action='store_true');p.add_argument('--interrupt-after',type=int);a=p.parse_args()
     need(os.geteuid()==0,'Protected owner runner requires root')
@@ -149,19 +230,11 @@ def main():
     fd=os.open(lock,os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);protected(lock,True)
     with os.fdopen(fd,'a') as lockfile:
         fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        conn=psycopg2.connect(dbname=plan['database'],user='postgres',host=plan['socket'],port=plan['port'],application_name='phase11_protected_owner',options='-c default_transaction_read_only=on -c statement_timeout=180000 -c lock_timeout=5000 -c timezone=UTC')
-        try:
-            conn.set_session(readonly=True,isolation_level='REPEATABLE READ')
-            with conn.cursor() as c:
-                c.execute('SELECT current_database(),current_user');need(c.fetchone()==(plan['database'],'postgres'),'Owner database identity mismatch')
-                c.execute("SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname=current_database()");need(c.fetchone()[0]=='postgres','Unexpected database owner')
-                c.execute("SELECT pg_get_userbyid(nspowner) FROM pg_namespace WHERE nspname='public'");need(c.fetchone()[0]=='postgres','Unexpected schema owner')
-                c.execute("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid() AND backend_type='client backend'");need(c.fetchone()[0]==0,'Other database writers/connections present')
-                c.execute('SELECT pg_try_advisory_lock(1100110011)');need(c.fetchone()[0],'Another migration owns database lock')
-            before=capture(conn)
+        with OwnerSession(plan,production,out) as owner:
+            before=owner.before
             need(before['app_role'] is not None and before['app_role']['connect'] is False and before['app_role']['schema_create'] is False,'App connection/DDL fence required')
             need(before['open_shifts']==load(a.clearance)['open_shifts'],'Open-shift inventory changed')
-            write_private(out/'before.json',before);conn.rollback()
+            write_private(out/'before.json',before)
             cfg=Config(str(root/'backend/alembic.ini'));cfg.set_main_option('script_location',str(root/'backend/migrations'));graph=ScriptDirectory.from_config(cfg)
             ordered=list(reversed(list(graph.iterate_revisions(HEAD,START))));ids=[r.revision for r in ordered]
             need(before['revision'] in [START,*ids],'Unknown starting/interrupted revision')
@@ -177,18 +250,15 @@ def main():
                 # Capture table/column scope from this attempt, preserving all current revocations.
                 with (out/f'{i:02d}-migration.log').open('x') as log:
                     os.chmod(log.name,0o600)
-                    command=[plan['python'],'-m','alembic','upgrade',revision]
-                    if production:command=['/usr/sbin/runuser','-u','postgres','--','/usr/bin/env','-i',*[f'{k}={v}' for k,v in env.items()],*command]
-                    result=subprocess.run(command,cwd=root/'backend',env=env,stdout=log,stderr=subprocess.STDOUT,timeout=min(180,remaining))
-                need(result.returncode==0,'Migration failed; preserve state and resume forward only')
-                conn.rollback();after=capture(conn,before['columns']);compare(before,after);need(after['revision']==revision,'Revision mismatch');conn.rollback()
+                    result=owner_migration({**plan,'_target_revision':revision},root,env,log,min(180,remaining))
+                need(result==0,'Migration failed; preserve state and resume forward only')
+                after=owner.capture(before['columns']);compare(before,after);need(after['revision']==revision,'Revision mismatch')
                 completed.append(revision);write_private(out/f'{i:02d}-preserved.json',{'revision':revision,'preserved':True})
                 if a.interrupt_after is not None and len(completed)==a.interrupt_after:
                     write_private(out/'interrupted.json',{'completed':completed,'schema':revision,'downgrade_allowed':False});return 75
-            after=capture(conn,before['columns']);compare(before,after);need(after['revision']==HEAD,'Final head mismatch')
+            after=owner.capture(before['columns']);compare(before,after);need(after['revision']==HEAD,'Final head mismatch')
             write_private(out/'complete.json',{'commit':plan['commit'],'head':HEAD,'completed':completed,'preserved':True,'deployment_performed':False})
             print('Guarded migrations/preservation passed; no application switch or data restore performed')
-        finally:conn.rollback();conn.close()
     return 0
 if __name__=='__main__':
     try:raise SystemExit(main())

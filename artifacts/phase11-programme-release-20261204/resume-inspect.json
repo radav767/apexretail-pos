@@ -1,0 +1,9 @@
+{
+  "synthetic_only": true,
+  "stopped_exact_retained_cluster": true,
+  "source_revision_evidence": "p11ar_accounting_outbox",
+  "actual_SQL_review_still_required": true,
+  "original_key_material_reused_not_rotated": true,
+  "existing_private_key_and_public_ring_match": true,
+  "public_keyring_sha256": "2d767b8a0590daabc71be95ec29aeabb90cd69c3578d541770e7b20e4c6299df"
+}
