@@ -1,0 +1,18 @@
+{
+  "base_commit": "473d95e",
+  "source_sha256": {
+    "backend/app/main.py": "6005820a60e764ad4976fb4897a0c8bb0a712b4987bb4eb95a0d4ff98065f99b",
+    "backend/app/workflows/documents.py": "eba71108936f529404d03df33fa8e4580830f78b5e366b693d47049d255661ce",
+    "backend/app/workflows/presentation_service.py": "2a8541457748a60652b23e43b5e94136c9b6cbb85359bc3c59c74737ee522f7f",
+    "backend/app/workflows/recovery.py": "352f29ef4bdf851c4ae50fc54e2f1e3244615d8f30a873196cdf93d69cb9d3b0",
+    "backend/app/workflows/dispatch_presentation.py": "9a17e3f5cf63b131b289fa69755239fa7e3245c48558361b5d9ee04fbbd5ca22",
+    "backend/app/workflows/media_monochrome.py": "5e4348a1140e4cd9ddc09569a27536ebe26f0d34f504d16ad6b733e477de9525",
+    "backoffice/src/pages/StockWorkflowPanel.tsx": "527bbb3364412ed8f3e93ba127dec25afe929d0b21926f1f30d7114e65d8d71a",
+    "backoffice/src/pages/workflowCommands.ts": "fddd8063f772ec2fa2a211de2c5361ecdeb1cd4d7b201e4bc041ed74df0dc97c",
+    "backoffice/src/documentDesign/DeliveryNotePanel.tsx": "f58c1b6fbb66348937539cdac64e2f4ad0197fb9697b0570a5c11644a3b75aa1",
+    "backoffice/src/documentDesign/MonochromeLogoPanel.tsx": "bcff9ffd573359ec2f6a77c291d3ac0a3e61ec433ce2b11b6948be4d74065eb8"
+  },
+  "production_changed": false,
+  "mode_defaults_changed": false,
+  "historical_documents_rewritten": false
+}

@@ -1,0 +1,6 @@
+{
+  "backend/app/main.py": "c18a69e238dd8c11fe7578265e4c901c3ee44153d0f0fa03c8c7b429b60b7b6a",
+  "backend/app/workflows/recovery.py": "58669fb6599a5040bee1aa00248cc14b4b11fdaccdd2c1895648cd934e876043",
+  "backoffice/src/pages/workflowCommands.ts": "10c6b83071bcc273d8f3fe4dd8262d16ab2a52441f8006db796e53941a009fce",
+  "backoffice/src/pages/StockWorkflowPanel.tsx": "918135b6fa71978f3092674394919099433de72e1770116cbe935b09de652afa"
+}

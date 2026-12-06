@@ -1,0 +1,12 @@
+{
+  "worktree": "/tmp/apexpos-phase11-programme-docs",
+  "ownership": "dedicated sources only; shared wiring coordinator-owned",
+  "sha256": {
+    "backend/app/workflows/dispatch_presentation.py": "9a17e3f5cf63b131b289fa69755239fa7e3245c48558361b5d9ee04fbbd5ca22",
+    "backend/app/workflows/presentation_service.py": "2a8541457748a60652b23e43b5e94136c9b6cbb85359bc3c59c74737ee522f7f",
+    "backend/tests/test_phase11_dispatch_document.py": "08d4dedf4c71566049ef03e8666eeb1e10dfb789234374c6b9a32df157bc4b42",
+    "backend/tests/test_phase11_dispatch_document_api.py": "cb44de588f4fac7f74c5613c803eb0343eecb639d11fbc7da3b6779c3a1113aa",
+    "backend/tests/test_phase11_business_documents.py": "c5cfa23261d1a6823675621dacd29834d82533fdab6d08fcec1497cf4efc1f07",
+    "backoffice/src/documentDesign/DeliveryNotePanel.tsx": "f58c1b6fbb66348937539cdac64e2f4ad0197fb9697b0570a5c11644a3b75aa1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "real_BO_login_navigation_API_persistence": true,
+  "monochrome_original_dimensions": [
+    40,
+    20
+  ],
+  "explicit_derivative_selection": true,
+  "exact_lost_response_and_real_logout_other_tenant_original_owner_recovery": true,
+  "original_private_logo_template_HTML_PDF_unchanged": true,
+  "stock": "99",
+  "original_pdf_sha256": "83e7afa3e30b85566f759f3826327d154a422664e3c8152288e6ed6ade2cf066",
+  "SYSTEM_brand_unchanged": true,
+  "physical_printer_provider_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

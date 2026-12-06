@@ -14,7 +14,9 @@ from app.accounting.foundation import MappingInput,PrepareInput
 from .design_schema import DesignInput
 from .presentation_schema import PresentationInput
 from app.dispatch.schema import Create as DispatchCreate,Transition as DispatchTransition,Enable as DispatchEnable
+from .media_monochrome import MonochromeInput
 INPUTS={
+ "media_monochrome":MonochromeInput,
  'po_issue':POIssueInput,
  'dispatch_policy':DispatchEnable,'dispatch_create':DispatchCreate,**{'dispatch_'+action:DispatchTransition for action in ('pick','pack','assign','dispatch','deliver','cancel')},
  'document_presentation':PresentationInput,
@@ -92,7 +94,7 @@ class RecoveryService(WorkflowService):
                 elif committed.kind=='po_receive':self.authorize(data.company_id,'inventory_receive');self.costs(data.company_id)
                 elif committed.kind=='supplier_return':self.authorize(data.company_id,'inventory_adjust');self.costs(data.company_id)
                 elif committed.kind.startswith('count_'):self.authorize(data.company_id,'inventory_count',owner=committed.kind in {'count_approve','count_reject'})
-                elif committed.kind in {'template_publish','template_design_publish','media_upload','media_retention'}:self.authorize(data.company_id,'business_settings_manage',owner=True)
+                elif committed.kind in {'template_publish','template_design_publish','media_upload','media_retention','media_monochrome'}:self.authorize(data.company_id,'business_settings_manage',owner=True)
                 elif committed.kind=='document_presentation':
                     await PresentationService(self.db,self.actor).authority(original)
                 elif committed.kind=='po_issue':await POIssueService(self.db,self.actor).approval(data.company_id,original.po_id,original.approval_request_id)

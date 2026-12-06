@@ -214,3 +214,6 @@ app.include_router(
     sales_router,
     prefix="/api",
 )
+
+from app.workflows.media_monochrome import router as media_monochrome_router
+app.include_router(media_monochrome_router,prefix="/api")

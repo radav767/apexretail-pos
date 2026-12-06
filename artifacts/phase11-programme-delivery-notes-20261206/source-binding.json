@@ -1,0 +1,11 @@
+{
+  "source_root_commit": "a301544966747320163cee15e136022d2830b6ce",
+  "immutable_dispatch_source_commit": "603d430610d73b64f026d24a080e523fc69f0e65",
+  "source_overlay_sha256": {
+    "backend/app/workflows/dispatch_presentation.py": "9a17e3f5cf63b131b289fa69755239fa7e3245c48558361b5d9ee04fbbd5ca22",
+    "backend/app/workflows/presentation_service.py": "2a8541457748a60652b23e43b5e94136c9b6cbb85359bc3c59c74737ee522f7f",
+    "backend/tests/test_phase11_dispatch_document_api.py": "cb44de588f4fac7f74c5613c803eb0343eecb639d11fbc7da3b6779c3a1113aa"
+  },
+  "runtime_copy": "/tmp/apex-phase11-delivery-note-runtime-sqda6361",
+  "synthetic_only": true
+}

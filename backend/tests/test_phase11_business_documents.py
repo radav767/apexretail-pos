@@ -46,7 +46,7 @@ class BusinessDocumentTests(unittest.IsolatedAsyncioTestCase):
     async def test_unknown_legacy_missing_journal_and_mismatched_purpose_do_not_render(self):
         await self.copy({**self.body,'source_id':str(self.sale.id)},409)
         await self.copy({**self.body,'purpose':'customer_credit_note'},422)
-        await self.copy({**self.body,'purpose':'delivery_note','source_kind':'dispatch_transition'},503)
+        await self.copy({**self.body,'purpose':'delivery_note','source_kind':'dispatch_transition'},404)
         from app.workflows import presentation_sources
         original=presentation_sources.validate_movements
         def missing(*args,**kwargs):return original(args[0],args[1],[],**kwargs)

@@ -11,7 +11,7 @@ from .core import WorkflowService,atomic
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def digest(value):return hashlib.sha256(value.encode('utf8')).hexdigest()
 def text(value):return html.escape('Unavailable' if value is None else str(value),quote=True)
-PERMISSIONS={'sale':'sales_receipt_reprint','quotation':'quotations_manage','purchase_order':'inventory_receive','supplier_receipt':'inventory_receive','supplier_return':'inventory_adjust','count_sheet':'inventory_count','supplier_invoice':'business_settings_manage','supplier_credit':'business_settings_manage','supplier_application':'business_settings_manage','supplier_invoice_v2':'business_settings_manage','supplier_application_v2':'business_settings_manage'}
+PERMISSIONS={'sale':'sales_receipt_reprint','quotation':'quotations_manage','purchase_order':'inventory_receive','supplier_receipt':'inventory_receive','supplier_return':'inventory_adjust','count_sheet':'inventory_count','supplier_invoice':'business_settings_manage','supplier_credit':'business_settings_manage','supplier_application':'business_settings_manage','supplier_invoice_v2':'business_settings_manage','supplier_application_v2':'business_settings_manage','dispatch_transition':'dispatch_manage'}
 
 def render(template,snapshot):
     if template.get("layout_version")==3:

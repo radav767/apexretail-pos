@@ -676,7 +676,7 @@
       "status": "U",
       "audit_row": "11G: dispatch",
       "requirement": "Pick/pack/source location/driver/vehicle/notes/status/POD/history/reports",
-      "evidence": "E37 original source location/allocation/pick/pack/driver/vehicle/status/operator POD, immutable event history and paginated reports; real Chromium/Firefox original-body/byte recovery across actual logout/other tenant",
+      "evidence": "E37 original source location/allocation/pick/pack/driver/vehicle/status/operator POD, immutable event history and paginated reports; real Chromium/Firefox original-body/byte recovery across actual logout/other tenant; E45 original immutable-event delivery-note/source/output/API and shared permission/recovery integration; first-party note-role journeys remain pending",
       "remaining": "Actual operator/AT/installed/source/document-purpose acceptance; operator attestation is not provider tracking or witnessed physical delivery",
       "external_inputs": "X13",
       "completion_criterion": "Operator can complete requested delivery flow and inspect immutable history"
@@ -856,7 +856,7 @@
       "status": "U",
       "audit_row": "11L: document designer",
       "requirement": "Private logo upload/resize/alignment/monochrome raster",
-      "evidence": "E09 private validation/retention; E36 actual private synthetic-logo upload, original response recovery and sized new styled HTML/PDF; SYSTEM art remains separate",
+      "evidence": "E09 private validation/retention; E36 actual private synthetic-logo upload, original response recovery and sized new styled HTML/PDF; SYSTEM art remains separate; E45 explicit private monochrome derivative, bounds/quota/identity/cancellation/races and actual two-browser lost-response/logout/tenant recovery/explicit new-template selection preserve original media/HTML/PDF",
       "remaining": "Full supported tenant-logo/thermal/physical output and operator acceptance; no physical rendering inferred from preview",
       "external_inputs": "X06 X07",
       "completion_criterion": "Tenant-private validated image renders requested size/alignment/monochrome safely"
@@ -866,8 +866,8 @@
       "status": "U",
       "audit_row": "11L: document designer",
       "requirement": "Font/layout preview and A4/multi-document designer",
-      "evidence": "E36 separately versioned bounded designer; pinned embedded DejaVu Sans/font-size/line-height/margin/alignment controls, actual Chromium/Firefox BO private-logo/upload/parent-version/lost-response/other-tenant/original HTML/PDF/font-preview acceptance; E37 immutable original customer invoice and partial/final credit-note copies from genuine source journals, actual 2browser body/PDF/tenant/catalog/stock100 acceptance",
-      "remaining": "Complete original delivery-note/PO issue/send source purposes, configured delivery and full operator/native/physical supported document coverage; no fiscal/payment/POD claim from a copy",
+      "evidence": "E36 separately versioned bounded designer; pinned embedded DejaVu Sans/font-size/line-height/margin/alignment controls, actual Chromium/Firefox BO private-logo/upload/parent-version/lost-response/other-tenant/original HTML/PDF/font-preview acceptance; E37 immutable original customer invoice and partial/final credit-note copies from genuine source journals, actual 2browser body/PDF/tenant/catalog/stock100 acceptance; E43 approved-PO issue/PDF recovery; E45 original event-scoped delivery-note software",
+      "remaining": "Finish delivery-note owner/restricted-operator first-party journeys, commissioned real email/recipient delivery, exact final profile and actual operator/native/physical supported output coverage; a copy is not fiscal/payment/provider/POD acceptance",
       "external_inputs": "X06 X13",
       "completion_criterion": "Requested document types can be designed/previewed/rendered without scripts/remote fetch or missing financial evidence"
     },

@@ -1,0 +1,11 @@
+{
+  "source_root_commit": "d42027df40a6e6d22f706b37f458ceeb467cb37d",
+  "source_overlay_sha256": {
+    "backend/app/workflows/media_monochrome.py": "5e4348a1140e4cd9ddc09569a27536ebe26f0d34f504d16ad6b733e477de9525",
+    "backend/tests/test_phase11_media_monochrome.py": "7517250087c9b991e035a5709d137f175f331617b40f0f26da23ca28e6e7f331",
+    "backend/tests/test_phase11_media_monochrome_api.py": "743a4f63a6a27d06696031f7ad1354e650ce667cc8ac5a6e6ec63ad697ea7af9"
+  },
+  "runtime_copy": "/tmp/apex-phase11-monochrome-runtime-a6lhj8md",
+  "synthetic_only": true,
+  "returncode": 0
+}
