@@ -1,3 +1,4 @@
+import TenderFlowPanel from "../reports/TenderFlowPanel";
 import type { SavedTaxBasis } from "../dashboard";
 import ReconciliationExport from "../../../pos-web/src/reports/ReconciliationExport";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -258,6 +259,7 @@ export default function ReportsPage({
   return (
     <div className="reports-page">
       <ReconciliationExport key={companyId} companyId={companyId} client={api}/>
+      <TenderFlowPanel key={`payments:${companyId}`} companyId={companyId}/>
       <section className="reports-toolbar">
         <div>
           <h2>Sales Report</h2>
@@ -358,7 +360,7 @@ export default function ReportsPage({
         <article><span>Net profit excluding tax</span><strong>{!financial.tax_basis?.gross_profit_ex_tax.available ? "Unavailable (saved tax/cost evidence required)" : currency.format(Number(financial.net_profit_ex_tax))}</strong><small>Revenue excluding tax, less recorded costs and expenses</small></article>
         <article><span>Cash Settlements</span><strong>{currency.format(Number(financial.cash_settlements))}</strong><small>Customer credit cash received</small></article>
         <article><span>Cash Expenses</span><strong>{currency.format(Number(financial.cash_expenses))}</strong><small>Cash paid out for expenses</small></article>
-        <article><span>Expected Cash Movement</span><strong>{currency.format(Number(financial.expected_cash_movement))}</strong><small>Cash sales plus settlements less cash expenses</small></article>
+        <article><span>Legacy billed cash measure</span><strong>{currency.format(Number(financial.expected_cash_movement))}</strong><small>Cash-method billed sales plus collections less expenses. Use recorded payments above for split/refund/native cash reconciliation.</small></article>
       </section>}
 
       <section className="reports-panel">

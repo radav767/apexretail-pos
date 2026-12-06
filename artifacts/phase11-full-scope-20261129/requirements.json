@@ -346,7 +346,7 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Dated original tender/collection/refund, debt and shift reconciliation",
-      "evidence": "E01 ordinary real-shell persistence; E05 tender flows",
+      "evidence": "E01 ordinary real-shell persistence; E05 tender flows; E44 real Backoffice payment/debt reader and cost-permission boundary",
       "remaining": "Full supported currency/shift/cutoff/returned-after-close and operator accounting acceptance",
       "external_inputs": "X04 X13",
       "completion_criterion": "Revenue, debt reductions, cash/change and FX remain distinct at exact report boundaries"

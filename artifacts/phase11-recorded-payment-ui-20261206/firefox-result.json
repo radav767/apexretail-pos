@@ -1,0 +1,17 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "synthetic_only": true,
+  "real_BO_login_navigation_API_persistence": true,
+  "original_sale": "17.25",
+  "partial_refund": "-5.75",
+  "native_cash_net": "11.50",
+  "saved_tax": "1.50",
+  "saved_cost": "2.00",
+  "actual_lost_old_identity_response_retired": true,
+  "other_tenant_empty": true,
+  "actual_logout": true,
+  "physical_provider_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

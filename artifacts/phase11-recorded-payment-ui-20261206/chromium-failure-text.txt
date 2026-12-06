@@ -1,0 +1,104 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Sales Reports
+
+Live data from ApexPOS POS
+
+Refresh
+Reconciliation snapshot
+
+Read-only CSV/JSON bundle or XLSX workbook. XLSX values are literal text to preserve decimal precision; review/import them explicitly in your accounting tool. Revenue, tax, payments, collections, debt, refunds, change and FX variance remain separate. No posting or live accounting integration.
+
+All authorized branches; employees remain scoped to their branch. UTC start inclusive, end exclusive; maximum 366 days and 10,000 events/receipts.
+
+Export start (UTC)
+Export end (UTC)
+Download reconciliation snapshot
+Download reconciliation XLSX
+
+Recorded payments and debt
+
+This separate payment period uses UTC start inclusive and end exclusive. Sales, collections and returns keep their original event dates. Recorded accounting does not confirm provider transactions or a physical cash count.
+
+Payment report start (UTC)Payment report end (UTC)Read recorded payments
+Sales Report
+
+Review sales, costs, profits, cashiers and product performance.
+
+Date from
+Date to
+Run Report
+Today
+This Month
+Last 30 Days
+Print Report
+Total Sales
+$0.00
+Gross sales for the selected period
+Transactions
+0
+Completed sales
+Cost of Sales
+$0.00
+Recorded product cost
+Gross Profit
+$0.00
+Sales less product cost
+Average Sale
+$0.00
+Average transaction value
+Operating Expenses
+$0.00
+Posted gross expenses; excluded from sales revenue
+Billed margin less expenses
+$0.00
+Includes billed tax; see profit excluding tax below
+Net tax billed
+$0.00
+Sale tax less refunded tax
+Net sales excluding tax
+$0.00
+Gross profit excluding tax
+$0.00
+Net profit excluding tax
+$0.00
+Revenue excluding tax, less recorded costs and expenses
+Cash Settlements
+$0.00
+Customer credit cash received
+Cash Expenses
+$0.00
+Cash paid out for expenses
+Legacy billed cash measure
+$0.00
+Cash-method billed sales plus collections less expenses. Use recorded payments above for split/refund/native cash reconciliation.
+Cashier Performance
+
+Sales attributed to each employee.
+
+CASHIER	TRANSACTIONS	SALES	COST	PROFIT
+No cashier data for this period.
+Product Performance
+
+Quantity sold, revenue, cost and profit.
+
+PRODUCT	QUANTITY	SALES	COST	PROFIT
+No product sales for this period.

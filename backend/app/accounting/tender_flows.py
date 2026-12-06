@@ -7,6 +7,7 @@ from app.auth.dependencies import get_auth_actor
 from app.db.session import get_db
 from app.workflows.core import WorkflowService
 from app.printing.service import permit
+from app.employees.permissions import has_permission
 from app.financial_access import enforce_actor_branch
 from app.models import Branch,CashierShift
 
@@ -67,9 +68,11 @@ raw AS (
  CASE WHEN method='cash' THEN converted_tender-converted_change-converted_net END tender_change_variance,
  CASE WHEN method='cash' THEN converted_tender-converted_change END drawer_valuation FROM converted),
 page AS (SELECT * FROM events ORDER BY occurred_at,event_id LIMIT :limit OFFSET :offset),
-costs AS (SELECT i.sale_id,sum(i.line_cost) cost,count(*) FILTER(WHERE i.line_cost IS NULL) unknown FROM sale_items i JOIN scoped_sales s ON s.id=i.sale_id GROUP BY i.sale_id),
+costs AS (SELECT i.sale_id,sum(i.line_cost) cost,count(*) FILTER(WHERE i.line_cost IS NULL OR i.cost_snapshot_available IS NOT TRUE) unknown,
+ count(*) FILTER(WHERE i.tax_amount IS NULL OR i.tax_rate_snapshot IS NULL OR i.tax_exempt_snapshot IS NULL) unknown_tax,sum(i.tax_amount) item_tax FROM sale_items i JOIN scoped_sales s ON s.id=i.sale_id GROUP BY i.sale_id),
 revenue AS (SELECT s.base_currency_code base_code,count(*) receipts,sum(s.total_amount) billed,sum(s.tax_amount) tax,sum(c.cost) cost,
- count(*) FILTER(WHERE c.cost IS NULL OR c.unknown>0) unknown_cost_receipts FROM scoped_sales s LEFT JOIN costs c ON c.sale_id=s.id GROUP BY s.base_currency_code),
+ count(*) FILTER(WHERE c.cost IS NULL OR c.unknown>0) unknown_cost_receipts,
+ count(*) FILTER(WHERE c.sale_id IS NULL OR c.unknown_tax>0 OR c.item_tax IS DISTINCT FROM s.tax_amount) unknown_tax_receipts FROM scoped_sales s LEFT JOIN costs c ON c.sale_id=s.id GROUP BY s.base_currency_code),
 totals AS (SELECT base_code,method,count(*) event_count,sum(applied_base) applied_base,sum(debt_delta) debt_delta,sum(drawer_valuation) FILTER(WHERE NOT unknown_provenance) known_drawer_valuation,
  sum(allocation_variance) FILTER(WHERE NOT unknown_provenance) known_allocation_variance,sum(tender_change_variance) FILTER(WHERE NOT unknown_provenance) known_tender_change_variance,count(*) FILTER(WHERE unknown_provenance) unknown_count FROM events GROUP BY base_code,method),
 currency_units AS (SELECT currency_code,count(*) event_count,sum(tender) FILTER(WHERE original_units_known) known_tender,sum(change) FILTER(WHERE original_units_known) known_change,sum(original_net) FILTER(WHERE original_units_known) known_net,
@@ -82,7 +85,7 @@ SELECT (SELECT count(*) FROM events) event_count,
  (SELECT COALESCE(jsonb_agg(jsonb_build_object('base_code',base_code,'method',method,'event_count',event_count,'applied_base',applied_base::text,'debt_delta',debt_delta::text,'known_drawer_valuation',known_drawer_valuation::text,
  'known_allocation_variance',known_allocation_variance::text,'known_tender_change_variance',known_tender_change_variance::text,'unknown_count',unknown_count) ORDER BY base_code,method),'[]'::jsonb) FROM totals) totals,
  (SELECT COALESCE(jsonb_agg(jsonb_build_object('currency_code',currency_code,'event_count',event_count,'known_tender',known_tender::text,'known_change',known_change::text,'known_net',known_net::text,'unknown_count',unknown_count) ORDER BY currency_code),'[]'::jsonb) FROM currency_units) cash_original_units,
- (SELECT COALESCE(jsonb_agg(jsonb_build_object('base_code',base_code,'receipts',receipts,'billed',billed::text,'tax',tax::text,'cost',cost::text,'unknown_cost_receipts',unknown_cost_receipts) ORDER BY base_code),'[]'::jsonb) FROM revenue) revenue
+ (SELECT COALESCE(jsonb_agg(jsonb_build_object('base_code',base_code,'receipts',receipts,'billed',billed::text,'tax',tax::text,'cost',cost::text,'unknown_cost_receipts',unknown_cost_receipts,'unknown_tax_receipts',unknown_tax_receipts) ORDER BY base_code),'[]'::jsonb) FROM revenue) revenue
 ''')
 
 async def authorized_scope(db,actor,company,start,end,branch=None,shift=None):
@@ -108,7 +111,12 @@ async def report(db,actor,company,start,end,branch=None,shift=None,limit=100,off
     params=await authorized_scope(db,actor,company,start,end,branch,shift)
     start,end=params['start'],params['end']
     result=dict((await db.execute(SQL,{**params,'limit':limit,'offset':offset})).mappings().one())
-    return {'contract_version':'tender-flows-v1','start_inclusive':start.isoformat(),'end_exclusive':end.isoformat(),'read_consistency':'single_statement','limit':limit,'offset':offset,
+    cost_visible=(actor.actor_type=='user' and actor.role in {'owner','administrator'}) or (actor.actor_type=='employee' and has_permission(actor.permissions,'profits_view'))
+    if not cost_visible:
+        for row in result['revenue']:
+            row['cost']=None
+            row['unknown_cost_receipts']=None
+    return {'cost_visible':bool(cost_visible),'contract_version':'tender-flows-v1','valuation_evidence_contract':'saved-tax-cost-evidence-v1','start_inclusive':start.isoformat(),'end_exclusive':end.isoformat(),'read_consistency':'single_statement','limit':limit,'offset':offset,
         'scope':'dated recorded payments/debt and billed revenue; known frozen-rate valuation is not current cash value or provider confirmation','posting_enabled':False,'provider_confirmed':False,**result}
 
 router=APIRouter(prefix='/reports',tags=['Dated tender accounting'])
