@@ -1,0 +1,20 @@
+{
+  "synthetic_only": true,
+  "verified_read_only": true,
+  "proof_identities": [
+    [
+      "po_create",
+      "d0882229-b162-47d3-814e-2b6102d6655a",
+      "d0882229-b162-47d3-814e-2b6102d6655a",
+      "e083dfb5-97dc-4030-afbd-4cab8cb3713f",
+      "draft"
+    ],
+    [
+      "po_approve",
+      "eef22cdf-944a-428c-af23-241c6271084a",
+      "eef22cdf-944a-428c-af23-241c6271084a",
+      "e083dfb5-97dc-4030-afbd-4cab8cb3713f",
+      "approved"
+    ]
+  ]
+}

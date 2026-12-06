@@ -1,0 +1,10 @@
+[
+  {
+    "status": 409,
+    "body": "{\"detail\":\"Exactly one original approved purchase-order proof is required\",\"message\":\"Exactly one original approved purchase-order proof is required\"}"
+  },
+  {
+    "status": 200,
+    "body": "{\"approval_request_id\":\"ce2cac40-fb03-4ebe-9e4e-460f6e89a017\",\"approved_version\":2,\"current_state\":\"approved\",\"current_version\":2,\"first_issue_currently_allowed\":true,\"issued_document_id\":null,\"po_id\":\"6e07cd7b-8b8f-47b7-99ad-0a48c99422ca\",\"stock_or_payment_effect\":false}"
+  }
+]

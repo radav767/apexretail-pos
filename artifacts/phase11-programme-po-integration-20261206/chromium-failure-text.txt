@@ -1,0 +1,110 @@
+ApexPOS
+BACKOFFICE
+Dashboard
+SALES & REPORTS
+Sales & Reports
+Sales History
+Cashier Shifts
+Customer Accounts
+Credit Management
+Expenses
+Reports
+CATALOGUE & OPERATIONS
+Products
+Inventory
+Shops & Devices
+PEOPLE & SETTINGS
+Employees
+Settings
+Business Operations
+Log out
+Inventory Management
+
+Live data from ApexPOS POS
+
+Refresh
+WORKING BRANCH
+Main Branch
+Select branch
+Main Shop — Main Branch
+Overview
+Goods Received
+Stock Adjustment
+Stock Take
+Purchasing & Counts
+Branches & Transfers
+Valuation
+History
+Refresh
+Purchasing, counts & documents
+
+Drafts and purchase approval do not change stock. Receiving, returns and reviewed count variances post through the stock ledger.
+
+purchasing
+counts
+documents
+Reload current records
+
+Action confirmed. Current records reloaded.
+
+Suppliers
+Supplier name
+Contact details
+Save supplier
+Synthetic issued supplier · active
+Purchase order draft
+Supplier
+Choose supplier
+Synthetic issued supplier
+Product: search name, SKU or barcode
+
+1 products · Page 1 of 1
+
+PRODUCT	SKU / BARCODE	CATEGORY	UNIT	PRICE	BRANCH STOCK	SELECT
+Synthetic coordinated product	APR-7426BA8150
+SYN-P11-COUNT	—	each	5	100	Select
+Previous products
+Next products
+Variant
+Base stock
+Order quantity
+Base / purchase unit
+Cost per ordered unit
+Add purchase line
+Save new PO draft
+Issue approved purchase-order copy
+
+Issue freezes the original approved order and template. It does not prove supplier receipt, acceptance or delivery, and creates no stock, payable or payment. Follow the shared original-request recovery controls after an unconfirmed response.
+
+Review original approval and communication
+
+Approved version 2 · current approved version 2.
+
+Original approved issue
+Issued order template
+Choose a saved template
+Version 1 · A4 · bc2a09ec
+Issue original approved copy — no stock or payment
+Purchase orders
+Synthetic issued supplier · approved · 6e07cd7b
+Synthetic issued supplier · approved
+
+Synthetic coordinated product × 3 each · 1 USD
+
+Cancel unused remainder
+Receive delivery
+Supplier delivery reference
+Synthetic coordinated product: received quantity
+Lot code (when tracked)
+Lot expiry
+Post goods receipt
+Return to supplier
+Original receipt
+Choose original receipt
+Receipt line
+Choose received line
+Quantity returnedReturn reasonSave supplier-return draft — no stock change
+
+This records stock returned, not a supplier payment or credit confirmation.
+
+Supplier-return approval plans

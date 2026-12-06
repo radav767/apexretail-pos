@@ -3,6 +3,7 @@ from sqlalchemy import text
 from app.models import WorkflowCommand,WorkflowCancellation
 from .core import WorkflowService,atomic
 from . import schema
+from .po_issue import POIssueInput,POIssueService
 from app.sales.commands import fingerprint
 from .supplier_ledger import EvidenceInput,InvoiceInput,CreditInput,ApplicationInput
 from .return_plans import ReturnPlanInput
@@ -14,6 +15,7 @@ from .design_schema import DesignInput
 from .presentation_schema import PresentationInput
 from app.dispatch.schema import Create as DispatchCreate,Transition as DispatchTransition,Enable as DispatchEnable
 INPUTS={
+ 'po_issue':POIssueInput,
  'dispatch_policy':DispatchEnable,'dispatch_create':DispatchCreate,**{'dispatch_'+action:DispatchTransition for action in ('pick','pack','assign','dispatch','deliver','cancel')},
  'document_presentation':PresentationInput,
  'template_design_publish':DesignInput,
@@ -60,6 +62,7 @@ class RecoveryService(WorkflowService):
         if data.original_kind=='document_presentation':
             from .presentation_service import PresentationService
             await PresentationService(self.db,self.actor).authority(original)
+        if data.original_kind=='po_issue':await POIssueService(self.db,self.actor).approval(data.company_id,original.po_id,original.approval_request_id)
         if original.company_id!=data.company_id or original.request_id!=data.request_id:raise HTTPException(409,'Original workflow identities differ')
         if not data.reason.strip():raise HTTPException(422,'Request cancellation reason is required')
         if data.original_kind.startswith('dispatch_'):
@@ -73,6 +76,7 @@ class RecoveryService(WorkflowService):
         current=await self.current_context(data.company_id)
         if current!=proof:raise HTTPException(403,'Workflow actor/register changed while waiting; retain the original request')
         if data.original_kind.startswith('dispatch_'):await dispatch_recovery_authority(self,data,original)
+        if data.original_kind=='po_issue':await POIssueService(self.db,self.actor).approval(data.company_id,original.po_id,original.approval_request_id)
         key=(data.request_id,data.company_id,self.actor.actor_type,proof['actor_id'])
         cancelled=await self.db.get(WorkflowCancellation,key)
         if not cancelled:
@@ -91,6 +95,7 @@ class RecoveryService(WorkflowService):
                 elif committed.kind in {'template_publish','template_design_publish','media_upload','media_retention'}:self.authorize(data.company_id,'business_settings_manage',owner=True)
                 elif committed.kind=='document_presentation':
                     await PresentationService(self.db,self.actor).authority(original)
+                elif committed.kind=='po_issue':await POIssueService(self.db,self.actor).approval(data.company_id,original.po_id,original.approval_request_id)
                 elif committed.kind=='document_render':
                     self.document_authority(data.company_id,original.source_kind)
                 elif committed.kind=='document_output':

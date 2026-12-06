@@ -1,0 +1,16 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('region', { name: 'Issue original approved purchase order' }).getByLabel('Issued order template', { exact: true })
+
+    at /tmp/apexpos-phase11/artifacts/phase11-programme-po-integration-20261206/shell.mjs:39:158 {
+  log: [
+    "  - waiting for getByRole('region', { name: 'Issue original approved purchase order' }).getByLabel('Issued order template', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2

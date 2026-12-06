@@ -1,0 +1,17 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "actual_BO_login_navigation_API_persistence": true,
+  "stock_neutral_approval_and_issue": true,
+  "exact_lost_response_and_real_logout_other_tenant_original_owner_recovery": true,
+  "original_approval_binding": true,
+  "actual_saved_pdf_unchanged_after_catalog_and_partial_receiving": true,
+  "original_issue_discovery_after_state_change": true,
+  "stock": "101",
+  "pdf_sha256": "edd18296b952c20b8752f608e256857fa0474b42bed6e122b883bab347fb778a",
+  "email_uncommissioned_no_messages": true,
+  "real_supplier_delivery_payment_fiscal_hardware_acceptance": false,
+  "errors": [],
+  "unexpected": []
+}

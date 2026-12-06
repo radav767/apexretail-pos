@@ -163,11 +163,11 @@
     },
     {
       "id": "B03",
-      "status": "M",
+      "status": "U",
       "audit_row": "11B: purchase orders",
       "requirement": "PO send/issued document and supplier communication lifecycle",
-      "evidence": "Draft/approved/receiving states exist; delivery only sink",
-      "remaining": "Implement issued/sent evidence and permitted real share/delivery with retry/recovery",
+      "evidence": "E43 separately versioned approved-copy/immutable approval terms, original pending/cancel recovery and unsent mail cancellation fence;6+1+1+1 scoped real API/race cases and actual Chromium/Firefox Backoffice approval/issue/PDF lost-response/logout/tenant/partial-receipt/catalognames acceptance",
+      "remaining": "Chosen commissioned email/approved recipient channel and explicitly authorized real supplier delivery, operator/AT/frozen full-profile acceptance; issue/relay/sink/manual intent are not recipient acceptance, payable or payment",
       "external_inputs": "X02 X13",
       "completion_criterion": "Actual requested sending path works; no sent claim from draft/save/sink"
     },

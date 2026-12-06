@@ -12,6 +12,7 @@ from app.workflows.supplier_ledger import router as supplier_ledger_router
 from app.workflows.return_plans import router as return_plans_router
 from app.workflows.invoice_matching import router as invoice_matching_router
 from app.workflows.media import router as document_media_router
+from app.workflows.po_issue import router as po_issue_router
 from app.workflows.outputs import router as document_outputs_router
 from app.workflows.design_service import router as document_design_router
 from app.workflows.presentation_service import router as presentation_router
@@ -122,6 +123,7 @@ app.include_router(document_design_router, prefix="/api")
 app.include_router(presentation_router, prefix="/api")
 app.include_router(workflows_router, prefix="/api")
 app.include_router(document_media_router, prefix="/api")
+app.include_router(po_issue_router, prefix="/api")
 app.include_router(document_outputs_router, prefix="/api")
 app.include_router(document_delivery_router, prefix="/api")
 app.include_router(document_retention_router, prefix="/api")
