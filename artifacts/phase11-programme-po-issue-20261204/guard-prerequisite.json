@@ -1,0 +1,10 @@
+{
+  "commit": "ec9b7e9",
+  "source_extraction_only": true,
+  "sha256": {
+    "backend/app/auth/current_session.py": "c392e3fc3b6c243e9146c49777ce2d51a900e31424880dc66879b3d69cfbc579",
+    "backend/app/inventory/command_policy.py": "af4d1cc59f7578b55fe536c04254fd5ac4f29eff7669849f9bce8b292e15457e",
+    "backend/app/workflows/core.py": "7c3864628323a4193a5504bfd981b179f58ce1d8b752bd619bcf1ef9bcb268ea"
+  },
+  "runtime_copy": "/tmp/apex-phase11-business-doc-runtime-u2f6756t"
+}

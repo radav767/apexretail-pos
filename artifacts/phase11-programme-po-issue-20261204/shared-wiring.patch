@@ -1,0 +1,32 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -14,0 +15 @@
++from app.workflows.po_issue import router as po_issue_router
+@@ -124,0 +126 @@
++app.include_router(po_issue_router, prefix="/api")
+--- a/backend/app/workflows/recovery.py
++++ b/backend/app/workflows/recovery.py
+@@ -5,0 +6 @@
++from .po_issue import POIssueInput,POIssueService
+@@ -16,0 +18 @@
++ 'po_issue':POIssueInput,
+@@ -62,0 +65 @@
++        if data.original_kind=='po_issue':await POIssueService(self.db,self.actor).approval(data.company_id,original.po_id,original.approval_request_id)
+@@ -75,0 +79 @@
++        if data.original_kind=='po_issue':await POIssueService(self.db,self.actor).approval(data.company_id,original.po_id,original.approval_request_id)
+@@ -93,0 +98 @@
++                elif committed.kind=='po_issue':await POIssueService(self.db,self.actor).approval(data.company_id,original.po_id,original.approval_request_id)
+--- a/backoffice/src/pages/workflowCommands.ts
++++ b/backoffice/src/pages/workflowCommands.ts
+@@ -4 +4 @@
+-  return new RegExp('^'+root+'/(?:(suppliers|purchase-orders|counts|templates|designs|business-documents|documents|media|outputs)(/[0-9a-f-]{36}(/(approve|receive|returns|cancel|measure|submit|recount|reject))?)?|purchase-orders/v2|purchase-orders/[0-9a-f-]{36}/terms-v2|return-plans(/[0-9a-f-]{36}/(review|approve|cancel))?|supplier-matching/(invoices|applications)|supplier-ledger/(evidence|invoices|credits|applications)|retention/media|document-mail/(consents(/[0-9a-f-]{36}/revoke)?|outbox(/[0-9a-f-]{36}/cancel)?)|delivery/(consents|outbox)(/[0-9a-f-]{36}/(revoke|capture|cancel))?)$').test(path);
++  return new RegExp('^'+root+'/(?:(suppliers|purchase-orders|counts|purchase-issues|templates|designs|business-documents|documents|media|outputs)(/[0-9a-f-]{36}(/(approve|receive|returns|cancel|measure|submit|recount|reject))?)?|purchase-orders/v2|purchase-orders/[0-9a-f-]{36}/terms-v2|return-plans(/[0-9a-f-]{36}/(review|approve|cancel))?|supplier-matching/(invoices|applications)|supplier-ledger/(evidence|invoices|credits|applications)|retention/media|document-mail/(consents(/[0-9a-f-]{36}/revoke)?|outbox(/[0-9a-f-]{36}/cancel)?)|delivery/(consents|outbox)(/[0-9a-f-]{36}/(revoke|capture|cancel))?)$').test(path);
+@@ -9 +9 @@
+-  const original_kind=group==='document-mail'?(record==='consents'?(parts[3]==='revoke'?'document_mail_revoke':'document_mail_consent'):parts[3]==='cancel'?'document_mail_cancel':'document_mail_enqueue'):group==='supplier-matching'?(record==='invoices'?'supplier_invoice_v2':'supplier_application_v2'):group==='return-plans'?(action?'return_plan_'+action:'return_plan_create'):group==='supplier-ledger'?({evidence:'supplier_evidence',invoices:'supplier_invoice',credits:'supplier_credit',applications:'supplier_application'}[record]):group==='retention'?'media_retention':group==='delivery'?(record==='consents'?(parts[3]==='revoke'?'delivery_revoke':'delivery_consent'):parts[3]==='capture'?'delivery_capture':parts[3]==='cancel'?'delivery_cancel':'delivery_enqueue'):group==='suppliers'?(record?'supplier_update':'supplier_create'):group==='purchase-orders'?(record==='v2'?'po_create':action==='terms-v2'?'po_edit':action==='returns'?'supplier_return':action?'po_'+action:record?'po_edit':'po_create'):group==='counts'?(action?'count_'+action:'count_create'):group==='business-documents'?'document_presentation':group==='designs'?'template_design_publish':group==='templates'?'template_publish':group==='media'?'media_upload':group==='outputs'?'document_output':'document_render';
++  const original_kind=group==='document-mail'?(record==='consents'?(parts[3]==='revoke'?'document_mail_revoke':'document_mail_consent'):parts[3]==='cancel'?'document_mail_cancel':'document_mail_enqueue'):group==='supplier-matching'?(record==='invoices'?'supplier_invoice_v2':'supplier_application_v2'):group==='return-plans'?(action?'return_plan_'+action:'return_plan_create'):group==='supplier-ledger'?({evidence:'supplier_evidence',invoices:'supplier_invoice',credits:'supplier_credit',applications:'supplier_application'}[record]):group==='retention'?'media_retention':group==='delivery'?(record==='consents'?(parts[3]==='revoke'?'delivery_revoke':'delivery_consent'):parts[3]==='capture'?'delivery_capture':parts[3]==='cancel'?'delivery_cancel':'delivery_enqueue'):group==='suppliers'?(record?'supplier_update':'supplier_create'):group==='purchase-orders'?(record==='v2'?'po_create':action==='terms-v2'?'po_edit':action==='returns'?'supplier_return':action?'po_'+action:record?'po_edit':'po_create'):group==='counts'?(action?'count_'+action:'count_create'):group==='business-documents'?'document_presentation':group==='designs'?'template_design_publish':group==='purchase-issues'?'po_issue':group==='templates'?'template_publish':group==='media'?'media_upload':group==='outputs'?'document_output':'document_render';
+--- a/backoffice/src/pages/StockWorkflowPanel.tsx
++++ b/backoffice/src/pages/StockWorkflowPanel.tsx
+@@ -6,0 +7 @@
++import POIssuePanel from "../documentDesign/POIssuePanel";
+@@ -116,0 +118 @@
++      <POIssuePanel key={`po-issue:${scope}`} companyId={companyId} branchId={branchId} poId={selected?.kind==="po"?selected.id:selected?.kind==="document"&&selected.payload.po_issue_contract?selected.payload.source_id:null} documentId={selected?.kind==="document"&&selected.payload.po_issue_contract?selected.id:null} templates={rows("template")} client={client} disabled={disabled||!caps.manage_purchasing} send={send} onOpenOriginal={id=>{setTab("documents");void choose(id)}}/>

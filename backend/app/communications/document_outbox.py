@@ -111,12 +111,14 @@ class DocumentMailService(WorkflowService):
         old,proof=await self.begin(data,'document_mail_enqueue',output.branch_id)
         await self.authority(data.company_id,output.branch_id)
         if old:return old
+        from app.workflows.po_issue import require_current_po_mail
         config,box=self.configuration()
         if output.branch_id:await self.branch(data.company_id,output.branch_id)
         await self.db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key,0))'),{'key':'document-email-budget:'+str(data.company_id)})
         await self.db.execute(text('SELECT pg_advisory_xact_lock(hashtextextended(:key,0))'),{'key':f'document-email-copy:{data.company_id}:{data.output_id}:{data.consent_id}'})
         consent=await self.record(data.company_id,data.consent_id,'delivery_mail_consent',True);private=await self.db.get(Consent,consent.id)
         if not private or consent.state!='granted' or consent.payload['channel']!='smtp' or consent.branch_id and consent.branch_id!=output.branch_id:raise HTTPException(403,'Current SMTP document consent does not cover this original copy')
+        await require_current_po_mail(self.db,data.company_id,output)
         query=select(Job).where(Job.company_id==data.company_id,Job.output_id==output.id,Job.consent_id==consent.id)
         if data.resend_of_job_id:
             prior=await self.db.get(Job,data.resend_of_job_id);prior_record=await self.record(data.company_id,data.resend_of_job_id,'delivery_mail_job')
@@ -201,7 +203,10 @@ async def start_submission(db,claim,*,config,box,now=None):
         job.lease_expires_at=None;transition(db,record,job,'cancelled','original_authority_or_consent_revoked');await db.commit();return None
     try:
         service=DocumentMailService(db,actor);await service.authority(job.company_id,job.branch_id);await require_new_write(db,job.company_id)
-        original,raw=await OutputService(db,actor).download(job.company_id,job.output_id);envelope=decrypt_envelope(box,job,config,raw)
+        original,raw=await OutputService(db,actor).download(job.company_id,job.output_id)
+        from app.workflows.po_issue import require_current_po_mail
+        await require_current_po_mail(db,job.company_id,original)
+        envelope=decrypt_envelope(box,job,config,raw)
         if original.branch_id!=job.branch_id or raw!=envelope.pdf:raise ValueError('Original source output differs')
         private=await db.get(Consent,job.consent_id)
         if not private or box.decrypt(private.recipient_ciphertext).decode()!=envelope.recipient:raise ValueError('Original recipient differs')

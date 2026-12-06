@@ -1,0 +1,35 @@
+{
+  "area_parent": "81eaabe",
+  "current_date": "2026-12-06",
+  "privileged_executor": "coordinating integration lead only",
+  "synthetic_only": true,
+  "source_prerequisite": "ec9b7e9",
+  "qualification_scopes": {
+    "initial6": "original issued copy,stock ownership,scope/rollback,cancel/worker boundaries",
+    "financial1": "frozen original supplier line prices/precision/config drift",
+    "mixed_owner1": "deterministic consent then PO row lock order across distinct owners",
+    "discovery1": "older copy discovery and actual generic original cancellation/recovery"
+  },
+  "sha256": {
+    "artifacts/phase11-programme-po-issue-20261204/CLOSEOUT.md": "cacc068024b6f2cff9c43829f899fe2bf4133a55b4621c48eacf98344fc0bd21",
+    "artifacts/phase11-programme-po-issue-20261204/CONTRACT.md": "a224b48bc16ddff0865f81231d879a5d83b8c2a14782b55c5862cac9ce8724fb",
+    "artifacts/phase11-programme-po-issue-20261204/INTEGRATION.md": "318a565c0c1e1ef74be7ef256db086818800eeba5de62580a3d925d2c24a868e",
+    "artifacts/phase11-programme-po-issue-20261204/api-guard-prerequisite.json": "e0031a35996428f5d63dbb781745f89ab1a00ba7c0134b8fb7e80381d4ec1054",
+    "artifacts/phase11-programme-po-issue-20261204/api-tests.log": "f498bcb6e6d2a84ec7a102ee37c98fa0b034ed818e35dce5a606b9230f1a1207",
+    "artifacts/phase11-programme-po-issue-20261204/discovery-source-binding.json": "d228259db99266f581475344b265a02d7a0b81313cae1a37c72def02c87b8ef2",
+    "artifacts/phase11-programme-po-issue-20261204/discovery-tests.log": "4d7d6c86d343b96aa880d5c2e05f542acd89465ae32e0fd2e8336b0d4d1f1566",
+    "artifacts/phase11-programme-po-issue-20261204/financial-guard-prerequisite.json": "8306c9d4cd2797a367695d7d1107d677dbb377b111d2eb15200393705275c6df",
+    "artifacts/phase11-programme-po-issue-20261204/financial-tests.log": "52d817d1a3e0b2e93510851e138f33041c2082a7d8aeb6faf11f09c17ba597bd",
+    "artifacts/phase11-programme-po-issue-20261204/guard-prerequisite.json": "3ade1c4b2a81487c5648eebcf860f23e7c9c9d1eb2eb2771e9711aa233110ab1",
+    "artifacts/phase11-programme-po-issue-20261204/make-wiring.py": "e997d7e530672d4b89bf6d41e02fc6e9ab14b4fec0f08ad64b7228868dcab8d0",
+    "artifacts/phase11-programme-po-issue-20261204/mixed-owner-guard-prerequisite.json": "a1afa02538a3242d4a3f3f7734e74a698e17164af8ea8caa74dab56d1fb23e09",
+    "artifacts/phase11-programme-po-issue-20261204/mixed-owner-tests.log": "7617906ad66f444fbdd6561d64c6635ed0714d152ed1f1c1512b59c9b0f60484",
+    "artifacts/phase11-programme-po-issue-20261204/qualified-source-binding.json": "c964b4d5067bb889d5dba43eb26fc92396660cf6559d169cd4e6ce85cfee8e26",
+    "artifacts/phase11-programme-po-issue-20261204/qualify-api.py": "81ded12adae42898b411892efe3ad5c566c04ce1651d1b654a73a0fa42f22ed8",
+    "artifacts/phase11-programme-po-issue-20261204/shared-wiring.patch": "0ca2c5f08a6383f2cf8d7dfef573c8c11c353dc874a5b967f541a457f42d0430",
+    "backend/app/communications/document_outbox.py": "0cb326bcfe615d5629a15e8802564c862afb1bd165d5c05c4f988260e7671b5f",
+    "backend/app/workflows/po_issue.py": "a33189641a31e1ff2082a234cc3a8c04b305238f6f5fe20486b33eb2507c1590",
+    "backend/tests/test_phase11_po_issue.py": "ee6aa4938cad51666d459fdd434212742e87d11922efff8660105b428a240301",
+    "backoffice/src/documentDesign/POIssuePanel.tsx": "50cf2959cc722c26679bdf344494260c58badde50dcee47af6a4e3f9dda32dc9"
+  }
+}
