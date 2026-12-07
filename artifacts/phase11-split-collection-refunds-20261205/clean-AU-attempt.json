@@ -1,0 +1,7 @@
+{
+  "new_database": "apex_phase11_release_finance_a43c74b7c273",
+  "private_diagnostics": "/tmp/apex-phase11-finance-clean-873b94d33e4e410f832b065fa9cefc94",
+  "existing_database": "apexretail_phase7c_test_phase7e",
+  "candidate_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+  "no_automatic_retry": true
+}

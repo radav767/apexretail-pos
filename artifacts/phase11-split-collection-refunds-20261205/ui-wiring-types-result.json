@@ -1,0 +1,16 @@
+{
+  "results": {
+    "pos-web": 0,
+    "backoffice": 0,
+    "recovery_helpers_compile": 0,
+    "recovery_helpers_tests": 0
+  },
+  "copy": "/tmp/apex-split-collection-ui-si71f7aj",
+  "node": "v20.20.2",
+  "compiler": "6.0.3",
+  "patch_sha256": "630d2db331260375609f5381b7ece43e9cd6ff671d14fba2aded5dbc3d121ba9",
+  "checks_sha256": "d16d1472835cae4661014ae631ec0c87be7f60ed6a58583fbcfefd59f8e72af4",
+  "dependency_installs_or_mutation": false,
+  "no_production_or_lead_source_changed": true,
+  "real_browser_or_provider_acceptance": false
+}

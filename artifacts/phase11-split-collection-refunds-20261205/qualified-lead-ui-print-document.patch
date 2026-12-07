@@ -1,0 +1,273 @@
+--- a/pos-web/src/printing/types.ts
++++ b/pos-web/src/printing/types.ts
+@@ -1,3 +1,4 @@
++import type { SplitCollectionAccounting } from "../refunds/splitCollectionReceipt";
+ import type { CollectionAccounting } from "./collectionReceipt.ts";
+ import type { SplitAccounting } from "./splitReceipt.ts";
+ export type PrinterConnectionType =
+@@ -92,6 +93,7 @@
+   payment_method: string;
+   split_accounting?: SplitAccounting | null;
+   collection_accounting?: CollectionAccounting | null;
++  split_collection_accounting?: SplitCollectionAccounting | null;
+   base_currency_code?: string | null;
+   payment_currency_code?: string | null;
+   exchange_rate_id?: string | null;
+--- a/pos-web/src/printing/receiptFormatter.ts
++++ b/pos-web/src/printing/receiptFormatter.ts
+@@ -1,3 +1,4 @@
++import {splitCollectionPaymentRows} from "../refunds/splitCollectionReceipt";
+ import {collectionPaymentRows} from "./collectionReceipt.ts";
+ import type {
+   PrinterConfig,
+@@ -20,6 +21,7 @@
+ }
+ 
+ function snapshotPaymentLines(snapshot: ReceiptSnapshot, width: number) {
++  if (snapshot.payment_method==="split_collection_refund") return [alignLine(`TOTAL (${snapshot.base_currency_code || "BASE"})`, money(snapshot.total_amount), width),...splitCollectionPaymentRows(snapshot.split_collection_accounting,snapshot.total_amount).flatMap(([label,value])=>label.length+value.length+1<=width?[alignLine(label,value,width)]:[label,value.padStart(width)])];
+   if (snapshot.payment_method==="collection_refund") return [alignLine(`TOTAL (${snapshot.base_currency_code || "BASE"})`, money(snapshot.total_amount), width),...collectionPaymentRows(snapshot.collection_accounting,snapshot.total_amount).flatMap(([label,value])=>label.length+value.length+1<=width?[alignLine(label,value,width)]:[label,value.padStart(width)])];
+   if (["split", "split_refund"].includes(snapshot.payment_method)) return [
+     alignLine(`TOTAL (${snapshot.base_currency_code || "BASE"})`, money(snapshot.total_amount), width),
+@@ -493,7 +495,7 @@
+               <span>Total${snapshot.base_currency_code ? ` (${escapeHtml(snapshot.base_currency_code)})` : ""}</span>
+               <span>${money(snapshot.total_amount)}</span>
+             </div>
+-            ${["split", "split_refund","collection_refund"].includes(snapshot.payment_method) ? `<dl class="split-payment" aria-label="${snapshot.payment_method==='collection_refund'?'Recorded collected-credit allocations':'Recorded split allocations'}">${(snapshot.payment_method==="collection_refund"?collectionPaymentRows(snapshot.collection_accounting,snapshot.total_amount):splitPaymentRows(snapshot.split_accounting, snapshot.total_amount, snapshot.payment_method)).map(([label,value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>` : `<div class="summary-row">
++            ${["split", "split_refund","collection_refund","split_collection_refund"].includes(snapshot.payment_method) ? `<dl class="split-payment" aria-label="${snapshot.payment_method==='split_collection_refund'?'Recorded original split-credit allocations':snapshot.payment_method==='collection_refund'?'Recorded collected-credit allocations':'Recorded split allocations'}">${(snapshot.payment_method==="split_collection_refund"?splitCollectionPaymentRows(snapshot.split_collection_accounting,snapshot.total_amount):snapshot.payment_method==="collection_refund"?collectionPaymentRows(snapshot.collection_accounting,snapshot.total_amount):splitPaymentRows(snapshot.split_accounting, snapshot.total_amount, snapshot.payment_method)).map(([label,value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>` : `<div class="summary-row">
+               <span>Payment</span>
+               <span>${escapeHtml(snapshot.payment_method.toUpperCase())}</span>
+             </div>
+--- a/pos-web/src/printing/AllocationDetails.tsx
++++ b/pos-web/src/printing/AllocationDetails.tsx
+@@ -1,7 +1,9 @@
++import {splitCollectionPaymentRows,type SplitCollectionAccounting} from "../refunds/splitCollectionReceipt";
+ import {collectionPaymentRows,type CollectionAccounting} from './collectionReceipt';
+ import { splitPaymentRows } from './splitReceipt';
+ import type { SplitAccounting } from './splitReceipt';
+-export default function AllocationDetails({accounting,collection,total,method}:{accounting?:SplitAccounting|null;collection?:CollectionAccounting|null;total:string;method:string}) {
++export default function AllocationDetails({accounting,collection,combined,total,method}:{accounting?:SplitAccounting|null;collection?:CollectionAccounting|null;combined?:SplitCollectionAccounting|null;total:string;method:string}) {
++  if (method==='split_collection_refund') return <dl aria-label="Recorded original split-credit allocations">{splitCollectionPaymentRows(combined,total).map(([label,value],index)=><div key={index} style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:8,padding:4}}><dt>{label}</dt><dd style={{margin:0,overflowWrap:'anywhere'}}>{value}</dd></div>)}</dl>;
+   if (method==='collection_refund') return <dl aria-label="Recorded collected-credit allocations">{collectionPaymentRows(collection,total).map(([label,value],index)=><div key={index} style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:8,padding:4}}><dt>{label}</dt><dd style={{margin:0,overflowWrap:'anywhere'}}>{value}</dd></div>)}</dl>;
+   if (!['split','split_refund'].includes(method)) return null;
+   return <dl aria-label="Recorded split allocations">{splitPaymentRows(accounting,total,method).map(([label,value],index)=><div key={index} style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:8,padding:4}}><dt>{label}</dt><dd style={{margin:0,overflowWrap:'anywhere'}}>{value}</dd></div>)}</dl>;
+--- a/pos-web/src/PosModulePage.tsx
++++ b/pos-web/src/PosModulePage.tsx
+@@ -1,3 +1,6 @@
++import {SplitCollectionCommands} from "./refunds/splitCollectionCommand";
++import SplitCollectionRefundPanel,{PendingSplitCollectionRefunds} from "./refunds/SplitCollectionRefundPanel";
++import type {SplitCollectionAccounting} from "./refunds/splitCollectionReceipt";
+ import {CollectionRefundCommands} from "./collectionRefundCommand";
+ import CollectionRefundPanel,{PendingCollectionRefunds} from "./components/CollectionRefundPanel";
+ import type {CollectionAccounting} from './printing/collectionReceipt';
+@@ -96,6 +99,7 @@
+ type SaleReceipt = Sale & {
+   split_accounting?: SplitAccounting | null;
+   collection_accounting?: CollectionAccounting | null;
++  split_collection_accounting?: SplitCollectionAccounting | null;
+   subtotal_amount?: string | number;
+   tax_amount?: string | number;
+   amount_received?: string | number;
+@@ -991,7 +995,7 @@
+ 
+   function hasPendingRefund(sale: Sale) {
+     if (sale.original_sale_id) return false;
+-    try { return Boolean(new RefundCommands(companyId, refundActorStorageId(), sale.id).load().pending || new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending); }
++    try { return Boolean(new RefundCommands(companyId, refundActorStorageId(), sale.id).load().pending || new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending || new SplitCollectionCommands(companyId,sale.id,refundActorStorageId()).load().pending); }
+     catch { return true; } // Expose review; never clear unreadable intent storage.
+   }
+ 
+@@ -1042,7 +1046,7 @@
+         mode === "refund" &&
+         !receipt.items.some(
+           (item) => Number(item.refundable_quantity || 0) > 0,
+-        ) && !new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending
++        ) && !new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending && !new SplitCollectionCommands(companyId,sale.id,refundActorStorageId()).load().pending
+       ) {
+         setError("This sale has been fully refunded.");
+         setSalesRefreshSignal((current) => current + 1);
+@@ -1558,6 +1562,7 @@
+         {!loading && activeModule === "Sales Management" && (activeFeature === "transaction-history" || activeFeature === "cancel-void-sales") && (
+           <><PosFeatureBack label="Sales Management" onClick={backToFeatureHub} />
+           <PendingCollectionRefunds company={companyId} refresh={salesRefreshSignal} onRecover={id=>void openSaleReceipt({id},'refund')}/>
++          <PendingSplitCollectionRefunds company={companyId} refresh={salesRefreshSignal} onRecover={id=>void openSaleReceipt({id},'refund')}/>
+           <div className="pos-module-card">
+             <div className="pos-module-card-heading">
+               <div>
+@@ -1802,7 +1807,7 @@
+                 <strong>{money(receiptDialog.receipt.total_amount)}</strong>
+               </div>
+ 
+-              <AllocationDetails accounting={receiptDialog.receipt.split_accounting} collection={receiptDialog.receipt.collection_accounting} total={String(receiptDialog.receipt.total_amount)} method={receiptDialog.receipt.payment_method || ''}/>
++              <AllocationDetails accounting={receiptDialog.receipt.split_accounting} collection={receiptDialog.receipt.collection_accounting} combined={receiptDialog.receipt.split_collection_accounting} total={String(receiptDialog.receipt.total_amount)} method={receiptDialog.receipt.payment_method || ''}/>
+               {receiptDialog.mode === "refund" && (
+                 <label className="pos-refund-reason">
+                   Refund reason
+@@ -1816,6 +1821,7 @@
+               )}
+ 
+               {receiptDialog.mode === 'refund' && receiptDialog.receipt.payment_method === 'credit' && canCreateRefunds && <CollectionRefundPanel company={companyId} sale={receiptDialog.receipt.id} branch={branchId || ''} reason={refundReason} items={receiptDialog.receipt.items.filter(item=>Number(refundQuantities[item.id] || 0)>0).map(item=>({sale_item_id:item.id,quantity:refundQuantities[item.id].trim()}))} onConfirmed={number=>{setReceiptDialog(null);setNotice(`Refund ${number} recorded.`);setSalesRefreshSignal(current=>current+1)}}/>}
++              {receiptDialog.mode === 'refund' && receiptDialog.receipt.payment_method === 'split' && receiptDialog.receipt.split_accounting?.legs.some(leg=>leg.method==='credit') && canCreateRefunds && <SplitCollectionRefundPanel company={companyId} sale={receiptDialog.receipt.id} branch={branchId || ''} reason={refundReason} items={receiptDialog.receipt.items.filter(item=>Number(refundQuantities[item.id] || 0)>0).map(item=>({sale_item_id:item.id,quantity:refundQuantities[item.id].trim()}))} onConfirmed={number=>{setReceiptDialog(null);setNotice(`Refund ${number} recorded.`);setSalesRefreshSignal(current=>current+1)}}/>}
+               <footer className="pos-sale-dialog-actions">
+                 <button
+                   type="button"
+@@ -1824,7 +1830,7 @@
+                 >
+                   Close
+                 </button>
+-                {receiptDialog.mode === "refund" && (
++                {receiptDialog.mode === "refund" && receiptDialog.receipt.payment_method !== "split" && (
+                   <button
+                     type="button"
+                     className="pos-inline-button danger"
+--- a/pos-web/src/App.tsx
++++ b/pos-web/src/App.tsx
+@@ -148,6 +148,7 @@
+ type Receipt = {
+   split_accounting?: ReceiptSnapshot["split_accounting"];
+   collection_accounting?: ReceiptSnapshot["collection_accounting"];
++  split_collection_accounting?: ReceiptSnapshot["split_collection_accounting"];
+   id: string;
+   receipt_number: string;
+   shift_id?: string | null;
+@@ -1147,6 +1148,7 @@
+       tendered_amount_original: sale.tendered_amount_original || null,
+       change_amount_original: sale.change_amount_original || null,
+       ...(sale.collection_accounting ? {collection_accounting:sale.collection_accounting}:{}),
++      ...(sale.split_collection_accounting ? {split_collection_accounting:sale.split_collection_accounting}:{}),
+       ...(sale.split_accounting ? { split_accounting: sale.split_accounting } : {}),
+       cashier_name: cashierName || cashier?.name || null,
+       customer_name: sale.customer_name_snapshot || null,
+--- a/backoffice/src/pages/SalesHistoryPage.tsx
++++ b/backoffice/src/pages/SalesHistoryPage.tsx
+@@ -1,3 +1,4 @@
++import type {SplitCollectionAccounting} from "../../../pos-web/src/refunds/splitCollectionReceipt";
+ import type {CollectionAccounting} from '../../../pos-web/src/printing/collectionReceipt';
+ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+ import { api } from "../api/client";
+@@ -47,7 +48,7 @@
+   const [report, setReport] = useState<Report | null>(null);
+   const [loading, setLoading] = useState(false);
+   const [error, setError] = useState("");
+-  const [receipt,setReceipt]=useState<{receipt_number:string;payment_method:string;total_amount:string;split_accounting?:SplitAccounting|null;collection_accounting?:CollectionAccounting|null;items:Array<{id:string;product_name:string;quantity:string;line_total:string}>}|null>(null);
++  const [receipt,setReceipt]=useState<{receipt_number:string;payment_method:string;total_amount:string;split_accounting?:SplitAccounting|null;collection_accounting?:CollectionAccounting|null;split_collection_accounting?:SplitCollectionAccounting|null;items:Array<{id:string;product_name:string;quantity:string;line_total:string}>}|null>(null);
+   const sequence=useRef(0);
+   const receiptSequence=useRef(0),[contextTick,setContextTick]=useState(0);
+   const defaultDates=useRef(!new URLSearchParams(window.location.search).has('sales_date_from')&&!new URLSearchParams(window.location.search).has('sales_date_to'));
+@@ -101,7 +102,7 @@
+       <div className="reports-presets"><button onClick={() => void load()} disabled={loading}>{loading ? "Loading…" : "Run report"}</button><button onClick={() => void exportCsv()} disabled={loading}>Export CSV</button></div>
+     </section>
+     {error && <p className="reports-message" role="alert">{error}</p>}
+-    {receipt&&<section role="dialog" aria-label={`Receipt ${receipt.receipt_number}`}><h2>Receipt {receipt.receipt_number}</h2><p>{receipt.payment_method} · Total {receipt.total_amount}</p><ul>{receipt.items.map(item=><li key={item.id}>{item.product_name} · {item.quantity} · {item.line_total}</li>)}</ul><AllocationDetails accounting={receipt.split_accounting} collection={receipt.collection_accounting} total={receipt.total_amount} method={receipt.payment_method}/><button type="button" onClick={()=>{receiptSequence.current++;setReceipt(null)}}>Close receipt</button></section>}
++    {receipt&&<section role="dialog" aria-label={`Receipt ${receipt.receipt_number}`}><h2>Receipt {receipt.receipt_number}</h2><p>{receipt.payment_method} · Total {receipt.total_amount}</p><ul>{receipt.items.map(item=><li key={item.id}>{item.product_name} · {item.quantity} · {item.line_total}</li>)}</ul><AllocationDetails accounting={receipt.split_accounting} collection={receipt.collection_accounting} combined={receipt.split_collection_accounting} total={receipt.total_amount} method={receipt.payment_method}/><button type="button" onClick={()=>{receiptSequence.current++;setReceipt(null)}}>Close receipt</button></section>}
+     {loading && <section className="reports-panel reports-empty">Loading Sales History…</section>}
+     {!loading && report && <>
+       <section className="reports-summary-grid">
+--- a/pos-web/src/deviceIdentity.ts
++++ b/pos-web/src/deviceIdentity.ts
+@@ -87,7 +87,7 @@
+   // append a durable transaction while logout removes current credentials.
+   const identityKeys = new Set<string>([DEVICE_COMPANY_ID,DEVICE_KEY,DEVICE_ID,...DEVICE_ASSIGNMENT_KEYS]);
+   const durableKeys = new Set(['apexretail_receipt_archive_v1','apexretail_print_intents_v1']);
+-  const durablePrefixes = ['apexpos_refund_command_v1:','apexpos_collection_refund_v1:',
++  const durablePrefixes = ['apexpos_refund_command_v1:','apexpos_collection_refund_v1:','apexpos_split_collection_refund_v1:',
+     'apexretail_unpaid_order_outbox_v1:','apexretail_batch_command_v1:',
+     'apexretail_return_inspection_v1:','apexretail_tip_record_v1:',
+     'apexretail_open_order_request_v1:','apexretail_transfer_confirmation_v1:',
+--- a/pos-web/src/refundCommand.ts
++++ b/pos-web/src/refundCommand.ts
+@@ -33,6 +33,7 @@
+   private originalSale: string;
+   private lock: Lock;
+   private collectionGeneration: number;
++  private combinedGeneration: number;
+   constructor(company: string, actor: string, originalSale: string, storage: Store = localStorage, lock: Lock = browserLock) {
+     if (!company || !actor || !originalSale) throw new Error("Original refund account and sale identity are required.");
+     this.storage = storage; this.actor = actor; this.company = company; this.originalSale = originalSale; this.lock = lock;
+@@ -42,6 +43,9 @@
+     const rawCollection=this.storage.getItem("apexpos_collection_refund_v1:"+[company,originalSale].map(encodeURIComponent).join(":"));
+     this.collectionGeneration=rawCollection?JSON.parse(rawCollection).generation:0;
+     if (!Number.isSafeInteger(this.collectionGeneration) || this.collectionGeneration<0) throw new Error('Retained collected-credit request needs review.');
++    const rawCombined=this.storage.getItem('apexpos_split_collection_refund_v1:'+[company,originalSale].map(encodeURIComponent).join(':'));
++    this.combinedGeneration=rawCombined?JSON.parse(rawCombined).generation:0;
++    if (!Number.isSafeInteger(this.combinedGeneration) || this.combinedGeneration<0) throw new Error('Retained combined request needs review.');
+   }
+   load(): Frame {
+     const raw = this.storage.getItem(this.key);
+@@ -71,6 +75,9 @@
+     const canonical = JSON.parse(JSON.stringify(safe)) as RefundPayload;
+     if (canonical.company_id !== this.company || canonical.original_sale_id !== this.originalSale) throw new Error("Refund scope changed. Reload the original sale.");
+     return this.lock(this.key, () => {
++      const combined=this.storage.getItem('apexpos_split_collection_refund_v1:'+[this.company,this.originalSale].map(encodeURIComponent).join(':'));
++      if ((combined?JSON.parse(combined).generation:0)!==this.combinedGeneration) throw new Error('Another original-source refund changed. Reload the original sale.');
++      if (combined && JSON.parse(combined).pending) throw new Error('Recover the retained original split-credit refund before creating another request.');
+       const collection = this.storage.getItem('apexpos_collection_refund_v1:' + [this.company,this.originalSale].map(encodeURIComponent).join(':'));
+       if ((collection?JSON.parse(collection).generation:0)!==this.collectionGeneration) throw new Error('Another refund was confirmed. Reload the original sale before a separate refund.');
+       if (collection && JSON.parse(collection).pending) throw new Error('Resolve the retained original collected-credit refund before creating another request.');
+--- a/backend/app/printing/service.py
++++ b/backend/app/printing/service.py
+@@ -130,7 +130,7 @@
+         existing = (await self.db.execute(select(PrintJob).where(PrintJob.station_id == station.id, PrintJob.request_key == key))).scalar_one_or_none()
+         # Original has one identity per sale/station, independent of network retries.
+         if existing:
+-            if existing.payload.get('payment_method') in {'split','split_refund','collection_refund'}:
++            if existing.payload.get('payment_method') in {'split','split_refund','collection_refund','split_collection_refund'}:
+                 from app.workflows.core import WorkflowService
+                 await WorkflowService(self.db,self.actor).current_context(self.actor.company_id,station.branch_id)
+             if self.actor.employee and not has_permission(self.actor.permissions or {}, "printers_manage") and existing.requested_employee_id != self.actor.employee.id:
+@@ -143,7 +143,7 @@
+             sale = await self.db.get(Sale, data.sale_id) if data.sale_id else None
+             if not sale or sale.company_id != self.actor.company_id:
+                 raise HTTPException(404, "Sale not found")
+-            if sale.payment_method in {'split','split_refund','collection_refund'}:
++            if sale.payment_method in {'split','split_refund','collection_refund','split_collection_refund'}:
+                 from app.workflows.core import WorkflowService
+                 await WorkflowService(self.db,self.actor).current_context(sale.company_id,sale.branch_id)
+             enforce_actor_branch(self.actor, sale.branch_id)
+@@ -192,8 +192,11 @@
+                         "subtotal_amount", "discount_amount", "sale_discount_amount", "tax_name", "tax_rate", "tax_amount", "tax_inclusive", "total_amount", "amount_received", "change_due", "payment_method", "base_currency_code", "payment_currency_code", "payment_amount_original", "tendered_amount_original", "change_amount_original", "exchange_rate_snapshot", "status")},
+                     "receipt_footer": sale.receipt_footer_snapshot,
+                     "is_duplicate": data.reprint})
+-                if sale.payment_method in {'split','split_refund','collection_refund'}:
+-                    if sale.payment_method=='collection_refund':
++                if sale.payment_method in {'split','split_refund','collection_refund','split_collection_refund'}:
++                    if sale.payment_method=='split_collection_refund':
++                        from app.sales.split_collection_receipts import snapshot
++                        payload['split_collection_accounting']=await snapshot(self.db,sale)
++                    elif sale.payment_method=='collection_refund':
+                         from app.sales.collection_receipts import snapshot
+                         payload['collection_accounting']=await snapshot(self.db,sale)
+                     else:
+--- a/backend/app/workflows/documents.py
++++ b/backend/app/workflows/documents.py
+@@ -74,6 +74,10 @@
+                 'notice':'Snapshot of recorded sale. Rendering does not process payment, print or fiscalise.',
+                 'rows':[{'name':i.product_name,'quantity':str(i.quantity),'amount':str(i.line_total)} for i in items],
+                 'totals':{'Status':row.status,'Currency':row.base_currency_code,'Subtotal':str(row.subtotal_amount),'Tax':str(row.tax_amount),'Total':str(row.total_amount)}}
++            if row.payment_method=='split_collection_refund':
++                from app.sales.split_collection_receipts import snapshot
++                result['split_collection_accounting']=await snapshot(self.db,row)
++                result['payment_rows']=result['split_collection_accounting']['rows']
+             if row.payment_method=='collection_refund':
+                 from app.sales.collection_receipts import snapshot
+                 result['collection_accounting']=await snapshot(self.db,row)
+--- a/backend/app/workflows/presentation_sources.py
++++ b/backend/app/workflows/presentation_sources.py
+@@ -70,6 +70,9 @@
+     return sale,items,source
+ 
+ async def financial_journals(db,sale,source,*,refund):
++    if sale.payment_method=="split_collection_refund":
++        from app.sales.split_collection_business_copy import extend
++        return await extend(db,sale,source,refund=refund)
+     from app.sales.split_receipts import snapshot as split_snapshot
+     from app.sales.collection_receipts import snapshot as collection_snapshot
+     split=await split_snapshot(db,sale);collection=await collection_snapshot(db,sale)
+@@ -135,7 +138,7 @@
+     totals.update({'Frozen seller':sale.shop_name_snapshot or 'Unavailable (not retained)','Frozen seller address':canonical(sale.shop_address_snapshot) if sale.shop_address_snapshot else 'Unavailable (not retained)','Frozen branch':sale.branch_name_snapshot or 'Unavailable (not retained)','Frozen customer':sale.customer_name_snapshot or 'Unavailable (not retained)','Frozen customer code':sale.customer_code_snapshot or 'Unavailable (not retained)','Fiscal status':'Not confirmed by this business copy'})
+     if refund:totals.update({'Original sale':original['sale']['receipt_number'],'Original sale ID':str(sale.original_sale_id),'Original sale discount':original['sale']['discount_amount'],'Refund discount component':'Not separately retained; signed committed net/tax shown','Debt reduction':str(sum((Decimal(r['amount']) for r in source['debt_reductions']),Decimal(0)))})
+     else:totals.update({'Original discount':str(sale.discount_amount),'Original sale-wide discount':str(sale.sale_discount_amount),'Original unpaid credit principal':str(credit)})
+-    payment=(source['collection_allocations'] or source['split_allocations'] or {}).get('rows',[])
++    payment=(source.get('split_collection_allocations') or source['collection_allocations'] or source['split_allocations'] or {}).get('rows',[])
+     if not payment:payment=[['Recorded method',sale.payment_method],['Original base amount received',str(sale.amount_received)],['Original base change',str(sale.change_due)],['Original native applied amount',str(sale.payment_amount_original)],['Original native tendered amount',str(sale.tendered_amount_original)],['Original native change',str(sale.change_amount_original)],['Original native currency',str(sale.payment_currency_code)],['Frozen rate as recorded',str(sale.exchange_rate_snapshot)],['Native display precision',source.get('native_precision','Not separately retained')]]
+     rows=[{'name':i.product_name+(' / '+i.variant_name_snapshot if i.variant_name_snapshot else '')+' [item '+str(i.id)+(' / original '+str(i.original_sale_item_id) if refund else '')+']','quantity':str(i.quantity)+' '+i.selling_unit,'amount':'Recorded line '+str(i.line_total)+'; tax '+str(i.tax_amount)+'; line discount '+(str(i.line_discount_amount) if i.line_discount_amount is not None else 'not separately retained')} for i in items]
+     rows += [{'name':'Original stock movement '+r['id'],'quantity':r['quantity']+' stock base quantity (unit symbol not retained)','amount':r['movement_type']+'; original source '+r['reference']} for r in source['stock_movements']]

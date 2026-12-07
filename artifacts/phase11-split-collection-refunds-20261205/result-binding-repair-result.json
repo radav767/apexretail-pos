@@ -1,0 +1,19 @@
+{
+  "function": "validate_split_collection_refund()",
+  "previous_definition": {
+    "sha256": "eca00521ad03e454088a3f71435cb09d1de032c01e9d394f37ff7e6fd2577649",
+    "owner": "postgres"
+  },
+  "new_definition": {
+    "sha256": "2e09ce9aecc55681362d8b324a2a29bd72fb970b03abc869961493c0bbba9a21",
+    "owner": "postgres"
+  },
+  "actual_applied_AU_sha256": "b1390b00b20992bff8ce8d4f4daa0c241f086050fa8478d2fb0547e4d82c07d8",
+  "amended_candidate_AU_sha256": "6143dd35171a98c1e44a448b0e9a046295d71c9fd8374d14a9de9385b55eb193",
+  "tables_preserved": 112,
+  "other_functions_preserved": 104,
+  "head_unchanged": "p11au_split_credit_refunds",
+  "candidate_only": true,
+  "clean_AT_to_final_AU_rehearsal_pending": true,
+  "production_changed": false
+}

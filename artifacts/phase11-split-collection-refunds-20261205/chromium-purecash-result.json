@@ -1,0 +1,18 @@
+{
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "synthetic_only": true,
+  "actual_email_PIN_shift_and_history_navigation": true,
+  "actual_original_pure_cash_split_v2_API": true,
+  "permitted_review_entry_reachable": true,
+  "pure_cash_without_credit_explicitly_unavailable": true,
+  "no_combined_or_generic_refund_POST_attempts": true,
+  "no_generic_complete_refund_button": true,
+  "stock_and_original_movement_evidence_unchanged": true,
+  "service_workers_blocked_for_network_isolation": true,
+  "pure_cash_refund_workflow_accepted": false,
+  "physical_or_installed_device_acceptance": false,
+  "production_device_queue_or_shift_clearance": false,
+  "real_money_or_provider_action": false,
+  "production_changed": false
+}

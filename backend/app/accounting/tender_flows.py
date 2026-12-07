@@ -11,6 +11,8 @@ from app.employees.permissions import has_permission
 from app.financial_access import enforce_actor_branch
 from app.models import Branch,CashierShift
 
+from .split_collection_flows import FLOW_UNION as SPLIT_COLLECTION_FLOW_UNION
+
 SQL=text('''
 WITH scoped_sales AS (SELECT * FROM sales WHERE company_id=:company AND created_at>=:start AND created_at<:end
  AND (CAST(:branch AS uuid) IS NULL OR branch_id=CAST(:branch AS uuid)) AND (CAST(:shift AS uuid) IS NULL OR shift_id=CAST(:shift AS uuid))),
@@ -55,7 +57,9 @@ raw AS (
  CASE WHEN s.payment_method='credit' THEN 0 ELSE s.total_amount END,CASE WHEN s.payment_method='credit' THEN -n.amount ELSE 0 END,
  CASE WHEN s.payment_method='credit' THEN NULL ELSE -abs(s.payment_amount_original) END,CASE WHEN s.payment_method='credit' THEN NULL ELSE -abs(s.payment_amount_original) END,
  CASE WHEN s.payment_method='credit' THEN NULL ELSE 0 END,s.exchange_rate_snapshot
- FROM scoped_sales s LEFT JOIN credit_refund_adjustments n ON n.refund_sale_id=s.id AND n.company_id=s.company_id WHERE s.original_sale_id IS NOT NULL AND s.payment_method NOT IN ('split_refund','collection_refund')
+ FROM scoped_sales s LEFT JOIN credit_refund_adjustments n ON n.refund_sale_id=s.id AND n.company_id=s.company_id WHERE s.original_sale_id IS NOT NULL AND s.payment_method NOT IN ('split_refund','collection_refund','split_collection_refund')
+ UNION ALL
+'''+SPLIT_COLLECTION_FLOW_UNION+'''
 ), converted AS (
  SELECT *, (currency_code IS NOT NULL AND original_net IS NOT NULL AND tender IS NOT NULL AND change IS NOT NULL AND tender-change=original_net) original_units_known,
  CASE WHEN method='cash' AND rate>0 THEN round(original_net/rate,2) END converted_net,

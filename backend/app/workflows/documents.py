@@ -74,6 +74,10 @@ class DocumentService(WorkflowService):
                 'notice':'Snapshot of recorded sale. Rendering does not process payment, print or fiscalise.',
                 'rows':[{'name':i.product_name,'quantity':str(i.quantity),'amount':str(i.line_total)} for i in items],
                 'totals':{'Status':row.status,'Currency':row.base_currency_code,'Subtotal':str(row.subtotal_amount),'Tax':str(row.tax_amount),'Total':str(row.total_amount)}}
+            if row.payment_method=='split_collection_refund':
+                from app.sales.split_collection_receipts import snapshot
+                result['split_collection_accounting']=await snapshot(self.db,row)
+                result['payment_rows']=result['split_collection_accounting']['rows']
             if row.payment_method=='collection_refund':
                 from app.sales.collection_receipts import snapshot
                 result['collection_accounting']=await snapshot(self.db,row)

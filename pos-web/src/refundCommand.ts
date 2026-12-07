@@ -33,6 +33,7 @@ export class RefundCommands {
   private originalSale: string;
   private lock: Lock;
   private collectionGeneration: number;
+  private combinedGeneration: number;
   constructor(company: string, actor: string, originalSale: string, storage: Store = localStorage, lock: Lock = browserLock) {
     if (!company || !actor || !originalSale) throw new Error("Original refund account and sale identity are required.");
     this.storage = storage; this.actor = actor; this.company = company; this.originalSale = originalSale; this.lock = lock;
@@ -42,6 +43,9 @@ export class RefundCommands {
     const rawCollection=this.storage.getItem("apexpos_collection_refund_v1:"+[company,originalSale].map(encodeURIComponent).join(":"));
     this.collectionGeneration=rawCollection?JSON.parse(rawCollection).generation:0;
     if (!Number.isSafeInteger(this.collectionGeneration) || this.collectionGeneration<0) throw new Error('Retained collected-credit request needs review.');
+    const rawCombined=this.storage.getItem('apexpos_split_collection_refund_v1:'+[company,originalSale].map(encodeURIComponent).join(':'));
+    this.combinedGeneration=rawCombined?JSON.parse(rawCombined).generation:0;
+    if (!Number.isSafeInteger(this.combinedGeneration) || this.combinedGeneration<0) throw new Error('Retained combined request needs review.');
   }
   load(): Frame {
     const raw = this.storage.getItem(this.key);
@@ -71,6 +75,9 @@ export class RefundCommands {
     const canonical = JSON.parse(JSON.stringify(safe)) as RefundPayload;
     if (canonical.company_id !== this.company || canonical.original_sale_id !== this.originalSale) throw new Error("Refund scope changed. Reload the original sale.");
     return this.lock(this.key, () => {
+      const combined=this.storage.getItem('apexpos_split_collection_refund_v1:'+[this.company,this.originalSale].map(encodeURIComponent).join(':'));
+      if ((combined?JSON.parse(combined).generation:0)!==this.combinedGeneration) throw new Error('Another original-source refund changed. Reload the original sale.');
+      if (combined && JSON.parse(combined).pending) throw new Error('Recover the retained original split-credit refund before creating another request.');
       const collection = this.storage.getItem('apexpos_collection_refund_v1:' + [this.company,this.originalSale].map(encodeURIComponent).join(':'));
       if ((collection?JSON.parse(collection).generation:0)!==this.collectionGeneration) throw new Error('Another refund was confirmed. Reload the original sale before a separate refund.');
       if (collection && JSON.parse(collection).pending) throw new Error('Resolve the retained original collected-credit refund before creating another request.');

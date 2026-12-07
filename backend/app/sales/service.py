@@ -983,6 +983,9 @@ class SalesService:
         from .collection_schema import CollectionRefundCreate
         is_collection_refund=isinstance(data,CollectionRefundCreate)
         if is_collection_refund and not getattr(self.repo,'collection_refund_capable',False):raise HTTPException(409,'Versioned collected-credit refund requires its atomic repository')
+        from .split_collection_schema import SplitCollectionCreate
+        is_split_collection_refund=isinstance(data,SplitCollectionCreate)
+        if is_split_collection_refund and not getattr(self.repo,'split_collection_refund_capable',False):raise HTTPException(409,'Separate combined refund requires its atomic original-source repository')
         is_split_refund=isinstance(data,SplitRefundCreate)
         if is_split_refund and not getattr(self.repo,'split_refund_capable',False):raise HTTPException(409,'Versioned split refund requires its atomic allocation repository')
         if len({item.sale_item_id for item in data.items}) != len(data.items):
@@ -1029,7 +1032,10 @@ class SalesService:
         from app.dispatch.sources import assert_source_refundable
         await assert_source_refundable(self.repo.db, data.company_id, original_sale.id)
 
-        if (original_sale.payment_method=='split')!=is_split_refund:raise HTTPException(409,'Split originals require only the versioned original tender refund path')
+        if (original_sale.payment_method=='split')!=(is_split_refund or is_split_collection_refund):raise HTTPException(409,'Split originals require only a qualified versioned original-source refund path')
+        if is_split_refund:
+            from .split_collection_refunds import reject_new_legacy
+            await reject_new_legacy(self.repo.db,data.company_id,original_sale.id)
 
         sale_items = {
             item.id: item
@@ -1092,6 +1098,8 @@ class SalesService:
             credit_receivable,credit_adjustment_total=await self.repo.prepare_collection_refund(data,original_sale,planned_total,shift=shift)
         if is_split_refund:
             credit_receivable,credit_adjustment_total=await self.repo.prepare_split_refund(data,original_sale,planned_total,shift=shift)
+        if is_split_collection_refund:
+            credit_receivable,credit_adjustment_total=await self.repo.prepare_split_collection_refund(data,original_sale,planned_total,shift=shift)
         refund_id = uuid.uuid4()
         receipt_number = (
             f"RFD-{datetime.now(timezone.utc):%Y%m%d}-"
@@ -1269,12 +1277,12 @@ class SalesService:
                 )
 
         refund_total = -(total if original_sale.tax_inclusive else total + refund_tax)
-        refund_method = 'collection_refund' if is_collection_refund else 'split_refund' if is_split_refund else data.refund_method or original_sale.payment_method
-        refund_currency = None if (is_split_refund or is_collection_refund) else frozen_quote_currency or await self.currency_from_base(
+        refund_method = 'split_collection_refund' if is_split_collection_refund else 'collection_refund' if is_collection_refund else 'split_refund' if is_split_refund else data.refund_method or original_sale.payment_method
+        refund_currency = None if (is_split_refund or is_collection_refund or is_split_collection_refund) else frozen_quote_currency or await self.currency_from_base(
             data.company_id, refund_method, data.payment_currency_code, abs(refund_total),
             at=datetime.now(timezone.utc),
         )
-        refund_original = None if (is_split_refund or is_collection_refund) else -Decimal(refund_currency["original_amount"])
+        refund_original = None if (is_split_refund or is_collection_refund or is_split_collection_refund) else -Decimal(refund_currency["original_amount"])
         refund_sale = Sale(
             client_sale_id=data.request_id,
             id=refund_id,
@@ -1289,13 +1297,13 @@ class SalesService:
             employee_id=shift.employee_id if shift else (data.employee_id or original_sale.employee_id),
             cashier_name=getattr(actor.employee, "name", None) if actor and actor.actor_type == "employee" else original_sale.cashier_name,
             shift_id=shift.id if shift else None,
-            base_currency_code=original_sale.base_currency_code if (is_split_refund or is_collection_refund) else refund_currency["base_currency"].code,
-            payment_currency_code=None if (is_split_refund or is_collection_refund) else refund_currency["currency"].code,
-            exchange_rate_id=None if (is_split_refund or is_collection_refund) else refund_currency["exchange_rate_id"],
-            exchange_rate_snapshot=None if (is_split_refund or is_collection_refund) else refund_currency["exchange_rate_snapshot"],
+            base_currency_code=original_sale.base_currency_code if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["base_currency"].code,
+            payment_currency_code=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["currency"].code,
+            exchange_rate_id=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["exchange_rate_id"],
+            exchange_rate_snapshot=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["exchange_rate_snapshot"],
             payment_amount_original=refund_original,
             tendered_amount_original=refund_original,
-            change_amount_original=None if (is_split_refund or is_collection_refund) else Decimal("0"),
+            change_amount_original=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else Decimal("0"),
             shop_name_snapshot=original_sale.shop_name_snapshot,
             shop_address_snapshot=original_sale.shop_address_snapshot,
             branch_name_snapshot=original_sale.branch_name_snapshot,
@@ -1370,6 +1378,7 @@ class SalesService:
         *,
         actor: AuthActor | None,
         mark_reprint: bool = True,
+        _preparing_split_collection_refund: bool = False,
     ):
         if actor is not None:
             if actor.company_id != company_id:
@@ -1439,6 +1448,14 @@ class SalesService:
             await WorkflowService(self.repo.db,actor).current_context(company_id,sale.branch_id)
             from .collection_receipts import snapshot as collection_snapshot_for
             collection_snapshot=await collection_snapshot_for(self.repo.db,sale)
+        combined_snapshot=None
+        if _preparing_split_collection_refund and (mark_reprint or sale.payment_method!='split_collection_refund' or not getattr(self.repo,'split_collection_refund_capable',False) or not getattr(self.repo,'new_command',False)):
+            raise HTTPException(409,'Internal combined receipt preparation requires the new atomic command repository')
+        if sale.payment_method=='split_collection_refund' and not _preparing_split_collection_refund:
+            from app.workflows.core import WorkflowService
+            await WorkflowService(self.repo.db,actor).current_context(company_id,sale.branch_id)
+            from .split_collection_receipts import snapshot as combined_snapshot_for
+            combined_snapshot=await combined_snapshot_for(self.repo.db,sale)
         if mark_reprint:
             sale.reprint_count = int(sale.reprint_count or 0) + 1
             sale.last_reprinted_at = datetime.now(timezone.utc)
@@ -1450,4 +1467,5 @@ class SalesService:
         result={**sale.__dict__,"items":receipt_items}
         if split_snapshot is not None:result['split_accounting']=split_snapshot
         if collection_snapshot is not None:result['collection_accounting']=collection_snapshot
+        if combined_snapshot is not None:result['split_collection_accounting']=combined_snapshot
         return result

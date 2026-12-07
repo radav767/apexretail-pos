@@ -1,0 +1,53 @@
+ApexPOS POS
+Retail Workspace
+S
+Synthetic refund owner
+Owner
+Sales
+Business Operations
+Sales activity
+Transaction History
+Cancel / Void Sales
+Shift Management
+Z Reports
+Request recovery
+Stock lookup
+Device settings
+Open Backoffice
+Log out
+APEXRETAIL POS
+Transaction History
+Main Shop · Main Branch
+Synthetic refund owner
+Dec 06, 2026 · 09:29 PM
+Shift Open
+Return to Sales
+Back to Sales Management
+Sales History
+Transaction date
+Today
+
+1 transaction records for 2026-12-06
+
+DATE	RECEIPT	CASHIER	PAYMENT	STATUS	TOTAL	ACTIONS
+12/6/2026, 9:28:39 PM	APR-20261206-AF047BBB	Synthetic refund owner	SPLIT	Completed	$12.00	
+View Receipt
+Reprint
+Current Sale
+Customer pricing
+Retail / standard
+New customer
+
+Select a product to begin.
+
+Sale discount
+Subtotal
+$0.00
+Total:
+$0.00
+CASH
+CARD
+MOBILE
+CREDIT
+Complete Sale
+Clear Cart

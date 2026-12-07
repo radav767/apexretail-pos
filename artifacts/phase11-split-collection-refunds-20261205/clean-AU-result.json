@@ -1,0 +1,23 @@
+{
+  "new_retained_database": "apex_phase11_release_finance_a43c74b7c273",
+  "same_host_only": true,
+  "socket": "/tmp/apex-phase11-programme-tests-jvxw8_nw/pos-utf8",
+  "port": 55448,
+  "original_dump_sha256": "ff382ca5ac6ba53def869a6c4155f60a59b1d167afdf5cec4e319a72e7052830",
+  "initial_head": "p11aq_supplier_match_source",
+  "genuine_heads": [
+    "p11ar_accounting_outbox",
+    "p11as_document_mail",
+    "p11at_print_bridge_grants",
+    "p11au_split_credit_refunds"
+  ],
+  "final_candidate_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+  "original_tables_preserved": 104,
+  "original_functions_preserved": 96,
+  "existing_database_unchanged": true,
+  "new_database_retained": true,
+  "private_diagnostics": "/tmp/apex-phase11-finance-clean-873b94d33e4e410f832b065fa9cefc94",
+  "no_reset_drop_stamp_or_downgrade": true,
+  "providers_invoked": false,
+  "production_changed": false
+}

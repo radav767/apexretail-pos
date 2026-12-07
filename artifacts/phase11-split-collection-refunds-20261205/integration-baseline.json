@@ -1,0 +1,11 @@
+{
+  "lead_head": "473d95e9bf0ae4c15ee7d967c826fb43718a63ea",
+  "files": {
+    "backend/app/core/config.py": "dd52b44a2f35b24a63c11184fa06b5962b8a560e3e70196a79b5d55b2141e3bf",
+    "backend/app/main.py": "6005820a60e764ad4976fb4897a0c8bb0a712b4987bb4eb95a0d4ff98065f99b",
+    "backend/app/models/__init__.py": "c3f8227cf2d63be2d144d8848109e6659158d2c4d385a67548db29382cd21372",
+    "backend/app/sales/service.py": "00971eb4ee41325bc6c8b9edcb9b81457f86ecd79ba04e574b539aa120139d11"
+  },
+  "patch_sha256": "47922b34d4ad7f0164577f7c5999a4eb18ed033c86f3635b16d044637f0ecc59",
+  "lead_worktree_modified": false
+}

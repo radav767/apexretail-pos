@@ -1,0 +1,105 @@
+--- a/backend/app/core/config.py
++++ b/backend/app/core/config.py
+@@ -67,6 +67,7 @@
+     document_delivery_key: SecretStr | None = None
+     split_checkout_mode: Literal['disabled','test'] = 'disabled'
+     collection_refund_mode: Literal['disabled','test'] = 'disabled'
++    split_collection_refund_mode: Literal['disabled','test'] = 'disabled'
+     purchase_terms_mode: Literal['disabled','test'] = 'disabled'
+     quotation_pricing_mode: Literal['disabled','test'] = 'disabled'
+
+@@ -101,6 +102,7 @@
+         if self.split_checkout_mode=='test' and self.app_env!='test':raise ValueError('Split checkout test mode requires APP_ENV=test; production acceptance remains disabled')
+         if self.purchase_terms_mode=='test' and self.app_env!='test':raise ValueError('Purchase terms test mode requires APP_ENV=test; production posting remains disabled')
+         if self.collection_refund_mode=='test' and self.app_env!='test':raise ValueError('Collection refund test mode requires APP_ENV=test; production posting remains disabled')
++        if self.split_collection_refund_mode=='test' and self.app_env!='test':raise ValueError('Combined split-credit refund test mode requires APP_ENV=test; production posting remains disabled')
+         if self.quotation_pricing_mode=='test' and self.app_env!='test':raise ValueError('Saved quotation pricing test mode requires APP_ENV=test')
+         return self
+
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -109,6 +109,8 @@
+
+ from app.dispatch.router import router as delivery_dispatch
+ app.include_router(delivery_dispatch, prefix="/api")
++from app.sales.split_collection_refunds import router as split_collection_refunds
++app.include_router(split_collection_refunds, prefix="/api")
+ app.include_router(auth.router, prefix="/api")
+ app.include_router(products.router, prefix="/api")
+ app.include_router(dashboard.router, prefix="/api")
+--- a/backend/app/models/__init__.py
++++ b/backend/app/models/__init__.py
+@@ -72,3 +72,5 @@
+ from .accounting_foundation import AccountingMappingVersion, AccountingOutboxIntent
+
+ from .desktop_print_grant import DesktopPrintGrant
++
++from app.models.split_collection_refund import SplitCollectionRefund,SplitCollectionAllocation
+--- a/backend/app/sales/service.py
++++ b/backend/app/sales/service.py
+@@ -983,6 +983,9 @@
+         from .collection_schema import CollectionRefundCreate
+         is_collection_refund=isinstance(data,CollectionRefundCreate)
+         if is_collection_refund and not getattr(self.repo,'collection_refund_capable',False):raise HTTPException(409,'Versioned collected-credit refund requires its atomic repository')
++        from .split_collection_schema import SplitCollectionCreate
++        is_split_collection_refund=isinstance(data,SplitCollectionCreate)
++        if is_split_collection_refund and not getattr(self.repo,'split_collection_refund_capable',False):raise HTTPException(409,'Separate combined refund requires its atomic original-source repository')
+         is_split_refund=isinstance(data,SplitRefundCreate)
+         if is_split_refund and not getattr(self.repo,'split_refund_capable',False):raise HTTPException(409,'Versioned split refund requires its atomic allocation repository')
+         if len({item.sale_item_id for item in data.items}) != len(data.items):
+@@ -1029,7 +1032,10 @@
+         from app.dispatch.sources import assert_source_refundable
+         await assert_source_refundable(self.repo.db, data.company_id, original_sale.id)
+
+-        if (original_sale.payment_method=='split')!=is_split_refund:raise HTTPException(409,'Split originals require only the versioned original tender refund path')
++        if (original_sale.payment_method=='split')!=(is_split_refund or is_split_collection_refund):raise HTTPException(409,'Split originals require only a qualified versioned original-source refund path')
++        if is_split_refund:
++            from .split_collection_refunds import reject_new_legacy
++            await reject_new_legacy(self.repo.db,data.company_id,original_sale.id)
+
+         sale_items = {
+             item.id: item
+@@ -1092,6 +1098,8 @@
+             credit_receivable,credit_adjustment_total=await self.repo.prepare_collection_refund(data,original_sale,planned_total,shift=shift)
+         if is_split_refund:
+             credit_receivable,credit_adjustment_total=await self.repo.prepare_split_refund(data,original_sale,planned_total,shift=shift)
++        if is_split_collection_refund:
++            credit_receivable,credit_adjustment_total=await self.repo.prepare_split_collection_refund(data,original_sale,planned_total,shift=shift)
+         refund_id = uuid.uuid4()
+         receipt_number = (
+             f"RFD-{datetime.now(timezone.utc):%Y%m%d}-"
+@@ -1269,12 +1277,12 @@
+                 )
+
+         refund_total = -(total if original_sale.tax_inclusive else total + refund_tax)
+-        refund_method = 'collection_refund' if is_collection_refund else 'split_refund' if is_split_refund else data.refund_method or original_sale.payment_method
+-        refund_currency = None if (is_split_refund or is_collection_refund) else frozen_quote_currency or await self.currency_from_base(
++        refund_method = 'split_collection_refund' if is_split_collection_refund else 'collection_refund' if is_collection_refund else 'split_refund' if is_split_refund else data.refund_method or original_sale.payment_method
++        refund_currency = None if (is_split_refund or is_collection_refund or is_split_collection_refund) else frozen_quote_currency or await self.currency_from_base(
+             data.company_id, refund_method, data.payment_currency_code, abs(refund_total),
+             at=datetime.now(timezone.utc),
+         )
+-        refund_original = None if (is_split_refund or is_collection_refund) else -Decimal(refund_currency["original_amount"])
++        refund_original = None if (is_split_refund or is_collection_refund or is_split_collection_refund) else -Decimal(refund_currency["original_amount"])
+         refund_sale = Sale(
+             client_sale_id=data.request_id,
+             id=refund_id,
+@@ -1289,13 +1297,13 @@
+             employee_id=shift.employee_id if shift else (data.employee_id or original_sale.employee_id),
+             cashier_name=getattr(actor.employee, "name", None) if actor and actor.actor_type == "employee" else original_sale.cashier_name,
+             shift_id=shift.id if shift else None,
+-            base_currency_code=original_sale.base_currency_code if (is_split_refund or is_collection_refund) else refund_currency["base_currency"].code,
+-            payment_currency_code=None if (is_split_refund or is_collection_refund) else refund_currency["currency"].code,
+-            exchange_rate_id=None if (is_split_refund or is_collection_refund) else refund_currency["exchange_rate_id"],
+-            exchange_rate_snapshot=None if (is_split_refund or is_collection_refund) else refund_currency["exchange_rate_snapshot"],
++            base_currency_code=original_sale.base_currency_code if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["base_currency"].code,
++            payment_currency_code=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["currency"].code,
++            exchange_rate_id=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["exchange_rate_id"],
++            exchange_rate_snapshot=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else refund_currency["exchange_rate_snapshot"],
+             payment_amount_original=refund_original,
+             tendered_amount_original=refund_original,
+-            change_amount_original=None if (is_split_refund or is_collection_refund) else Decimal("0"),
++            change_amount_original=None if (is_split_refund or is_collection_refund or is_split_collection_refund) else Decimal("0"),
+             shop_name_snapshot=original_sale.shop_name_snapshot,
+             shop_address_snapshot=original_sale.shop_address_snapshot,
+             branch_name_snapshot=original_sale.branch_name_snapshot,

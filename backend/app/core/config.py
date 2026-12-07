@@ -67,6 +67,7 @@ class Settings(BaseSettings):
     document_delivery_key: SecretStr | None = None
     split_checkout_mode: Literal['disabled','test'] = 'disabled'
     collection_refund_mode: Literal['disabled','test'] = 'disabled'
+    split_collection_refund_mode: Literal['disabled','test'] = 'disabled'
     purchase_terms_mode: Literal['disabled','test'] = 'disabled'
     quotation_pricing_mode: Literal['disabled','test'] = 'disabled'
 
@@ -101,6 +102,7 @@ class Settings(BaseSettings):
         if self.split_checkout_mode=='test' and self.app_env!='test':raise ValueError('Split checkout test mode requires APP_ENV=test; production acceptance remains disabled')
         if self.purchase_terms_mode=='test' and self.app_env!='test':raise ValueError('Purchase terms test mode requires APP_ENV=test; production posting remains disabled')
         if self.collection_refund_mode=='test' and self.app_env!='test':raise ValueError('Collection refund test mode requires APP_ENV=test; production posting remains disabled')
+        if self.split_collection_refund_mode=='test' and self.app_env!='test':raise ValueError('Combined split-credit refund test mode requires APP_ENV=test; production posting remains disabled')
         if self.quotation_pricing_mode=='test' and self.app_env!='test':raise ValueError('Saved quotation pricing test mode requires APP_ENV=test')
         return self
 

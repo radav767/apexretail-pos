@@ -1,0 +1,19 @@
+--- a/backend/app/sales/split_history.py
++++ b/backend/app/sales/split_history.py
+@@ -56,13 +56,15 @@
+     selected=(await db.execute(select(Sale.id,Sale.original_sale_id,Sale.branch_id,Sale.payment_method).where(Sale.id==sale_id,Sale.company_id==company))).mappings().one_or_none()
+     if not selected:raise HTTPException(404,'Sale not found')
+     enforce_actor_branch(actor,selected['branch_id'])
+-    if selected['payment_method'] not in {'split','split_refund'}:raise HTTPException(409,'This receipt has no versioned split accounting contract')
++    if selected['payment_method'] not in {'split','split_refund','split_collection_refund'}:raise HTTPException(409,'This receipt has no versioned split accounting contract')
+     original=selected['original_sale_id'] or selected['id']
+     if original!=selected['id']:
+         # A cross-branch return does not grant access to the original branch.
+         original_branch=(await db.execute(select(Sale.branch_id).where(Sale.id==original,Sale.company_id==company))).scalar_one_or_none()
+         if not original_branch:raise HTTPException(409,'Original sale branch evidence missing')
+         enforce_actor_branch(actor,original_branch)
++    from .split_collection_refunds import adopted
++    if await adopted(db,company,original):raise HTTPException(409,'Original source adopted combined split-credit accounting; use /sales/v4/split-credit-refunds/history for complete original-source budgets')
+     branch=actor.employee.branch_id if actor.employee and actor.role not in {'owner','administrator'} else None
+     row=(await db.execute(STATEMENT,{'original':original,'company':company,'limit':limit,'offset':offset,'branch':branch})).mappings().one_or_none()
+     if not row or not 2<=len(row['legs'])<=20:raise HTTPException(409,'Original tender evidence missing; retain for review')

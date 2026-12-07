@@ -132,6 +132,7 @@ class SaleReceiptOut(SaleOut):
     items: list[SaleItemOut]
     split_accounting: dict | None = None
     collection_accounting: dict | None = None
+    split_collection_accounting: dict | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class RefundItemCreate(BaseModel):

@@ -1,0 +1,11 @@
+{
+  "reported_by": "coordinator",
+  "stage": "shared POS dependency closure validation",
+  "message": "Shared POS dependency changed; BO requires separate reviewed build",
+  "dependency_copy_started": false,
+  "build_started": false,
+  "bound_receipts_changed": false,
+  "previous_source_and_build_preserved": true,
+  "partial_source_retained": "/tmp/apex-split-collection-integrated-shell-0beoxi29",
+  "reviewed_next_action": "Fresh owned dependency copies and rebuild BOTH apps; no BO dist reuse"
+}

@@ -241,7 +241,9 @@ class ShiftService:
         db = self.repo.db
         from .split_accounting import activity
         from .collection_accounting import activity as collection_activity
+        from .split_collection_accounting import activity as combined_activity
         collection=await collection_activity(db,shift_id,code)
+        combined=await combined_activity(db,shift_id,code)
         split=await activity(db,shift_id,code)
         sales = list((await db.execute(select(Sale).where(
             Sale.shift_id == shift_id, Sale.payment_currency_code == code,
@@ -253,7 +255,7 @@ class ShiftService:
             for row in sales if Decimal(row.total_amount or 0) >= 0
         ), Decimal("0"))
         cash_sales+=split['cash_original']
-        cash_refunds = sum((abs(Decimal(row.payment_amount_original or row.total_amount or 0)) for row in sales if Decimal(row.total_amount or 0) < 0), Decimal("0"))+split['cash_refund_original']+collection['cash_refund_original']
+        cash_refunds = sum((abs(Decimal(row.payment_amount_original or row.total_amount or 0)) for row in sales if Decimal(row.total_amount or 0) < 0), Decimal("0"))+split['cash_refund_original']+collection['cash_refund_original']+combined['cash_refund_original']
         settlements = (await db.execute(select(func.coalesce(func.sum(CreditSettlement.original_amount), 0)).where(
             CreditSettlement.shift_id == shift_id, CreditSettlement.payment_currency_code == code,
             CreditSettlement.payment_method == "cash",
@@ -271,7 +273,9 @@ class ShiftService:
         db = self.repo.db
         from .split_accounting import activity
         from .collection_accounting import activity as collection_activity
+        from .split_collection_accounting import activity as combined_activity
         collection=await collection_activity(db,shift_id)
+        combined=await combined_activity(db,shift_id)
         split=await activity(db,shift_id)
         sales = list((await db.execute(select(Sale).where(Sale.shift_id == shift_id))).scalars())
         gross = sum((Decimal(row.total_amount or 0) + Decimal(row.discount_amount or 0) for row in sales if row.original_sale_id is None), Decimal("0"))
@@ -290,7 +294,7 @@ class ShiftService:
         cash_out = Decimal((await db.execute(select(func.coalesce(func.sum(CashierShiftCashMovement.base_amount), 0)).where(CashierShiftCashMovement.shift_id == shift_id, CashierShiftCashMovement.movement_type == "cash_out"))).scalar_one() or 0)
         cash_received = by_method['cash'] + settlements["cash"]
         refunds = sum((abs(Decimal(row.total_amount or 0)) for row in sales if row.original_sale_id is not None and Decimal(row.total_amount or 0) < 0), Decimal("0"))
-        cash_refunds = sum((abs(Decimal(row.total_amount or 0)) for row in sales if row.original_sale_id is not None and row.payment_method == "cash" and Decimal(row.total_amount or 0) < 0), Decimal("0"))+split['cash_refund_base']+collection['cash_refund_base']
+        cash_refunds = sum((abs(Decimal(row.total_amount or 0)) for row in sales if row.original_sale_id is not None and row.payment_method == "cash" and Decimal(row.total_amount or 0) < 0), Decimal("0"))+split['cash_refund_base']+collection['cash_refund_base']+combined['cash_refund_base']
         return {
             "gross_sales_base": gross, "net_sales_base": net, "cost_of_sales_base": cost,
             "gross_profit_base": net - cost, "discounts_base": discounts,

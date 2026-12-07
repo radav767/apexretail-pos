@@ -110,6 +110,8 @@ app.add_middleware(
 
 from app.dispatch.router import router as delivery_dispatch
 app.include_router(delivery_dispatch, prefix="/api")
+from app.sales.split_collection_refunds import router as split_collection_refunds
+app.include_router(split_collection_refunds, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(products.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")

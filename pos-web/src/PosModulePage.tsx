@@ -1,3 +1,6 @@
+import {SplitCollectionCommands} from "./refunds/splitCollectionCommand";
+import SplitCollectionRefundPanel,{PendingSplitCollectionRefunds} from "./refunds/SplitCollectionRefundPanel";
+import type {SplitCollectionAccounting} from "./refunds/splitCollectionReceipt";
 import {CollectionRefundCommands} from "./collectionRefundCommand";
 import CollectionRefundPanel,{PendingCollectionRefunds} from "./components/CollectionRefundPanel";
 import type {CollectionAccounting} from './printing/collectionReceipt';
@@ -96,6 +99,7 @@ type SaleReceiptItem = {
 type SaleReceipt = Sale & {
   split_accounting?: SplitAccounting | null;
   collection_accounting?: CollectionAccounting | null;
+  split_collection_accounting?: SplitCollectionAccounting | null;
   subtotal_amount?: string | number;
   tax_amount?: string | number;
   amount_received?: string | number;
@@ -991,7 +995,7 @@ function LegacyPosModulePage({
 
   function hasPendingRefund(sale: Sale) {
     if (sale.original_sale_id) return false;
-    try { return Boolean(new RefundCommands(companyId, refundActorStorageId(), sale.id).load().pending || new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending); }
+    try { return Boolean(new RefundCommands(companyId, refundActorStorageId(), sale.id).load().pending || new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending || new SplitCollectionCommands(companyId,sale.id,refundActorStorageId()).load().pending); }
     catch { return true; } // Expose review; never clear unreadable intent storage.
   }
 
@@ -1019,6 +1023,10 @@ function LegacyPosModulePage({
       );
       const receipt = response.data as SaleReceipt;
       if (!scope.isCurrent()) return;
+      if (mode==='refund' && receipt.payment_method==='split' && (!canCreateRefunds || !receipt.split_accounting?.legs.some(leg=>leg.method==='credit'))) {
+        setError('Only qualified original cash/credit split returns are available for review. Other split returns remain unavailable.');
+        return;
+      }
       const commands = mode === 'refund' ? new RefundCommands(companyId, refundActorStorageId(), sale.id) : null;
       const frame = commands?.load();
       const pending = frame?.pending;
@@ -1042,7 +1050,7 @@ function LegacyPosModulePage({
         mode === "refund" &&
         !receipt.items.some(
           (item) => Number(item.refundable_quantity || 0) > 0,
-        ) && !new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending
+        ) && !new CollectionRefundCommands(companyId,sale.id,refundActorStorageId()).load().pending && !new SplitCollectionCommands(companyId,sale.id,refundActorStorageId()).load().pending
       ) {
         setError("This sale has been fully refunded.");
         setSalesRefreshSignal((current) => current + 1);
@@ -1558,6 +1566,7 @@ function LegacyPosModulePage({
         {!loading && activeModule === "Sales Management" && (activeFeature === "transaction-history" || activeFeature === "cancel-void-sales") && (
           <><PosFeatureBack label="Sales Management" onClick={backToFeatureHub} />
           <PendingCollectionRefunds company={companyId} refresh={salesRefreshSignal} onRecover={id=>void openSaleReceipt({id},'refund')}/>
+          <PendingSplitCollectionRefunds company={companyId} refresh={salesRefreshSignal} onRecover={id=>void openSaleReceipt({id},'refund')}/>
           <div className="pos-module-card">
             <div className="pos-module-card-heading">
               <div>
@@ -1660,14 +1669,14 @@ function LegacyPosModulePage({
                               Reprint
                             </button>
                           )}
-                          {canViewSalesReceipts && sale.payment_method!=='split' && (isRefundableSale(sale) || hasPendingRefund(sale)) && (
+                          {canViewSalesReceipts && (sale.payment_method!=='split' || canCreateRefunds) && (isRefundableSale(sale) || hasPendingRefund(sale)) && (
                             <button
                               type="button"
                               className="pos-inline-button danger"
                               disabled={saving}
                               onClick={() => void openSaleReceipt(sale, "refund")}
                             >
-                              {hasPendingRefund(sale) ? "Review refund" : "Refund"}
+                              {hasPendingRefund(sale) ? "Review refund" : sale.payment_method==='split' ? "Review split return" : "Refund"}
                             </button>
                           )}
                           {!canViewSalesReceipts && !canCreateRefunds && (
@@ -1802,7 +1811,7 @@ function LegacyPosModulePage({
                 <strong>{money(receiptDialog.receipt.total_amount)}</strong>
               </div>
 
-              <AllocationDetails accounting={receiptDialog.receipt.split_accounting} collection={receiptDialog.receipt.collection_accounting} total={String(receiptDialog.receipt.total_amount)} method={receiptDialog.receipt.payment_method || ''}/>
+              <AllocationDetails accounting={receiptDialog.receipt.split_accounting} collection={receiptDialog.receipt.collection_accounting} combined={receiptDialog.receipt.split_collection_accounting} total={String(receiptDialog.receipt.total_amount)} method={receiptDialog.receipt.payment_method || ''}/>
               {receiptDialog.mode === "refund" && (
                 <label className="pos-refund-reason">
                   Refund reason
@@ -1816,6 +1825,7 @@ function LegacyPosModulePage({
               )}
 
               {receiptDialog.mode === 'refund' && receiptDialog.receipt.payment_method === 'credit' && canCreateRefunds && <CollectionRefundPanel company={companyId} sale={receiptDialog.receipt.id} branch={branchId || ''} reason={refundReason} items={receiptDialog.receipt.items.filter(item=>Number(refundQuantities[item.id] || 0)>0).map(item=>({sale_item_id:item.id,quantity:refundQuantities[item.id].trim()}))} onConfirmed={number=>{setReceiptDialog(null);setNotice(`Refund ${number} recorded.`);setSalesRefreshSignal(current=>current+1)}}/>}
+              {receiptDialog.mode === 'refund' && receiptDialog.receipt.payment_method === 'split' && receiptDialog.receipt.split_accounting?.legs.some(leg=>leg.method==='credit') && canCreateRefunds && <SplitCollectionRefundPanel company={companyId} sale={receiptDialog.receipt.id} branch={branchId || ''} reason={refundReason} items={receiptDialog.receipt.items.filter(item=>Number(refundQuantities[item.id] || 0)>0).map(item=>({sale_item_id:item.id,quantity:refundQuantities[item.id].trim()}))} onConfirmed={number=>{setReceiptDialog(null);setNotice(`Refund ${number} recorded.`);setSalesRefreshSignal(current=>current+1)}}/>}
               <footer className="pos-sale-dialog-actions">
                 <button
                   type="button"
@@ -1824,7 +1834,7 @@ function LegacyPosModulePage({
                 >
                   Close
                 </button>
-                {receiptDialog.mode === "refund" && (
+                {receiptDialog.mode === "refund" && receiptDialog.receipt.payment_method !== "split" && (
                   <button
                     type="button"
                     className="pos-inline-button danger"

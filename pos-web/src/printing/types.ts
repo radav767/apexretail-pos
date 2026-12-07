@@ -1,3 +1,4 @@
+import type { SplitCollectionAccounting } from "../refunds/splitCollectionReceipt";
 import type { CollectionAccounting } from "./collectionReceipt.ts";
 import type { SplitAccounting } from "./splitReceipt.ts";
 export type PrinterConnectionType =
@@ -92,6 +93,7 @@ export type ReceiptSnapshot = {
   payment_method: string;
   split_accounting?: SplitAccounting | null;
   collection_accounting?: CollectionAccounting | null;
+  split_collection_accounting?: SplitCollectionAccounting | null;
   base_currency_code?: string | null;
   payment_currency_code?: string | null;
   exchange_rate_id?: string | null;

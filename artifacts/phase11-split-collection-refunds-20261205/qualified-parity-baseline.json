@@ -1,0 +1,11 @@
+{
+  "files": {
+    "backend/app/shifts/service.py": "5df6524e41d07de2bdf22e536c4230a486fc2eab74984a63cdcabc4a5a182fe0",
+    "backend/app/accounting/tender_flows.py": "05d5d23173bd2e245a5d5df99357a57264d40a9ec64701b5c21762a9f24caf6d",
+    "backend/app/sales/schema.py": "dda0955921ba293d74fbb68efb0e37a890ea999182304d31979281855600d130",
+    "backend/app/sales/service.py": "00971eb4ee41325bc6c8b9edcb9b81457f86ecd79ba04e574b539aa120139d11"
+  },
+  "patch_sha256": "5f423295765bc2575ae0d0c14b90ceacef8e925ab8ace48c2f8a92c5d797174d",
+  "source_changed": false,
+  "acceptance": false
+}

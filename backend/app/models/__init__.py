@@ -72,3 +72,5 @@ from .document_mail import DocumentMailConsent, DocumentMailJob, DocumentMailEve
 from .accounting_foundation import AccountingMappingVersion, AccountingOutboxIntent
 
 from .desktop_print_grant import DesktopPrintGrant
+
+from app.models.split_collection_refund import SplitCollectionRefund,SplitCollectionAllocation

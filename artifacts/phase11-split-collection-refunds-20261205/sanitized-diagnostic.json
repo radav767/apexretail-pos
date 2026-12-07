@@ -1,0 +1,315 @@
+{
+  "exit_code": 1,
+  "private_trace_reference": "/tmp/apex-phase11-split-private-diagnostic-y45lrnjs/raw-pytest-trace.txt",
+  "synthetic_only": true,
+  "runtime_unchanged": true,
+  "production_changed": false,
+  "exception_chain": [
+    {
+      "class": "sqlalchemy.exc.DBAPIError",
+      "frames": [
+        {
+          "file": "test_phase11_split_collection_diagnostic.py",
+          "line": 14,
+          "function": "test_failed_new_post_reports_class_and_location_only"
+        },
+        {
+          "file": "_client.py",
+          "line": 1905,
+          "function": "post"
+        },
+        {
+          "file": "_client.py",
+          "line": 1585,
+          "function": "request"
+        },
+        {
+          "file": "_client.py",
+          "line": 1674,
+          "function": "send"
+        },
+        {
+          "file": "_client.py",
+          "line": 1702,
+          "function": "_send_handling_auth"
+        },
+        {
+          "file": "_client.py",
+          "line": 1739,
+          "function": "_send_handling_redirects"
+        },
+        {
+          "file": "_client.py",
+          "line": 1776,
+          "function": "_send_single_request"
+        },
+        {
+          "file": "asgi.py",
+          "line": 157,
+          "function": "handle_async_request"
+        },
+        {
+          "file": "applications.py",
+          "line": 1163,
+          "function": "__call__"
+        },
+        {
+          "file": "applications.py",
+          "line": 90,
+          "function": "__call__"
+        },
+        {
+          "file": "errors.py",
+          "line": 186,
+          "function": "__call__"
+        },
+        {
+          "file": "errors.py",
+          "line": 164,
+          "function": "__call__"
+        },
+        {
+          "file": "cors.py",
+          "line": 88,
+          "function": "__call__"
+        },
+        {
+          "file": "exceptions.py",
+          "line": 63,
+          "function": "__call__"
+        },
+        {
+          "file": "_exception_handler.py",
+          "line": 53,
+          "function": "wrapped_app"
+        },
+        {
+          "file": "_exception_handler.py",
+          "line": 42,
+          "function": "wrapped_app"
+        },
+        {
+          "file": "asyncexitstack.py",
+          "line": 18,
+          "function": "__call__"
+        },
+        {
+          "file": "routing.py",
+          "line": 660,
+          "function": "__call__"
+        },
+        {
+          "file": "routing.py",
+          "line": 2683,
+          "function": "app"
+        },
+        {
+          "file": "routing.py",
+          "line": 1753,
+          "function": "handle"
+        },
+        {
+          "file": "routing.py",
+          "line": 2738,
+          "function": "handle"
+        },
+        {
+          "file": "routing.py",
+          "line": 1773,
+          "function": "_handle_selected"
+        },
+        {
+          "file": "routing.py",
+          "line": 1264,
+          "function": "handle"
+        },
+        {
+          "file": "routing.py",
+          "line": 150,
+          "function": "app"
+        },
+        {
+          "file": "_exception_handler.py",
+          "line": 53,
+          "function": "wrapped_app"
+        },
+        {
+          "file": "_exception_handler.py",
+          "line": 42,
+          "function": "wrapped_app"
+        },
+        {
+          "file": "routing.py",
+          "line": 136,
+          "function": "app"
+        },
+        {
+          "file": "routing.py",
+          "line": 690,
+          "function": "app"
+        },
+        {
+          "file": "routing.py",
+          "line": 344,
+          "function": "run_endpoint_function"
+        },
+        {
+          "file": "split_collection_refunds.py",
+          "line": 123,
+          "function": "post"
+        },
+        {
+          "file": "split_collection_refunds.py",
+          "line": 115,
+          "function": "create"
+        },
+        {
+          "file": "session.py",
+          "line": 999,
+          "function": "commit"
+        },
+        {
+          "file": "_concurrency_py3k.py",
+          "line": 201,
+          "function": "greenlet_spawn"
+        },
+        {
+          "file": "session.py",
+          "line": 2035,
+          "function": "commit"
+        },
+        {
+          "file": "<string>",
+          "line": 2,
+          "function": "commit"
+        },
+        {
+          "file": "state_changes.py",
+          "line": 137,
+          "function": "_go"
+        },
+        {
+          "file": "session.py",
+          "line": 1323,
+          "function": "commit"
+        },
+        {
+          "file": "base.py",
+          "line": 2642,
+          "function": "commit"
+        },
+        {
+          "file": "base.py",
+          "line": 2747,
+          "function": "_do_commit"
+        },
+        {
+          "file": "base.py",
+          "line": 2718,
+          "function": "_connection_commit_impl"
+        },
+        {
+          "file": "base.py",
+          "line": 1149,
+          "function": "_commit_impl"
+        },
+        {
+          "file": "base.py",
+          "line": 2365,
+          "function": "_handle_dbapi_exception"
+        },
+        {
+          "file": "base.py",
+          "line": 1147,
+          "function": "_commit_impl"
+        },
+        {
+          "file": "default.py",
+          "line": 715,
+          "function": "do_commit"
+        },
+        {
+          "file": "asyncpg.py",
+          "line": 898,
+          "function": "commit"
+        },
+        {
+          "file": "asyncpg.py",
+          "line": 797,
+          "function": "_handle_exception"
+        }
+      ]
+    },
+    {
+      "class": "sqlalchemy.dialects.postgresql.asyncpg.Error",
+      "frames": [
+        {
+          "file": "base.py",
+          "line": 1147,
+          "function": "_commit_impl"
+        },
+        {
+          "file": "default.py",
+          "line": 715,
+          "function": "do_commit"
+        },
+        {
+          "file": "asyncpg.py",
+          "line": 898,
+          "function": "commit"
+        },
+        {
+          "file": "asyncpg.py",
+          "line": 797,
+          "function": "_handle_exception"
+        }
+      ]
+    },
+    {
+      "class": "asyncpg.exceptions.ObjectNotInPrerequisiteStateError",
+      "frames": [
+        {
+          "file": "asyncpg.py",
+          "line": 892,
+          "function": "commit"
+        },
+        {
+          "file": "_concurrency_py3k.py",
+          "line": 132,
+          "function": "await_only"
+        },
+        {
+          "file": "_concurrency_py3k.py",
+          "line": 196,
+          "function": "greenlet_spawn"
+        },
+        {
+          "file": "asyncpg.py",
+          "line": 871,
+          "function": "_commit_and_discard"
+        },
+        {
+          "file": "transaction.py",
+          "line": 219,
+          "function": "commit"
+        },
+        {
+          "file": "transaction.py",
+          "line": 187,
+          "function": "__commit"
+        },
+        {
+          "file": "connection.py",
+          "line": 354,
+          "function": "execute"
+        },
+        {
+          "file": "protocol.pyx",
+          "line": 369,
+          "function": "query"
+        }
+      ]
+    }
+  ],
+  "messages_and_values_omitted": true
+}

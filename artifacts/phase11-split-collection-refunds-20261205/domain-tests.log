@@ -1,0 +1,16 @@
+test_caller_evidence_is_not_mutated_and_non_cash_collection_is_not_paid_as_cash (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_debt_only_then_partial_final_preserves_independent_exact_residuals (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_legacy_partial_then_new_final_four_place_cash_residual (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_new_partial_then_final_each_collection_precision (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_original_change_is_not_an_extra_refund_budget (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_prior_new_components_proofs_and_cumulative_native_budgets_are_checked (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_source_order_is_stable_tender_uuid_then_chronological_collection (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_strict_new_schema_requires_base_components_and_keeps_legacy_override_unavailable (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_three_components_conserve_base_not_unlike_native_amounts (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_wrong_scope_unknown_precision_proof_rate_and_orphan_history_fail (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+test_zero_native_does_not_skip_to_another_source_or_claim_paid_base (test_phase11_split_collection_domain.SplitCollectionDomainTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.024s
+
+OK

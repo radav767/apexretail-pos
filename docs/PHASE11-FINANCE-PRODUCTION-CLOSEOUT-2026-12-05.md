@@ -71,3 +71,10 @@ Actual Chromium/Firefox login→dashboard→Financial Reports→logout, real iso
 
 
 [E41](../artifacts/phase11-financial-precision-20261205/COMMANDS.md) closes bounded FIN06 current precision disclosure: purchasing/saved-quotation/C11 capabilities now require an actual configured two-place base and explain unsupported/missing evidence. Existing0/1-place tenant/legacy flows and original retry/read paths remain. Actual opaque-POS/owner APIs cover0–4, disabled mode, tenant and revocation; actual Chromium/Firefox JPY0→logout→USD2 Backoffice journeys preserve legacy draft access. No currency rewrite, posting guard change or production enablement. FIN06 final exact profile/operator/installed acceptance remains with the full release gates.
+
+
+## Coordinated FIN01 bounded software milestone —7December2026 UTC
+
+[E46 exact source/commands/results/limits](../artifacts/phase11-split-collection-refunds-20261205/COMMANDS.md) implements original cash/credit split refunds after genuine collections, through existing stock owner, debt/original cash/collection allocation proofs, original receipt/report/shift/history/UI/queued-output paths. Actual API/SQL/independent refund/collection/shift-close/after-wait authority/precision0–4/legacy compatibility/history and clean finalAU migration pass. Real Chromium/Firefox POS/BO response-loss/logout/original pending recovery and original job payload agreement pass; standalone pure-cash negative remains unavailable. New combined credit-note/PDF and original whole-tender FX residual evidence preserves nullable discount components and unchanged generic invoice gates.
+
+This closes the named bounded FIN01 implementation/online synthetic software batch, not production support or original C10/C11 real-use acceptance. FIN02 explicit qualified profile, FIN03 actual split capture UI, remaining final output/native/offline/instrument/operator scope and full release gates remain. No real payout/provider action or guard removal. The historical initial audit above remains provenance, not the current assertion that combined refunds are missing.

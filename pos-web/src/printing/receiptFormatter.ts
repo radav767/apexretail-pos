@@ -1,3 +1,4 @@
+import {splitCollectionPaymentRows} from "../refunds/splitCollectionReceipt";
 import {collectionPaymentRows} from "./collectionReceipt.ts";
 import type {
   PrinterConfig,
@@ -20,6 +21,7 @@ function snapshotAmount(value: string | number | null | undefined) {
 }
 
 function snapshotPaymentLines(snapshot: ReceiptSnapshot, width: number) {
+  if (snapshot.payment_method==="split_collection_refund") return [alignLine(`TOTAL (${snapshot.base_currency_code || "BASE"})`, money(snapshot.total_amount), width),...splitCollectionPaymentRows(snapshot.split_collection_accounting,snapshot.total_amount).flatMap(([label,value])=>label.length+value.length+1<=width?[alignLine(label,value,width)]:[label,value.padStart(width)])];
   if (snapshot.payment_method==="collection_refund") return [alignLine(`TOTAL (${snapshot.base_currency_code || "BASE"})`, money(snapshot.total_amount), width),...collectionPaymentRows(snapshot.collection_accounting,snapshot.total_amount).flatMap(([label,value])=>label.length+value.length+1<=width?[alignLine(label,value,width)]:[label,value.padStart(width)])];
   if (["split", "split_refund"].includes(snapshot.payment_method)) return [
     alignLine(`TOTAL (${snapshot.base_currency_code || "BASE"})`, money(snapshot.total_amount), width),
@@ -493,7 +495,7 @@ export function buildReceiptHtml(snapshot: ReceiptSnapshot, config: PrinterConfi
               <span>Total${snapshot.base_currency_code ? ` (${escapeHtml(snapshot.base_currency_code)})` : ""}</span>
               <span>${money(snapshot.total_amount)}</span>
             </div>
-            ${["split", "split_refund","collection_refund"].includes(snapshot.payment_method) ? `<dl class="split-payment" aria-label="${snapshot.payment_method==='collection_refund'?'Recorded collected-credit allocations':'Recorded split allocations'}">${(snapshot.payment_method==="collection_refund"?collectionPaymentRows(snapshot.collection_accounting,snapshot.total_amount):splitPaymentRows(snapshot.split_accounting, snapshot.total_amount, snapshot.payment_method)).map(([label,value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>` : `<div class="summary-row">
+            ${["split", "split_refund","collection_refund","split_collection_refund"].includes(snapshot.payment_method) ? `<dl class="split-payment" aria-label="${snapshot.payment_method==='split_collection_refund'?'Recorded original split-credit allocations':snapshot.payment_method==='collection_refund'?'Recorded collected-credit allocations':'Recorded split allocations'}">${(snapshot.payment_method==="split_collection_refund"?splitCollectionPaymentRows(snapshot.split_collection_accounting,snapshot.total_amount):snapshot.payment_method==="collection_refund"?collectionPaymentRows(snapshot.collection_accounting,snapshot.total_amount):splitPaymentRows(snapshot.split_accounting, snapshot.total_amount, snapshot.payment_method)).map(([label,value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>` : `<div class="summary-row">
               <span>Payment</span>
               <span>${escapeHtml(snapshot.payment_method.toUpperCase())}</span>
             </div>

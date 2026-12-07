@@ -1,0 +1,18 @@
+{
+  "source": "/tmp/apex-phase11-split-collection-source-tjf4hmhk",
+  "source_lead_head": "081d435476812ac713523d631e88fccc8b3bc8fb",
+  "fixture_sha256": "bf25ae62cfea358943ea1f4fc5ac0b6224d07863fdc612828dad947ea30122f4",
+  "candidate_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+  "synthetic_function_amendment": {
+    "actual_applied_AU_sha256": "8ec11b49fcdc568dd5bb8d5ba41ba9a1af62f69729a5d3ef64670eaf2c1850eb",
+    "new_candidate_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+    "only_function": "validate_split_collection_refund()",
+    "clean_AT_to_final_AU_rehearsal_required": true
+  },
+  "selection": "all",
+  "exit_code": 0,
+  "synthetic_only": true,
+  "provider_invoked": false,
+  "no_production_changes": true,
+  "first_party_shell_acceptance": false
+}

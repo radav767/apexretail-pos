@@ -1,0 +1,18 @@
+{
+  "start": "p11at_print_bridge_grants",
+  "targets": [
+    "p11au_split_credit_refunds"
+  ],
+  "final_head": "p11au_split_credit_refunds",
+  "original_tables_preserved": 110,
+  "original_functions_preserved": 103,
+  "genuine_predecessors": {
+    "p11ar_accounting_outbox.py": "6b871269573cd1e7e51c77dc72a494a7ed6d4e14bca58dd8b6c2178cd39f4221",
+    "p11as_document_mail.py": "04bb1225273318273843efc01eaa4f18299a8b745f6aa20047fad4bd586eef54",
+    "p11at_print_bridge_grants.py": "535c7c9acd3503499af66092a87f1bbe419df10e74e7b16d163d309a63f453e1"
+  },
+  "candidate_AU_sha256": "8ec11b49fcdc568dd5bb8d5ba41ba9a1af62f69729a5d3ef64670eaf2c1850eb",
+  "synthetic_only": true,
+  "production_changed": false,
+  "no_stamp_or_reset": true
+}

@@ -1,0 +1,18 @@
+{
+  "owned": {
+    "backend/app/sales/split_collection_refunds.py": "c778888c4f1bf2b84b2a0dd309749490e87074007dd15eaa4bcb5ba0b31dc704",
+    "backend/app/sales/split_collection_history.py": "fe9e547f23aaecade0336f8af68cd5e5db1b4329d8a8f003169083ecae631e41"
+  },
+  "shared": {
+    "file": "backend/app/sales/split_history.py",
+    "source_sha256": "63d3dbe564e81f0ff4f5a5a821f04451f676e0dd6d7b2c831eb425f9b4a1ee63",
+    "patch_sha256": "972c31c904cc7a1dd91c5f819fd0ed314764416fd86bfa16935b785e4530b4ee",
+    "lead_changed": false,
+    "authorization_precedes_redirect": true,
+    "after_sha256": "8f88d9f6cbfb47f9dfabe1453a3d0aef7e761b3c09d0914ed564175e7a5a5cea",
+    "database_changed": false
+  },
+  "database_changed": false,
+  "lead_source_changed": false,
+  "actual_api_tests_run": false
+}

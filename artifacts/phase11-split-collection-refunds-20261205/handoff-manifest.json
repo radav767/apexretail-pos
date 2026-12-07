@@ -1,0 +1,58 @@
+{
+  "lead_baseline_commit": "5d09e2c2791de1614ce6c50ff6a167efbfe639f6",
+  "contract_commit": "326e86961e77700a4e9570a9902cda8e6bb51b26",
+  "contract_sha256": "776b5efd496bf6dfa2db76fcb1ea5bc5919c14c9cee5837253a9389aafb8bb24",
+  "source": {
+    "backend/app/accounting/split_collection_refunds.py": "0068f8dacc130a5f926897393713f4825acaa5ac4036a3d69c1b0de3562f169a",
+    "backend/app/sales/split_collection_schema.py": "d3dfb83fc3eea33e6cec85f216fc784815fadb62c565eeab6dd3933bfcf2222a",
+    "backend/app/sales/split_collection_refunds.py": "c778888c4f1bf2b84b2a0dd309749490e87074007dd15eaa4bcb5ba0b31dc704",
+    "backend/app/models/split_collection_refund.py": "67cd58617ef1baa9ea72eb0a12c17d7566b5393a77eb6164851714c8d70551d3",
+    "backend/migrations/versions/p11au_split_credit_refunds.py": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+    "backend/tests/test_phase11_split_collection_domain.py": "cb70807158cfb194d82b8a1777a66118bfd5c7417cc4f6364f284635c29e65fa",
+    "backend/app/sales/split_collection_receipts.py": "ae5e7273c272a5612daeb945d792f79e5e6e52a9f1a206349d0da30819c9a9fd",
+    "backend/app/shifts/split_collection_accounting.py": "7f8307e17191006b0402cdb46859aed4198242e64fe8c032a249ca7720cbe35a",
+    "backend/app/accounting/split_collection_flows.py": "17a4ec4b9226eaa439d8fe5029aad573964d3a4b3a9c8a732641eac7af9331d2",
+    "backend/app/sales/split_collection_history.py": "fe9e547f23aaecade0336f8af68cd5e5db1b4329d8a8f003169083ecae631e41",
+    "backend/app/sales/split_collection_business_copy.py": "39e114cfad372fe103fe3291b030bf3b1c67047ea0d46fb88958908d6ae8cd51",
+    "pos-web/src/refunds/splitCollectionReceipt.ts": "497a0ed202d804e34c93e05c8b6ddfd339c61b83319fda886f515e0e9ff2cd27",
+    "pos-web/src/refunds/splitCollectionCommand.ts": "3c29bbdb294159e5cf06df42eb2bacbaad64babf428552cfc80fe88baf0a47fa",
+    "pos-web/src/refunds/SplitCollectionRefundPanel.tsx": "5503a883a0a794b255db912ca3ef0023ac6d5182b27ea423ff2907d0913c83d4"
+  },
+  "integration_order": [
+    "lead-backend.patch",
+    "lead-shift-report.patch",
+    "lead-history.patch",
+    "lead-ui-print-document.patch"
+  ],
+  "patches": {
+    "lead-backend.patch": "47922b34d4ad7f0164577f7c5999a4eb18ed033c86f3635b16d044637f0ecc59",
+    "lead-shift-report.patch": "2a224b5da79d3553c4504b0ee8fc25049127006ef57a88e05f70ce6e19b56e77",
+    "lead-history.patch": "972c31c904cc7a1dd91c5f819fd0ed314764416fd86bfa16935b785e4530b4ee",
+    "lead-ui-print-document.patch": "630d2db331260375609f5381b7ece43e9cd6ff671d14fba2aded5dbc3d121ba9"
+  },
+  "qualification_receipts": {
+    "api-one-result.json": "b72c6f0b46a8f67a5f409d3ec6308538a6e75fc011494430b613a379ad697d80",
+    "api-remaining-result.json": "0c1a6dd093593b3a08c2bd64643609ae2b955ada932a921510d89554bba6f272",
+    "parity-result.json": "33ecf539fa1c90953dd0e4fbc786a094b199f11b98b78532a3a86a3f303037ad",
+    "sql-all-result.json": "a159bcf0f887426cb3143fc434d20ea697c8590fd71d827e6087b7098f41c661",
+    "races-all-result.json": "e10ce01912a5e69592958a85553a72305c6eb26c4c337d6049bab8a8769f887c",
+    "shift-race-result.json": "d8be71fd05503f9a7f52d8df2c88176856fb82e7d370477c33f3186829988b5c",
+    "authority-result.json": "0a1e430843214933c8fd3f198be70e84146069b6b2d6ec015d52b7f35978c79a",
+    "precision-result.json": "197a18638cdca5eb5ec6e9e49ab851be6edab67c8e9167729146cdfadc29264e",
+    "compatibility-result.json": "fca32c6183299a25d604b8df32ba3c34b094c5b203c12c3d88da8cfe7ddb9d4b",
+    "history-result.json": "8cef8863de464537fdedf4646b154e7aa001d719a49488b220ccf2b27be20bc8",
+    "clean-AU-result.json": "7c1f6b035594b513215b8a325ab516482646f2b9baf0732770311d87a8491ec6",
+    "client-pure-result.json": "89f9ea25efda326ad9a5185beeae88865bc87e701ed5006a88574886ff48e75d",
+    "panel-types-result.json": "d3f46cb0fc3b7054cde9e6f4eca58415ecdd1ef66766298ba94108b870aada38",
+    "ui-wiring-types-result.json": "995556eb41f6165fdca762be73be2799b94fee646265e066a2fd1d037fc6f7b2"
+  },
+  "candidate_AU": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+  "actually_qualified_original_patches_preserved_with_prefix": "qualified-",
+  "real_first_party_shell_output_acceptance_pending": true,
+  "business_copy_adapter_acceptance_pending": true,
+  "posting_modes": "disabled/test only; no production activation",
+  "real_money_or_provider_action": false,
+  "production_deployed": false,
+  "super_admin_commissioned": false,
+  "dedicated_source_commit_pending": true
+}

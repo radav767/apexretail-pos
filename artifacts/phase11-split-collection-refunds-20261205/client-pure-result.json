@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "node": "v20.20.2",
+  "compiler": "6.0.3",
+  "source": {
+    "pos-web/src/refunds/splitCollectionCommand.ts": "3c29bbdb294159e5cf06df42eb2bacbaad64babf428552cfc80fe88baf0a47fa",
+    "pos-web/src/refunds/splitCollectionReceipt.ts": "497a0ed202d804e34c93e05c8b6ddfd339c61b83319fda886f515e0e9ff2cd27"
+  },
+  "checks_sha256": "3001870d540cf30e2002330abea73c14c04aa4853b45857aaaea1c96e66702ae",
+  "isolated_output": "/tmp/apex-split-collection-client-m3myudwy",
+  "dependencies_changed": false,
+  "synthetic_only": true,
+  "browser_or_printer_acceptance": false
+}

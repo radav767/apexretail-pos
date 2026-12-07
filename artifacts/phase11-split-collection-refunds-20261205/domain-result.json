@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "contract_sha256": "776b5efd496bf6dfa2db76fcb1ea5bc5919c14c9cee5837253a9389aafb8bb24",
+  "pure_only": true,
+  "database_settings_imported": false,
+  "posting_or_provider_acceptance": false,
+  "source": {
+    "backend/app/accounting/split_collection_refunds.py": "0068f8dacc130a5f926897393713f4825acaa5ac4036a3d69c1b0de3562f169a",
+    "backend/app/sales/split_collection_schema.py": "d3dfb83fc3eea33e6cec85f216fc784815fadb62c565eeab6dd3933bfcf2222a",
+    "backend/tests/test_phase11_split_collection_domain.py": "cb70807158cfb194d82b8a1777a66118bfd5c7417cc4f6364f284635c29e65fa"
+  }
+}

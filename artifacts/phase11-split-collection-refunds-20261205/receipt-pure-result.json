@@ -1,0 +1,29 @@
+{
+  "passed": 3,
+  "elapsed_seconds": 0.001,
+  "interpreter": "/opt/apexretail-runtimes/phase7-onward-remediated-20261022/bin/python",
+  "command": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/tmp/apexpos-phase11-programme-finance/backend/tests",
+    "-p",
+    "test_phase11_split_collection_receipts.py",
+    "-v"
+  ],
+  "cwd": "/tmp",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/tmp",
+    "PYTHONPATH": "/tmp/apexpos-phase11-programme-finance/backend",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "runtime_settings_imported": false,
+  "database_or_provider_invoked": false,
+  "source": {
+    "backend/app/sales/split_collection_receipts.py": "ae5e7273c272a5612daeb945d792f79e5e6e52a9f1a206349d0da30819c9a9fd",
+    "backend/tests/test_phase11_split_collection_receipts.py": "a123abb42fa21e0a7699eeaf296c8e05a1cf8877178cecf649d766f6d5e6fb5e"
+  },
+  "scope": "pure receipt projection only; not API/SQL/browser/printer acceptance"
+}

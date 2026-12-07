@@ -1,0 +1,28 @@
+{
+  "owned": {
+    "backend/app/sales/split_collection_refunds.py": "b87135cfd19810856c7f53fd71e7c9c8df91aa12ec9c6930f7ae7ad3635e1fc7",
+    "backend/app/sales/split_collection_receipts.py": "ae5e7273c272a5612daeb945d792f79e5e6e52a9f1a206349d0da30819c9a9fd",
+    "backend/app/shifts/split_collection_accounting.py": "7f8307e17191006b0402cdb46859aed4198242e64fe8c032a249ca7720cbe35a",
+    "backend/app/accounting/split_collection_flows.py": "17a4ec4b9226eaa439d8fe5029aad573964d3a4b3a9c8a732641eac7af9331d2"
+  },
+  "shared": {
+    "patch_sha256": "5f423295765bc2575ae0d0c14b90ceacef8e925ab8ace48c2f8a92c5d797174d",
+    "before": {
+      "backend/app/shifts/service.py": "5df6524e41d07de2bdf22e536c4230a486fc2eab74984a63cdcabc4a5a182fe0",
+      "backend/app/accounting/tender_flows.py": "05d5d23173bd2e245a5d5df99357a57264d40a9ec64701b5c21762a9f24caf6d",
+      "backend/app/sales/schema.py": "dda0955921ba293d74fbb68efb0e37a890ea999182304d31979281855600d130",
+      "backend/app/sales/service.py": "3f71095280deba935d15a9b65ebc4d0d46328cee21017541ef3e7de3559b5ce9"
+    },
+    "after": {
+      "backend/app/shifts/service.py": "62a7cddb6abca033f22496e38260539b607c1a9e921ce7e90df06ae1ecb3edd3",
+      "backend/app/accounting/tender_flows.py": "6c5ead93fd1d028bd52e719c7ee7ed3eed3516fedb6b00ea85a0f91d22fe7026",
+      "backend/app/sales/schema.py": "eb68bf0d870577c96879c32799beac2c35a049679fce3fc3b2dcbc357502a0d9",
+      "backend/app/sales/service.py": "93b050ef8a260cc48b59119e2236c25e5ed6ee432d4bbb147d94a3be4a5fed63"
+    },
+    "database_changed": false
+  },
+  "source": "/tmp/apex-phase11-split-collection-source-tjf4hmhk",
+  "production_or_lead_source_changed": false,
+  "database_changed": false,
+  "actual_tests_run": false
+}

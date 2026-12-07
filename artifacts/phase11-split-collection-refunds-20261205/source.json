@@ -1,0 +1,81 @@
+{
+  "source": "/tmp/apex-phase11-split-collection-source-tjf4hmhk",
+  "lead_head": "081d435476812ac713523d631e88fccc8b3bc8fb",
+  "owned": {
+    "backend/app/accounting/split_collection_refunds.py": "0068f8dacc130a5f926897393713f4825acaa5ac4036a3d69c1b0de3562f169a",
+    "backend/app/sales/split_collection_schema.py": "d3dfb83fc3eea33e6cec85f216fc784815fadb62c565eeab6dd3933bfcf2222a",
+    "backend/app/sales/split_collection_refunds.py": "c778888c4f1bf2b84b2a0dd309749490e87074007dd15eaa4bcb5ba0b31dc704",
+    "backend/app/models/split_collection_refund.py": "67cd58617ef1baa9ea72eb0a12c17d7566b5393a77eb6164851714c8d70551d3",
+    "backend/migrations/versions/p11au_split_credit_refunds.py": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+    "backend/tests/test_phase11_split_collection_domain.py": "cb70807158cfb194d82b8a1777a66118bfd5c7417cc4f6364f284635c29e65fa",
+    "backend/app/sales/split_collection_receipts.py": "ae5e7273c272a5612daeb945d792f79e5e6e52a9f1a206349d0da30819c9a9fd",
+    "backend/app/shifts/split_collection_accounting.py": "7f8307e17191006b0402cdb46859aed4198242e64fe8c032a249ca7720cbe35a",
+    "backend/app/accounting/split_collection_flows.py": "17a4ec4b9226eaa439d8fe5029aad573964d3a4b3a9c8a732641eac7af9331d2",
+    "backend/app/sales/split_collection_history.py": "fe9e547f23aaecade0336f8af68cd5e5db1b4329d8a8f003169083ecae631e41"
+  },
+  "genuine_predecessors": {
+    "p11ar_accounting_outbox.py": "6b871269573cd1e7e51c77dc72a494a7ed6d4e14bca58dd8b6c2178cd39f4221",
+    "p11as_document_mail.py": "04bb1225273318273843efc01eaa4f18299a8b745f6aa20047fad4bd586eef54",
+    "p11at_print_bridge_grants.py": "535c7c9acd3503499af66092a87f1bbe419df10e74e7b16d163d309a63f453e1"
+  },
+  "candidate_AU": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+  "shared_worktree_changed": false,
+  "database_changed": false,
+  "synthetic_function_amendment": {
+    "actual_applied_AU_sha256": "8ec11b49fcdc568dd5bb8d5ba41ba9a1af62f69729a5d3ef64670eaf2c1850eb",
+    "new_candidate_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+    "only_function": "validate_split_collection_refund()",
+    "clean_AT_to_final_AU_rehearsal_required": true
+  },
+  "synthetic_function_amendments": [
+    {
+      "previous": {
+        "actual_applied_AU_sha256": "8ec11b49fcdc568dd5bb8d5ba41ba9a1af62f69729a5d3ef64670eaf2c1850eb",
+        "new_candidate_AU_sha256": "b1390b00b20992bff8ce8d4f4daa0c241f086050fa8478d2fb0547e4d82c07d8",
+        "only_function": "validate_split_collection_refund()",
+        "clean_AT_to_final_AU_rehearsal_required": true
+      },
+      "from_AU_sha256": "b1390b00b20992bff8ce8d4f4daa0c241f086050fa8478d2fb0547e4d82c07d8",
+      "to_AU_sha256": "6143dd35171a98c1e44a448b0e9a046295d71c9fd8374d14a9de9385b55eb193",
+      "only_function": "validate_split_collection_refund()",
+      "reason": "Observed saved receipt total differed from actual committed refund"
+    },
+    {
+      "previous": {
+        "actual_applied_AU_sha256": "8ec11b49fcdc568dd5bb8d5ba41ba9a1af62f69729a5d3ef64670eaf2c1850eb",
+        "new_candidate_AU_sha256": "6143dd35171a98c1e44a448b0e9a046295d71c9fd8374d14a9de9385b55eb193",
+        "only_function": "validate_split_collection_refund()",
+        "clean_AT_to_final_AU_rehearsal_required": true
+      },
+      "from_AU_sha256": "6143dd35171a98c1e44a448b0e9a046295d71c9fd8374d14a9de9385b55eb193",
+      "to_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+      "only_function": "validate_split_collection_refund()",
+      "reason": "Bind approved new receipt disclosure exactly to original immutable allocations"
+    }
+  ],
+  "receipt_shift_report_parity": {
+    "patch_sha256": "5f423295765bc2575ae0d0c14b90ceacef8e925ab8ace48c2f8a92c5d797174d",
+    "before": {
+      "backend/app/shifts/service.py": "5df6524e41d07de2bdf22e536c4230a486fc2eab74984a63cdcabc4a5a182fe0",
+      "backend/app/accounting/tender_flows.py": "05d5d23173bd2e245a5d5df99357a57264d40a9ec64701b5c21762a9f24caf6d",
+      "backend/app/sales/schema.py": "dda0955921ba293d74fbb68efb0e37a890ea999182304d31979281855600d130",
+      "backend/app/sales/service.py": "3f71095280deba935d15a9b65ebc4d0d46328cee21017541ef3e7de3559b5ce9"
+    },
+    "after": {
+      "backend/app/shifts/service.py": "62a7cddb6abca033f22496e38260539b607c1a9e921ce7e90df06ae1ecb3edd3",
+      "backend/app/accounting/tender_flows.py": "6c5ead93fd1d028bd52e719c7ee7ed3eed3516fedb6b00ea85a0f91d22fe7026",
+      "backend/app/sales/schema.py": "eb68bf0d870577c96879c32799beac2c35a049679fce3fc3b2dcbc357502a0d9",
+      "backend/app/sales/service.py": "93b050ef8a260cc48b59119e2236c25e5ed6ee432d4bbb147d94a3be4a5fed63"
+    },
+    "database_changed": false
+  },
+  "history_parity": {
+    "file": "backend/app/sales/split_history.py",
+    "source_sha256": "63d3dbe564e81f0ff4f5a5a821f04451f676e0dd6d7b2c831eb425f9b4a1ee63",
+    "patch_sha256": "972c31c904cc7a1dd91c5f819fd0ed314764416fd86bfa16935b785e4530b4ee",
+    "lead_changed": false,
+    "authorization_precedes_redirect": true,
+    "after_sha256": "8f88d9f6cbfb47f9dfabe1453a3d0aef7e761b3c09d0914ed564175e7a5a5cea",
+    "database_changed": false
+  }
+}

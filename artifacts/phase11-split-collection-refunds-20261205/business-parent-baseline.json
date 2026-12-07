@@ -1,0 +1,9 @@
+{
+  "path": "backend/app/workflows/presentation_sources.py",
+  "before_sha256": "5fe85455b20d06f7fa5a4917057807237f0509968c2189d6f13576883cebadeb",
+  "after_sha256": "fdbe8f15fc1c1366a797c4b2b5b5fda79681d0043a08741bd6d78c4bb0a1ca41",
+  "patch_sha256": "a6f1bb3677bd3d503ce2790288c35154e519af0a91e8d35cfbc1c405e7dfa4ca",
+  "scope": "Only original parent of new split_collection_refund customer credit-note; no request flag",
+  "old_generic_invoice_gate_unchanged": true,
+  "lead_source_changed": false
+}

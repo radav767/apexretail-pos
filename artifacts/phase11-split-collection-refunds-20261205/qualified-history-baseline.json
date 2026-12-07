@@ -1,0 +1,7 @@
+{
+  "file": "backend/app/sales/split_history.py",
+  "source_sha256": "63d3dbe564e81f0ff4f5a5a821f04451f676e0dd6d7b2c831eb425f9b4a1ee63",
+  "patch_sha256": "972c31c904cc7a1dd91c5f819fd0ed314764416fd86bfa16935b785e4530b4ee",
+  "lead_changed": false,
+  "authorization_precedes_redirect": true
+}

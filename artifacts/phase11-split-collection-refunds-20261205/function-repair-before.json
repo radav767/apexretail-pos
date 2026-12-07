@@ -1,0 +1,874 @@
+{
+  "tables": {
+    "accounting_mapping_versions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "accounting_outbox_intents": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit_events": {
+      "rows": 6507,
+      "sha256": "471feacfe00b370b4b1e73912b8b51626e039528fa9d97390e2c6d9c9ba1e5ca"
+    },
+    "batch_allocations": {
+      "rows": 94,
+      "sha256": "8d1547d2f41ef40fa14c5eae60e38d2b750f7805133506cfff15cef985160b72"
+    },
+    "batch_inspection_disposals": {
+      "rows": 1,
+      "sha256": "598a9a9daefefcf33a1e09bbefc978e6690cf9262f94e65a1479e9aaec954938"
+    },
+    "batch_return_holds": {
+      "rows": 3,
+      "sha256": "88a9bd158d56cb45fd9cfe6091061cc64cda7ddc694acb1aedb5b51ba267d0da"
+    },
+    "batch_return_inspections": {
+      "rows": 2,
+      "sha256": "e765fe3d5457b29c24f5a667288a752e07a359a3e72cfd2f14d960ac13418a28"
+    },
+    "batch_stock_operations": {
+      "rows": 3,
+      "sha256": "52089d7fc3617743397c33384bad093de70aa26fc9632b03286af7e3ea123f3b"
+    },
+    "billing_invoices": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "billing_notices": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "billing_payments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "billing_plans": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "branches": {
+      "rows": 567,
+      "sha256": "9f8f0bec2b0ea95eab03bdd9fa39f7da5e096dffbf08958993da67077067c4c5"
+    },
+    "business_auth_throttles": {
+      "rows": 20,
+      "sha256": "6fa19fa992a46d8fb096793628c877f1263a94cb8f71c4ab1dd505e14cb67dbb"
+    },
+    "business_backoffice_handoffs": {
+      "rows": 2,
+      "sha256": "84fd56298832b96d0eb08399e1ef49434e65cc98f83c8c0a7829f4b1d49511aa"
+    },
+    "business_email_outbox": {
+      "rows": 10,
+      "sha256": "b29c68087b0344ceebeea105f4140a22c4f3eacb4e814833284b6bf64255e67b"
+    },
+    "business_password_resets": {
+      "rows": 10,
+      "sha256": "dd8c96e3dd170b8c7bfa510ff5f97361f349c7be58ada185c24f632c7678eb1a"
+    },
+    "business_profiles": {
+      "rows": 4,
+      "sha256": "a392d55ce30f008f9fcbe20861997e7e658edaf0b609311fdd22af23da4a133e"
+    },
+    "business_refresh_credentials": {
+      "rows": 351,
+      "sha256": "ef207659f8260d2d74dbd3dd327fa4fff32522dc49b76efd118e04e1ab72c8b3"
+    },
+    "business_sessions": {
+      "rows": 160,
+      "sha256": "ded32ed157939f4ce380ee23ca0a2ed9f61323e9a1069b73d9c530af0fd93ff9"
+    },
+    "cashier_shift_cash_movements": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cashier_shift_currency_snapshots": {
+      "rows": 186,
+      "sha256": "da8909745fe0ab6d2f46ddbbb9e6ad2940c0164c0201900282a618a2fa9ba311"
+    },
+    "cashier_shifts": {
+      "rows": 186,
+      "sha256": "5d8cc7beb7c88be11c9318fa2255da2305a3c19b55e2a9ac42425a29fe75e257"
+    },
+    "categories": {
+      "rows": 403,
+      "sha256": "2a7f997f575ee54975027d219f5199e335c1e532c0dec096845cc3b0ece89040"
+    },
+    "checkout_customer_commands": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collection_refund_results": {
+      "rows": 78,
+      "sha256": "664562c65f0518d811429607a6d6c9aeb057f305812ac0dd8634b1e767058ce7"
+    },
+    "commerce_order_items": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commerce_orders": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "companies": {
+      "rows": 546,
+      "sha256": "fbeadf19f1b5383b29d1fd4916d5aada5e72fab7aac44eb87e9e0cc769969f07"
+    },
+    "company_currencies": {
+      "rows": 595,
+      "sha256": "0db9c74cfdd4ec7a9020a5b76571e33d6eda3ee997b28449dced636575545d90"
+    },
+    "company_settings": {
+      "rows": 546,
+      "sha256": "6eaf19e9bab413776c6de7dec68951f0f60ab7b5a6e915f6b4d21bc7dc63dab7"
+    },
+    "company_subscription_history": {
+      "rows": 546,
+      "sha256": "d925101000ccacef748fa45c05c2b659d0507b7ee51815a7f3160c2e53b2dc45"
+    },
+    "company_subscriptions": {
+      "rows": 546,
+      "sha256": "1beb64df09dbeab8239f6ade0257f4242d3a1d86976e9534af7e5839f8db16ac"
+    },
+    "credit_collection_refunds": {
+      "rows": 87,
+      "sha256": "7fde4feb69af7d0902f565e648a6b4299282dbc80409754977ca4eae156d3398"
+    },
+    "credit_receivables": {
+      "rows": 191,
+      "sha256": "3496882f176339c8ff466c7628b9c777c45cdda06262f36218e99dddaedb4ed2"
+    },
+    "credit_refund_adjustments": {
+      "rows": 85,
+      "sha256": "ef84648c4fb7b8accff8aee0341be019913e5218009d4497217546a3ab207c24"
+    },
+    "credit_settlements": {
+      "rows": 223,
+      "sha256": "6e01bb8413502c556adbe8f9d3f8c2d357ef4bf2062b9c2cea670ccaccda439c"
+    },
+    "currency_exchange_rates": {
+      "rows": 87,
+      "sha256": "efb6dfbdf295dc8aa4f838305fefcc1f88ab0f996f2d5d33568d19b611bf6cc8"
+    },
+    "customers": {
+      "rows": 191,
+      "sha256": "634ad6d4fac9442e6db82a01be018e9a1ff4fc54706d5db0adafb0947f52fdf6"
+    },
+    "desktop_print_grants": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "device_activation_attempts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "device_tombstones": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "devices": {
+      "rows": 587,
+      "sha256": "33f57d1e5440dbce2c9bd8df10f3f64176db2c75e0127da244ada26266d9b09e"
+    },
+    "dining_tables": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "document_mail_consents": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "document_mail_events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "document_mail_jobs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employee_device_access": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employee_roles": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employee_shop_access": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "employees": {
+      "rows": 574,
+      "sha256": "99d1b05e367e7afb06e28fce8ee580fa8ba4af99315440b06967fe2391504db6"
+    },
+    "expense_categories": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expenses": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_audit": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_configurations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_documents": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_preparations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_protocol_events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fiscal_protocol_states": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest_accounts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hospitality_rooms": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory_balances": {
+      "rows": 549,
+      "sha256": "5a42aef5b24a1564718ccfff192718abe2305896da72f49b89f97f65510930a8"
+    },
+    "inventory_movements": {
+      "rows": 1304,
+      "sha256": "4f523df6d3185db553ce96eff30268b1b48eef29486c854fbac1ba2e910d6bbc"
+    },
+    "kitchen_tickets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "manager_authorizations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "offline_sale_resolutions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "order_sync_receipts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_admins": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_audit": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_challenges": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_sessions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform_settings": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pos_sessions": {
+      "rows": 451,
+      "sha256": "2178133d6642fa5b5de4c251ed3a7e45b07d54b343be54ba3634ac47134ab17c"
+    },
+    "print_jobs": {
+      "rows": 8,
+      "sha256": "2b7becc40e4b8f8cdc0fd06410dd311107b7c2ba1ceb1eff80fef50540e92094"
+    },
+    "printer_routes": {
+      "rows": 403,
+      "sha256": "58f1e16be2f49cb0e928b01457e536672b85ca8536cef09db38e1a502e821f6b"
+    },
+    "printer_stations": {
+      "rows": 815,
+      "sha256": "ea4eb4b1cc15f5412d6a8fc6793817e50aa98f8b4d945d9a3833cafb3a091144"
+    },
+    "product_batches": {
+      "rows": 43,
+      "sha256": "7ed35a870bcd4b2338fe0f9cc745115b58d7c4f65d93259a39d4990dda66df5a"
+    },
+    "product_components": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_creation_requests": {
+      "rows": 125,
+      "sha256": "34497dc035bb4f826fab9f831ca4dcceb5c7b627166cf750aa15bc24124a49c7"
+    },
+    "product_media": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_price_levels": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_variants": {
+      "rows": 43,
+      "sha256": "4ae9f5ca3a7b5de9af307857d8212de313ed102f5947458864885576ca06473a"
+    },
+    "products": {
+      "rows": 528,
+      "sha256": "032304c67a3f010dade797a4cf5f7c48ac957b1ed64cebf9c8553eb46860c902"
+    },
+    "quotation_commands": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "refund_command_receipts": {
+      "rows": 107,
+      "sha256": "08373c053e34556732c63e115573eb0fa633d5964576561025bbb83c3ea3d8d9"
+    },
+    "sale_command_receipts": {
+      "rows": 261,
+      "sha256": "faee3dda82632b6d1946dbe3639fd2777f73b61770340de42b039ee9b266c8f7"
+    },
+    "sale_item_components": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sale_items": {
+      "rows": 771,
+      "sha256": "0eb667b9fafdf3408a4ab2baf7854bcebcea1e3638d024f5d5cb1a4b2f46cc58"
+    },
+    "sale_tender_refunds": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sale_tenders": {
+      "rows": 4,
+      "sha256": "52fd1488b021ea48a05bdc35bd851f403ded3326902939a88cd5d2e0a0ba62ad"
+    },
+    "sales": {
+      "rows": 780,
+      "sha256": "9add36591be36a83150c982dbca26f9be8c37ebafcb966068d16506257ad205f"
+    },
+    "shift_command_receipts": {
+      "rows": 219,
+      "sha256": "88b13964991e7a4abd0bd0de77ba9c521ba4ed7eb8d86d668b565371a35e6d18"
+    },
+    "shops": {
+      "rows": 546,
+      "sha256": "1615e9d561616421f2a996e1dc8603ec407d4743164bde6e0003e88124964190"
+    },
+    "split_collection_allocations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "split_collection_refunds": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stock_revisions": {
+      "rows": 549,
+      "sha256": "54ffd36d1aaa884fe10ce1075edd950523f68a7f27e3710a9781ffaa47c89d90"
+    },
+    "subscription_checkout_sessions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "subscription_webhook_events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supplier_applications_v2": {
+      "rows": 62,
+      "sha256": "4bd3d251c038449d63b54f2628afac43944c0fc75ac30f5e7f0c6da6f14c3028"
+    },
+    "supplier_credit_applications": {
+      "rows": 95,
+      "sha256": "2ae9f443a822a4b5d2dae201aaf7abea1916f4420f4e3808eb60e6fabd1eeeb1"
+    },
+    "supplier_invoice_matches": {
+      "rows": 100,
+      "sha256": "40e7189d7a325ce5a9abca6654583433db3a680064aa8703e84ac50abfda144c"
+    },
+    "supplier_invoice_receipts": {
+      "rows": 107,
+      "sha256": "cf3681aac7a8eeb70971830d8a6e80a9c0d69ffd8d93559513f3cf19f3a9cdf4"
+    },
+    "supplier_invoices_v2": {
+      "rows": 100,
+      "sha256": "d75997f872aa63a4382ec5e23d19b50338d1ff461af9141416cdb524eccb674f"
+    },
+    "supplier_ledger_entries": {
+      "rows": 580,
+      "sha256": "3ac863e7b8cb3a1541870ede3ab3099ce26449486519ac1f4eb1cfa76784e140"
+    },
+    "tip_entitlements": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tip_entries": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tip_settings": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "users": {
+      "rows": 548,
+      "sha256": "068e0240e8ba3496cc933564e6419a6a2cde45527602baf2e5d7a78b80722e5b"
+    },
+    "variant_inventory_balances": {
+      "rows": 43,
+      "sha256": "a58d1b1c523385676529b5d0b30affa1536cb5f00b450ecd71c2e2874247ccc3"
+    },
+    "workflow_cancellations": {
+      "rows": 28,
+      "sha256": "113a6637311fb5dab291348dd15a101e44e18695ea3902714afa946e634e0f84"
+    },
+    "workflow_commands": {
+      "rows": 4168,
+      "sha256": "324ecc789b856f49cf324e262148826c695a71aae8931b8dcd78807f74a37431"
+    },
+    "workflow_records": {
+      "rows": 2500,
+      "sha256": "7d2c2716f2761c51482be59fe117480edd5672ce5479a4799513d73b1f341a46"
+    }
+  },
+  "functions": {
+    "hmac(text, text, text)": {
+      "sha256": "6b7a87a21f69a4f927b52b636b3b195833e70a89b995b8248a1eb540bf8aebbb",
+      "owner": "postgres"
+    },
+    "encrypt_iv(bytea, bytea, bytea, text)": {
+      "sha256": "e73397ad3aea7989236b8eb15d3e26e2a535cded042fda51a7ebe03a33680fa3",
+      "owner": "postgres"
+    },
+    "freeze_split_sale_items()": {
+      "sha256": "e12236f9dc66191d89d31a05409b03f3e9a3b38ffb5fcf09e3fa78a89b8e578e",
+      "owner": "postgres"
+    },
+    "gen_random_bytes(integer)": {
+      "sha256": "3e5d4a298efb95a8c94a2e47a06244bb747c33f2400461b01531b7b12bc010b6",
+      "owner": "postgres"
+    },
+    "freeze_split_sale_terms()": {
+      "sha256": "a92ca16e051a3cfa906909cf9aba080f43d05e9ad97a5191903c5c1c80a85455",
+      "owner": "postgres"
+    },
+    "gen_random_uuid()": {
+      "sha256": "25638e75fc207943fb8c90fd9b288fc578f1895e6efa498bbbb9c348bab75ca3",
+      "owner": "postgres"
+    },
+    "gen_salt(text)": {
+      "sha256": "4804fccf376c05f751913792c8aecff27c8955d6db09902c57d9723cf3db2b10",
+      "owner": "postgres"
+    },
+    "freeze_workflow_evidence()": {
+      "sha256": "5fd660a22e1f81ca38bbb479eba1c9918fce8a457636520fda135f0c24065f92",
+      "owner": "postgres"
+    },
+    "bind_collection_result_finance()": {
+      "sha256": "35ee44d133c88152989ffd7a5964f14c462b98227cbf1a4fcee44da43a609109",
+      "owner": "postgres"
+    },
+    "validate_split_collection_refund()": {
+      "sha256": "4b714e9aaa813ffd958d2751b45651f72cb28460289d7a11047c5162b2d803bb",
+      "owner": "postgres"
+    },
+    "decrypt(bytea, bytea, text)": {
+      "sha256": "ae2dcb5aec1b71b14a079106473e68332a3cedc9aeb144104695ef4f0129433c",
+      "owner": "postgres"
+    },
+    "bind_return_plan_proof()": {
+      "sha256": "b43f57b4d469ce7ff418d2919c9c3b1f394d2b3201ac86f73d1724a03f5494e1",
+      "owner": "postgres"
+    },
+    "bind_supplier_match_stock_source()": {
+      "sha256": "eff035b7cfab7cdbf3ed704e2f104d9fd315bd12f463bdc3ad7c127dd09170ac",
+      "owner": "postgres"
+    },
+    "bump_stock_revision(c uuid, b uuid, p uuid)": {
+      "sha256": "3620fddb6dc0b229452f4054bf4938642376ee43045d6825db1ef9a997f2a01d",
+      "owner": "postgres"
+    },
+    "freeze_collection_precision()": {
+      "sha256": "e184d819ad3a2749d10dd1b606a111208502d88348e4004e56c04dbd2a5d83b9",
+      "owner": "postgres"
+    },
+    "freeze_collection_refund_evidence()": {
+      "sha256": "8be27e0570c2750b5ad00a6024c55e7fd9086728887ec940a7db298c1f8caeb0",
+      "owner": "postgres"
+    },
+    "freeze_media_retention_scope()": {
+      "sha256": "823cdc2452794439784f6969b0fdb3e2af02c484696c5a6fcf7d59ad376b7b19",
+      "owner": "postgres"
+    },
+    "freeze_quotation_items()": {
+      "sha256": "141645f0bc59eddffa13dbad4da75e05e9c9e05845dc63f13fbaa19c11e3c155",
+      "owner": "postgres"
+    },
+    "freeze_quotation_lineage()": {
+      "sha256": "bb9479a34cadc3944369d32bd655eb9ab1b9f0029d9fa9ef5e75139a1a4345a9",
+      "owner": "postgres"
+    },
+    "freeze_quotation_terms()": {
+      "sha256": "fcfb684bc41664685fc163b5dddeba3b2187498eb5c5427df0c99579296ef42e",
+      "owner": "postgres"
+    },
+    "freeze_quote_refund_items()": {
+      "sha256": "82d5f04645ecf36d81df687ec255b6ed64b6c68a6c712d682ace751832fc46dc",
+      "owner": "postgres"
+    },
+    "freeze_return_plan()": {
+      "sha256": "6bd6b5654da19fb7f6758b1afa6fb40049b1181f8138cf75633540cce8082b44",
+      "owner": "postgres"
+    },
+    "freeze_saved_quote_items()": {
+      "sha256": "5789c6d14e79d92f74b4d2c458a0f33834f307a7e2b17d03f2166322159c71fd",
+      "owner": "postgres"
+    },
+    "freeze_saved_quote_pricing()": {
+      "sha256": "076882f4985d72b49841ebc232f32b42fc59695d0ac0ea3b1e7e08cd9b972869",
+      "owner": "postgres"
+    },
+    "freeze_saved_quote_sale()": {
+      "sha256": "497c411918d8065433d920e3429b67f1257b74738689cd1cf6e2af4fd03bf679",
+      "owner": "postgres"
+    },
+    "decrypt_iv(bytea, bytea, bytea, text)": {
+      "sha256": "479caeef667287ff402586793c50b8a731fdf4a416f4c88514f64f7dcc3edf79",
+      "owner": "postgres"
+    },
+    "guard_quote_refund_evidence()": {
+      "sha256": "05d519d2cc67338402d21289d6bcfc41502cd0127ab5141f6b44c2040cb5fa71",
+      "owner": "postgres"
+    },
+    "guard_saved_quote_binding()": {
+      "sha256": "084a0074fb51905cdb26124729a368aa8e31cd204a44363366eba3bcdfe7f780",
+      "owner": "postgres"
+    },
+    "lock_collection_refund_source()": {
+      "sha256": "13880440c7ec8d8fd2fc596377acb5f76792117c3572fdd0ffb0a51eb55985ed",
+      "owner": "postgres"
+    },
+    "lock_supplier_ledger()": {
+      "sha256": "7d8515b60ed5d2b57040d6a62279bbaecf21cb95e12e425ab60b48854596997d",
+      "owner": "postgres"
+    },
+    "preserve_business_email_channel()": {
+      "sha256": "d5a04279f7544c74c9b152dac15e47ce0cc8b8532c984520a2041d2d8d24fd20",
+      "owner": "postgres"
+    },
+    "preserve_business_email_evidence()": {
+      "sha256": "590dda4c132b1c0f2438c5495cf7b9ecee5fe9116ebcd9b48fd55a72462c542f",
+      "owner": "postgres"
+    },
+    "protect_financial_command_proof()": {
+      "sha256": "a29cafd0c0d80b204b75416eb0319d331134cab49af9705cc043d94e2d4c18cf",
+      "owner": "postgres"
+    },
+    "protect_order_command_proofs()": {
+      "sha256": "d2c5976cca93d49348c8deccc8c51f6d3c45d06d3a6df200a2a026788d16cccd",
+      "owner": "postgres"
+    },
+    "protect_sale_command_receipt()": {
+      "sha256": "5b03e53e54ae6b11e667ef51601bcd642a584e4d1f9bae06c924d86536a6a7b4",
+      "owner": "postgres"
+    },
+    "protect_stock_command_audit()": {
+      "sha256": "3209e1d57264338b7720668e6933aab349fa2f0ae54d6e49073410058367d081",
+      "owner": "postgres"
+    },
+    "protect_shift_cash_movement()": {
+      "sha256": "801d9a6b3959851b762d29f56e106dadd544575ed377002b3fbaf642ae07e976",
+      "owner": "postgres"
+    },
+    "reject_commercial_mutation()": {
+      "sha256": "ecc3f667688705cce27f0b7a8f9ddb8452504d7ff7470466be99d0016f6d3113",
+      "owner": "postgres"
+    },
+    "reject_expense_mutation()": {
+      "sha256": "447d1ca754fd81c5a8d9845d6b2fbc7e71fa30f89e602b09e74289cd47f9e8ac",
+      "owner": "postgres"
+    },
+    "reject_credit_settlement_mutation()": {
+      "sha256": "5658c562c6002557cfcc897a828be0ba92f2c6f01b94dcdf4d5bfe89e4dd7c95",
+      "owner": "postgres"
+    },
+    "reject_currency_exchange_rate_mutation()": {
+      "sha256": "52a03fa6da10dda0cdb0280f967c1620be7203d91438b62b95cbdec890bb94d7",
+      "owner": "postgres"
+    },
+    "reject_tip_mutation()": {
+      "sha256": "51062a8a60bc923b84a3451bc6a1325be905880e4249873c384c3356742ee9be",
+      "owner": "postgres"
+    },
+    "reject_device_tombstone_mutation()": {
+      "sha256": "1f3f78a7e42cd067b3e6694dd01859f8e03bfc0e47071891b69b5399eb844f29",
+      "owner": "postgres"
+    },
+    "supplier_contract_exclusion()": {
+      "sha256": "8078d3f51b769eac733ac208a54fa3e0fa69a74c1e9e0adaf0b4c684d2638a48",
+      "owner": "postgres"
+    },
+    "track_inspection_revision()": {
+      "sha256": "f9701614e663af5058f4c603ebfdb34d55f4b986e5fb28d6addb1e201be16404",
+      "owner": "postgres"
+    },
+    "track_product_scope_revision()": {
+      "sha256": "8140b7ed788c3138fbb2de2a28aa9d572c4276770121a3f4495b910de5e91624",
+      "owner": "postgres"
+    },
+    "track_stock_revision()": {
+      "sha256": "1980bcaaf24900e40a8a8d0186bbd1b060541e64bfb1a0aefba9ba4439e985df",
+      "owner": "postgres"
+    },
+    "validate_collection_refund_budget()": {
+      "sha256": "b9cf539b6636f6e4d53481c90da3c783d12498f54e87160b4b151a5bed22fa69",
+      "owner": "postgres"
+    },
+    "validate_collection_result()": {
+      "sha256": "008c58cacfe5e573cca96d938c0b24f6b8fdf69a706bdc0979358b1d11b26500",
+      "owner": "postgres"
+    },
+    "validate_split_credit_note()": {
+      "sha256": "d6f3474240bbde0dbbc9faeaa7385f47cad711873a652a31004991feb36db486",
+      "owner": "postgres"
+    },
+    "digest(bytea, text)": {
+      "sha256": "80ee243bb975482cebe0c882dde1cfd062a2d4fe4a66b3f96dfebbf0b29cb5ca",
+      "owner": "postgres"
+    },
+    "digest(text, text)": {
+      "sha256": "124dccf4fa7554899e3c698925fb8818b516daf19a0dd3507dfd94bd52909b88",
+      "owner": "postgres"
+    },
+    "encrypt(bytea, bytea, text)": {
+      "sha256": "fd10ad8c5f206ff894fd986863657dfab6f0f6c2311e9a8171d1c8f9185a366f",
+      "owner": "postgres"
+    },
+    "validate_split_refund_budget()": {
+      "sha256": "9ed832bf2277d8b20437b36695ffe9caceaa5b12dfa95adc4429dfd070af6894",
+      "owner": "postgres"
+    },
+    "validate_split_tender_sum()": {
+      "sha256": "94e97b0a401b1999ff755dca75f7c43ee424d056e4a9e925eb0b676eff4e14a6",
+      "owner": "postgres"
+    },
+    "validate_supplier_application()": {
+      "sha256": "02641d1e635cb7f21eb258a66aaf6393171707a2151bcaa7b0bf275c50f9f50b",
+      "owner": "postgres"
+    },
+    "validate_supplier_application_v2()": {
+      "sha256": "a382eb4ac55105d6932d562f58d99a9e6901d7565c4e880876266c5bd8ad5796",
+      "owner": "postgres"
+    },
+    "validate_supplier_attachment()": {
+      "sha256": "4be1aa9cb3acfd7b80d0d588dabdb89d6b730102a0365a4985a2324a28af8c27",
+      "owner": "postgres"
+    },
+    "validate_supplier_command_binding()": {
+      "sha256": "77c0a9e12c1038b831f280265554a1b86027c2d9b5dd067c6ec907f4ed3cbacb",
+      "owner": "postgres"
+    },
+    "validate_supplier_entry()": {
+      "sha256": "859ec2db6ed0568e3e88a494ede6b11f8f6fa22ac459d09e586cbe04b45d1d59",
+      "owner": "postgres"
+    },
+    "validate_supplier_invoice_v2()": {
+      "sha256": "da2091eee103a01304a0f144c3334650f68493881e4c273f6c80f62936eb1c02",
+      "owner": "postgres"
+    },
+    "validate_supplier_match_v2()": {
+      "sha256": "20682e32e922dcd15d4161cf3859671dac219864dc8819187a980e99123a0fdb",
+      "owner": "postgres"
+    },
+    "validate_supplier_result_proof()": {
+      "sha256": "63a6182572ea13fbc7228d3da9533585c4c7b0d87d4241199292004b9af7a02b",
+      "owner": "postgres"
+    },
+    "armor(bytea)": {
+      "sha256": "db4ffff028873da5cb47e8e2269c27ead2e43599842f9eaf1e2aaef684cb4fdf",
+      "owner": "postgres"
+    },
+    "armor(bytea, text[], text[])": {
+      "sha256": "d7149b80bc9353ae8619d6b30fe2fbf55835b2f0b8d40946a8a2ffed8cd06077",
+      "owner": "postgres"
+    },
+    "crypt(text, text)": {
+      "sha256": "591f322099cdb2147b414ab6198e871b586a92c3e6d55e922fd57598ef1ebc89",
+      "owner": "postgres"
+    },
+    "dearmor(text)": {
+      "sha256": "c566a0d63cfdc19f3b793c843dbc5ac7a4efbdcb7a186628f1d8c9a340992c2e",
+      "owner": "postgres"
+    },
+    "gen_salt(text, integer)": {
+      "sha256": "18b38955c3d8ac21f639aeefbd6c345134b33e2cbe2e560673c9086015d4f643",
+      "owner": "postgres"
+    },
+    "hmac(bytea, bytea, text)": {
+      "sha256": "113fd543511a4b0e578190991d390af2653090d976f498ee65b9c0dedd9e2412",
+      "owner": "postgres"
+    },
+    "pgp_armor_headers(text, OUT key text, OUT value text)": {
+      "sha256": "ac60bc5af106d5c213df59d56f92e71292cfc39667ef649be6ceac4d02f4d854",
+      "owner": "postgres"
+    },
+    "pgp_key_id(bytea)": {
+      "sha256": "d769d3a75aaf5dfdf00f4a1457532c56e65a0e9b04b6e968fb7958d4fc75422e",
+      "owner": "postgres"
+    },
+    "pgp_pub_decrypt(bytea, bytea)": {
+      "sha256": "894a93085937fdf29e3a3f5570b9b906f678d59a2c469ae311347c1862967980",
+      "owner": "postgres"
+    },
+    "pgp_pub_decrypt(bytea, bytea, text)": {
+      "sha256": "e3cace7ae2a8cb3472125d613935cffa1e520dbbc33c94261156357b05069b2e",
+      "owner": "postgres"
+    },
+    "pgp_pub_decrypt(bytea, bytea, text, text)": {
+      "sha256": "682e9df46a0297830e973abd4a799a8d667f4673d03c7c16c9b07d22c2062878",
+      "owner": "postgres"
+    },
+    "pgp_pub_decrypt_bytea(bytea, bytea)": {
+      "sha256": "332805431b8a49290591eac0b42cff25f5839d0c104e34daa0bb8f11d603b0c1",
+      "owner": "postgres"
+    },
+    "pgp_pub_decrypt_bytea(bytea, bytea, text)": {
+      "sha256": "46a1d20972c28adb7fe916b0b5d1c1ee0172fa56e7bcc1a78fde14038c248b54",
+      "owner": "postgres"
+    },
+    "pgp_pub_decrypt_bytea(bytea, bytea, text, text)": {
+      "sha256": "5116c861b7912d89456065021ae8f917b61cd317aecef33ad7a59d7654941f31",
+      "owner": "postgres"
+    },
+    "pgp_pub_encrypt(text, bytea)": {
+      "sha256": "6fc65f69a342baaf36cd9acb3377961b7d1ecd511ce3e1634c2baaba438ad2c3",
+      "owner": "postgres"
+    },
+    "pgp_pub_encrypt(text, bytea, text)": {
+      "sha256": "690f2a590a982d99dbe8eef3e17fbbee1b1b173ae24d1ca16290690f9f87a2d4",
+      "owner": "postgres"
+    },
+    "pgp_pub_encrypt_bytea(bytea, bytea)": {
+      "sha256": "27e5da163964c8fc6c7896f0d3225f126f4fd807c1046937d4a131ef9f777773",
+      "owner": "postgres"
+    },
+    "pgp_pub_encrypt_bytea(bytea, bytea, text)": {
+      "sha256": "f0fb74a2f873c08eb994e5cbd4f70850b90cddd19094a19a30783a10a18045a1",
+      "owner": "postgres"
+    },
+    "pgp_sym_decrypt(bytea, text)": {
+      "sha256": "5a0c2ceb815303b3cbae7c555191529bde22bc202a1005ad8080d40a7273a0d5",
+      "owner": "postgres"
+    },
+    "pgp_sym_decrypt(bytea, text, text)": {
+      "sha256": "04ea7eb20d69fd20422e1fd16a6a7febfa47509dc0fc3ca27123db8574c06f62",
+      "owner": "postgres"
+    },
+    "pgp_sym_decrypt_bytea(bytea, text)": {
+      "sha256": "bfbc21b4c0535cccf97d1c0821fb1b0e78cba917cfa23f60a28dc4c5528437f8",
+      "owner": "postgres"
+    },
+    "pgp_sym_decrypt_bytea(bytea, text, text)": {
+      "sha256": "38060617cad7da4af3ec3c1aeb23a39f931be5a04050dd961e6a7a9ca6b8e95e",
+      "owner": "postgres"
+    },
+    "pgp_sym_encrypt(text, text)": {
+      "sha256": "4363b0ef60e3183efca1bef3a5516f624c4d8a28169580f7a9d78c5155cec303",
+      "owner": "postgres"
+    },
+    "pgp_sym_encrypt(text, text, text)": {
+      "sha256": "2f016bc9276f05bc98ff9e5e9677ff83570631649a2513a3f031ec362eb43b4d",
+      "owner": "postgres"
+    },
+    "pgp_sym_encrypt_bytea(bytea, text)": {
+      "sha256": "74a3ff713523d0d61e52a97e51411708826f90d1722e1e7d08d2a9f542b7ec49",
+      "owner": "postgres"
+    },
+    "pgp_sym_encrypt_bytea(bytea, text, text)": {
+      "sha256": "48aa7cc7acd97708f773bd4f181d95ebba1eeef643011ac3daa8c814a6528ce3",
+      "owner": "postgres"
+    },
+    "prevent_audit_event_mutation()": {
+      "sha256": "5f1ab15b40155cb99e4a1669c5c685e8b391b514d180f04f6dfeb94130ce341f",
+      "owner": "postgres"
+    },
+    "protect_billing_invoice()": {
+      "sha256": "4152ca4ef8cecb3dd2a2dd9ec36c26898dd8065ffcde835090fcf209d95af9af",
+      "owner": "postgres"
+    },
+    "protect_cashier_shift_mutation()": {
+      "sha256": "847a20858e21b03f71d08e751df04fdf289d5ca6c8f4bc139b17b16db772f67c",
+      "owner": "postgres"
+    },
+    "protect_closed_tip_snapshot()": {
+      "sha256": "bcd62be22895711ef76b0bea2433fb87f6b066ad2dcc5322b3dacbc6832dfde7",
+      "owner": "postgres"
+    },
+    "protect_fiscal_records()": {
+      "sha256": "8a4012b0522b8df107577399a195289ce173b33ccdb3a696009bc659af9a22f9",
+      "owner": "postgres"
+    },
+    "protect_offline_sale_resolution_mutation()": {
+      "sha256": "5439f0798fe3e8334ede7fa513589e15592fdfc3daf5dea0b6e87a386de17fa6",
+      "owner": "postgres"
+    },
+    "protect_sale_financial_context()": {
+      "sha256": "5c0a1267f05be6f00549496e6f1e5f3824fec5506c33061e35db72ddb42f2b77",
+      "owner": "postgres"
+    },
+    "protect_shift_currency_snapshot_mutation()": {
+      "sha256": "780e3b850d306285644d62b0a3ed4265909ab1fc0a912cbc440c705dd73faa25",
+      "owner": "postgres"
+    },
+    "validate_accounting_preparation()": {
+      "sha256": "a3ac2c92936ca4b768efab9a5444effe7dadc531df465e417491a09a8fdd93e0",
+      "owner": "postgres"
+    },
+    "protect_document_mail_job()": {
+      "sha256": "a1d8ad359397552b6dbd689c56491e88cec52fae38104683087be6a21d21555d",
+      "owner": "postgres"
+    },
+    "preserve_split_collection_adoption()": {
+      "sha256": "375090b020ea039746c1a3cada3e7413a7a6af5cc86686c385cd61ab3ee4a222",
+      "owner": "postgres"
+    },
+    "protect_document_mail_record()": {
+      "sha256": "9d6bc4da6aefa710b892f46fb2bc764ef0fb5457957c50e84f8b849aa5903ce7",
+      "owner": "postgres"
+    },
+    "validate_document_mail_original()": {
+      "sha256": "4f4414ac4deb19d610b5105c635b9ecb9587740910c1b0eba3ce9a57c84c0b3d",
+      "owner": "postgres"
+    },
+    "validate_document_mail_state()": {
+      "sha256": "2117cef069ab50c304cb0a5038ebdce27b9b726981fd7d49e316561ad87a6ee6",
+      "owner": "postgres"
+    },
+    "preserve_desktop_print_grant()": {
+      "sha256": "fb0868e2b5d0039f0d3ccb70b22da862d5b167944debf4a345ac65b098bb504d",
+      "owner": "postgres"
+    },
+    "validate_desktop_print_grant()": {
+      "sha256": "b5056ee7061ccea8fcafa8af649f92bf3fddcbb98daa2d07e4235438d05d6190",
+      "owner": "postgres"
+    }
+  }
+}

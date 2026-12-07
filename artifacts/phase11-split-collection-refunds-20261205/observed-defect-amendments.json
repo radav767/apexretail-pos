@@ -1,0 +1,61 @@
+{
+  "helper_sha256": "d4bdf6336bbbcf870aad74fe25b24a87955907a42e00bf32dc931de3a21984b9",
+  "pure_parent_validation": {
+    "passed": 4,
+    "negative_subcases": 9,
+    "elapsed_seconds": 0.019,
+    "interpreter": "/opt/apexretail-runtimes/phase7-onward-remediated-20261022/bin/python",
+    "pattern": "test_phase11_split_collection_parent_evidence.py",
+    "empty_environment": true,
+    "database_or_provider_invoked": false
+  },
+  "root_only_output_acceptance": {
+    "reported_result": "2 passed, 3 existing warnings in 7.21s",
+    "receipt_path": "artifacts/phase11-split-collection-refunds-20261205/outputs-result.json",
+    "receipt_sha256": "58b227ccec2af4c889205c447176209e6d78af8ce17e165bd30e47f5bb22f324",
+    "log_sha256": "000a34a63dd5168eb952caecebe0f4ab2a4e38a20700e2bc54118854d9971a15",
+    "root_fixture_owned_by": "coordinator",
+    "not_copied_or_overwritten": true
+  },
+  "observed_defect_corrections": [
+    {
+      "defect": "New credit note rejected its actual original split parent because omitted legacy discount components are null",
+      "correction": "New combined-credit-note parent-only validator preserves unknown components as null with explicit evidence; generic invoice and other credit-note gates unchanged",
+      "shared_patch_sha256": "a6f1bb3677bd3d503ce2790288c35154e519af0a91e8d35cfbc1c405e7dfa4ca"
+    },
+    {
+      "defect": "Initial helper proposal incorrectly imposed zero per-leg FX allocation variance",
+      "stage": "review caught before application",
+      "correction": "Reuse original bounded whole-tender integer/Fraction planner; preserve original .34/.33 allocation for equal 1 native @rate3, strict 0 tendered/change for actual unpaid credit leg"
+    },
+    {
+      "defect": "Actual POS transaction row excluded split sources, making new refund panel unreachable",
+      "correction": "Coordinator owns narrow current-permission Review split return entry and pure-cash-only split gate; first-party rerun pending"
+    },
+    {
+      "defect": "Backoffice dist reuse preflight detected changed transitive POS input",
+      "correction": "Do not bypass or guess type-only; new explicit reviewed pipeline rebuilds both apps from current integrated root in fresh owned copies"
+    }
+  ],
+  "still_pending": [
+    "Production feature qualification/configuration; current modes remain disabled/test only",
+    "Physical printer/installed-device/native-AT acceptance and all remaining full-programme/operator release gates",
+    "Unsupported pure-cash split refund workflow remains unavailable and unaccepted"
+  ],
+  "production_changed": false,
+  "real_money_or_provider_action": false,
+  "integrated_online_shell_acceptance": {
+    "positive_browsers": [
+      "chromium",
+      "firefox"
+    ],
+    "positive_receipts": {
+      "chromium-result.json": "4acaa49302c11effcfb227c02563b6c5750da09092489dac161631ac34a32264",
+      "firefox-result.json": "43f968f86fb8bd589ba0e7fdbefd7914e05d36d56296ca899697282b043d3273"
+    },
+    "standalone_purecash_negative_passed": true,
+    "negative_receipt_sha256": "6d012b7261a11647bd74b124fe01b545be06109b12d5b7409c64b19665f9e3e4",
+    "purecash_workflow_accepted": false,
+    "serviceworker_or_offline_acceptance": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "standalone-purecash-negative",
+  "browser": "chromium",
+  "exit_code": 0,
+  "source": "/tmp/apex-split-collection-integrated-shell-rbuwz11_",
+  "script_sha256": "ad3198079f753bbb0f5cdea41432bca3b25df3210eca73affb67016da00649f2",
+  "build_receipt_sha256": "f05f91a303e48985310ce28d2ece1c5f8483270cab2a5d55383089891494468e",
+  "database": "apexretail_phase7c_test_phase7e",
+  "port": 55448,
+  "api_port": 18241,
+  "protected_diagnostics": "/tmp/apex-split-collection-shell-run-xdgp3vh9",
+  "synthetic_only": true,
+  "providers_invoked": false,
+  "physical_or_installed_device_acceptance": false,
+  "production_changed": false
+}

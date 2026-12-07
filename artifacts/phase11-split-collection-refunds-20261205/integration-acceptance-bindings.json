@@ -1,0 +1,175 @@
+{
+  "original_handoff_manifest_preserved": true,
+  "current_root_head": "5d09e2c2791de1614ce6c50ff6a167efbfe639f6",
+  "accepted_shell_source": "/tmp/apex-split-collection-integrated-shell-rbuwz11_",
+  "source_binds": {
+    "backend/app/accounting/split_collection_flows.py": {
+      "current_root_sha256": "17a4ec4b9226eaa439d8fe5029aad573964d3a4b3a9c8a732641eac7af9331d2",
+      "accepted_shell_input_sha256": "17a4ec4b9226eaa439d8fe5029aad573964d3a4b3a9c8a732641eac7af9331d2",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/accounting/split_collection_refunds.py": {
+      "current_root_sha256": "0068f8dacc130a5f926897393713f4825acaa5ac4036a3d69c1b0de3562f169a",
+      "accepted_shell_input_sha256": "0068f8dacc130a5f926897393713f4825acaa5ac4036a3d69c1b0de3562f169a",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/accounting/tender_flows.py": {
+      "current_root_sha256": "dffa6fced45635547ba60b280ea6c9b10dea874a3441e0454f39e5a07a9a063d",
+      "accepted_shell_input_sha256": "dffa6fced45635547ba60b280ea6c9b10dea874a3441e0454f39e5a07a9a063d",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/models/split_collection_refund.py": {
+      "current_root_sha256": "67cd58617ef1baa9ea72eb0a12c17d7566b5393a77eb6164851714c8d70551d3",
+      "accepted_shell_input_sha256": "67cd58617ef1baa9ea72eb0a12c17d7566b5393a77eb6164851714c8d70551d3",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/printing/service.py": {
+      "current_root_sha256": "47fc95ac5ae2aba074a5a9a0fdc2c9675971d5540f9a253e23b08e1d8fd98d98",
+      "accepted_shell_input_sha256": "47fc95ac5ae2aba074a5a9a0fdc2c9675971d5540f9a253e23b08e1d8fd98d98",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/sales/schema.py": {
+      "current_root_sha256": "eb68bf0d870577c96879c32799beac2c35a049679fce3fc3b2dcbc357502a0d9",
+      "accepted_shell_input_sha256": "eb68bf0d870577c96879c32799beac2c35a049679fce3fc3b2dcbc357502a0d9",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/sales/service.py": {
+      "current_root_sha256": "93b050ef8a260cc48b59119e2236c25e5ed6ee432d4bbb147d94a3be4a5fed63",
+      "accepted_shell_input_sha256": "93b050ef8a260cc48b59119e2236c25e5ed6ee432d4bbb147d94a3be4a5fed63",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/sales/split_collection_business_copy.py": {
+      "current_root_sha256": "d4bdf6336bbbcf870aad74fe25b24a87955907a42e00bf32dc931de3a21984b9",
+      "accepted_shell_input_sha256": "d4bdf6336bbbcf870aad74fe25b24a87955907a42e00bf32dc931de3a21984b9",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/sales/split_collection_history.py": {
+      "current_root_sha256": "fe9e547f23aaecade0336f8af68cd5e5db1b4329d8a8f003169083ecae631e41",
+      "accepted_shell_input_sha256": "fe9e547f23aaecade0336f8af68cd5e5db1b4329d8a8f003169083ecae631e41",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/sales/split_collection_receipts.py": {
+      "current_root_sha256": "ae5e7273c272a5612daeb945d792f79e5e6e52a9f1a206349d0da30819c9a9fd",
+      "accepted_shell_input_sha256": "ae5e7273c272a5612daeb945d792f79e5e6e52a9f1a206349d0da30819c9a9fd",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/sales/split_collection_refunds.py": {
+      "current_root_sha256": "c778888c4f1bf2b84b2a0dd309749490e87074007dd15eaa4bcb5ba0b31dc704",
+      "accepted_shell_input_sha256": "c778888c4f1bf2b84b2a0dd309749490e87074007dd15eaa4bcb5ba0b31dc704",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/sales/split_collection_schema.py": {
+      "current_root_sha256": "d3dfb83fc3eea33e6cec85f216fc784815fadb62c565eeab6dd3933bfcf2222a",
+      "accepted_shell_input_sha256": "d3dfb83fc3eea33e6cec85f216fc784815fadb62c565eeab6dd3933bfcf2222a",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/shifts/service.py": {
+      "current_root_sha256": "62a7cddb6abca033f22496e38260539b607c1a9e921ce7e90df06ae1ecb3edd3",
+      "accepted_shell_input_sha256": "62a7cddb6abca033f22496e38260539b607c1a9e921ce7e90df06ae1ecb3edd3",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/shifts/split_collection_accounting.py": {
+      "current_root_sha256": "7f8307e17191006b0402cdb46859aed4198242e64fe8c032a249ca7720cbe35a",
+      "accepted_shell_input_sha256": "7f8307e17191006b0402cdb46859aed4198242e64fe8c032a249ca7720cbe35a",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/workflows/documents.py": {
+      "current_root_sha256": "88df69deb5b1ac797ad49f3b5e4378b5ca5f297f1affb3ff1fcca9dc4aba6b12",
+      "accepted_shell_input_sha256": "88df69deb5b1ac797ad49f3b5e4378b5ca5f297f1affb3ff1fcca9dc4aba6b12",
+      "matches_accepted_shell_input": true
+    },
+    "backend/app/workflows/presentation_sources.py": {
+      "current_root_sha256": "fdbe8f15fc1c1366a797c4b2b5b5fda79681d0043a08741bd6d78c4bb0a1ca41",
+      "accepted_shell_input_sha256": "fdbe8f15fc1c1366a797c4b2b5b5fda79681d0043a08741bd6d78c4bb0a1ca41",
+      "matches_accepted_shell_input": true
+    },
+    "backend/migrations/versions/p11au_split_credit_refunds.py": {
+      "current_root_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+      "accepted_shell_input_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+      "matches_accepted_shell_input": true
+    },
+    "backend/tests/test_phase11_split_collection_domain.py": {
+      "current_root_sha256": "cb70807158cfb194d82b8a1777a66118bfd5c7417cc4f6364f284635c29e65fa",
+      "accepted_shell_input_sha256": "cb70807158cfb194d82b8a1777a66118bfd5c7417cc4f6364f284635c29e65fa",
+      "matches_accepted_shell_input": true
+    },
+    "backoffice/src/pages/SalesHistoryPage.tsx": {
+      "current_root_sha256": "c50c7ec6025e46aff4d36e273eff79a1466361bc7d4814450c137cfdf871fa20",
+      "accepted_shell_input_sha256": "c50c7ec6025e46aff4d36e273eff79a1466361bc7d4814450c137cfdf871fa20",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/App.tsx": {
+      "current_root_sha256": "02adf849f7acc6cbdc6cd541e4cf01a476dc834da89bf3bd01d8d68da1077995",
+      "accepted_shell_input_sha256": "02adf849f7acc6cbdc6cd541e4cf01a476dc834da89bf3bd01d8d68da1077995",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/PosModulePage.tsx": {
+      "current_root_sha256": "347e0fae25ef7249477c152b570d54c161c4d6c805853d219256a3fb94edeec9",
+      "accepted_shell_input_sha256": "347e0fae25ef7249477c152b570d54c161c4d6c805853d219256a3fb94edeec9",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/deviceIdentity.ts": {
+      "current_root_sha256": "e93d77a471a2c8f80d7b150cec6f2704557a2f4031e489d78514dfdbd2f3bb1b",
+      "accepted_shell_input_sha256": "e93d77a471a2c8f80d7b150cec6f2704557a2f4031e489d78514dfdbd2f3bb1b",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/printing/AllocationDetails.tsx": {
+      "current_root_sha256": "999482721e9dd8467595f3b593214eb0e551d3e4e4d3bf03ba37e04841145437",
+      "accepted_shell_input_sha256": "999482721e9dd8467595f3b593214eb0e551d3e4e4d3bf03ba37e04841145437",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/printing/receiptFormatter.ts": {
+      "current_root_sha256": "04c54c2414b03723a2520be9cd732e85b604a1ddbd9b7d3a0d561d429252c87b",
+      "accepted_shell_input_sha256": "04c54c2414b03723a2520be9cd732e85b604a1ddbd9b7d3a0d561d429252c87b",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/refundCommand.ts": {
+      "current_root_sha256": "d0f7ea5cb0a90d83d9f7c574ba78d58f56677c6baa11c867919199e0e76f2d83",
+      "accepted_shell_input_sha256": "d0f7ea5cb0a90d83d9f7c574ba78d58f56677c6baa11c867919199e0e76f2d83",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/refunds/SplitCollectionRefundPanel.tsx": {
+      "current_root_sha256": "5503a883a0a794b255db912ca3ef0023ac6d5182b27ea423ff2907d0913c83d4",
+      "accepted_shell_input_sha256": "5503a883a0a794b255db912ca3ef0023ac6d5182b27ea423ff2907d0913c83d4",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/refunds/splitCollectionCommand.ts": {
+      "current_root_sha256": "3c29bbdb294159e5cf06df42eb2bacbaad64babf428552cfc80fe88baf0a47fa",
+      "accepted_shell_input_sha256": "3c29bbdb294159e5cf06df42eb2bacbaad64babf428552cfc80fe88baf0a47fa",
+      "matches_accepted_shell_input": true
+    },
+    "pos-web/src/refunds/splitCollectionReceipt.ts": {
+      "current_root_sha256": "497a0ed202d804e34c93e05c8b6ddfd339c61b83319fda886f515e0e9ff2cd27",
+      "accepted_shell_input_sha256": "497a0ed202d804e34c93e05c8b6ddfd339c61b83319fda886f515e0e9ff2cd27",
+      "matches_accepted_shell_input": true
+    }
+  },
+  "receipts": {
+    "chromium-result.json": "4acaa49302c11effcfb227c02563b6c5750da09092489dac161631ac34a32264",
+    "chromium-execution-result.json": "b8a2d8c7779c8b4284dce41520ae71b57c3779104c750f9d24695fdda4f1e30f",
+    "chromium-receipt-proof.json": "c40ccae404d0cd54df7ae884f90bff7cd7bd542cb267df38c4c01698f6a8c23c",
+    "firefox-result.json": "43f968f86fb8bd589ba0e7fdbefd7914e05d36d56296ca899697282b043d3273",
+    "firefox-execution-result.json": "29d74a84bcc540ede354a2250a969afe59645c146c404fb4531232df6ca706bc",
+    "firefox-receipt-proof.json": "f28b8a1b43f067858493a0d1546cd698159f6b3e6d87a3e7f192a774c9ce3178",
+    "shell-build-result.json": "f05f91a303e48985310ce28d2ece1c5f8483270cab2a5d55383089891494468e",
+    "chromium-purecash-result.json": "6d012b7261a11647bd74b124fe01b545be06109b12d5b7409c64b19665f9e3e4",
+    "chromium-purecash-execution-result.json": "c5b356ff6cec15e099142290941487e577dbb08841f573f381dcd4bfdf4e6a98",
+    "chromium-purecash-shell.log": "fc9246cf3614b9fd50c11c9c79d266b2bf2c9171cbebb4162a609198131ff150"
+  },
+  "actual_parent_helper_sha256": "d4bdf6336bbbcf870aad74fe25b24a87955907a42e00bf32dc931de3a21984b9",
+  "actual_parent_patch_sha256": "a6f1bb3677bd3d503ce2790288c35154e519af0a91e8d35cfbc1c405e7dfa4ca",
+  "candidate_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+  "effective_public_ring_sha256": "fae6a7d408cf0d2c6fc650bfab55159e09957ccb046cf7cbe508b462f8ed28cf",
+  "software_positive_journeys_passed": [
+    "chromium",
+    "firefox"
+  ],
+  "purecash_negative_control_pending": false,
+  "real_use_accepted": false,
+  "posting_release_qualified": false,
+  "real_provider_or_cash_payout_acceptance": false,
+  "physical_printer_or_installed_device_accepted": false,
+  "production_deployed": false,
+  "purecash_negative_control_passed": true,
+  "purecash_refund_workflow_accepted": false
+}

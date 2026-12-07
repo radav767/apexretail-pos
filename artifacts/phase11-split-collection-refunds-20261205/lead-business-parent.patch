@@ -1,0 +1,52 @@
+--- a/backend/app/workflows/presentation_sources.py
++++ b/backend/app/workflows/presentation_sources.py
+@@ -54,7 +54,7 @@
+         seen.add(key);result.append(row_values(movement,('id','product_id','variant_id','movement_type','quantity','before_qty','after_qty','reference')))
+     return result
+ 
+-async def committed_source(db,company,sale_id,*,refund):
++async def committed_source(db,company,sale_id,*,refund,_combined_parent=False):
+     sale=(await db.execute(select(Sale).where(Sale.id==sale_id,Sale.company_id==company).execution_options(populate_existing=True))).scalar_one_or_none()
+     if not sale or bool(sale.original_sale_id)!=refund:raise HTTPException(404,'Matching original business-document source not found')
+     kind=RefundCommandReceipt if refund else SaleCommandReceipt
+@@ -63,10 +63,17 @@
+     if not proof or not sale.client_sale_id or sale.client_sale_id!=key or not SHA.fullmatch(proof.payload_hash or '') or proof.branch_id!=sale.branch_id or proof.device_id!=sale.device_id:unavailable()
+     items=(await db.execute(select(SaleItem).where(SaleItem.sale_id==sale.id).order_by(SaleItem.id).limit(5001))).scalars().all()
+     if (await db.execute(select(SaleItemComponent.id).where(SaleItemComponent.sale_item_id.in_([i.id for i in items])).limit(1))).first():unavailable('Recipe business-document presentation remains unqualified')
+-    validate_financials(sale,items,refund=refund)
++    discount_evidence=None
++    if _combined_parent:
++        if refund:unavailable()
++        from app.sales.split_collection_business_copy import validate_original
++        discount_evidence=await validate_original(db,sale,items,proof)
++    else:
++        validate_financials(sale,items,refund=refund)
+     movements=(await db.execute(select(InventoryMovement).where(InventoryMovement.company_id==company,InventoryMovement.reference==sale.receipt_number).order_by(InventoryMovement.id).limit(5001))).scalars().all()
+     movement_values=validate_movements(sale,items,movements,refund=refund)
+     source={'version':'committed-business-source-v1','sale':row_values(sale,SALE_FIELDS),'tax_inclusive':sale.tax_inclusive,'seller_address':sale.shop_address_snapshot,'items':[row_values(i,ITEM_FIELDS) for i in items],'command':{'request_id':str(key),'payload_hash':proof.payload_hash,'actor_type':proof.actor_type,'actor_id':str(proof.actor_id),'device_id':scalar(proof.device_id),'assignment_revision':proof.assignment_revision},'stock_movements':movement_values,'external_payment_confirmed':False,'fiscal_confirmation':'Not established by this business copy'}
++    if discount_evidence is not None:source['discount_component_evidence']=discount_evidence
+     return sale,items,source
+ 
+ async def financial_journals(db,sale,source,*,refund):
+@@ -114,7 +121,7 @@
+     refund=purpose=='customer_credit_note';sale,items,source=await committed_source(db,company,source_id,refund=refund)
+     original=None
+     if refund:
+-        parent,original_items,parent_source=await committed_source(db,company,sale.original_sale_id,refund=False)
++        parent,original_items,parent_source=await committed_source(db,company,sale.original_sale_id,refund=False,_combined_parent=sale.payment_method=="split_collection_refund")
+         by_id={i.id:i for i in original_items}
+         for item in items:
+             parent_item=by_id.get(item.original_sale_item_id)
+@@ -138,6 +145,12 @@
+     totals.update({'Frozen seller':sale.shop_name_snapshot or 'Unavailable (not retained)','Frozen seller address':canonical(sale.shop_address_snapshot) if sale.shop_address_snapshot else 'Unavailable (not retained)','Frozen branch':sale.branch_name_snapshot or 'Unavailable (not retained)','Frozen customer':sale.customer_name_snapshot or 'Unavailable (not retained)','Frozen customer code':sale.customer_code_snapshot or 'Unavailable (not retained)','Fiscal status':'Not confirmed by this business copy'})
+     if refund:totals.update({'Original sale':original['sale']['receipt_number'],'Original sale ID':str(sale.original_sale_id),'Original sale discount':original['sale']['discount_amount'],'Refund discount component':'Not separately retained; signed committed net/tax shown','Debt reduction':str(sum((Decimal(r['amount']) for r in source['debt_reductions']),Decimal(0)))})
+     else:totals.update({'Original discount':str(sale.discount_amount),'Original sale-wide discount':str(sale.sale_discount_amount),'Original unpaid credit principal':str(credit)})
++    if refund and sale.payment_method=='split_collection_refund':
++        evidence=original.get('discount_component_evidence')
++        if not evidence:unavailable()
++        totals['Original sale discount']=evidence['discount_amount'] if evidence['discount_amount'] is not None else 'Not separately retained'
++        totals['Original sale-wide discount']=evidence['sale_discount_amount'] if evidence['sale_discount_amount'] is not None else 'Not separately retained'
++        totals['Original discount component evidence']=evidence['notice']
+     payment=(source.get('split_collection_allocations') or source['collection_allocations'] or source['split_allocations'] or {}).get('rows',[])
+     if not payment:payment=[['Recorded method',sale.payment_method],['Original base amount received',str(sale.amount_received)],['Original base change',str(sale.change_due)],['Original native applied amount',str(sale.payment_amount_original)],['Original native tendered amount',str(sale.tendered_amount_original)],['Original native change',str(sale.change_amount_original)],['Original native currency',str(sale.payment_currency_code)],['Frozen rate as recorded',str(sale.exchange_rate_snapshot)],['Native display precision',source.get('native_precision','Not separately retained')]]
+     rows=[{'name':i.product_name+(' / '+i.variant_name_snapshot if i.variant_name_snapshot else '')+' [item '+str(i.id)+(' / original '+str(i.original_sale_item_id) if refund else '')+']','quantity':str(i.quantity)+' '+i.selling_unit,'amount':'Recorded line '+str(i.line_total)+'; tax '+str(i.tax_amount)+'; line discount '+(str(i.line_discount_amount) if i.line_discount_amount is not None else 'not separately retained')} for i in items]

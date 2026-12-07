@@ -356,8 +356,8 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Split-tender one-sale posting and refunds/credit notes",
-      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture",
-      "remaining": "Implement and qualify frozen separate combined cash/credit refund contract and atomic proof/AU/report/shift/receipt/UI; implement minimal split capture/review, required actual card/mobile instrument contracts/evidence and production-qualified availability; do not claim separate sales as split acceptance",
+      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only",
+      "remaining": "Finish FIN03 actual split capture/review/cart/cancellation integration, FIN02 qualified production profile, required applicable card/mobile instrument contracts/evidence and final operator/native/physical/full-scope acceptance; purecash refunds and unsupported paths remain unavailable",
       "external_inputs": "X04",
       "completion_criterion": "One sale owns all legs/stock; partial/final refunds after collections reconcile without duplicates"
     },
@@ -366,8 +366,8 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Collected-credit refund/payout allocation",
-      "evidence": "E23 stock/debt/cash/result/receipt/UI/shift originals; E38 actual same-code saved0/1 precision mismatch reproduced and denied before effects, debt-only control and affected atomic/replay evidence",
-      "remaining": "Complete FIN01 split-after-collection separate allocations/stock/result/report/shift/UI, FIN02 protected production qualification, actual permitted operator/instrument/native/physical acceptance; no old AH/X guard broadening or source precision backfill",
+      "evidence": "E23 stock/debt/cash/result/receipt/UI/shift originals; E38 actual same-code saved0/1 precision mismatch reproduced and denied before effects, debt-only control and affected atomic/replay evidence; E46 combined split/collection original-source atomic stock/debt/cash, exact proof, native0–4/final residual/mixed races/after-wait authority/legacy recovery, new credit-note/PDF and real two-browser receipt/pending/logout/report/job acceptance",
+      "remaining": "FIN02 protected production qualification, final supported output/instrument/offline/native/physical/operator and full release acceptance; preserve original evidence and source precision, no real payout inferred from accounting",
       "external_inputs": "X04 X07 X12 X13",
       "completion_criterion": "One original item/stock/debt/cash owner, exact original response/receipt recovery and frozen residuals under current scope; real movement/provider/operational acceptance remains distinct"
     },

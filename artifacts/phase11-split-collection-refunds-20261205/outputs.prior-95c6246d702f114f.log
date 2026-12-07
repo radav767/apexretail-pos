@@ -1,0 +1,42 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ SplitCollectionOutputTests.test_original_credit_note_and_pdf_bind_all_sources_without_new_stock_or_payment _
+
+self = <test_phase11_split_collection_outputs.SplitCollectionOutputTests testMethod=test_original_credit_note_and_pdf_bind_all_sources_without_new_stock_or_payment>
+
+    async def test_original_credit_note_and_pdf_bind_all_sources_without_new_stock_or_payment(self):
+        posted=await self.post(await self.command());sale=posted.json()['sale']
+        await self.db.refresh(self.user) # Review rollback expires unrelated ORM fixture rows.
+        sid=uuid4();self.db.add(BusinessSession(id=sid,user_id=self.u,company_id=self.c,session_version=self.user.session_version,remembered=False,audience='backoffice',expires_at=datetime.now(timezone.utc)+timedelta(hours=1)));await self.db.commit()
+        headers={'Authorization':'Bearer '+create_access_token(str(self.u),self.user.email,session_version=self.user.session_version,session_id=str(sid))}
+        async def request(path,body):
+            response=await self.client.post('/api/inventory/workflows'+path,headers=headers,json={'company_id':str(self.c),'request_id':str(uuid4()),**body});self.assertEqual(response.status_code,200,response.text[:800]);return response
+        template=(await request('/templates',{'branch_id':str(self.b),'paper':'A4','blocks':[{'kind':'title','text':'Synthetic original split-credit return'},{'kind':'items'},{'kind':'totals'}]})).json()
+        body={'company_id':str(self.c),'request_id':str(uuid4()),'contract_version':'business-document-copy-v1','purpose':'customer_credit_note','source_kind':'refund','source_id':sale['id'],'template_id':template['id']}
+>       first=await self.client.post('/api/inventory/workflows/business-documents',json=body,headers=headers);self.assertEqual(first.status_code,200,first.text[:1000]);document=first.json();source=document['payload']['source_snapshot']['business_source']
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 409 != 200 : {"detail":"Committed business-document source evidence is unavailable; review the original receipt","message":"Committed business-document source evidence is unavailable; review the original receipt"}
+
+apexpos-phase11/backend/tests/test_phase11_split_collection_outputs.py:27: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SplitCollectionAPITests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_split_collection_api.py:25> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.206 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SplitCollectionAPITests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_split_collection_api.py:25> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.251 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SplitCollectionAPITests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_split_collection_api.py:30> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.318 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SplitCollectionAPITests.asyncSetUp() running at /tmp/apexpos-phase11/backend/tests/test_phase11_split_collection_api.py:30> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181, WorkerThread.stop()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.190 seconds
+=============================== warnings summary ===============================
+apexpos-phase11/backend/app/core/config.py:25
+  /tmp/apexpos-phase11/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apexpos-phase11/backend/app/sales/schema.py:48
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apexpos-phase11/backend/app/sales/schema.py:108
+  /tmp/apexpos-phase11/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apexpos-phase11/backend/tests/test_phase11_split_collection_outputs.py::SplitCollectionOutputTests::test_original_credit_note_and_pdf_bind_all_sources_without_new_stock_or_payment
+1 failed, 3 warnings in 5.26s

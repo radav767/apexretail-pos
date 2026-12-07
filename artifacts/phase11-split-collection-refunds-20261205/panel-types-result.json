@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "copy": "/tmp/apex-split-collection-panel-pa5kc003",
+  "node": "v20.20.2",
+  "compiler": "6.0.3",
+  "component_sha256": "5503a883a0a794b255db912ca3ef0023ac6d5182b27ea423ff2907d0913c83d4",
+  "read_only_dependency_tree": "/tmp/apex-phase11-programme-integrated-jrv6rd5w/source/pos-web/node_modules",
+  "dependency_installs_or_mutation": false,
+  "typecheck_only": true,
+  "real_browser_or_api_acceptance": false
+}
