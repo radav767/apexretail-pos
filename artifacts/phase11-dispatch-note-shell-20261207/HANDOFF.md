@@ -1,0 +1,7 @@
+# Coordinator integration handoff
+
+Import only regular files listed with exact SHA256 in handoff-manifest.json, from this dedicated artifact directory to the same relative path in the root checkout. It contains reviewed harness sources/contracts/bindings, sanitized fixture restart result metadata and actual synthetic browser results, recovery/transport diagnostics, logs and preserved failed attempts. Do not import `__pycache__`, private runtime/env/key material, raw API/server logs, private before/after table snapshots or any unlisted future file. No backend/web source edit or worktree reset/cherry-pick is part of this handoff.
+
+Actual final Chromiumefc223f19cfc/Firefox561373c99e36 results are both passing with strict zero unexpected errors and zero transport diagnostics. Earlierc511/fd8/f61 failures remain preserved and distinct in COMMANDS.md. Sanitized restart results explicitly are not browser, production backup/restore or deployment acceptance. Root coordinates authoritative progress/inventory updates and commits this coherent artifact batch after verifying hashes; child did not commit/push or run DB/server/browser operations.
+
+Source/runtime/build/effective-public-ring bindings and release limitations are in COMMANDS.md/source-binding.json. Restricted opaque-POS/API permission acceptance is separate from unavailable restricted Backoffice shell access. No PWA, physical printer, provider/recipient delivery, fiscal confirmation, real money movement, deployment or full original-requirement acceptance is implied.

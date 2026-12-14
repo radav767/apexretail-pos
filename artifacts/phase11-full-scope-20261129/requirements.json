@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-05",
-  "reviewed_source": "b026763 plus subsequent coherent programme source/evidence manifests",
+  "as_of": "2026-12-14",
+  "reviewed_source": "e06ca44 plus subsequent coherent programme source/evidence manifests",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -356,7 +356,7 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Split-tender one-sale posting and refunds/credit notes",
-      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only",
+      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only; E48 strict nonsecret profile declaration/independent-target validator only, no activation or qualified posting",
       "remaining": "Finish FIN03 actual split capture/review/cart/cancellation integration, FIN02 qualified production profile, required applicable card/mobile instrument contracts/evidence and final operator/native/physical/full-scope acceptance; purecash refunds and unsupported paths remain unavailable",
       "external_inputs": "X04",
       "completion_criterion": "One sale owns all legs/stock; partial/final refunds after collections reconcile without duplicates"
@@ -676,8 +676,8 @@
       "status": "U",
       "audit_row": "11G: dispatch",
       "requirement": "Pick/pack/source location/driver/vehicle/notes/status/POD/history/reports",
-      "evidence": "E37 original source location/allocation/pick/pack/driver/vehicle/status/operator POD, immutable event history and paginated reports; real Chromium/Firefox original-body/byte recovery across actual logout/other tenant; E45 original immutable-event delivery-note/source/output/API and shared permission/recovery integration; first-party note-role journeys remain pending",
-      "remaining": "Actual operator/AT/installed/source/document-purpose acceptance; operator attestation is not provider tracking or witnessed physical delivery",
+      "evidence": "E37 original source location/allocation/pick/pack/driver/vehicle/status/operator POD, immutable event history and paginated reports; real Chromium/Firefox original-body/byte recovery across actual logout/other tenant; E45 original immutable-event delivery-note/source/output/API and shared permission/recovery integration; first-party note-role journeys remain pending; E47 actual Chromium153/Firefox159 owner Backoffice source/draft/history/note/PDF lost-response/logout/tenant recovery, later delivered projection preserves original draft-event HTML/PDF, restricted opaque-PIN API scopes and logout401; stock96 belongs only to original sale",
+      "remaining": "Qualified production capability, actual applicable operator/AT/installed/source acceptance; restricted Backoffice shell remains unavailable under existing owner-auth boundary, operator POD is not witnessed physical delivery",
       "external_inputs": "X13",
       "completion_criterion": "Operator can complete requested delivery flow and inspect immutable history"
     },
@@ -726,7 +726,7 @@
       "status": "U",
       "audit_row": "11I: receipt delivery",
       "requirement": "Private PDF rendering/download tied to original sale/document",
-      "evidence": "E09 immutable snapshot/output/PDF; E01 lost response",
+      "evidence": "E09 immutable original snapshot/output/PDF; E43/E45 purchasing and media; E46 original-source combined credit-note/PDF; E47 actual two-browser dispatch-event note/output exact recovery and unchanged saved PDF after later events",
       "remaining": "Full recipient/UI/layout release acceptance and protected delivery reuse",
       "external_inputs": "X06 X07",
       "completion_criterion": "Download/reprint/resend reuse original bytes and never create another sale"
@@ -866,8 +866,8 @@
       "status": "U",
       "audit_row": "11L: document designer",
       "requirement": "Font/layout preview and A4/multi-document designer",
-      "evidence": "E36 separately versioned bounded designer; pinned embedded DejaVu Sans/font-size/line-height/margin/alignment controls, actual Chromium/Firefox BO private-logo/upload/parent-version/lost-response/other-tenant/original HTML/PDF/font-preview acceptance; E37 immutable original customer invoice and partial/final credit-note copies from genuine source journals, actual 2browser body/PDF/tenant/catalog/stock100 acceptance; E43 approved-PO issue/PDF recovery; E45 original event-scoped delivery-note software",
-      "remaining": "Finish delivery-note owner/restricted-operator first-party journeys, commissioned real email/recipient delivery, exact final profile and actual operator/native/physical supported output coverage; a copy is not fiscal/payment/provider/POD acceptance",
+      "evidence": "E36 separately versioned bounded designer; pinned embedded DejaVu Sans/font-size/line-height/margin/alignment controls, actual Chromium/Firefox BO private-logo/upload/parent-version/lost-response/other-tenant/original HTML/PDF/font-preview acceptance; E37 immutable original customer invoice and partial/final credit-note copies from genuine source journals, actual 2browser body/PDF/tenant/catalog/stock100 acceptance; E43 approved-PO issue/PDF recovery; E45 original event-scoped delivery-note software; E47 actual two-browser original dispatch-event note and saved-output recovery, canonical document bytes and complete legacy output metadata values plus actual PDF bytes preserved",
+      "remaining": "Commissioned real email/recipient delivery, exact final qualified profile and actual operator/native/physical supported output coverage; no fiscal/payment/provider/POD acceptance from a copy",
       "external_inputs": "X06 X13",
       "completion_criterion": "Requested document types can be designed/previewed/rendered without scripts/remote fetch or missing financial evidence"
     },

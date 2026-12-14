@@ -1,0 +1,10 @@
+ApexPOS Backoffice
+
+Remote business management
+
+Email
+Password
+ Remember Me (30 days)
+Login
+
+Email password recovery is unavailable. Contact your business administrator.

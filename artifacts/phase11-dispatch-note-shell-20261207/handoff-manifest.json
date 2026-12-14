@@ -1,0 +1,161 @@
+{
+  "synthetic_only": true,
+  "source_directory": "/tmp/apexpos-phase11-programme-docs/artifacts/phase11-dispatch-note-shell-20261207",
+  "destination_relative": "artifacts/phase11-dispatch-note-shell-20261207",
+  "excluded_directories": [
+    "__pycache__"
+  ],
+  "private_runtime_and_row_snapshots_excluded": true,
+  "files": [
+    {
+      "file": "COMMANDS.md",
+      "bytes": 18278,
+      "sha256": "038cf537c8c0ce2bdb6df8630eb9c98e3b41d1cd7cee528e4c801fb4e95647cb"
+    },
+    {
+      "file": "HANDOFF.md",
+      "bytes": 1540,
+      "sha256": "3739507c92f2d6dcdc9aa5366f676381afa3c7f711e1a057dcc4c2e6802f0dbd"
+    },
+    {
+      "file": "chromium-failure-c511c032e15e.png",
+      "bytes": 662599,
+      "sha256": "44520d9e66e0231e0766a6afe138e558a2260bb9bd289ede7c7da42bce30ffef"
+    },
+    {
+      "file": "chromium-failure-f61d2e01853a.png",
+      "bytes": 334386,
+      "sha256": "924baff5e42cb3583cbb21cc598ad94a3698bed33a601bb5bc6b359748285957"
+    },
+    {
+      "file": "chromium-failure-text-c511c032e15e.txt",
+      "bytes": 5250,
+      "sha256": "e08eaaa43fe1b0519098521338f60c0843f8808663432ad4bd8c041c374ac3b9"
+    },
+    {
+      "file": "chromium-failure-text-f61d2e01853a.txt",
+      "bytes": 169,
+      "sha256": "eae09ab1a4807c90abfeeb9101b163fa285b9f6d2951711596fb29aad54ceff5"
+    },
+    {
+      "file": "chromium-preflight-c511c032e15e.log",
+      "bytes": 59,
+      "sha256": "752e78983410522ddb357498c4e503bba93838fc304a41b5cbc016ef153df068"
+    },
+    {
+      "file": "chromium-preflight-efc223f19cfc.log",
+      "bytes": 59,
+      "sha256": "752e78983410522ddb357498c4e503bba93838fc304a41b5cbc016ef153df068"
+    },
+    {
+      "file": "chromium-preflight-f61d2e01853a.log",
+      "bytes": 59,
+      "sha256": "752e78983410522ddb357498c4e503bba93838fc304a41b5cbc016ef153df068"
+    },
+    {
+      "file": "chromium-preflight-fd8b09981b2e.log",
+      "bytes": 59,
+      "sha256": "752e78983410522ddb357498c4e503bba93838fc304a41b5cbc016ef153df068"
+    },
+    {
+      "file": "chromium-recovery-evidence-efc223f19cfc.json",
+      "bytes": 20442,
+      "sha256": "1d08251509332582135b67007cddd2532db7e410a3595aebca55c2ba8671d97c"
+    },
+    {
+      "file": "chromium-recovery-evidence-f61d2e01853a.json",
+      "bytes": 20442,
+      "sha256": "bd8280598f6533e2671866ae47636bc6eafe1fd78e278d4c774c4958edc5f56b"
+    },
+    {
+      "file": "chromium-result-efc223f19cfc.json",
+      "bytes": 1378,
+      "sha256": "cc5e4bb8e2b323c59786e20a7d17c45afc5185ee1f78fb31c2b9f24c871fa8b7"
+    },
+    {
+      "file": "chromium-shell-c511c032e15e.log",
+      "bytes": 521,
+      "sha256": "d4310af7f42181c8738fde9807098e23fb9f1037606e8313c44298a1f07b80ba"
+    },
+    {
+      "file": "chromium-shell-efc223f19cfc.log",
+      "bytes": 81,
+      "sha256": "e7066528d378a04fe020ea1bdb4c532ed58be20d74631dd5e9a3c00942f1f51d"
+    },
+    {
+      "file": "chromium-shell-f61d2e01853a.log",
+      "bytes": 1094,
+      "sha256": "289d080395fff558a41f9859a51c3782977af0582701d653d28aded5b4db25f9"
+    },
+    {
+      "file": "chromium-shell-fd8b09981b2e.log",
+      "bytes": 739,
+      "sha256": "65203eb69a59257c14c0f9d99a4794c15f8c99fa9794b312ca7e8d11fd926a7a"
+    },
+    {
+      "file": "chromium-transport-diagnostics-efc223f19cfc.json",
+      "bytes": 3894,
+      "sha256": "d3e23a7595e0231998ba1728bf112853bb3d824482d73c4e25a0a2143ff874bf"
+    },
+    {
+      "file": "firefox-preflight-561373c99e36.log",
+      "bytes": 59,
+      "sha256": "752e78983410522ddb357498c4e503bba93838fc304a41b5cbc016ef153df068"
+    },
+    {
+      "file": "firefox-recovery-evidence-561373c99e36.json",
+      "bytes": 20442,
+      "sha256": "254f22fb9094a9d900610e3d0b7eeccb85be0b174a3e137ee3b1211413b77cd8"
+    },
+    {
+      "file": "firefox-result-561373c99e36.json",
+      "bytes": 1369,
+      "sha256": "2f57f67bcc929d04e039e5f928bff07e04fab5df8ac7ba406957596864a7ca18"
+    },
+    {
+      "file": "firefox-shell-561373c99e36.log",
+      "bytes": 80,
+      "sha256": "492bdc8ae30fdb0b446ca3cff145b9d649624c5f813f19db03cd0c57bba23f47"
+    },
+    {
+      "file": "firefox-transport-diagnostics-561373c99e36.json",
+      "bytes": 3894,
+      "sha256": "5d5d58f32b383f6faf93961435c1ba4183f7dccc385555651b1c13b821043cbd"
+    },
+    {
+      "file": "fixture-grant.py",
+      "bytes": 1320,
+      "sha256": "0e3a1a085b4b1fa07773798f5e35a16aeb3938d5086dc7d39205f2d30a866ef7"
+    },
+    {
+      "file": "restart-synthetic-documents.py",
+      "bytes": 12650,
+      "sha256": "7381a021f062948c663296d2bc76facfb0488a021f28405256eec591d733b3cf"
+    },
+    {
+      "file": "run-shell.py",
+      "bytes": 6237,
+      "sha256": "5a5228f35e1209dcd047fd4906fbf812fa89ebf5a84716d75c60d9e15082c168"
+    },
+    {
+      "file": "runner-sha256.json",
+      "bytes": 459,
+      "sha256": "28ebc8a3321a96ea014f5c19a3be0263fcd8d28a691c87d366fc11e2ac2f3ed2"
+    },
+    {
+      "file": "shell.mjs",
+      "bytes": 21892,
+      "sha256": "ff75746a4dfaf6fe59e9804ab4419a5e8489035b7b6a06b5f9699fb7cba66007"
+    },
+    {
+      "file": "source-binding.json",
+      "bytes": 48299,
+      "sha256": "ba368cbce66ca5abf966dbe646d28e268e417e023b4e85bb7ead1d04ee3fd221"
+    },
+    {
+      "file": "synthetic-restart-results.json",
+      "bytes": 2315,
+      "sha256": "9cecfb22394642681997a9eb25ca5fa338576519d1c09bba03150e56038bc19c"
+    }
+  ]
+}

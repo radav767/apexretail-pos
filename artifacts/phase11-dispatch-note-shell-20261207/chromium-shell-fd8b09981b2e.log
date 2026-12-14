@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: POST /products: 500 Internal Server Error
+
+500 !== 200
+
+    at call (file:///tmp/apexpos-phase11-programme-docs/artifacts/phase11-dispatch-note-shell-20261207/shell.mjs:15:251)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async api (file:///tmp/apexpos-phase11-programme-docs/artifacts/phase11-dispatch-note-shell-20261207/shell.mjs:16:52)
+    at async file:///tmp/apexpos-phase11-programme-docs/artifacts/phase11-dispatch-note-shell-20261207/shell.mjs:24:15 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 500,
+  expected: 200,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

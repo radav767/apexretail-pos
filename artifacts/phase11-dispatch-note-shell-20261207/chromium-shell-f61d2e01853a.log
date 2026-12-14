@@ -1,0 +1,27 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Local route transport: /api/products/variants/b0101e3a-d98b-48ec-a99f-5beadbd1e925 Error',
++   'Local route transport: /api/inventory/workflows/b0101e3a-d98b-48ec-a99f-5beadbd1e925 Error',
++   'Local route transport: /api/inventory/workflows/b0101e3a-d98b-48ec-a99f-5beadbd1e925 Error'
++ ]
+- []
+    at file:///tmp/apexpos-phase11-programme-docs/artifacts/phase11-dispatch-note-shell-20261207/shell.mjs:103:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Local route transport: /api/products/variants/b0101e3a-d98b-48ec-a99f-5beadbd1e925 Error',
+    'Local route transport: /api/inventory/workflows/b0101e3a-d98b-48ec-a99f-5beadbd1e925 Error',
+    'Local route transport: /api/inventory/workflows/b0101e3a-d98b-48ec-a99f-5beadbd1e925 Error'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v20.20.2

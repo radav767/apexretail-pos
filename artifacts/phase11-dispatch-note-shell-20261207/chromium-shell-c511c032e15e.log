@@ -1,0 +1,15 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Exact original canonical response bytes
+    at genericRecovery (file:///tmp/apexpos-phase11-programme-docs/artifacts/phase11-dispatch-note-shell-20261207/shell.mjs:49:362)
+    at async file:///tmp/apexpos-phase11-programme-docs/artifacts/phase11-dispatch-note-shell-20261207/shell.mjs:58:15 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v20.20.2

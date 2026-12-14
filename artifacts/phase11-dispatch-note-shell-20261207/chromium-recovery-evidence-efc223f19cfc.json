@@ -1,0 +1,885 @@
+[
+  {
+    "path": "/dispatch",
+    "first_wire_sha256": "627028c89eea5be58e2188809330404dc4dc11e706fb40b7e656c17dc0c86a68",
+    "retry_wire_sha256": "627028c89eea5be58e2188809330404dc4dc11e706fb40b7e656c17dc0c86a68",
+    "first_wire_bytes": 1738,
+    "retry_wire_bytes": 1738,
+    "wire_equal": true,
+    "raw_byte_equality_required": true,
+    "full_JSON_value_equality": true,
+    "first_key_order": [
+      {
+        "path": "$",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "company_id",
+          "id",
+          "kind",
+          "payload",
+          "request_id",
+          "state",
+          "version"
+        ]
+      },
+      {
+        "path": "$.payload",
+        "kind": "object",
+        "keys": [
+          "contract_version",
+          "lines",
+          "moves_stock",
+          "notes",
+          "source",
+          "stock_owner"
+        ]
+      },
+      {
+        "path": "$.payload.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "command_hash",
+          "lines",
+          "original_command",
+          "original_movements",
+          "ownership_digest",
+          "reference",
+          "source_id",
+          "source_kind"
+        ]
+      },
+      {
+        "path": "$.payload.source.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.source.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source.original_command",
+        "kind": "object",
+        "keys": [
+          "actor_id",
+          "actor_type",
+          "assignment_revision",
+          "device_id",
+          "request_id"
+        ]
+      },
+      {
+        "path": "$.payload.source.original_movements",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source.original_movements.0",
+        "kind": "object",
+        "keys": [
+          "after",
+          "before",
+          "branch_id",
+          "id",
+          "product_id",
+          "quantity",
+          "reference",
+          "type",
+          "variant_id"
+        ]
+      }
+    ],
+    "retry_key_order": [
+      {
+        "path": "$",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "company_id",
+          "id",
+          "kind",
+          "payload",
+          "request_id",
+          "state",
+          "version"
+        ]
+      },
+      {
+        "path": "$.payload",
+        "kind": "object",
+        "keys": [
+          "contract_version",
+          "lines",
+          "moves_stock",
+          "notes",
+          "source",
+          "stock_owner"
+        ]
+      },
+      {
+        "path": "$.payload.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "command_hash",
+          "lines",
+          "original_command",
+          "original_movements",
+          "ownership_digest",
+          "reference",
+          "source_id",
+          "source_kind"
+        ]
+      },
+      {
+        "path": "$.payload.source.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.source.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source.original_command",
+        "kind": "object",
+        "keys": [
+          "actor_id",
+          "actor_type",
+          "assignment_revision",
+          "device_id",
+          "request_id"
+        ]
+      },
+      {
+        "path": "$.payload.source.original_movements",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source.original_movements.0",
+        "kind": "object",
+        "keys": [
+          "after",
+          "before",
+          "branch_id",
+          "id",
+          "product_id",
+          "quantity",
+          "reference",
+          "type",
+          "variant_id"
+        ]
+      }
+    ],
+    "field_differences": []
+  },
+  {
+    "path": "/inventory/workflows/business-documents",
+    "first_wire_sha256": "1e6b432275fe16fb1cc0770efc54c00d10d0309898dfb9d4041804811df26c05",
+    "retry_wire_sha256": "1e6b432275fe16fb1cc0770efc54c00d10d0309898dfb9d4041804811df26c05",
+    "first_wire_bytes": 7263,
+    "retry_wire_bytes": 7263,
+    "wire_equal": true,
+    "raw_byte_equality_required": true,
+    "full_JSON_value_equality": true,
+    "first_key_order": [
+      {
+        "path": "$",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "company_id",
+          "id",
+          "kind",
+          "payload",
+          "request_id",
+          "state",
+          "version"
+        ]
+      },
+      {
+        "path": "$.payload",
+        "kind": "object",
+        "keys": [
+          "business_reference",
+          "content_digest",
+          "html",
+          "presentation_contract",
+          "presentation_purpose",
+          "renderer_version",
+          "source_digest",
+          "source_id",
+          "source_kind",
+          "source_snapshot",
+          "template_digest",
+          "template_id",
+          "template_snapshot",
+          "template_version"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot",
+        "kind": "object",
+        "keys": [
+          "dispatch_result_digest",
+          "dispatch_transition_snapshot",
+          "identity",
+          "notice",
+          "original_dispatch_command_hash",
+          "rows",
+          "source_id",
+          "title",
+          "totals"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "company_id",
+          "id",
+          "kind",
+          "payload",
+          "request_id",
+          "state",
+          "version"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload",
+        "kind": "object",
+        "keys": [
+          "contract_version",
+          "lines",
+          "moves_stock",
+          "notes",
+          "source",
+          "stock_owner"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "command_hash",
+          "lines",
+          "original_command",
+          "original_movements",
+          "ownership_digest",
+          "reference",
+          "source_id",
+          "source_kind"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.original_command",
+        "kind": "object",
+        "keys": [
+          "actor_id",
+          "actor_type",
+          "assignment_revision",
+          "device_id",
+          "request_id"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.original_movements",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.original_movements.0",
+        "kind": "object",
+        "keys": [
+          "after",
+          "before",
+          "branch_id",
+          "id",
+          "product_id",
+          "quantity",
+          "reference",
+          "type",
+          "variant_id"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.rows",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.rows.0",
+        "kind": "object",
+        "keys": [
+          "amount",
+          "name",
+          "quantity"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.totals",
+        "kind": "object",
+        "keys": [
+          "Business copy reference",
+          "Delivery evidence",
+          "Dispatch command hash",
+          "Exact recorded version",
+          "Original dispatch record",
+          "Original event request",
+          "Original source ID",
+          "Original source reference",
+          "Original source type",
+          "Original stock owner",
+          "Ownership digest",
+          "Provider delivery confirmed",
+          "Recorded driver label",
+          "Recorded transition state",
+          "Recorded vehicle label",
+          "Stock movement by this note"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot",
+        "kind": "object",
+        "keys": [
+          "blocks",
+          "document_version",
+          "family_id",
+          "layout_version",
+          "paper",
+          "previous_id",
+          "template_digest"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks",
+        "kind": "array",
+        "keys": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks.0",
+        "kind": "object",
+        "keys": [
+          "kind",
+          "text"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks.1",
+        "kind": "object",
+        "keys": [
+          "kind"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks.2",
+        "kind": "object",
+        "keys": [
+          "kind"
+        ]
+      }
+    ],
+    "retry_key_order": [
+      {
+        "path": "$",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "company_id",
+          "id",
+          "kind",
+          "payload",
+          "request_id",
+          "state",
+          "version"
+        ]
+      },
+      {
+        "path": "$.payload",
+        "kind": "object",
+        "keys": [
+          "business_reference",
+          "content_digest",
+          "html",
+          "presentation_contract",
+          "presentation_purpose",
+          "renderer_version",
+          "source_digest",
+          "source_id",
+          "source_kind",
+          "source_snapshot",
+          "template_digest",
+          "template_id",
+          "template_snapshot",
+          "template_version"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot",
+        "kind": "object",
+        "keys": [
+          "dispatch_result_digest",
+          "dispatch_transition_snapshot",
+          "identity",
+          "notice",
+          "original_dispatch_command_hash",
+          "rows",
+          "source_id",
+          "title",
+          "totals"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "company_id",
+          "id",
+          "kind",
+          "payload",
+          "request_id",
+          "state",
+          "version"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload",
+        "kind": "object",
+        "keys": [
+          "contract_version",
+          "lines",
+          "moves_stock",
+          "notes",
+          "source",
+          "stock_owner"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source",
+        "kind": "object",
+        "keys": [
+          "branch_id",
+          "command_hash",
+          "lines",
+          "original_command",
+          "original_movements",
+          "ownership_digest",
+          "reference",
+          "source_id",
+          "source_kind"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.lines",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.lines.0",
+        "kind": "object",
+        "keys": [
+          "line_id",
+          "movement_ids",
+          "name",
+          "product_id",
+          "quantity",
+          "unit",
+          "variant_id",
+          "variant_name"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.lines.0.movement_ids",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.original_command",
+        "kind": "object",
+        "keys": [
+          "actor_id",
+          "actor_type",
+          "assignment_revision",
+          "device_id",
+          "request_id"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.original_movements",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.dispatch_transition_snapshot.payload.source.original_movements.0",
+        "kind": "object",
+        "keys": [
+          "after",
+          "before",
+          "branch_id",
+          "id",
+          "product_id",
+          "quantity",
+          "reference",
+          "type",
+          "variant_id"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.rows",
+        "kind": "array",
+        "keys": [
+          "0"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.rows.0",
+        "kind": "object",
+        "keys": [
+          "amount",
+          "name",
+          "quantity"
+        ]
+      },
+      {
+        "path": "$.payload.source_snapshot.totals",
+        "kind": "object",
+        "keys": [
+          "Business copy reference",
+          "Delivery evidence",
+          "Dispatch command hash",
+          "Exact recorded version",
+          "Original dispatch record",
+          "Original event request",
+          "Original source ID",
+          "Original source reference",
+          "Original source type",
+          "Original stock owner",
+          "Ownership digest",
+          "Provider delivery confirmed",
+          "Recorded driver label",
+          "Recorded transition state",
+          "Recorded vehicle label",
+          "Stock movement by this note"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot",
+        "kind": "object",
+        "keys": [
+          "blocks",
+          "document_version",
+          "family_id",
+          "layout_version",
+          "paper",
+          "previous_id",
+          "template_digest"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks",
+        "kind": "array",
+        "keys": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks.0",
+        "kind": "object",
+        "keys": [
+          "kind",
+          "text"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks.1",
+        "kind": "object",
+        "keys": [
+          "kind"
+        ]
+      },
+      {
+        "path": "$.payload.template_snapshot.blocks.2",
+        "kind": "object",
+        "keys": [
+          "kind"
+        ]
+      }
+    ],
+    "field_differences": []
+  },
+  {
+    "path": "/inventory/workflows/outputs",
+    "first_wire_sha256": "35957f6e5a991e423dd895ccd792d0dd160285cff283a1827af6306bc6ad330e",
+    "retry_wire_sha256": "8fbdbf01224943e36984b682ba09224dab9f362be1aa7e0e4e2dfba7cff46805",
+    "first_wire_bytes": 703,
+    "retry_wire_bytes": 703,
+    "wire_equal": false,
+    "raw_byte_equality_required": false,
+    "full_JSON_value_equality": true,
+    "first_key_order": [
+      {
+        "path": "$",
+        "kind": "object",
+        "keys": [
+          "id",
+          "kind",
+          "state",
+          "version",
+          "company_id",
+          "branch_id",
+          "payload",
+          "request_id"
+        ]
+      },
+      {
+        "path": "$.payload",
+        "kind": "object",
+        "keys": [
+          "document_id",
+          "source_kind",
+          "source_digest",
+          "format",
+          "content_type",
+          "engine",
+          "content_digest",
+          "size_bytes"
+        ]
+      }
+    ],
+    "retry_key_order": [
+      {
+        "path": "$",
+        "kind": "object",
+        "keys": [
+          "id",
+          "kind",
+          "state",
+          "payload",
+          "version",
+          "branch_id",
+          "company_id",
+          "request_id"
+        ]
+      },
+      {
+        "path": "$.payload",
+        "kind": "object",
+        "keys": [
+          "engine",
+          "format",
+          "size_bytes",
+          "document_id",
+          "source_kind",
+          "content_type",
+          "source_digest",
+          "content_digest"
+        ]
+      }
+    ],
+    "field_differences": []
+  }
+]

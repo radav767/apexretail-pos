@@ -1,0 +1,119 @@
+{
+  "diagnostic_only": true,
+  "error_assertion_policy_unchanged": true,
+  "navigationSteps": [
+    {
+      "generation": 1,
+      "label": "initial Backoffice navigation",
+      "epoch": 0,
+      "url": "about:blank",
+      "at": "2026-12-14T10:03:38.749Z"
+    },
+    {
+      "generation": 2,
+      "label": "actual business login",
+      "epoch": 0,
+      "url": "https://backoffice.apexpos.cloud/",
+      "at": "2026-12-14T10:03:39.104Z"
+    },
+    {
+      "generation": 3,
+      "label": "operational Delivery dispatch navigation",
+      "epoch": 0,
+      "url": "https://backoffice.apexpos.cloud/",
+      "at": "2026-12-14T10:03:39.984Z"
+    },
+    {
+      "generation": 4,
+      "label": "Documents deep-link navigation",
+      "epoch": 0,
+      "url": "https://backoffice.apexpos.cloud/?page=dispatch",
+      "at": "2026-12-14T10:03:40.586Z"
+    },
+    {
+      "generation": 5,
+      "label": "actual business logout",
+      "epoch": 1,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:41.702Z"
+    },
+    {
+      "generation": 6,
+      "label": "actual business login",
+      "epoch": 1,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:41.829Z"
+    },
+    {
+      "generation": 7,
+      "label": "Documents deep-link navigation",
+      "epoch": 1,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:42.672Z"
+    },
+    {
+      "generation": 8,
+      "label": "actual business logout",
+      "epoch": 2,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:42.979Z"
+    },
+    {
+      "generation": 9,
+      "label": "actual business login",
+      "epoch": 2,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:43.336Z"
+    },
+    {
+      "generation": 10,
+      "label": "Documents deep-link navigation",
+      "epoch": 2,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:44.214Z"
+    },
+    {
+      "generation": 11,
+      "label": "return to Delivery dispatch navigation",
+      "epoch": 2,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:46.394Z"
+    },
+    {
+      "generation": 12,
+      "label": "Documents deep-link navigation",
+      "epoch": 2,
+      "url": "https://backoffice.apexpos.cloud/?page=dispatch&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:48.284Z"
+    },
+    {
+      "generation": 13,
+      "label": "actual business logout",
+      "epoch": 3,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:49.931Z"
+    },
+    {
+      "generation": 14,
+      "label": "actual business login",
+      "epoch": 3,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:50.057Z"
+    },
+    {
+      "generation": 15,
+      "label": "Documents deep-link navigation",
+      "epoch": 3,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:50.936Z"
+    },
+    {
+      "generation": 16,
+      "label": "actual business logout",
+      "epoch": 4,
+      "url": "https://backoffice.apexpos.cloud/?page=inventory&inventory_tab=workflows&workflow_tab=documents",
+      "at": "2026-12-14T10:03:51.382Z"
+    }
+  ],
+  "transportDiagnostics": []
+}
