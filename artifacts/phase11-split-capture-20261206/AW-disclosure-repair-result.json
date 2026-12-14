@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "only_function": "phase11_capture_split_disclosure_v1(uuid)",
+  "before_sha256": "46916d9592b0a95fd8911866d4c9ac094e4abfcf030767b01e114a7517d5aa4e",
+  "after_sha256": "52fec84b28aa62bf6b554fd7d2bb6f83d8734056f016472fbc5951bdb1dac17f",
+  "all_tables_preserved": 113,
+  "all_other_functions_preserved": 113,
+  "all_owners_preserved": true,
+  "no_stamp_or_backfill": true
+}

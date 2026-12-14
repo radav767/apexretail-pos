@@ -1,0 +1,22 @@
+SYNTHETIC_CAPTURE_RACE_OBSERVATIONS {"case": "test_cancel_native_v2_and_legacy_same_id_serialize_without_adoption_or_stock_duplication", "events": [{"distinct_contender_backend_pids": [4137779, 4137781, 4137780]}]}
+.SYNTHETIC_CAPTURE_RACE_OBSERVATIONS {"case": "test_changed_register_after_real_shift_wait_cannot_post", "events": [{"actual_pg_blocking_pids_observed": true, "blocker_backend_pid": 4137785, "worker_backend_pid": 4137786}]}
+.SYNTHETIC_CAPTURE_RACE_OBSERVATIONS {"case": "test_independent_capture_cancel_has_one_terminal_outcome_no_partial_financial_effects", "events": [{"distinct_contender_backend_pids": [4137792, 4137793]}]}
+.SYNTHETIC_CAPTURE_RACE_OBSERVATIONS {"case": "test_independent_duplicate_capture_returns_exact_original_bytes_one_native_owner", "events": [{"distinct_contender_backend_pids": [4137797, 4137798]}]}
+.SYNTHETIC_CAPTURE_RACE_OBSERVATIONS {"case": "test_review_waits_actual_stock_owner_reads_committed_source_without_writing", "events": [{"actual_pg_blocking_pids_observed": true, "blocker_backend_pid": 4137803, "worker_backend_pid": 4137804}]}
+.SYNTHETIC_CAPTURE_RACE_OBSERVATIONS {"case": "test_revoked_opaque_credential_after_real_shift_wait_cannot_post", "events": [{"actual_pg_blocking_pids_observed": true, "blocker_backend_pid": 4137809, "worker_backend_pid": 4137810}]}
+.
+=============================== warnings summary ===============================
+apex-phase11-split-capture-source-b53cey89/backend/app/core/config.py:25
+  /tmp/apex-phase11-split-capture-source-b53cey89/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 3 warnings in 10.56s

@@ -2620,10 +2620,6 @@ const [loggedIn, setLoggedIn] = useState(
     if (saleSubmissionInFlightRef.current) {
       return;
     }
-    saleSubmissionInFlightRef.current = true;
-    setProcessing(true);
-    setMessage("");
-    setCreditDialogMessage("");
 
     const completedItems = discounted.items;
     const saleCustomer=paymentMethod==="credit"?(creditCustomer||null):pricingCustomer;
@@ -2697,7 +2693,6 @@ const [loggedIn, setLoggedIn] = useState(
         setMessage(
           "Tendered amount is invalid or less than the amount due",
         );
-        setProcessing(false);
         return;
       }
       payload.tendered_amount_original = receivedText;
@@ -2920,6 +2915,14 @@ const [loggedIn, setLoggedIn] = useState(
       nonCreditSaleIdentityRef.current = null;
     };
 
+    // Validation above may return without posting. Acquire only where the
+    // existing finally below owns release, so an invalid tender cannot leave
+    // this checkout permanently locked.
+    if (saleSubmissionInFlightRef.current) return;
+    saleSubmissionInFlightRef.current = true;
+    setProcessing(true);
+    setMessage("");
+    setCreditDialogMessage("");
     let savedOnlineReceipt: Receipt | null = null;
     try {
       try {

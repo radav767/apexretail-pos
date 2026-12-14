@@ -74,3 +74,5 @@ from .accounting_foundation import AccountingMappingVersion, AccountingOutboxInt
 from .desktop_print_grant import DesktopPrintGrant
 
 from app.models.split_collection_refund import SplitCollectionRefund,SplitCollectionAllocation
+
+from .split_capture import SplitCaptureOrigin

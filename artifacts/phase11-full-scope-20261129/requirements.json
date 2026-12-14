@@ -356,7 +356,7 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Split-tender one-sale posting and refunds/credit notes",
-      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only; E48 strict nonsecret profile declaration/independent-target validator only, no activation or qualified posting",
+      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only; E48 strict nonsecret profile declaration/independent-target validator only, no activation or qualified posting; E49 integrated immutable capture/review/cancel/AV/AW with actual current-role/native0–4/original receipt/old-replay/rollback/SQL and independent mixed races, default-disabled/test-only; E50 actual two-browser invalid-tender then same-cart cash correction preserves one stock owner",
       "remaining": "Finish FIN03 actual split capture/review/cart/cancellation integration, FIN02 qualified production profile, required applicable card/mobile instrument contracts/evidence and final operator/native/physical/full-scope acceptance; purecash refunds and unsupported paths remain unavailable",
       "external_inputs": "X04",
       "completion_criterion": "One sale owns all legs/stock; partial/final refunds after collections reconcile without duplicates"
@@ -576,7 +576,7 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Every visible button/form/deep-link/opaque overlay and realistic-scale matrix",
-      "evidence": "E01/E03/E04/E06/E07 bounded shells",
+      "evidence": "E01/E03/E04/E06/E07 bounded shells; E47 dispatch-note two-browser owner/restricted API recovery; E50 observed invalid cash tender permanent-lock fix and real Chromium/Firefox zero-POST then one-sale/one-movement same-cart recovery",
       "remaining": "Complete action inventory against all full-scope features and roles; no test-count completion claims",
       "external_inputs": "X07 X13",
       "completion_criterion": "Every exposed required action has positive/failure/recovery/permission evidence"
@@ -626,8 +626,8 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Ordered populated upgrade/interruption and compatible forward recovery",
-      "evidence": "E02 earlier forward proof; E34 genuine same-host restored-data preservation; E42 actual production metadata confirms peer-only owner boundary, protected OSpostgres worker plus strict-peer synthetic AR interruption/ASAT forward recovery preserves106CURRENT tables/newer financial/stock/shift/revocation/queue/output evidence",
-      "remaining": "Final exact assembled source/schema including AU, production-supported config/runtime/artifacts, genuine fresh recovery and live maintenance/device/queue/open-shift/write-pause/cutover/postchecks; interim5187/AT synthetic rehearsal is not final clearance",
+      "evidence": "E02 earlier forward proof; E34 genuine same-host restored-data preservation; E42 actual production metadata confirms peer-only owner boundary, protected OSpostgres worker plus strict-peer synthetic AR interruption/ASAT forward recovery preserves106CURRENT tables/newer financial/stock/shift/revocation/queue/output evidence; E49 clean final corrected AQ→ARASATAUAVAW in a NEW retained synthetic sibling preserves104old populated tables/96old functions and owners, existing114-table AWdatabase unchanged",
+      "remaining": "Protected runner remains pinnedAT and cannot deploy the assembled AW graph; qualify final source/schema/profile/runtime/artifacts, ordered interruption/compatible forward recovery and genuine fresh one-VPS backup/device/queue/open-shift/write-pause/cutover/postchecks",
       "external_inputs": "X12",
       "completion_criterion": "All newest sales/revocations/stock/immutable evidence survive interruption/forward repair"
     },

@@ -1,0 +1,12 @@
+{
+  "synthetic_only": true,
+  "browser": "firefox",
+  "browser_version": "159.0",
+  "real_indexeddb": true,
+  "independent_tabs": 2,
+  "competing_cas_one_winner": true,
+  "old_ack_cannot_delete_newer": true,
+  "credential_outcome_rejected": true,
+  "no_network_posting": true,
+  "not_first_party_shell_acceptance": true
+}

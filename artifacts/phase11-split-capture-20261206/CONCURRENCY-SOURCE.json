@@ -1,0 +1,10 @@
+{
+  "accepted_source_manifest_sha256": "97588680eb7d1c3d49f9a2c4ea317755c097dd622c7e8d6d26b0d26ea0e5b47b",
+  "fixture": "backend/tests/test_phase11_split_capture_concurrency.py",
+  "fixture_sha256": "6e6ba8e2832e15c8985d60c3a82dd2af9ba186477e0b190e41ec860126530830",
+  "runner_sha256": "67d0eec6c20221896b9962faaf007c227ce5b18881bc8e76fa653c87dbce4f69",
+  "new_cases_only": 6,
+  "qualified": false,
+  "requires_qualified_privacy_overlay": true,
+  "privacy_overlay_source_sha256": "53af272f49987efed2e82f78f96fca572daf79cdd43248556c9a08eb1e111198"
+}

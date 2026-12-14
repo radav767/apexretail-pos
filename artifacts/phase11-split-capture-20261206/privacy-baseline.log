@@ -1,0 +1,37 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ SplitCaptureCostVisibilityTests.test_restricted_review_cost_permissions_source_hash_and_posting_preserve_original_contract _
+
+self = <test_phase11_split_capture_cost_visibility.SplitCaptureCostVisibilityTests testMethod=test_restricted_review_cost_permissions_source_hash_and_posting_preserve_original_contract>
+
+    async def test_restricted_review_cost_permissions_source_hash_and_posting_preserve_original_contract(self):
+        sensitive={'unit_cost','line_cost','cost_snapshot_available','cost_price','profit','gross_profit','net_profit','profit_amount','margin','profit_margin'}
+        def keys(value):
+            if isinstance(value,dict):return set(value)|set().union(*(keys(v) for v in value.values()))
+            if isinstance(value,list):return set().union(*(keys(v) for v in value))
+            return set()
+        first_body,first=await self.reviewed();before=await self.counts()
+>       self.assertTrue(sensitive.isdisjoint(keys(first)),sensitive&keys(first))
+E       AssertionError: False is not true : {'unit_cost', 'line_cost', 'cost_snapshot_available'}
+
+apex-phase11-split-capture-source-b53cey89/backend/tests/test_phase11_split_capture_cost_visibility.py:28: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SplitCaptureCostVisibilityTests.asyncSetUp() running at /tmp/apex-phase11-split-capture-source-b53cey89/backend/tests/test_phase11_split_capture_cost_visibility.py:17> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.238 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SplitCaptureCostVisibilityTests.asyncSetUp() running at /tmp/apex-phase11-split-capture-source-b53cey89/backend/tests/test_phase11_split_capture_cost_visibility.py:17> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.504 seconds
+=============================== warnings summary ===============================
+apex-phase11-split-capture-source-b53cey89/backend/app/core/config.py:25
+  /tmp/apex-phase11-split-capture-source-b53cey89/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-split-capture-source-b53cey89/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-split-capture-source-b53cey89/backend/tests/test_phase11_split_capture_cost_visibility.py::SplitCaptureCostVisibilityTests::test_restricted_review_cost_permissions_source_hash_and_posting_preserve_original_contract
+1 failed, 3 warnings in 5.26s

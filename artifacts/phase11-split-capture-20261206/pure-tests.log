@@ -1,0 +1,10 @@
+test_distinct_bounded_positions_legs_methods_and_exact_decimals (test_phase11_split_capture_pure.Contracts.test_distinct_bounded_positions_legs_methods_and_exact_decimals) ... ok
+test_full_wrapper_canonical_hash_keeps_expiry_and_review_identity (test_phase11_split_capture_pure.Contracts.test_full_wrapper_canonical_hash_keeps_expiry_and_review_identity) ... ok
+test_resource_bound_and_stable_source_snapshots (test_phase11_split_capture_pure.Contracts.test_resource_bound_and_stable_source_snapshots) ... ok
+test_stock_projection_clones_not_tracked_objects (test_phase11_split_capture_pure.Contracts.test_stock_projection_clones_not_tracked_objects) ... ok
+test_only_select_and_fixed_advisory_allow_no_bootstrap_or_dml (test_phase11_split_capture_pure.Facade.test_only_select_and_fixed_advisory_allow_no_bootstrap_or_dml) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.189s
+
+OK

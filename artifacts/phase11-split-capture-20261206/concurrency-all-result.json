@@ -1,0 +1,18 @@
+{
+  "synthetic_only": true,
+  "accepted_source_manifest_sha256": "97588680eb7d1c3d49f9a2c4ea317755c097dd622c7e8d6d26b0d26ea0e5b47b",
+  "fixture_sha256": "6e6ba8e2832e15c8985d60c3a82dd2af9ba186477e0b190e41ec860126530830",
+  "qualified_privacy_binding_sha256": "402629032921c89f21cd547840a59f301016cfae5b28c5a053e6684ea0be5eef",
+  "source_lead_head": "5d09e2c2791de1614ce6c50ff6a167efbfe639f6",
+  "candidate_AV_sha256": "8a7774b7d4674f143b491a49a65fe0b0aafe4cbb9a9c2d38b9919b15d7acd536",
+  "selection": "all",
+  "exit_code": 0,
+  "independent_sessions": true,
+  "actual_blocked_wait_observation_required": true,
+  "original_guard_functions_unchanged": true,
+  "durable_synthetic_seed_retained": true,
+  "no_migration_reset_restore_or_source_feature_changes": true,
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

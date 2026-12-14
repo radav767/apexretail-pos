@@ -1,0 +1,8 @@
+{
+  "expected_failure": true,
+  "exit_code": 1,
+  "controller_sha256": "e2b0f6669707d01115fd4ee091e00a5018570f5a6b3b35fa4081c980de433ad2",
+  "fixture_sha256": "33a525364b4b86ad93a1018c6be7e8e9e4c84e09eb5cc6f1774d6694b8baa412",
+  "observed_old_review_posted_with_new_cart": true,
+  "synthetic_pure_only": true
+}

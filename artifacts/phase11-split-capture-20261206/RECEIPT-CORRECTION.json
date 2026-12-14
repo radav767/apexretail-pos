@@ -1,0 +1,10 @@
+{
+  "historical_receipt_manifest_sha256": "10193f9fd1f4b8104aaf13689f2794cc54fb2486b03d8739d079119f180bf111",
+  "runner_sha256": "9e2115e359ff3eaf99e63a00881c8d3d9f9c1d84448d7b35c7a1f73ed618676f",
+  "files": {
+    "backend/migrations/versions/p11aw_split_capture_receipt.py": "991d0c09d4e7d78442b6379ae32ad77850fa739e616799ea466466a19205edd6",
+    "backend/tests/test_phase11_split_capture_receipt.py": "9193edcc1684afd943cca63b693d1b09401ff5dae8136046c2860554c3d51879"
+  },
+  "reason": "Actual AW malformed disclosure JSON + strict existing currency fixture alphabet",
+  "qualified": false
+}

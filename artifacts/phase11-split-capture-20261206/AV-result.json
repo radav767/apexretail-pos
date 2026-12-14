@@ -1,0 +1,15 @@
+{
+  "synthetic_only": true,
+  "source_lead_head": "5d09e2c2791de1614ce6c50ff6a167efbfe639f6",
+  "genuine_heads": [
+    "p11au_split_credit_refunds",
+    "p11av_split_capture"
+  ],
+  "original_tables_preserved": 110,
+  "original_functions_preserved": 103,
+  "candidate_AV_sha256": "8a7774b7d4674f143b491a49a65fe0b0aafe4cbb9a9c2d38b9919b15d7acd536",
+  "candidate_AU_sha256": "3d1318654e9c526d1d6001f421a7ac74058bc95f54a5e06a8a10c73b603b9ae4",
+  "retained_data": true,
+  "same_host_only": true,
+  "no_production_provider_changes": true
+}

@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source_lead_head": "e06ca4454d11a281f925f6bea715bfd422a58111",
+  "genuine_start": "p11av_split_capture",
+  "genuine_end": "p11aw_split_capture_receipt",
+  "candidate_AW_sha256": "4333520cd0f25434637624b886b588c809daa7bb09dfbdae3b3a5a940eac4f0a",
+  "original_tables_preserved": 113,
+  "original_functions_preserved": 111,
+  "old_response_sha256": "32a8e750a8adb163ab05255e146f71307ee9f168fcf7ef50f41debe2b04cc24f",
+  "no_old_rows_backfilled_or_functions_replaced": true,
+  "provider_invoked": false,
+  "production_changed": false
+}

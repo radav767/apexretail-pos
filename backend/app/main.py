@@ -131,6 +131,8 @@ app.include_router(document_delivery_router, prefix="/api")
 app.include_router(document_retention_router, prefix="/api")
 app.include_router(credit_reconciliation_router, prefix="/api")
 app.include_router(collection_refunds_router, prefix="/api")
+from app.sales.split_capture import router as split_capture_router
+app.include_router(split_capture_router,prefix="/api")
 app.include_router(split_checkout_router, prefix="/api")
 app.include_router(tender_flow_router, prefix="/api")
 app.include_router(branch_router.router, prefix="/api")

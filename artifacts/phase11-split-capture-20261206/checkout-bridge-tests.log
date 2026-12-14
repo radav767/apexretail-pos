@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: exact cart fingerprint changes on customer/name/variant/tax/config/shift/discount, excludes secrets/media/cost
+ok 1 - exact cart fingerprint changes on customer/name/variant/tax/config/shift/discount, excludes secrets/media/cost
+  ---
+  duration_ms: 10.804831
+  ...
+# Subtest: unsupported source/unit/recipe/repeated/base/manager/legacy-unknown stays unavailable
+ok 2 - unsupported source/unit/recipe/repeated/base/manager/legacy-unknown stays unavailable
+  ---
+  duration_ms: 0.704966
+  ...
+# Subtest: new split and legacy are blocked by retained actor request under older revision, without modifying original bytes
+ok 3 - new split and legacy are blocked by retained actor request under older revision, without modifying original bytes
+  ---
+  duration_ms: 5.013968
+  ...
+# Subtest: shared lock is held through pending check and entire legacy operation; concurrent new attempt cannot post
+ok 4 - shared lock is held through pending check and entire legacy operation; concurrent new attempt cannot post
+  ---
+  duration_ms: 0.569743
+  ...
+# Subtest: identity change during pending or current-lease authorization prevents network/queue side effects
+ok 5 - identity change during pending or current-lease authorization prevents network/queue side effects
+  ---
+  duration_ms: 0.479703
+  ...
+# Subtest: missing shared locks never enable split; verified disabled policy permits existing legacy only with no retained request
+ok 6 - missing shared locks never enable split; verified disabled policy permits existing legacy only with no retained request
+  ---
+  duration_ms: 0.341403
+  ...
+# Subtest: old acknowledgement cannot clear different/unready/cart or retired identity
+ok 7 - old acknowledgement cannot clear different/unready/cart or retired identity
+  ---
+  duration_ms: 0.268123
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30.512181

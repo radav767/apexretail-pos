@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-capture-receipt-foreign-source-gzv5ckto",
+  "fixture_sha256": {
+    "test_phase11_split_capture_receipt.py": "571a38decfb092f2505e116d16553cbe56382ef4ea8affb8645a106ee136b622"
+  },
+  "exit_code": 0,
+  "selection": "native_foreign_places",
+  "receipt_binding_sha256": "fa9258b802500ed567108998779e588d7b6c8003f031b8539968db254c816153",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

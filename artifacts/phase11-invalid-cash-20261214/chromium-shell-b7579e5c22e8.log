@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Error: strict mode violation: getByText('Tendered amount is invalid or less than the amount due', { exact: true }) resolved to 2 elements:
+    1) <p>Tendered amount is invalid or less than the amoun…</p> aka getByText('Tendered amount is invalid or').first()
+    2) <p>Tendered amount is invalid or less than the amoun…</p> aka getByRole('dialog').getByText('Tendered amount is invalid or')
+
+Call log:
+  - waiting for getByText('Tendered amount is invalid or less than the amount due', { exact: true }) to be visible
+
+    at /tmp/apexpos-phase11/artifacts/phase11-invalid-cash-20261214/shell.mjs:44:94 {
+  log: [
+    "  - waiting for getByText('Tendered amount is invalid or less than the amount due', { exact: true }) to be visible"
+  ]
+}
+
+Node.js v20.20.2

@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "browser": "chromium",
+  "run": "b7579e5c22e8",
+  "exit_code": 1,
+  "build_receipt_sha256": "43207b6617c67bc7b4389f746d643acba3d26c162a9387d32c39ae4a5eaf4465",
+  "schema_head": "p11aw_split_capture_receipt",
+  "backend_manifest_sha256": "b8abec59be13142437edc3aac7afd5d64a5076210d0024c29127ac54f362efd9",
+  "script_sha256": "3975791ae467f3ac3a83e80a71fcc5051cc4a2f2c5630586e616b597dc15b5df",
+  "protected_diagnostics": "/tmp/phase11-invalid-cash-private-fytn33qp",
+  "optional_modes_disabled": true,
+  "production_changed": false
+}

@@ -1,0 +1,18 @@
+{
+  "accepted_source_manifest_sha256": "97588680eb7d1c3d49f9a2c4ea317755c097dd622c7e8d6d26b0d26ea0e5b47b",
+  "contract_sha256": "a60ce85443f4d5d41f58662bd4bbed54c9a247f9b1bd41ecc1ced27c9968f504",
+  "runner_sha256": "0a4d0a065a36fedfe471518fcb3cea92107201fcfb7d74ba057c000d3030b089",
+  "files": {
+    "backend/app/sales/split_capture.py": "4f75d5becc5c0b48727d2a197362bcff55db12ec1ea4c0c3be51e387e70f7715",
+    "backend/app/sales/split_capture_availability.py": "6f48d6ac22ff01951dbbcb2c33a2087d8dc8ec9768b95fe8c591ba124a16e341",
+    "backend/app/sales/split_capture_receipt.py": "cef03c86138f82b3e1def2cf3c16c0b355575d98e1e5ff0b7ff988fa07b6fdd2",
+    "backend/migrations/versions/p11aw_split_capture_receipt.py": "4333520cd0f25434637624b886b588c809daa7bb09dfbdae3b3a5a940eac4f0a",
+    "backend/tests/test_phase11_capture_old_seed.py": "39e4c5c535c7d380b1ce47c8f6240c7a43cfc023416028a6d28fcbf9b7122b82",
+    "backend/tests/test_phase11_split_capture_receipt.py": "19ef78153ef89a28f1bb5cb2a2ea2f782ffd8562da887ac8bd20fc20e48c13ea",
+    "backend/app/sales/split_capture_review.py": "5a8f4562686e9c3b118c17cea4698a627447181614715248805d5344f1df3388",
+    "backend/tests/test_phase11_split_capture_pure.py": "4dcfc82f002cfbf7adc7b2d84a080d40fee1e0fe1eff7d1589ebfb14aa36ee91"
+  },
+  "old_native_source_result_AU_AV_unchanged": true,
+  "qualified": false,
+  "custom_role_overlay": "Scoped fresh effective permissions in owned current/project; no shared Workflow or credential change"
+}

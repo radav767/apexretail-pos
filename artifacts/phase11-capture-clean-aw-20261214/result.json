@@ -1,0 +1,33 @@
+{
+  "synthetic_only": true,
+  "completed_UTC": "2026-12-14T21:14:49.507801+00:00",
+  "same_host_only": true,
+  "socket": "/tmp/apex-phase11-programme-tests-jvxw8_nw/integrations-utf8",
+  "port": 55450,
+  "server_version_num": 140025,
+  "existing_database": "apexretail_phase7c_test_phase7e",
+  "existing_114_tables_and_functions_owners_heads_rows_unchanged": true,
+  "new_retained_database": "apex_phase11_release_capture_c8af00463c74",
+  "original_dump_sha256": "ff382ca5ac6ba53def869a6c4155f60a59b1d167afdf5cec4e319a72e7052830",
+  "genuine_start": "p11aq_supplier_match_source",
+  "genuine_ordered_heads": [
+    "p11ar_accounting_outbox",
+    "p11as_document_mail",
+    "p11at_print_bridge_grants",
+    "p11au_split_credit_refunds",
+    "p11av_split_capture",
+    "p11aw_split_capture_receipt"
+  ],
+  "candidate_AW_sha256": "991d0c09d4e7d78442b6379ae32ad77850fa739e616799ea466466a19205edd6",
+  "candidate_source": "/tmp/apex-phase11-capture-receipt-foreign-source-gzv5ckto",
+  "candidate_binding_sha256": "3f3acaa692f95963bd1fda5fd6bf379088f83e4b03b58de25f9f42fdbe719978",
+  "old_populated_tables_preserved": 104,
+  "old_functions_preserved": 96,
+  "all_old_owners_preserved": true,
+  "new_database_retained": true,
+  "no_restart_reset_drop_stamp_downgrade_or_guard_rewrite": true,
+  "application_or_provider_workers_started": false,
+  "production_changed": false,
+  "browser_or_release_acceptance": false,
+  "private_diagnostics": "/tmp/apex-phase11-clean-capture-aw-xo3r06_z"
+}

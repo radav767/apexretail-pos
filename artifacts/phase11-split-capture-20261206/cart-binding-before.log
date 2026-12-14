@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: after successful review a newer cart cannot be bound to the old body or posted
+not ok 1 - after successful review a newer cart cannot be bound to the old body or posted
+  ---
+  duration_ms: 16.769223
+  location: '/tmp/apexpos-phase11-programme-split-ui/pos-web/tests/splitCaptureCartBinding.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///tmp/apexpos-phase11-programme-split-ui/pos-web/tests/splitCaptureCartBinding.test.mjs:17:187)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24.80097

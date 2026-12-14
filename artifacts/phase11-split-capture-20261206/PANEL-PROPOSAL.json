@@ -1,0 +1,19 @@
+{
+  "unapplied_proposal": true,
+  "receipt_source_manifest_sha256": "10193f9fd1f4b8104aaf13689f2794cc54fb2486b03d8739d079119f180bf111",
+  "files": {
+    "integration-proposal/SplitCapturePanel.tsx": "393bc24900d58a1405cc4f8f9662031fecb0be50d8e3659f3f45c4ce84deb515",
+    "integration-proposal/store.ts": "90c282c45aa4a5c35fb80bd7ad591bfdc369d5082f70a3c3008a8dff42ffac88",
+    "integration-proposal/panel-store.patch": "85acae7f412cb7a6aa597ccfda84cc559dbbc44ffb8c5e249944e6ab0dbeb5b7",
+    "integration-proposal/ROOT-WIRING.md": "e03c773ca25632b217c4ea6ddd6b5c94bec1a12c80e04910064b3fa6483b3f2f",
+    "qualify-panel-proposal.mjs": "135e8a364115e7afc259b73665f281bf7d6b479339105081469a2516fb983292",
+    "qualify-panel-discovery.mjs": "9319c4c1388e51c2061cfb0d2f4d29b9d2fd6f253059af5d789ed965398ee8ce"
+  },
+  "original_panel_sha256": "1315e9c7dffc80a249c5ad2464fea3ae4489a645627ef9de1f61e28642d51280",
+  "original_store_sha256": "8d8f811c9f7825c67586ee4e18021fc01e53f34e1265bc04d0431076374a2050",
+  "qualification": {
+    "typecheck": "PASS; Node20.20.2 / TS6.0.3; virtual overlay only",
+    "real_idb_discovery": "UNEXECUTED",
+    "first_party_shell": "UNEXECUTED"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "synthetic_only": true,
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "build_receipt_sha256": "43207b6617c67bc7b4389f746d643acba3d26c162a9387d32c39ae4a5eaf4465",
+  "actual_email_PIN_shift_cart_cash_journey": true,
+  "invalid_tender_zero_POST_and_unchanged_stock_movements": true,
+  "same_cart_correction_one_POST": true,
+  "posted_request_sha256": "3ca5e35b8cd9984129d5f5a24f7694830ac2f50ed69c046e91d216bdf97d77c4",
+  "saved_response_sha256": "2625f0e1e462adcfa4ba401e423661a40be15e5c58cce32ff1e80efbd95d14d2",
+  "stock_before": "100",
+  "stock_after": "99",
+  "new_stock_movements": 1,
+  "optional_posting_modes_disabled": true,
+  "service_workers_blocked": true,
+  "PWA_or_offline_acceptance": false,
+  "delayed_ACK_cart_acceptance": false,
+  "physical_or_installed_device_acceptance": false,
+  "real_provider_action": false,
+  "production_changed": false
+}

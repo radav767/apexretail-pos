@@ -1,0 +1,6 @@
+{
+  "synthetic_only": true,
+  "old_function_sha256": "46916d9592b0a95fd8911866d4c9ac094e4abfcf030767b01e114a7517d5aa4e",
+  "only_function": "phase11_capture_split_disclosure_v1(uuid)",
+  "no_automatic_repeat": true
+}

@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "started_UTC": "2026-12-14T21:14:35.821770+00:00",
+  "existing_database": "apexretail_phase7c_test_phase7e",
+  "new_retained_database": "apex_phase11_release_capture_c8af00463c74",
+  "private_diagnostics": "/tmp/apex-phase11-clean-capture-aw-xo3r06_z",
+  "candidate_binding_sha256": "3f3acaa692f95963bd1fda5fd6bf379088f83e4b03b58de25f9f42fdbe719978",
+  "source": "/tmp/apex-phase11-capture-receipt-foreign-source-gzv5ckto",
+  "no_automatic_retry_restore_or_delete": true
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url),seed='/tmp/apex-phase11-purchase-review-ui-dvcljokr/source/pos-web',ts=require(seed+'/node_modules/typescript');assert.equal(ts.version,'6.0.3');
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),options={noEmit:true,strict:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,allowImportingTsExtensions:true,jsx:ts.JsxEmit.ReactJSX,skipLibCheck:true,lib:['lib.es2022.d.ts','lib.dom.d.ts','lib.dom.iterable.d.ts'],types:[]};
+const host=ts.createCompilerHost(options),standard=host.resolveModuleNames;
+const originalRead=host.readFile.bind(host);
+host.readFile=path=>['SplitCapturePanel.tsx','store.ts'].some(name=>path===root+'/pos-web/src/splitCapture/'+name)?originalRead(root+'/artifacts/phase11-split-capture-20261206/integration-proposal/'+path.split('/').at(-1)):originalRead(path);
+host.resolveModuleNames=(names,containing)=>names.map(name=>ts.resolveModuleName(name,containing,options,host).resolvedModule??ts.resolveModuleName(name,seed+'/src/synthetic-typecheck.tsx',options,host).resolvedModule);
+const files=['protocol.ts','controller.ts','store.ts','SplitCapturePanel.tsx','SplitReviewSummary.tsx','checkoutBridge.ts','useSplitCheckoutCart.ts','cartGeneration.ts'].map(name=>root+'/pos-web/src/splitCapture/'+name),program=ts.createProgram(files,options,host),diagnostics=ts.getPreEmitDiagnostics(program);
+if(diagnostics.length){process.stdout.write(ts.formatDiagnosticsWithColorAndContext(diagnostics,{getCurrentDirectory:()=>root,getCanonicalFileName:p=>p,getNewLine:()=>"\n"}));process.exitCode=1;}else console.log('Eight dedicated split capture/cart sources with unapplied panel/store proposal strict-typecheck; locked TS6.0.3, read-only existing dependency seed, no install/build/source mutation.');

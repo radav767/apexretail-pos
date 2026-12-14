@@ -1,0 +1,6 @@
+
+> pos-web@0.0.0 build
+> node scripts/build-production.mjs
+
+src/PosModulePage.tsx(39,28): error TS2307: Cannot find module '../../backoffice/src/pages/StockTakePanel' or its corresponding type declarations.
+src/ProductToolsPage.tsx(4,29): error TS2307: Cannot find module '../../backoffice/src/components/PlanFeatureGate' or its corresponding type declarations.

@@ -1,0 +1,11 @@
+{
+  "synthetic_only": true,
+  "before_sha256": "08df33f3362412cbb962ebed9b2a76143553c1e9b8c67819f44e9c9a79dd5fe6",
+  "after_sha256": "53af272f49987efed2e82f78f96fca572daf79cdd43248556c9a08eb1e111198",
+  "changed_file": "backend/app/sales/split_capture_review.py",
+  "internal_source_hash_native_wrapper_writer_ast_unchanged": true,
+  "accepted_SOURCE_preserved": true,
+  "AV_SQL_guards_unchanged": true,
+  "source_owner_group_mode_preserved": true,
+  "no_business_or_production_changes": true
+}

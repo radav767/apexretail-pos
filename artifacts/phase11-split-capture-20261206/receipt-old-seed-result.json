@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-split-capture-source-b53cey89",
+  "fixture_sha256": {
+    "test_phase11_capture_old_seed.py": "39e4c5c535c7d380b1ce47c8f6240c7a43cfc023416028a6d28fcbf9b7122b82"
+  },
+  "exit_code": 0,
+  "selection": null,
+  "receipt_binding_sha256": "10193f9fd1f4b8104aaf13689f2794cc54fb2486b03d8739d079119f180bf111",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

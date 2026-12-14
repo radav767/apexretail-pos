@@ -1,0 +1,110 @@
+F...                                                            [100%]
+=================================== FAILURES ===================================
+_ CaptureReceiptTests.test_native_foreign_places_zero_through_four_freeze_original_tender_change_and_rate _
+
+self = <test_phase11_split_capture_receipt.CaptureReceiptTests testMethod=test_native_foreign_places_zero_through_four_freeze_original_tender_change_and_rate>
+
+    async def test_native_foreign_places_zero_through_four_freeze_original_tender_change_and_rate(self):
+        current=await self.client.get('/api/shifts/current',headers=self.cashier_headers);self.assertEqual(current.status_code,200,current.text)
+        closed=await self.client.post('/api/shifts/'+current.json()['id']+'/close',headers=self.cashier_headers,json={'counted_balances':[{'currency_code':'USD','amount':'20'}],'confirmed':True,'idempotency_key':str(uuid4())});self.assertEqual(closed.status_code,200,closed.text)
+        setting=(await self.db.execute(select(CompanySetting).where(CompanySetting.company_id==self.c))).scalar_one();setting.multi_currency_enabled=True
+        customer=await self.db.get(Customer,self.cid);customer.credit_limit=100;currencies=[]
+        for places in range(5):
+            currency=CompanyCurrency(company_id=self.c,code='FX'+chr(65+places),display_name='Synthetic original precision '+str(places),symbol='F',decimal_places=places,cash_accepted=True,active=True,is_base=False);self.db.add(currency);await self.db.flush();self.db.add(CurrencyExchangeRate(company_id=self.c,currency_id=currency.id,currency_code=currency.code,foreign_units_per_base=10,effective_at=datetime.now(timezone.utc)-timedelta(days=1)));currencies.append(currency)
+        await self.db.commit();await self.open_shift();originals=[]
+        for places in range(5):
+            source=copy.deepcopy(self.input);source.update(request_id=str(uuid4()),client_sale_id=str(uuid4()));source['tenders']=[{**row,'id':str(uuid4())} for row in source['tenders']];source['tenders'][0].update(currency_code='FX'+chr(65+places),applied_original=format(Decimal(98),f'.{places}f'),tendered_original=format(Decimal(100),f'.{places}f'))
+            body,_=await self.reviewed(source);posted=await self.request('',body);snap=self.assert_receipt(posted.json());cash=next(row for row in snap['split_accounting']['legs'] if row['method']=='cash');self.assertEqual(cash['currency_places'],places);self.assertEqual(Decimal(cash['applied_original']),98);self.assertEqual(Decimal(cash['change_original']),2);self.assertEqual(Decimal(cash['rate']),10)
+            self.assertIn(['Cash payment',format(Decimal(98),f'.{places}f')+' FX'+chr(65+places)],snap['split_accounting']['rows']);originals.append((body,posted.content))
+        self.assertEqual(await self.stock(),95)
+>       for currency in currencies:currency.decimal_places=(currency.decimal_places+1)%5;currency.active=False
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^
+
+apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/tests/test_phase11_split_capture_receipt.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:569: in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1096: in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1126: in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/state.py:828: in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:1674: in load_scalar_attributes
+    result = load_on_ident(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:510: in load_on_ident
+    return load_on_pk_identity(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:695: in load_on_pk_identity
+    session.execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2373: in execute
+    return self._execute_internal(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/context.py:306: in orm_execute_statement
+    result = conn.execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1421: in execute
+    return meth(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1848: in _execute_context
+    return self._exec_single_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2368: in _handle_dbapi_exception
+    raise exc_info[1].with_traceback(exc_info[2])
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = <coroutine object AsyncAdapt_asyncpg_cursor._prepare_and_execute at 0x7f4b0de0af80>
+
+    def await_only(awaitable: Awaitable[_T]) -> _T:
+        """Awaits an async function in a sync method.
+    
+        The sync method must be inside a :func:`greenlet_spawn` context.
+        :func:`await_only` calls cannot be nested.
+    
+        :param awaitable: The coroutine to call.
+    
+        """
+        # this is called in the context greenlet while running fn
+        current = getcurrent()
+        if not getattr(current, "__sqlalchemy_greenlet_provider__", False):
+            _safe_cancel_awaitable(awaitable)
+    
+>           raise exc.MissingGreenlet(
+                "greenlet_spawn has not been called; can't call await_only() "
+                "here. Was IO attempted in an unexpected place?"
+            )
+E           sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:123: MissingGreenlet
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CaptureReceiptTests.asyncSetUp() running at /tmp/apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/tests/test_phase11_split_capture_receipt.py:25> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.239 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CaptureReceiptTests.asyncSetUp() running at /tmp/apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/tests/test_phase11_split_capture_receipt.py:25> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.529 seconds
+=============================== warnings summary ===============================
+apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/app/core/config.py:25
+  /tmp/apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-capture-receipt-correction-source-ydd3kpv1/backend/tests/test_phase11_split_capture_receipt.py::CaptureReceiptTests::test_native_foreign_places_zero_through_four_freeze_original_tender_change_and_rate
+1 failed, 3 passed, 3 deselected, 3 warnings, 9 subtests passed in 13.75s

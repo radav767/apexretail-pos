@@ -1,0 +1,569 @@
+{
+  "tables": {
+    "accounting_mapping_versions": {
+      "rows": 7,
+      "md5": "92d664b2ec1b62cc2998fe3db9af563d"
+    },
+    "accounting_outbox_intents": {
+      "rows": 5,
+      "md5": "55362483a965c5be07fb3d441bf86315"
+    },
+    "audit_events": {
+      "rows": 6481,
+      "md5": "aa0903dda18cbe0541390aecbb6b0cff"
+    },
+    "batch_allocations": {
+      "rows": 94,
+      "md5": "fd9f243b04a3afaad183bc59b802e5ed"
+    },
+    "batch_inspection_disposals": {
+      "rows": 1,
+      "md5": "7a81981ca2513cc88eefee6ca09837b2"
+    },
+    "batch_return_holds": {
+      "rows": 3,
+      "md5": "43db2904db95bca2be5d0aef48c267b6"
+    },
+    "batch_return_inspections": {
+      "rows": 2,
+      "md5": "a5229acbb0807e64cbecf4769e8d4958"
+    },
+    "batch_stock_operations": {
+      "rows": 3,
+      "md5": "89028a0652625705a2f0e5826d92278e"
+    },
+    "billing_invoices": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "billing_notices": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "billing_payments": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "billing_plans": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "branches": {
+      "rows": 563,
+      "md5": "fed96c6fb56757ca01b9c6101517dfcc"
+    },
+    "business_auth_throttles": {
+      "rows": 20,
+      "md5": "1e0ab73241e610dcf88822d2281050d7"
+    },
+    "business_backoffice_handoffs": {
+      "rows": 2,
+      "md5": "441e73c01ea9c00ae9a337a81d3ff47a"
+    },
+    "business_email_outbox": {
+      "rows": 10,
+      "md5": "22d3aade897e5006cf10a5b5d80e0731"
+    },
+    "business_password_resets": {
+      "rows": 10,
+      "md5": "7f1bcaa286ce9ea96948f79f7bf20721"
+    },
+    "business_profiles": {
+      "rows": 4,
+      "md5": "bc268e8feab416f13e1c1447738b1f77"
+    },
+    "business_refresh_credentials": {
+      "rows": 351,
+      "md5": "ff433b82411381e2d82d23ae28c41863"
+    },
+    "business_sessions": {
+      "rows": 164,
+      "md5": "49dd3b35a86c3953c7bd81f5f552fe84"
+    },
+    "cashier_shift_cash_movements": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "cashier_shift_currency_snapshots": {
+      "rows": 184,
+      "md5": "371199e9de068a5dce74a2f7e0ff1301"
+    },
+    "cashier_shifts": {
+      "rows": 184,
+      "md5": "15a8c7c4fe89e31b6c4a5634696da93b"
+    },
+    "categories": {
+      "rows": 399,
+      "md5": "cd87d375aebd0d5837932f8d7888f1b7"
+    },
+    "checkout_customer_commands": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "collection_refund_results": {
+      "rows": 78,
+      "md5": "e4be62b88a5c075522703a08210f464b"
+    },
+    "commerce_order_items": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "commerce_orders": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "companies": {
+      "rows": 542,
+      "md5": "b5538c114ca65a8aaf4af4cc89cee85d"
+    },
+    "company_currencies": {
+      "rows": 591,
+      "md5": "154aa7d0d865fad0a2fbf1eda3764977"
+    },
+    "company_settings": {
+      "rows": 542,
+      "md5": "24a6730b5de456f62f48fc34040921c0"
+    },
+    "company_subscription_history": {
+      "rows": 542,
+      "md5": "d84526ee5a78b9ed9513d7402903bea6"
+    },
+    "company_subscriptions": {
+      "rows": 542,
+      "md5": "7b79353bf509a5f5a353563334261174"
+    },
+    "credit_collection_refunds": {
+      "rows": 87,
+      "md5": "226023190a6db5b83d71eba0cc8dd36e"
+    },
+    "credit_receivables": {
+      "rows": 189,
+      "md5": "a9d1b2d29876fdd120433d5bf0d9a7a2"
+    },
+    "credit_refund_adjustments": {
+      "rows": 85,
+      "md5": "7cb8e790e97b5cb8f70f7af2b917f84c"
+    },
+    "credit_settlements": {
+      "rows": 221,
+      "md5": "6e5e8ac86084616f68b9d2264f8e1f5b"
+    },
+    "currency_exchange_rates": {
+      "rows": 87,
+      "md5": "68ee7c1d33c4fd5d2faf263cab67e90f"
+    },
+    "customers": {
+      "rows": 189,
+      "md5": "77d8215dd6ab35c58f83fb67a633f246"
+    },
+    "desktop_print_grants": {
+      "rows": 12,
+      "md5": "eb0b843b14fbb7f17fca4ecfa8cdad51"
+    },
+    "device_activation_attempts": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "device_tombstones": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "devices": {
+      "rows": 583,
+      "md5": "0dca20799bef56a2a01784ab759511fd"
+    },
+    "dining_tables": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "document_mail_consents": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "document_mail_events": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "document_mail_jobs": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "employee_device_access": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "employee_roles": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "employee_shop_access": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "employees": {
+      "rows": 570,
+      "md5": "efee28b21ff9b4872a6dc90fbba2bd3a"
+    },
+    "expense_categories": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "expenses": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fiscal_audit": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fiscal_configurations": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fiscal_documents": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fiscal_preparations": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fiscal_protocol_events": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "fiscal_protocol_states": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "guest_accounts": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "hospitality_rooms": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "inventory_balances": {
+      "rows": 545,
+      "md5": "65d515f5319496df74db4cffbc7511fc"
+    },
+    "inventory_movements": {
+      "rows": 1282,
+      "md5": "a2918fac4a979cd4da40f816cecaf5f1"
+    },
+    "kitchen_tickets": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "manager_authorizations": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "offline_sale_resolutions": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "order_sync_receipts": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "platform_admins": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "platform_audit": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "platform_challenges": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "platform_sessions": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "platform_settings": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "pos_sessions": {
+      "rows": 447,
+      "md5": "9537834edf59b77aea0455254191088f"
+    },
+    "print_jobs": {
+      "rows": 17,
+      "md5": "34e2b796b4bb57748f851f3941b5cd9c"
+    },
+    "printer_routes": {
+      "rows": 399,
+      "md5": "a3234a585acd407dd9d0fcc2f40fdc79"
+    },
+    "printer_stations": {
+      "rows": 807,
+      "md5": "3973f1cc3fb90ab29361e9a275824cde"
+    },
+    "product_batches": {
+      "rows": 43,
+      "md5": "8d921dcdf396b5548a519658c522105f"
+    },
+    "product_components": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "product_creation_requests": {
+      "rows": 125,
+      "md5": "8e26ccd3e84f81a169f0184fd46cab55"
+    },
+    "product_media": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "product_price_levels": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "product_variants": {
+      "rows": 43,
+      "md5": "2f568b02dd5b3af316ac509266ae1b32"
+    },
+    "products": {
+      "rows": 524,
+      "md5": "8ed6b3ae64954e137846a456851b849e"
+    },
+    "quotation_commands": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "refund_command_receipts": {
+      "rows": 102,
+      "md5": "88e15e2f1900c4a806c48cf96f12198f"
+    },
+    "sale_command_receipts": {
+      "rows": 244,
+      "md5": "906c522a1877701fe4e33a5569dc180d"
+    },
+    "sale_item_components": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "sale_items": {
+      "rows": 745,
+      "md5": "25091eb63ffbe4b73d2a9a7baaab7ca5"
+    },
+    "sale_tender_refunds": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "sale_tenders": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "sales": {
+      "rows": 754,
+      "md5": "6abe7e86b852d04fea661bd202ae3f47"
+    },
+    "shift_command_receipts": {
+      "rows": 217,
+      "md5": "dbc629ca64de4db148554e15d09bf401"
+    },
+    "shops": {
+      "rows": 542,
+      "md5": "08bc892bf78e0a9243d6feced5673d6c"
+    },
+    "split_capture_origins": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "split_collection_allocations": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "split_collection_refunds": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "stock_revisions": {
+      "rows": 545,
+      "md5": "bc80785a4db6677c3f78f4c362833201"
+    },
+    "subscription_checkout_sessions": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "subscription_webhook_events": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "supplier_applications_v2": {
+      "rows": 62,
+      "md5": "21169272d419864e683298710035a3e2"
+    },
+    "supplier_credit_applications": {
+      "rows": 95,
+      "md5": "1403eeb1c4e44f63fb6ed4a9deb6f6b2"
+    },
+    "supplier_invoice_matches": {
+      "rows": 100,
+      "md5": "b924f0d5463f7fcda4b5b16cc5056a55"
+    },
+    "supplier_invoice_receipts": {
+      "rows": 107,
+      "md5": "92eab6dd39c4c2f3a6b43151b4408e43"
+    },
+    "supplier_invoices_v2": {
+      "rows": 100,
+      "md5": "3366101948b2847a037652bbaf9419d9"
+    },
+    "supplier_ledger_entries": {
+      "rows": 580,
+      "md5": "9323a73c87a7af51b6d35163b7bd09e4"
+    },
+    "tip_entitlements": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "tip_entries": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "tip_settings": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "users": {
+      "rows": 544,
+      "md5": "72bee00293ff0133ea680f0635a1e3f0"
+    },
+    "variant_inventory_balances": {
+      "rows": 43,
+      "md5": "aaf2183b29f86d2e6c3f60aa3551fdf5"
+    },
+    "workflow_cancellations": {
+      "rows": 28,
+      "md5": "bd2729c40203f8bb23253c9b6b328499"
+    },
+    "workflow_commands": {
+      "rows": 4141,
+      "md5": "2487b800e6c0521ebe5a669df7d31459"
+    },
+    "workflow_records": {
+      "rows": 2478,
+      "md5": "242733e2f1ee2b71c268bb57401f17d4"
+    }
+  },
+  "functions": {
+    "armor(bytea)": "f6d2959639d44048e31b0b9a869efa66",
+    "dearmor(text)": "d7729372e3d9336abc8d7741203a42e4",
+    "gen_salt(text)": "75059627384e3cc1164aa5bfeeb91fce",
+    "crypt(text,text)": "0939715a0bd721d85d420be1aee841c7",
+    "digest(text,text)": "6b75958a35b3317d784bfa9f6b4f44b5",
+    "pgp_key_id(bytea)": "65a7e7e64c0e9357f3d9ef90684fc901",
+    "digest(bytea,text)": "f95b6d7c3e7b772aaa79cd847eca825b",
+    "freeze_return_plan()": "5f56efe659dca556bc9a4148b250933e",
+    "hmac(text,text,text)": "1fa6ecfa0fbb980310ed74909d1315cd",
+    "reject_tip_mutation()": "f5113a56f9f267037361624cb01da4fa",
+    "gen_salt(text,integer)": "33498c853264afae81c9eef1e42637dd",
+    "hmac(bytea,bytea,text)": "255f76d34f69f526e821c43c1924e758",
+    "lock_supplier_ledger()": "66f9b92c5d6c712c5eff26f0524a15d6",
+    "track_stock_revision()": "18103bb589bc227f1815ac54656e55e2",
+    "pgp_armor_headers(text)": "e8e0141fd364a9f4f2bb77cddefc1375",
+    "bind_return_plan_proof()": "3f0b7e724e433de20c1f22c171826241",
+    "freeze_quotation_items()": "b37b9f8d0ec402cca97644d0ce1fd9ab",
+    "freeze_quotation_terms()": "4dea8d8e0f36c7ef8dc09a4004c32bf6",
+    "protect_fiscal_records()": "65ee5014ec50779400cb7674ed14db7a",
+    "public.gen_random_uuid()": "ff30e0a6015ca70d7bb1a880f09a11bf",
+    "decrypt(bytea,bytea,text)": "d7d544993f5eb2f2442a40bc9649abdf",
+    "encrypt(bytea,bytea,text)": "2db5595d113688d14c7a081025de55ee",
+    "freeze_saved_quote_sale()": "0d6b0f66e44e1fd955c959a9d58b9072",
+    "freeze_split_sale_items()": "0f4f058b79a9cb9415a1c1a3b89fcd35",
+    "freeze_split_sale_terms()": "58c15b07755cce5f84b017172fa9d844",
+    "gen_random_bytes(integer)": "767c42f6188fd5c462c3e27384858565",
+    "protect_billing_invoice()": "6b19f9857ace7fc421f26e276445f5a6",
+    "reject_expense_mutation()": "c39da3a82c99b2548d84ab0532e4a3f0",
+    "validate_supplier_entry()": "80a27117690570c030bc820a29eade0d",
+    "armor(bytea,text[],text[])": "1bce182b530c0933287cdf307667e70f",
+    "freeze_quotation_lineage()": "7f3eb8935d031de3cb3f4b5e5aebdbdf",
+    "freeze_saved_quote_items()": "4f1d05123d1e241510c3042fd281bc89",
+    "freeze_workflow_evidence()": "7c3644a4fe3c0e20c7fa2d2fa4604f3a",
+    "pgp_sym_encrypt(text,text)": "9de92e2e6e5911ada3edb52d67cce15a",
+    "freeze_quote_refund_items()": "3bb1d3ac82357e46487f1b68b817763b",
+    "guard_saved_quote_binding()": "c585403b8919149b9a98e3d4fa27366d",
+    "pgp_pub_encrypt(text,bytea)": "35b1cfe47cb1c41981ca0cc47d180ff1",
+    "pgp_sym_decrypt(bytea,text)": "964df44396e5184c4edd079067e0b616",
+    "protect_document_mail_job()": "c36990caceead13119b04206710c5351",
+    "track_inspection_revision()": "19ffbd338c3bdff950ef5a5b4c74e29c",
+    "validate_split_tender_sum()": "494d9b48ff44a326273e5b1132a4e468",
+    "freeze_saved_quote_pricing()": "b68ba2039071902d46fabb10bf05a119",
+    "pgp_pub_decrypt(bytea,bytea)": "8405a5854d6a196497505558a08836d6",
+    "reject_commercial_mutation()": "1fbf60c5a2989b9b7bcae728ac0a1eae",
+    "validate_collection_result()": "371d6a99b97fceef7035593cdee0545b",
+    "validate_split_credit_note()": "a513fac2c52dd582f123838f193aeae1",
+    "validate_supplier_match_v2()": "cf6734f75e48871b1a772609153a164a",
+    "freeze_collection_precision()": "5ac5dd7d1116abb4c90fd5f186106880",
+    "guard_quote_refund_evidence()": "076b09d100493251d285ad22244c5538",
+    "protect_closed_tip_snapshot()": "15f1816cefb794dfe53b6bdc0dad8e27",
+    "protect_shift_cash_movement()": "a9835efbbbbd60310805c0af2cbd873f",
+    "protect_stock_command_audit()": "e2d140c364967e8b5023cc959a53b239",
+    "supplier_contract_exclusion()": "3ea4ac96e06e3ba2b58bf0a8e98b1afb",
+    "freeze_media_retention_scope()": "6a80b034b17b8a26dfdf8f4db0f46bca",
+    "preserve_desktop_print_grant()": "ade8ff89da45edce76a8ae70814c4feb",
+    "prevent_audit_event_mutation()": "a0f87aab78845d9bf446a2a9dd9018fc",
+    "protect_document_mail_record()": "c5f23acfc30c83d801b375f24d501bdb",
+    "protect_order_command_proofs()": "12985eeeae2ccd3b84b89334202ad689",
+    "protect_sale_command_receipt()": "78bc2b57907a197650a5207b2ac1593b",
+    "split_capture_canonical(jsonb)": "e39e56fa2936276534ce4336562e33ba",
+    "track_product_scope_revision()": "8f0ab279c3492fed7c62d4b8106ba032",
+    "validate_desktop_print_grant()": "cc2ec03d8e55563f30cc9a26e8a01779",
+    "validate_document_mail_state()": "e134267d6dd5060eecc2913884dd01b8",
+    "validate_split_refund_budget()": "34a8ced3414341ca73c1881ef14dd8e7",
+    "validate_supplier_attachment()": "18bac17aaa4b39b9c66650ed35ef7cc3",
+    "validate_supplier_invoice_v2()": "e851bba4677daa78f6b0ac20d9b3cfb2",
+    "fence_cancelled_split_capture()": "3c36c051fad9139e1cea641874abb74b",
+    "lock_collection_refund_source()": "c9ed12e42764cf7c5d1501c95f72c11d",
+    "pgp_sym_encrypt(text,text,text)": "780e212e582eccd1b836f953192aad99",
+    "preserve_split_capture_origin()": "824cd72cf276bb8813555e1290986cca",
+    "validate_split_capture_origin()": "8371456b17a1b8847e54e3e8a77f91e9",
+    "validate_supplier_application()": "fa82c479a5f4bb083cd6370bbea472ff",
+    "bind_collection_result_finance()": "e21f0b690511ab3c06c6e5b75458ac1d",
+    "pgp_pub_encrypt(text,bytea,text)": "69c8935398e493c55f1a4416f5e19634",
+    "pgp_sym_decrypt(bytea,text,text)": "03a9646c8b0a1df4e03651a942f28462",
+    "protect_cashier_shift_mutation()": "bf623804b27d226767714652cb17e39d",
+    "protect_sale_financial_context()": "7a94c71b08eafa6419001085b025a726",
+    "serialize_split_capture_origin()": "620267673c6a4a56f1eb83acb4d565ba",
+    "validate_supplier_result_proof()": "599a8e9dd1749ff42613d79e148b5d77",
+    "pgp_pub_decrypt(bytea,bytea,text)": "f75b5fe07aa0b9878dd0c4b740b4b7c0",
+    "pgp_sym_decrypt_bytea(bytea,text)": "85bf7797885fc606a004da1491be44d4",
+    "pgp_sym_encrypt_bytea(bytea,text)": "4e6c92a8b7d749d0848233de20e747d9",
+    "preserve_business_email_channel()": "e3942910b7dc6d8e6060e231bbad3c92",
+    "protect_financial_command_proof()": "240b8a06475b0b4950363bcab6d283d5",
+    "validate_accounting_preparation()": "799c46629d907190f33ed814ab768849",
+    "validate_document_mail_original()": "6e577be61bedfc3cf5a3efd590c5ca30",
+    "bind_supplier_match_stock_source()": "3412c64e01804be60ec039918c25eb08",
+    "decrypt_iv(bytea,bytea,bytea,text)": "e16d9883f8115f21498926b02d6d68f2",
+    "encrypt_iv(bytea,bytea,bytea,text)": "607102fa4c3c8e98c9a2eea7bc631546",
+    "pgp_pub_decrypt_bytea(bytea,bytea)": "67dc9e8d117eaceb2ecb2b9ecd4a84bd",
+    "pgp_pub_encrypt_bytea(bytea,bytea)": "4652e16255901f99b425e1591ac4067b",
+    "preserve_business_email_evidence()": "73348eb9a8a048511b5d6402797a0a17",
+    "reject_device_tombstone_mutation()": "eabe097bca36cd993561a0ab2b22ec18",
+    "validate_split_collection_refund()": "bdcb0c25800e6d5fdbaafcd70011cee8",
+    "validate_supplier_application_v2()": "1459d64e7e8762de17ae69f732a3384d",
+    "bump_stock_revision(uuid,uuid,uuid)": "f5e3d68662ce9ed94d902d3fa71630f3",
+    "freeze_collection_refund_evidence()": "1d4e7c77d30c2e570f8aab7e6ec7311b",
+    "reject_credit_settlement_mutation()": "e56572ddf26927a5dff5d64e47b40cff",
+    "validate_collection_refund_budget()": "93916066e9863c95c7aaccf8d6c0b82d",
+    "validate_supplier_command_binding()": "cae0ed55c54ef9e9e33cb731c9eea918",
+    "preserve_split_collection_adoption()": "2243e082c7ffae8ffb11c82056f56123",
+    "pgp_pub_decrypt(bytea,bytea,text,text)": "19e39f76f9c02c23f186c03708a697b6",
+    "pgp_sym_decrypt_bytea(bytea,text,text)": "7efaa9f9cd67e698d2c1746a6b1869da",
+    "pgp_sym_encrypt_bytea(bytea,text,text)": "6ebf4ffeeb75d708ea16cd9cc2628cca",
+    "split_capture_native_value(jsonb,text)": "3407c7e94a36dffd977e87228bba84aa",
+    "pgp_pub_decrypt_bytea(bytea,bytea,text)": "b454111dbd336c971f5f943d034522ee",
+    "pgp_pub_encrypt_bytea(bytea,bytea,text)": "a9e9a634c9e5b0043e6545b31bc61abc",
+    "reject_currency_exchange_rate_mutation()": "433b059d38bb2b39c542bc59846bbf17",
+    "protect_offline_sale_resolution_mutation()": "2e17882735c1b09924b8910d8355552b",
+    "protect_shift_currency_snapshot_mutation()": "0e849535932f228754a278c590bb2248",
+    "pgp_pub_decrypt_bytea(bytea,bytea,text,text)": "6bfe210845fb03480bd1c6ba0a23c8ab"
+  }
+}

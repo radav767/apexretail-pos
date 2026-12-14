@@ -1,0 +1,20 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@
++# Register only after genuine AU/AV candidate qualification; no feature-mode enablement.
++from app.sales.split_capture import router as split_capture_router
++app.include_router(split_capture_router, prefix="/api")
+--- a/backend/app/models/__init__.py
++++ b/backend/app/models/__init__.py
+@@
++from .split_capture import SplitCaptureOrigin
+--- a/backend/app/sales/commands.py
++++ b/backend/app/sales/commands.py
+@@
+-    subscription = await require_new_write(db, data.company_id)
++    # AFTER valid committed replay and original sale-ID advisory mutex. Do not
++    # move above replay: original receipts stay recoverable after cancellation
++    # rules/configuration change. Root-owned integration, legacy DTO unchanged.
++    from .split_capture_proof import native_new_command_fence
++    await native_new_command_fence(db,data,actor)
++    subscription = await require_new_write(db, data.company_id)

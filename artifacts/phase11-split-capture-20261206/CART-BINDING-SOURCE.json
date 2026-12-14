@@ -1,0 +1,17 @@
+{
+  "accepted_source_manifest_sha256": "97588680eb7d1c3d49f9a2c4ea317755c097dd622c7e8d6d26b0d26ea0e5b47b",
+  "controller_before_sha256": "e2b0f6669707d01115fd4ee091e00a5018570f5a6b3b35fa4081c980de433ad2",
+  "files": {
+    "pos-web/src/splitCapture/controller.ts": "2307e3b23a60aa52bee1c0382fb307f6fb984ad3618d237050089083afbe5842",
+    "pos-web/src/splitCapture/checkoutBridge.ts": "326d4c0a8e4f829846a49907d52a82b14739c5c73ddf4f15814be69d5fd08d0c",
+    "pos-web/src/splitCapture/useSplitCheckoutCart.ts": "a10b410e721d4065005ac4400e824427075d049b6886f8f5c3f542a1787c3b90",
+    "pos-web/src/splitCapture/cartGeneration.ts": "63faa9b04f5beb66beea84c2fe8e904d0de6e2b9334ad11bc9909c2e2f336923",
+    "pos-web/tests/splitCapture.test.mjs": "85970532c750f40dbdd1a6a55f9b65716eb5dcb09e38a02a74e6d92b92421bdc",
+    "pos-web/tests/splitCaptureCartBinding.test.mjs": "e28688d140f03594944dc2e45a015ae97674c94332609cfcda9f46ef4080010d",
+    "pos-web/tests/splitCheckoutBridge.test.mjs": "f86a151bfad52899ab4b7cb969c9fe6b2fdfec03a93f8c6e67bbfb40b7f530bb",
+    "pos-web/tests/splitCartGeneration.test.mjs": "9c63b8fa385db94b4be3274229aa735a5f018c9579633b6040a70e8b1353a8af"
+  },
+  "root_shared_App_unchanged": true,
+  "store_protocol_AU_AV_unchanged": true,
+  "first_party_acceptance": false
+}

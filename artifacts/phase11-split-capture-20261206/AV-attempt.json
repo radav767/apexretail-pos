@@ -1,0 +1,8 @@
+{
+  "synthetic_only": true,
+  "reserved_port": 55450,
+  "retained_destination": "/tmp/apex-phase11-programme-tests-jvxw8_nw/integrations-utf8",
+  "source_lead_head": "5d09e2c2791de1614ce6c50ff6a167efbfe639f6",
+  "private_diagnostics": "/tmp/apex-phase11-split-capture-diagnostics-d_ge1t3o",
+  "restore_reset_stamp_downgrade": false
+}

@@ -1,0 +1,15 @@
+{
+  "synthetic_only": true,
+  "action": "tests",
+  "baseline_expected_cost_leak_observed": false,
+  "exit_code": 0,
+  "privacy_binding_sha256": "402629032921c89f21cd547840a59f301016cfae5b28c5a053e6684ea0be5eef",
+  "effective_review_sha256": "53af272f49987efed2e82f78f96fca572daf79cdd43248556c9a08eb1e111198",
+  "fixture_sha256": "617e46c23441591da349b4f854f9f0cf76ccdc69dcc7faa0f544810f4238f878",
+  "accepted_source_manifest_sha256": "97588680eb7d1c3d49f9a2c4ea317755c097dd622c7e8d6d26b0d26ea0e5b47b",
+  "qualified": true,
+  "AV_SQL_guards_unchanged": true,
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

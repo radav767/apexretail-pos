@@ -1,0 +1,12 @@
+{
+  "accepted_source_manifest_sha256": "97588680eb7d1c3d49f9a2c4ea317755c097dd622c7e8d6d26b0d26ea0e5b47b",
+  "changed_file": "backend/app/sales/split_capture_review.py",
+  "before_sha256": "08df33f3362412cbb962ebed9b2a76143553c1e9b8c67819f44e9c9a79dd5fe6",
+  "after_sha256": "53af272f49987efed2e82f78f96fca572daf79cdd43248556c9a08eb1e111198",
+  "fixture": "backend/tests/test_phase11_split_capture_cost_visibility.py",
+  "fixture_sha256": "617e46c23441591da349b4f854f9f0cf76ccdc69dcc7faa0f544810f4238f878",
+  "only_public_projection_changed": true,
+  "internal_hash_native_wrapper_AV_unchanged": true,
+  "qualified": false,
+  "runner_sha256": "4da1c440562f4f4639cf6aa03b52992ecad741f45dd7b014d9dd3724fcca55b1"
+}

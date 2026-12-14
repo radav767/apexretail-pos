@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: full canonical bytes preserve distinct expiry, review source and no credentials
+ok 1 - full canonical bytes preserve distinct expiry, review source and no credentials
+  ---
+  duration_ms: 13.453672
+  ...
+# Subtest: lost response retains exact request and explicit recovery archives only valid original ACK
+ok 2 - lost response retains exact request and explicit recovery archives only valid original ACK
+  ---
+  duration_ms: 7.874324
+  ...
+# Subtest: wrong change, actor, scope, total or tender evidence retains original pending
+ok 3 - wrong change, actor, scope, total or tender evidence retains original pending
+  ---
+  duration_ms: 4.847263
+  ...
+# Subtest: identity and offline fences never submit or erase pending
+ok 4 - identity and offline fences never submit or erase pending
+  ---
+  duration_ms: 1.259148
+  ...
+# Subtest: delayed review after cart/identity change is not published
+ok 5 - delayed review after cart/identity change is not published
+  ---
+  duration_ms: 1.39635
+  ...
+# Subtest: cancellation needs exact permanent proof; committed response wins
+ok 6 - cancellation needs exact permanent proof; committed response wins
+  ---
+  duration_ms: 1.974924
+  ...
+# Subtest: unavailable durable store fails before POST, no fallback queue or new sale
+ok 7 - unavailable durable store fails before POST, no fallback queue or new sale
+  ---
+  duration_ms: 1.143537
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44.542963

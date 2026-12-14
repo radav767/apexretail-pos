@@ -1,0 +1,10 @@
+{
+  "historical_correction_binding_sha256": "db83b8018db2a19306ce8daad6efb4ab71ad91bd3efd2abe526fbdc7f46a7114",
+  "runner_sha256": "694a65e6ca33115e301de2d738d9253d833f7ace49faa875c0b723e8b9f2254f",
+  "files": {
+    "backend/tests/test_phase11_split_capture_receipt.py": "571a38decfb092f2505e116d16553cbe56382ef4ea8affb8645a106ee136b622"
+  },
+  "only_test": "native_foreign_places",
+  "reason": "Await refresh before accessing fixture currency ORM objects expired by review rollback",
+  "qualified": false
+}

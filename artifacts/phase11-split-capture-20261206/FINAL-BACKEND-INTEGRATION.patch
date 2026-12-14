@@ -1,0 +1,30 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -131,6 +131,8 @@
+ app.include_router(document_retention_router, prefix="/api")
+ app.include_router(credit_reconciliation_router, prefix="/api")
+ app.include_router(collection_refunds_router, prefix="/api")
++from app.sales.split_capture import router as split_capture_router
++app.include_router(split_capture_router,prefix="/api")
+ app.include_router(split_checkout_router, prefix="/api")
+ app.include_router(tender_flow_router, prefix="/api")
+ app.include_router(branch_router.router, prefix="/api")
+--- a/backend/app/models/__init__.py
++++ b/backend/app/models/__init__.py
+@@ -74,3 +74,5 @@
+ from .desktop_print_grant import DesktopPrintGrant
+ 
+ from app.models.split_collection_refund import SplitCollectionRefund,SplitCollectionAllocation
++
++from .split_capture import SplitCaptureOrigin
+--- a/backend/app/sales/commands.py
++++ b/backend/app/sales/commands.py
+@@ -81,6 +81,8 @@
+         existing = (await db.execute(select(Sale.id).where(Sale.client_sale_id == data.client_sale_id))).scalar_one_or_none()
+         if existing:
+             raise HTTPException(409, detail={'code': 'committed_sale_requires_lookup', 'message': 'Existing transaction has no complete replay proof. Retrieve the original receipt; do not resubmit with another identity.'})
++    from .split_capture_proof import native_new_command_fence
++    await native_new_command_fence(db,data,actor)
+     subscription = await require_new_write(db, data.company_id)
+     if data.client_created_at and data.client_created_at > datetime.now(timezone.utc) + timedelta(minutes=5):
+         raise HTTPException(422, 'Queued transaction capture time is more than five minutes ahead')

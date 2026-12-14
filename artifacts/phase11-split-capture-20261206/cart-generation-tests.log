@@ -1,0 +1,25 @@
+TAP version 13
+# Subtest: synchronous queued edits invalidate original view before any React render
+ok 1 - synchronous queued edits invalidate original view before any React render
+  ---
+  duration_ms: 2.010794
+  ...
+# Subtest: identical reconstructed new cart gets distinct instance and cannot match old acknowledgement
+ok 2 - identical reconstructed new cart gets distinct instance and cannot match old acknowledgement
+  ---
+  duration_ms: 0.189721
+  ...
+# Subtest: reserved reset never clears a later queued edit or a retired identity
+ok 3 - reserved reset never clears a later queued edit or a retired identity
+  ---
+  duration_ms: 0.231662
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17.549128

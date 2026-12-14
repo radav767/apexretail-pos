@@ -1,0 +1,7 @@
+test_capture_enters_existing_native_lock_boundary_before_product_reads (test_phase11_split_capture_pure.StrictCaptureContracts.test_capture_enters_existing_native_lock_boundary_before_product_reads) ... ok
+test_capture_rejects_unknown_raw_item_tender_native_review_and_wrapper_fields (test_phase11_split_capture_pure.StrictCaptureContracts.test_capture_rejects_unknown_raw_item_tender_native_review_and_wrapper_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.014s
+
+OK

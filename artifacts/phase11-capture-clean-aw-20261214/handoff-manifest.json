@@ -1,0 +1,20 @@
+{
+  "actual_coordinator_execution_passed": true,
+  "synthetic_only": true,
+  "source_directory": "/tmp/apexpos-phase11-programme-docs/artifacts/phase11-capture-clean-aw-20261214",
+  "destination_relative": "artifacts/phase11-capture-clean-aw-20261214",
+  "files": {
+    "COMMANDS.md": "4126e8f2c5066d1a14feec55602f3f34dffbeb22abfe8cd5d2424270ab48a009",
+    "attempt.json": "db5750d81b6a450befac3cf2960d81be30be060ef481fc7a358c74054b14cc83",
+    "candidate-binding.json": "3f3acaa692f95963bd1fda5fd6bf379088f83e4b03b58de25f9f42fdbe719978",
+    "rehearse-clean-aw.py": "ea3a3b6ac470e37343c4471fc3455c20a8771fa6273ab30ab8e3c852d8ea4c7d",
+    "result.json": "5e9e8a522c03170f1b602e1f9a563f120643728dbb114f745aa3cd4f8c74d719"
+  },
+  "excluded": [
+    "__pycache__",
+    "private before/after snapshots",
+    "private migration/SQL logs",
+    "runtime env or private keys"
+  ],
+  "retained_new_database": "apex_phase11_release_capture_c8af00463c74"
+}

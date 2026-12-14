@@ -1,0 +1,78 @@
+ApexPOS POS
+Retail Workspace
+S
+Synthetic cash owner
+Owner
+Sales
+Business Operations
+Sales activity
+Transaction History
+Cancel / Void Sales
+Shift Management
+Z Reports
+Request recovery
+Stock lookup
+Device settings
+Open Backoffice
+Log out
+CHECKOUT
+Sales
+Main Shop · Main Branch
+Synthetic cash owner
+Dec 14, 2026 · 09:19 PM
+Shift Open
+Switch cashier
+Log out
+This POS authorization key has changed or retired. Reconnect and reload the POS to renew access.
+Scan Barcode
+SY
+Synthetic cash latch product b7579e5c22e8
+
+SKU: APR-D25B63D93B
+
+Stock: 100 each
+
+$12.00
+Current Sale
+Customer pricing
+Retail / standard
+New customer
+Synthetic cash latch product b7579e5c22e8
+
+1 each x $12.00
+
+Item total: $12.00
+
+−
+1 each
++
+×
+Sale discount
+Subtotal
+$12.00
+Total:
+$12.00
+CASH
+CARD
+MOBILE
+CREDIT
+Complete Sale
+Clear Cart
+
+Tendered amount is invalid or less than the amount due
+
+CASH Payment
+
+Base currency: USD
+
+Payment currency
+USD — US Dollar
+Amount due: $12.00 USD
+Pay: $12.00 USD
+Amount tendered (USD)
+Exact amount
+Change due (USD)
+$-11.00
+Confirm PaymentCancel
+
+Tendered amount is invalid or less than the amount due

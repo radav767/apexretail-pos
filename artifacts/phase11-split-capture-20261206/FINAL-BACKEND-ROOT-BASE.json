@@ -1,0 +1,10 @@
+{
+  "root_head": "e77313c",
+  "files": {
+    "backend/app/main.py": "72c79493e8e051a90d36d1c5c28512284bd87d93971fa5ee046333220f1f1a90",
+    "backend/app/models/__init__.py": "1387258b4f8eafcdac7b2799544e439203dfb331e7d756b4547552ec0203e932",
+    "backend/app/sales/commands.py": "e21ad4a72e473beb3fce17a96bf174ed5f3ac83f7c1e5472ac34aa79f4bf5d19"
+  },
+  "not_applied": true,
+  "posting_modes_unchanged": true
+}

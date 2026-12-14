@@ -1,0 +1,20 @@
+{
+  "boundary": "FIN03 / original C10 bounded online cash/base-credit; unaccepted until qualification",
+  "files": {
+    "backend/app/models/split_capture.py": "7236a5cf5b38b38ea79d0d343f64db49910ce0bbf7d628d75ce51e9d8e8bc2c5",
+    "backend/app/sales/split_capture.py": "0b6a16bbcf88283a86d0b0bd6aceca195fc2b0a8d1759a6c20d0c095bac99717",
+    "backend/app/sales/split_capture_proof.py": "4c28cfd6035d17f5c65a98180144c307e1265d08d29cac65389e6dd21a25168d",
+    "backend/app/sales/split_capture_review.py": "08df33f3362412cbb962ebed9b2a76143553c1e9b8c67819f44e9c9a79dd5fe6",
+    "backend/app/sales/split_capture_schema.py": "1f5d8c6c5f629d223c07e191c5c10410b7fa3952453b610e08268222d4b18fe6",
+    "backend/migrations/versions/p11av_split_capture.py": "8a7774b7d4674f143b491a49a65fe0b0aafe4cbb9a9c2d38b9919b15d7acd536",
+    "backend/tests/test_phase11_split_capture_api.py": "8a7b640e0583716c5f949db821b2cb7c5520f674068b511e8250426e917107f5",
+    "backend/tests/test_phase11_split_capture_pure.py": "8f3fd05d4e1bbc8c07b0a1323838f67920522b285ab3315402c92a7c6da9a013",
+    "pos-web/src/splitCapture/SplitCapturePanel.tsx": "1315e9c7dffc80a249c5ad2464fea3ae4489a645627ef9de1f61e28642d51280",
+    "pos-web/src/splitCapture/SplitReviewSummary.tsx": "b35bef2282b30e916bbac8de83b8ecb99d2076d01ebee02dc794c05b1dd5145f",
+    "pos-web/src/splitCapture/controller.ts": "e2b0f6669707d01115fd4ee091e00a5018570f5a6b3b35fa4081c980de433ad2",
+    "pos-web/src/splitCapture/protocol.ts": "a79cc379a8ee535058db2fcb6a5f3c0a0640181f0b7321e800f1ff02b7163454",
+    "pos-web/src/splitCapture/store.ts": "8d8f811c9f7825c67586ee4e18021fc01e53f34e1265bc04d0431076374a2050",
+    "pos-web/tests/splitCapture.test.mjs": "2bc6e386c462fc96cfa67b36bda5246fd7e4b04c1e5ca5b14a89cfa2dff9d05f",
+    "pos-web/tests/splitReviewSummary.test.mjs": "3e650538c978f2991c7d3ac35edc4a11d41795d2b037a77303084204e9240f01"
+  }
+}

@@ -1,0 +1,26 @@
+# Observed legacy cash checkout lock —14December2026 UTC
+
+Named defect within original C10/F01 checkout acceptance: `submitSale` acquired `saleSubmissionInFlightRef` before validating cash, then returned on insufficient tender before reaching its releasing `finally`. Correcting that same cart could never submit again. Acquisition now occurs immediately before the existing guarded posting `try/finally`, with a second synchronous ownership check. Invalid input has no acquired processing state to release. No payment amounts, request fingerprints, subscription/security checks, queue or stock owner changed. Delayed acknowledgement/cart-generation and new split-capture integration remain separate unfinished work.
+
+Coordinator inspected the source, fixture and runner before execution. Build prerequisites checked Node20.20.2/npm10.8.2. Current POS/backend source was copied to a new owned `/tmp` tree; matching-lock dependency directories were copied from the retained owned build, internal symlinks checked, no dependency installation or shared node_modules mutation. Production origins and the actual effective PUBLIC ring SHA256 `fae6a7d408cf0d2c6fc650bfab55159e09957ccb046cf7cbe508b462f8ed28cf` were used. No private production or synthetic build keyring.
+
+```sh
+python3 artifacts/phase11-invalid-cash-20261214/build-owned-pos.py
+```
+
+Initial build failed because the first build copy omitted the existing Backoffice source imported by POS (`StockTakePanel`, `PlanFeatureGate`). Its original helper, source, `build-result.json` and `pos-build.log` remain retained. A fresh second copy includes original Backoffice source/dependencies for module resolution; only POS was rebuilt. No application import was removed to force a build. Retry PASS, original source and dependencies retained. `build-retry-result.json` and `/tmp/phase11-invalid-cash-build.json` bind every copied input and compiled artifact; exact receipt SHA256 **43207b6617c67bc7b4389f746d643acba3d26c162a9387d32c39ae4a5eaf4465**. Backoffice was not rebuilt or accepted by this POS-only target.
+
+The test uses the already repaired PostgreSQL14.25 integrations55450 Unix-only synthetic database, genuine AW schema, verified unprivileged app role and sealed interpreter. It does not migrate/restart/reset a cluster or use production settings. All optional posting, delivery/accounting/provider modes are explicitly disabled. Existing synthetic FILE signing identity is reused only at runtime; private contents are never printed, generated or copied into Git. API18241 is owned by this runner and stopped finally. Existing data and workers outside the fixture are untouched.
+
+Initial API startup failed before the browser: the owned nonsecret build-source root had mkdtemp0700 permissions and was not traversable by the existing nobody test principal. Only that owned source root changed0700→0755; source bytes and owner stayed unchanged, no production permission/role was altered, no rebuild needed. Protected traceback remains `/tmp/phase11-invalid-cash-private-7gzg7jzb/api.log`; no private runtime settings/keys are imported. Subsequent Chromium `b7579e5c22e8` failed on the harness's unscoped text locator because the same error appears on the page and payment dialog. The locator now targets the actual dialog; original failure log/text/screenshot retained, application unchanged. Initial Firefox port probe hit TIME_WAIT after Chromium; read-only `ss -ltnp '( sport = :18241 )'` confirmed no listener. The bind probe now uses SO_REUSEADDR, matching safe reuse of a closed socket, and still cannot claim an occupied listener. No process was killed to clear that probe.
+
+Actual targeted commands:
+
+```sh
+python3 artifacts/phase11-invalid-cash-20261214/run-shell.py chromium --build-receipt /tmp/phase11-invalid-cash-build.json --build-receipt-sha256 43207b6617c67bc7b4389f746d643acba3d26c162a9387d32c39ae4a5eaf4465 --expected-head p11aw_split_capture_receipt
+python3 artifacts/phase11-invalid-cash-20261214/run-shell.py firefox --build-receipt /tmp/phase11-invalid-cash-build.json --build-receipt-sha256 43207b6617c67bc7b4389f746d643acba3d26c162a9387d32c39ae4a5eaf4465 --expected-head p11aw_split_capture_receipt
+```
+
+**PASS**, Chromium153 run `6e0e3945b782`, Firefox159 run `0dcf72384a99`. Both execute real registration, POS email/PIN authentication, opening shift, actual product/cart/cash UI and persisted APIs. Tender1 against amount12 produces zero sale POSTs, unchanged inventory history and stock100. Correcting that same original cart to12 yields exactly one original cash sale/POST, one stock movement, stock99, total12 and change0. No backend/DTO guard was changed for the test. This also exercises ordinary legacy cash posting through the newly integrated native-capture fence with optional modes disabled.
+
+Browser errors/unexpected origins remain strict failures. Service workers blocked; this is not PWA/offline/installed Android, delayed-ACK cart, actual printer/provider/instrument/operator or full-scope release acceptance. No production, real payout/message/provider action or APK publication. Historical logs/results remain exact; later changes must obtain their own source/build bindings rather than relabelling these runs.

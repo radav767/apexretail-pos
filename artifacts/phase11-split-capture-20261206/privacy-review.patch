@@ -1,0 +1,29 @@
+--- a/backend/app/sales/split_capture_review.py
++++ b/backend/app/sales/split_capture_review.py
+@@ -25,6 +25,20 @@
+ 
+ def source_json(value):
+     return json.dumps(normalized(value),sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
++
++def public_review_items(items,actor):
++    """Receipt-visible fields plus explicitly authorized original cost evidence.
++
++    The internal source hash keeps unredacted cost provenance. Public projection
++    uses the existing receipt DTO allowlist so future ORM fields cannot silently
++    expose cost/profit metadata. No profit is computed or exposed by this review;
++    profits_view alone never grants product_costs_view and vice versa.
++    """
++    from app.products.router import can_view_product_cost
++    from .schema import SaleItemOut
++    allowed=set(SaleItemOut.model_fields)
++    if can_view_product_cost(actor):allowed.update({'unit_cost','line_cost','cost_snapshot_available'})
++    return [{key:value for key,value in row.items() if key in allowed} for row in items]
+ 
+ class ReviewDB:
+     """Trusted SELECTs only; deliberate business writes/bootstrap are rejected."""
+@@ -169,4 +183,4 @@
+     source={'summary':summary,'items':items,'native':repo.native.model_dump(),'stock_sources':stocks,'customer_outstanding':repo.outstanding,'batch_allocations':repo.batch_allocations,'return_holds':repo.return_holds,'business_days':repo.business_days}
+     digest=hashlib.sha256(source_json(source).encode()).hexdigest()
+     # model_dump json preserves exact Decimal strings in the native full DTO.
+-    return {'contract_version':'split-capture-review-v1','review_only':True,'posting_enabled':False,'release_enabled':False,'request_id':str(input.request_id),'client_sale_id':str(input.client_sale_id),'review_input':input.model_dump(mode='json'),'review_sha256':digest,'expires_at':(datetime.now(timezone.utc)+timedelta(seconds=120)).isoformat().replace('+00:00','Z'),'original_v2':repo.native.model_dump(mode='json'),'summary':json.loads(source_json(summary)),'items':json.loads(source_json(items)),'tenders':json.loads(source_json(repo.split_plan['rows']))}
++    return {'contract_version':'split-capture-review-v1','review_only':True,'posting_enabled':False,'release_enabled':False,'request_id':str(input.request_id),'client_sale_id':str(input.client_sale_id),'review_input':input.model_dump(mode='json'),'review_sha256':digest,'expires_at':(datetime.now(timezone.utc)+timedelta(seconds=120)).isoformat().replace('+00:00','Z'),'original_v2':repo.native.model_dump(mode='json'),'summary':json.loads(source_json(summary)),'items':json.loads(source_json(public_review_items(items,actor))),'tenders':json.loads(source_json(repo.split_plan['rows']))}
