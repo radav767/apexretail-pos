@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-capture-archive-negative-source-8_l39a8v",
+  "fixture_sha256": {
+    "test_phase11_split_capture_saved_read.py": "5b70f50f5abdc7b756a28b65f1888af7620c56fcc8fc714dd5d6724baa9d7ba3"
+  },
+  "exit_code": 0,
+  "selection": "duplicate_unknown_scope",
+  "receipt_binding_sha256": "b57c82cf22d92f8a9b2f7f3e4367ce95defcfdd507dc33dfb7d661c63eccfeb7",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

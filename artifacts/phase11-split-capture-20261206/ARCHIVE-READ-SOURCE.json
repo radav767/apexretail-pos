@@ -1,0 +1,24 @@
+{
+  "accepted_backend_import_sha256": "cc309c5b8754f9a43f897fdc0c780d46509ad5e88de0370a1ba37e2a4bcc0b9f",
+  "runner_sha256": "6f989bc9bfaeb1e849f89293332c7915c5dec78c9a362e2f78fa731857064107",
+  "files": {
+    "backend/app/sales/split_capture_saved_read.py": "4239a4762917a28efc7ccb1886a246a72265039bb33b3a65be6beb7d824bbd16",
+    "backend/tests/test_phase11_split_capture_saved_read.py": "4db70efb7b68b00f0fa1740f9de1e117f6324d717fa7344b4f8f8d24847e63c3",
+    "artifacts/phase11-split-capture-20261206/archive-read-proposal/ArchivedCaptureReceipts.tsx": "77e6d20f54f1e424df4ccc8164feefab67e192650a21f7a0911ecd6606a4cc56",
+    "artifacts/phase11-split-capture-20261206/archive-read-proposal/archivedCaptureController.ts": "0abf9f7872b5e233fff248d4d7f8e04c8eb2997b62d2e651bb89aa7df25baa51",
+    "artifacts/phase11-split-capture-20261206/archive-read-proposal/archivedCaptureStore.ts": "a21610cb1e25667a82f499ac929b9e24a801ec7e0e1306b1282ca99e1c5952a1",
+    "artifacts/phase11-split-capture-20261206/ARCHIVED-RECEIPT-READ-CONTRACT.md": "38d91d58dbe88715df902bd83675b633a5c290a4ef4ebfd099b97ec221883692",
+    "artifacts/phase11-split-capture-20261206/ARCHIVED-RECEIPT-AUTH-ADDENDUM.md": "8cb31d2471c9c1f6680196b9d4bde218ed472312f0bbb3fa91a8791842b39f19",
+    "artifacts/phase11-split-capture-20261206/qualify-archive-proposal-types.mjs": "fab46c2b16469f1325d0edfd691e0da797ada90d90c61378db76b6899e86a463"
+  },
+  "qualification": {
+    "source_ast": "PASS; no SQL/DB execution",
+    "typescript": "PASS; Node20.20.2/TS6.0.3, virtual overlay only",
+    "actual_API": "UNEXECUTED",
+    "actual_IDB": "UNEXECUTED",
+    "first_party_shell": "UNEXECUTED"
+  },
+  "canonical_auth_unchanged": true,
+  "post_auth_service_transaction_readonly": true,
+  "posting_unchanged": true
+}

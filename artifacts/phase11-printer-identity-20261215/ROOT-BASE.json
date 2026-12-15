@@ -1,0 +1,9 @@
+{
+  "base_commit": "2d42b6c",
+  "files": {
+    "pos-web/src/printing/printerConfig.ts": "180ddcc901b463b8574fd6915e499e7c6d79f7c510d562ac72b5926e82b7f910",
+    "pos-web/src/printing/queue.ts": "b87853662ce2f410eb6ed16daa84b19170da34201fedbe2f4c16b38e29ca4afb",
+    "pos-web/src/printing/context.ts": "2f64804d412b8a1ab3d4cd3aedb705991a4fab86fbad16a19c1c1cbd11009caa"
+  },
+  "root_files_modified": false
+}

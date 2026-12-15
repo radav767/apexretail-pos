@@ -1,0 +1,57 @@
+{
+  "scope": "Narrow saved-read service/router and actual synthetic proof; no new writes/history grant/mode enablement",
+  "root_baseline": "2d42b6c",
+  "frozen_original_backend_import_sha256": "cc309c5b8754f9a43f897fdc0c780d46509ad5e88de0370a1ba37e2a4bcc0b9f",
+  "files": {
+    "backend/app/sales/split_capture_saved_read.py": "2a9b7b9174fddb45a25c0d8f713e3f39c6182f8dfd49fa370a9390a9d6f73d1c",
+    "backend/tests/test_phase11_split_capture_saved_read.py": "ecde8c4ae845917c9b1424a8c8ebd31cfa33bab7df6b7798e2192a515b896114",
+    "artifacts/phase11-split-capture-20261206/ARCHIVE-BACKEND-INTEGRATION.patch": "47d3a7ca98af01b75aebabeb509287a44eb3c998dec4afd20520d15c04c6bb78",
+    "artifacts/phase11-split-capture-20261206/ARCHIVE-NEGATIVE-SOURCE.json": "b57c82cf22d92f8a9b2f7f3e4367ce95defcfdd507dc33dfb7d661c63eccfeb7",
+    "artifacts/phase11-split-capture-20261206/ARCHIVE-READ-COMMANDS.md": "1d132a774ebe7477c21a08f906d25c4ccbdb3ab955bb98764ee1030421a07bce",
+    "artifacts/phase11-split-capture-20261206/ARCHIVE-READ-FIXTURE.json": "7baabecd94d67cc60e1edee2301938d928da5a3ba9fa5951849f2fe9788ac64a",
+    "artifacts/phase11-split-capture-20261206/ARCHIVE-READ-ISOLATION.json": "bfe3188ca1ac7324aa1f5132a07a4ac82c77095a7bd0fbd6fe1703de1bb12bb2",
+    "artifacts/phase11-split-capture-20261206/ARCHIVE-READ-SOURCE.json": "03c2e3021d060b7a9114ce06acffc1d1347c6551032a9fefdc483a38cf00fb99",
+    "artifacts/phase11-split-capture-20261206/ARCHIVE-ROOT-BASE.json": "cd792a078fc262a0b37f8bb50136b3bff2ea26d35738e9c7ae81433e1275b2ed",
+    "artifacts/phase11-split-capture-20261206/ARCHIVED-RECEIPT-AUTH-ADDENDUM.md": "8cb31d2471c9c1f6680196b9d4bde218ed472312f0bbb3fa91a8791842b39f19",
+    "artifacts/phase11-split-capture-20261206/ARCHIVED-RECEIPT-READ-CONTRACT.md": "38d91d58dbe88715df902bd83675b633a5c290a4ef4ebfd099b97ec221883692",
+    "artifacts/phase11-split-capture-20261206/RACE-AW-SOURCE.json": "fe256f8c7fea27d99ef0ae2eedf46f3d2b3cb4f599842565a2bce08802bcebf3",
+    "artifacts/phase11-split-capture-20261206/archive-read-api-result.json": "ae35ee07e86daa1e4bd7d9473cc52a3fd8a5b920f5baa1acfcb797baffe976eb",
+    "artifacts/phase11-split-capture-20261206/archive-read-api.log": "379e3fb822a404aadc39198236b848cfa5b5136052d757c61072c2991a8568ce",
+    "artifacts/phase11-split-capture-20261206/archive-read-committed-three-result.json": "29f1ecfa2d147ce4a014c50c299b303798b8c5a5440cb5472daa07a7e8a7c83e",
+    "artifacts/phase11-split-capture-20261206/archive-read-committed-three.log": "1edfa7ef3adcd33df9c054dc635415eebd08d8e984ac7435a53840eba09dffc7",
+    "artifacts/phase11-split-capture-20261206/archive-read-corrected-six-result.json": "258e422f226698052decca298f4cd06fbd68ff120c7f056d1595518a4e5c9186",
+    "artifacts/phase11-split-capture-20261206/archive-read-corrected-six.log": "3e37cd6a2090b641e5debe83b7b5e19bf2c3a6af35ac2fca5f06aacdcedb6dd7",
+    "artifacts/phase11-split-capture-20261206/archive-read-negative-only-result.json": "7f91756369d771af297d00029664885cf6912ea9eb669f0927cd3f41451685fa",
+    "artifacts/phase11-split-capture-20261206/archive-read-negative-only.log": "f812610f3e0e0717cd9ac1a5d4fcb7581f578361c8fd7790aee4587202ccbc7c",
+    "artifacts/phase11-split-capture-20261206/before-archive-cancel-credit-fixture.py.txt": "cb849a9a22a4e6e0649d98b67e95ac6cc044bdfb3a263b56b4614b17c11c06e3",
+    "artifacts/phase11-split-capture-20261206/before-archive-fixture-scope-lock.py.txt": "4db70efb7b68b00f0fa1740f9de1e117f6324d717fa7344b4f8f8d24847e63c3",
+    "artifacts/phase11-split-capture-20261206/before-saved-read-explicit-isolation.py.txt": "4239a4762917a28efc7ccb1886a246a72265039bb33b3a65be6beb7d824bbd16",
+    "artifacts/phase11-split-capture-20261206/before-saved-read-isolation-fixture.py.txt": "5b70f50f5abdc7b756a28b65f1888af7620c56fcc8fc714dd5d6724baa9d7ba3",
+    "artifacts/phase11-split-capture-20261206/capture-races-final-aw-result.json": "bb9f989649631b6739cf1ad9f06509d5037f4a0e7470860367778a5daf5db3fe",
+    "artifacts/phase11-split-capture-20261206/qualify-archive-fixture.py": "57563ecced2f76e8d71516633edcbc747bfa3580e49ecf2a581930ca5ebba4c2",
+    "artifacts/phase11-split-capture-20261206/qualify-archive-isolation.py": "346cae43f3f850106625e63ddd8af6f78685387f15eb66917b4fb28d6c4ecca5",
+    "artifacts/phase11-split-capture-20261206/qualify-archive-negative.py": "c711d49b7c248322f2bd057d1e1ea60b3f08fa12cbc0b5efbc5334691b5e6211",
+    "artifacts/phase11-split-capture-20261206/qualify-archive-read.py": "6f989bc9bfaeb1e849f89293332c7915c5dec78c9a362e2f78fa731857064107",
+    "artifacts/phase11-split-capture-20261206/qualify-races-final-aw.py": "94ec94f7508f1e3a5dae651da9ad38efe2631e501e69c2eb76ffe7345826b978",
+    "artifacts/phase11-split-capture-20261206/race-aw-base-fixture.py.txt": "a16a691d0e990d54dc4ae165e061301e27affaa745688c58f5f614edadfccd4b"
+  },
+  "copy_targets": {
+    "backend/app/sales/split_capture_saved_read.py": "backend/app/sales/split_capture_saved_read.py",
+    "backend/tests/test_phase11_split_capture_saved_read.py": "backend/tests/test_phase11_split_capture_saved_read.py",
+    "backend/tests/test_phase11_split_capture_api.py": "artifacts/phase11-split-capture-20261206/race-aw-base-fixture.py.txt"
+  },
+  "base_fixture_overlay_sha256": "a16a691d0e990d54dc4ae165e061301e27affaa745688c58f5f614edadfccd4b",
+  "root_router_patch": "artifacts/phase11-split-capture-20261206/ARCHIVE-BACKEND-INTEGRATION.patch",
+  "qualified_evidence": {
+    "original_8_new_cases": "2 initial PASS +5 corrected PASS +1 final negative PASS; earlier fixture failures retained",
+    "explicit_isolation_change": "3 changed blocked-read cases PASS8.75s;5 deselected; actual read committed/readonly and distinct PID/blocker witnesses",
+    "final_AW_original_six_races": "PASS11.99s; availability/config fixture overlay only; guards unchanged"
+  },
+  "limits": {
+    "first_party_capture_UI": "PENDING",
+    "actual_archive_IDB": "separate frontend proposal, UNEXECUTED at handoff",
+    "physical_printer": "NOT accepted",
+    "posting": "DEFAULT DISABLED/TEST ONLY",
+    "production": "UNCHANGED"
+  }
+}

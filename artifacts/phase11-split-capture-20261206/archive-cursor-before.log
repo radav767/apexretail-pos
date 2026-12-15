@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: same-actor malformed continuation is rejected before any IDB access
+not ok 1 - same-actor malformed continuation is rejected before any IDB access
+  ---
+  duration_ms: 8.733431
+  location: '/tmp/apexpos-phase11-programme-split-ui/artifacts/phase11-split-capture-20261206/archive-cursor-pure.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /cursor is invalid/. Input:
+    
+    'Error: storage accessed'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'storage accessed'
+  stack: |-
+    Object.open (file:///tmp/apexpos-phase11-programme-split-ui/artifacts/phase11-split-capture-20261206/archive-cursor-pure.test.mjs:12:160)
+    file:///tmp/apex-archive-cursor-aZC6G9/archivedCaptureStore.js:15:152
+    new Promise (<anonymous>)
+    ArchivedCaptureStore.open (file:///tmp/apex-archive-cursor-aZC6G9/archivedCaptureStore.js:15:88)
+    ArchivedCaptureStore.page (file:///tmp/apex-archive-cursor-aZC6G9/archivedCaptureStore.js:24:31)
+    file:///tmp/apexpos-phase11-programme-split-ui/artifacts/phase11-split-capture-20261206/archive-cursor-pure.test.mjs:12:220
+    waitForActual (node:assert:519:21)
+    Function.rejects (node:assert:654:31)
+    TestContext.<anonymous> (file:///tmp/apexpos-phase11-programme-split-ui/artifacts/phase11-split-capture-20261206/archive-cursor-pure.test.mjs:12:202)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///tmp/apexpos-phase11-programme-split-ui/artifacts/phase11-split-capture-20261206/archive-cursor-pure.test.mjs:12:189)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23.306138

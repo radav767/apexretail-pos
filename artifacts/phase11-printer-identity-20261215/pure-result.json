@@ -1,0 +1,13 @@
+{
+  "actual_execution": true,
+  "synthetic_boundaries_only": true,
+  "command": "env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp node guard.test.mjs",
+  "exit_code": 0,
+  "cases_passed": 14,
+  "cases_failed": 0,
+  "duration_ms": 1014.23305,
+  "stdout_custody": "Tool transcript; no raw log file claimed",
+  "test_runner_wrapper_first_attempt": "node --test guard.test.mjs exited0 and reported1file wrapper; direct invocation then exposed14named cases",
+  "physical_printer_or_provider_acceptance": false,
+  "source_or_queue_protocol_enabled": false
+}

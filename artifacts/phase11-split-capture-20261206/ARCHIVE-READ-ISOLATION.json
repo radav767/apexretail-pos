@@ -1,0 +1,12 @@
+{
+  "accepted_backend_import_sha256": "cc309c5b8754f9a43f897fdc0c780d46509ad5e88de0370a1ba37e2a4bcc0b9f",
+  "previous_negative_manifest_sha256": "b57c82cf22d92f8a9b2f7f3e4367ce95defcfdd507dc33dfb7d661c63eccfeb7",
+  "runner_sha256": "346cae43f3f850106625e63ddd8af6f78685387f15eb66917b4fb28d6c4ecca5",
+  "files": {
+    "backend/app/sales/split_capture_saved_read.py": "2a9b7b9174fddb45a25c0d8f713e3f39c6182f8dfd49fa370a9390a9d6f73d1c",
+    "backend/tests/test_phase11_split_capture_saved_read.py": "ecde8c4ae845917c9b1424a8c8ebd31cfa33bab7df6b7798e2192a515b896114"
+  },
+  "only_three_changed_blocked_cases": true,
+  "policy": "Explicit per-transaction READ COMMITTED and READ ONLY; no global/session auth policy change",
+  "qualified": false
+}

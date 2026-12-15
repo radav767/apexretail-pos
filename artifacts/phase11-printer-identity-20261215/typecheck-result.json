@@ -1,0 +1,11 @@
+{
+  "actual_execution": true,
+  "command": "env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp node typecheck.mjs",
+  "exit_code": 0,
+  "typescript": "6.0.3",
+  "strict": true,
+  "virtual_overlay": true,
+  "emit": false,
+  "shared_source_changed": false,
+  "build_or_installed_device_acceptance": false
+}

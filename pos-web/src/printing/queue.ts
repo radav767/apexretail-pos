@@ -89,7 +89,7 @@ export async function deliverJob(job: PrintJob, dependencies?: { transport?: typ
       }).join("\n");
       rawDataBase64 = encodeBase64(new TextEncoder().encode(`\x1b@${wrapped}\n\n\n`));
     }
-    await transport({ config, html, rawDataBase64, jobName: `Print ${job.id}` });
+    await transport({ config, html, rawDataBase64, jobName: `Print ${job.id}`, isCurrent: scope.isCurrent });
     if (!scope.isCurrent()) throw new Error('Print context changed; delivery remains unconfirmed');
     // "submitted" deliberately does not claim that paper physically printed.
     await client.post(`/printing/jobs/${job.id}/result`, { token, outcome: "submitted" });

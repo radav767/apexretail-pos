@@ -1,0 +1,46 @@
+.F....                                                                   [100%]
+=================================== FAILURES ===================================
+_ SavedCaptureReadTests.test_duplicate_unknown_scope_hash_owner_fake_and_cancelled_reads_never_write _
+
+self = <test_phase11_split_capture_saved_read.SavedCaptureReadTests testMethod=test_duplicate_unknown_scope_hash_owner_fake_and_cancelled_reads_never_write>
+
+    async def test_duplicate_unknown_scope_hash_owner_fake_and_cancelled_reads_never_write(self):
+        await self.seed();before=await self.business();params=await self.params()
+        for bad in [list(params.items())+[('wrapper_sha256',params['wrapper_sha256'])],{**params,'permission':'true'},{**params,'assignment_revision':'0'}]:
+            r=await self.get_saved(params=bad);self.assertEqual(r.status_code,422,r.text)
+        for changes,status in [({'wrapper_sha256':'0'*64},409),({'device_id':str(uuid4())},403),({'branch_id':str(uuid4())},403),({'company_id':str(uuid4())},403),({'assignment_revision':'2'},403)]:
+            r=await self.get_saved(params={**params,**changes});self.assertEqual(r.status_code,status,r.text)
+        self.assertEqual((await self.get_saved(client_id=str(uuid4()))).status_code,404)
+        self.assertEqual((await self.get_saved(headers={'Authorization':'Bearer '+self.owner_token})).status_code,403)
+        self.assertEqual(await self.business(),before)
+>       pending=copy.deepcopy(self.input);pending.update(request_id=str(uuid4()),client_sale_id=str(uuid4()));pending['tenders']=[{**r,'id':str(uuid4())} for r in pending['tenders']];body,_=await self.reviewed(pending);await self.request('/cancel',{'contract_version':'split-capture-cancel-v1','original':body,'reason':'Synthetic readonly cancelled proof'});before=await self.business();r=await self.get_saved(body);self.assertEqual(r.status_code,409,r.text);self.assertEqual(await self.business(),before)
+                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/tests/test_phase11_split_capture_saved_read.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/tests/test_phase11_split_capture_api.py:26: in reviewed
+    value=(await self.request('/review',input or self.input)).json()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/tests/test_phase11_split_capture_api.py:22: in request
+    r=await self.client.post('/api/sales/v2/split/capture'+path,json=body,headers=headers or self.cashier_headers);self.assertEqual(r.status_code,status,r.text[:1000]);return r
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 409 != 200 : {"detail":"Credit limit exceeded","message":"Credit limit exceeded"}
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-11' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/tests/test_phase11_split_capture_saved_read.py:21> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.243 seconds
+=============================== warnings summary ===============================
+apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/app/core/config.py:25
+  /tmp/apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-capture-archive-corrected-source-b7cbecfs/backend/tests/test_phase11_split_capture_saved_read.py::SavedCaptureReadTests::test_duplicate_unknown_scope_hash_owner_fake_and_cancelled_reads_never_write
+1 failed, 5 passed, 2 deselected, 3 warnings in 12.58s

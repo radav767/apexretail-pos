@@ -1,0 +1,11 @@
+{
+  "accepted_backend_import_sha256": "cc309c5b8754f9a43f897fdc0c780d46509ad5e88de0370a1ba37e2a4bcc0b9f",
+  "previous_fixture_manifest_sha256": "7baabecd94d67cc60e1edee2301938d928da5a3ba9fa5951849f2fe9788ac64a",
+  "runner_sha256": "c711d49b7c248322f2bd057d1e1ea60b3f08fa12cbc0b5efbc5334691b5e6211",
+  "files": {
+    "backend/tests/test_phase11_split_capture_saved_read.py": "5b70f50f5abdc7b756a28b65f1888af7620c56fcc8fc714dd5d6724baa9d7ba3"
+  },
+  "only_test": "duplicate_unknown_scope",
+  "reason": "Cancellation negative test uses two coherent cash legs instead of exceeding previously consumed synthetic credit limit",
+  "qualified": false
+}

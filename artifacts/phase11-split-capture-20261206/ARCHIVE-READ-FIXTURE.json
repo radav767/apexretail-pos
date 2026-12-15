@@ -1,0 +1,11 @@
+{
+  "accepted_backend_import_sha256": "cc309c5b8754f9a43f897fdc0c780d46509ad5e88de0370a1ba37e2a4bcc0b9f",
+  "original_archive_manifest_sha256": "03c2e3021d060b7a9114ce06acffc1d1347c6551032a9fefdc483a38cf00fb99",
+  "runner_sha256": "57563ecced2f76e8d71516633edcbc747bfa3580e49ecf2a581930ca5ebba4c2",
+  "files": {
+    "backend/tests/test_phase11_split_capture_saved_read.py": "cb849a9a22a4e6e0649d98b67e95ac6cc044bdfb3a263b56b4614b17c11c06e3"
+  },
+  "only_six_failed_cases": true,
+  "reason": "Correct tenant scope for sale_items and block proof read on existing app-lockable sales table; no privilege changes",
+  "qualified": false
+}

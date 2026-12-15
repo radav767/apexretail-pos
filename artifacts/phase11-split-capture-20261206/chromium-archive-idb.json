@@ -1,0 +1,17 @@
+{
+  "absent_archive_no_creation": true,
+  "three_pages_25_originals": true,
+  "older_register_metadata": true,
+  "other_actor_tenant_excluded": true,
+  "no_local_body_or_outcome_exposed": true,
+  "cursor_bounds_rejected": true,
+  "readonly_archive_and_pending_bytes_preserved": true,
+  "corrupt_original_rejected_without_pending_mutation": true,
+  "synthetic_only": true,
+  "browser": "chromium",
+  "browser_version": "153.0.8010.12",
+  "real_indexeddb": true,
+  "no_API_or_provider": true,
+  "unapplied_proposal": true,
+  "not_first_party_shell_acceptance": true
+}

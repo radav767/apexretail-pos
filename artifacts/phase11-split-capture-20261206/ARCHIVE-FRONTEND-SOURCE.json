@@ -1,0 +1,30 @@
+{
+  "unapplied_frontend_proposal": true,
+  "files": {
+    "artifacts/phase11-split-capture-20261206/archive-read-proposal-v2/archivedCaptureStore.ts": "2a7940cf6192f3d8b21668f8261aa0194301a676f6d3d46de6bef14f00a7a684",
+    "artifacts/phase11-split-capture-20261206/archive-read-proposal/archivedCaptureController.ts": "0abf9f7872b5e233fff248d4d7f8e04c8eb2997b62d2e651bb89aa7df25baa51",
+    "artifacts/phase11-split-capture-20261206/archive-read-proposal/ArchivedCaptureReceipts.tsx": "77e6d20f54f1e424df4ccc8164feefab67e192650a21f7a0911ecd6606a4cc56",
+    "artifacts/phase11-split-capture-20261206/archive-read-proposal-v2/captureReceipt.ts": "d3f0c206b8ae3252fbbb10ff1667dc2bdbec791e58715729e0c3adb760140d53",
+    "artifacts/phase11-split-capture-20261206/archive-controller-pure.test.mjs": "81ff82f4e13ef5be5b2df480117330bc2764ec10c8af96c405b6d4ab4c8a020e",
+    "artifacts/phase11-split-capture-20261206/archive-cursor-pure.test.mjs": "2207f1f9ab5907d6c4831460ab56e04eb0d4c2c6436a23b07fbcb36df76cbb71",
+    "artifacts/phase11-split-capture-20261206/archive-cursor-before.log": "93bd50fa00950973c49ef39e32b14d910a7a2d2fc8e15fff285781f12bdbec67",
+    "artifacts/phase11-split-capture-20261206/capture-receipt-adapter.test.mjs": "742e0388a9803bf6a6f47ff987ed62ce41fc9110d889dd950f8d9d64ab0cc354",
+    "artifacts/phase11-split-capture-20261206/qualify-archive-v2-types.mjs": "2d7c538b6b1fb79ce63ffc98cf6783c358635aaefb0c723db30d9c3105f8c76e",
+    "artifacts/phase11-split-capture-20261206/qualify-archive-idb.mjs": "0e4eeae3a5ab1272e5f11e96efa177c28120e1eec1c14717b1c744c3f1df85d9"
+  },
+  "copy_targets": {
+    "pos-web/src/splitCapture/archivedCaptureStore.ts": "artifacts/phase11-split-capture-20261206/archive-read-proposal-v2/archivedCaptureStore.ts",
+    "pos-web/src/splitCapture/archivedCaptureController.ts": "artifacts/phase11-split-capture-20261206/archive-read-proposal/archivedCaptureController.ts",
+    "pos-web/src/splitCapture/ArchivedCaptureReceipts.tsx": "artifacts/phase11-split-capture-20261206/archive-read-proposal/ArchivedCaptureReceipts.tsx",
+    "pos-web/src/splitCapture/captureReceipt.ts": "artifacts/phase11-split-capture-20261206/archive-read-proposal-v2/captureReceipt.ts"
+  },
+  "qualification": {
+    "GET_only_controller": "4 pure cases PASS31.85ms",
+    "cursor": "demonstrated v1 failure retained; v2 targeted2PASS17.35ms",
+    "snapshot_adapter": "3 pure cases PASS22.91ms",
+    "strict_typecheck": "12source virtual overlay PASS TS6.0.3/Node20.20.2 (console count corrected from11 to12 afterward)",
+    "actual_IDB": "PREPARED UNEXECUTED",
+    "first_party": "NOT EXECUTED"
+  },
+  "root_composition": "Archived callback validates JSON.parse(originalBytes) through captureReceiptSnapshot(result,currentScope), exposes saved snapshot without mutable builder; original capture onCommitted uses same helper; null means legacy unavailable; never clear cart from archived entry"
+}

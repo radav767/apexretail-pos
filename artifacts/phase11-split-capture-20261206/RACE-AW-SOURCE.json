@@ -1,0 +1,14 @@
+{
+  "accepted_backend_import_sha256": "cc309c5b8754f9a43f897fdc0c780d46509ad5e88de0370a1ba37e2a4bcc0b9f",
+  "runner_sha256": "94ec94f7508f1e3a5dae651da9ad38efe2631e501e69c2eb76ffe7345826b978",
+  "files": {
+    "artifacts/phase11-split-capture-20261206/race-aw-base-fixture.py.txt": "a16a691d0e990d54dc4ae165e061301e27affaa745688c58f5f614edadfccd4b",
+    "backend/tests/test_phase11_split_capture_concurrency.py": "6e6ba8e2832e15c8985d60c3a82dd2af9ba186477e0b190e41ec860126530830"
+  },
+  "original_base_fixture_sha256": "8a7b640e0583716c5f949db821b2cb7c5520f674068b511e8250426e917107f5",
+  "base_overlay_path": "artifacts/phase11-split-capture-20261206/race-aw-base-fixture.py.txt",
+  "original_base_fixture_unchanged": true,
+  "six_original_races_unchanged": true,
+  "why_rerun": "New availability methods/mode/receipt AW/current-role boundaries were added after original six race acceptance",
+  "qualified": false
+}

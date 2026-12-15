@@ -17,6 +17,9 @@ class SplitCaptureTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await fixtures.SplitShiftTests.asyncSetUp(self)
         self.input={'contract_version':'split-capture-review-v1','request_id':str(uuid4()),'client_sale_id':str(uuid4()),'company_id':str(self.c),'branch_id':str(self.b),'device_id':self.body['device_id'],'assignment_revision':self.body['assignment_revision'],'currency_config_version':1,'customer_id':str(self.cid),'items':self.body['items'],'tenders':[{key:value for key,value in row.items() if key in {'id','method','currency_code','applied_original','tendered_original'}} for row in self.body['tenders']]}
+        # Explicit synthetic configuration for final availability/AW boundaries.
+        configured=(await self.db.execute(select(CompanySetting).where(CompanySetting.company_id==self.c))).scalar_one();configured.payment_methods=['cash','credit','split'];await self.db.commit()
+        self.availability_patch=patch('app.sales.split_capture_availability.get_settings',return_value=self.settings);self.availability_patch.start();self.addCleanup(self.availability_patch.stop)
         await self.open_shift()
     async def request(self,path,body,status=200,headers=None):
         r=await self.client.post('/api/sales/v2/split/capture'+path,json=body,headers=headers or self.cashier_headers);self.assertEqual(r.status_code,status,r.text[:1000]);return r

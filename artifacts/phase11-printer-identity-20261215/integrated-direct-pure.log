@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: native raw: identity retired during actual bridge await dispatches nothing
+ok 1 - native raw: identity retired during actual bridge await dispatches nothing
+  ---
+  duration_ms: 131.894359
+  ...
+# Subtest: native system: caller scope retired during bridge await dispatches nothing
+ok 2 - native system: caller scope retired during bridge await dispatches nothing
+  ---
+  duration_ms: 75.377029
+  ...
+# Subtest: caller returning true cannot bypass the transport identity scope
+ok 3 - caller returning true cannot bypass the transport identity scope
+  ---
+  duration_ms: 68.752538
+  ...
+# Subtest: caller false or throwing fails before any bridge preparation/output
+ok 4 - caller false or throwing fails before any bridge preparation/output
+  ---
+  duration_ms: 105.739563
+  ...
+# Subtest: current native raw dispatches exactly the original bytes/config once
+ok 5 - current native raw dispatches exactly the original bytes/config once
+  ---
+  duration_ms: 27.019982
+  ...
+# Subtest: current native system dispatches unchanged original HTML/name once
+ok 6 - current native system dispatches unchanged original HTML/name once
+  ---
+  duration_ms: 49.256574
+  ...
+# Subtest: bridge rejection and unavailable bridge never dispatch or fall back
+ok 7 - bridge rejection and unavailable bridge never dispatch or fall back
+  ---
+  duration_ms: 66.593534
+  ...
+# Subtest: unsupported network and desktop direct paths remain denied
+ok 8 - unsupported network and desktop direct paths remain denied
+  ---
+  duration_ms: 49.804106
+  ...
+# Subtest: context retirement after native handoff is unconfirmed, never auto-repeated
+ok 9 - context retirement after native handoff is unconfirmed, never auto-repeated
+  ---
+  duration_ms: 49.719186
+  ...
+# Subtest: browser scope change at popup open closes it before writing or printing
+ok 10 - browser scope change at popup open closes it before writing or printing
+  ---
+  duration_ms: 53.31414
+  ...
+# Subtest: browser scope change during preparation closes old popup before print
+ok 11 - browser scope change during preparation closes old popup before print
+  ---
+  duration_ms: 47.739074
+  ...
+# Subtest: current browser original output path is preserved
+ok 12 - current browser original output path is preserved
+  ---
+  duration_ms: 20.27308
+  ...
+# Subtest: actual queue forwards original scope through bridge await and preserves job/proof
+ok 13 - actual queue forwards original scope through bridge await and preserves job/proof
+  ---
+  duration_ms: 91.746974
+  ...
+# Subtest: actual current queue keeps original claim/ready/result and frozen payload
+ok 14 - actual current queue keeps original claim/ready/result and frozen payload
+  ---
+  duration_ms: 118.462344
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 967.468986

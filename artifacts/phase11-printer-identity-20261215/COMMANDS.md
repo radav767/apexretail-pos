@@ -1,0 +1,22 @@
+# Original E04/C10 printer identity dispatch boundary —15December2026 UTC
+
+Observed risk: `sendReceiptToPrinter` awaited `verifyNativePrinterBridge()` and then invoked native output without rechecking the original identity. A caller check before/after the function cannot stop output issued during that internal await. This proposal changes only that transport and forwards the existing queued-job context; it introduces no printer protocol, credentials, accounting/provider action or APK change.
+
+Main source was copied and SHA256-bound before any proposal edit, baseline2d42b6c. `ROOT-BASE.json` includes current `printerConfig.ts`, `queue.ts` and unchanged `context.ts`; all three root files remain byte-identical at handoff. Proposed source lives only under `proposal/`, original copies under `original/`. Root owns review/application/shared integration and later build/first-party acceptance. No main/shared source, Git, dependency directory, database or service was mutated by this agent.
+
+New optional transport property: **`isCurrent?: () => boolean`**. It is always combined with an independently captured transport-entry `createPrintScope().isCurrent`; a caller returningtrue cannot bypass the default identity/tenant/device/branch/shop/revision fence. False or thrown guards deny before preparation/output. Scope checks surround the native bridge await and precede native dispatch, and run after native output resolves before successful return. Queued output passes its already captured original `scope.isCurrent`; claim/ready/result endpoints/tokens, payload hashes, raw bytes, retry/uncertain behavior and desktop delegate remain unchanged.
+
+Browser system printing rechecks before popup/write/close/focus/print. A retired or failed popup is closed rather than retaining the old identity's preview. Valid original browser/native output parameters remain unchanged. Existing direct desktop bridge denial, unavailable bridge and unsupported LAN behavior stay denied; no system-dialog fallback is introduced.
+
+Pure execution, in an empty environment, from this artifact directory:
+
+```sh
+env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp node guard.test.mjs
+env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp node typecheck.mjs
+```
+
+First `node --test guard.test.mjs` returned0 but reported only a file-wrapper pass. Direct invocation then exposed all14named cases: **14PASS,0FAIL,1014.23305ms**. Tool stdout is the actual execution record; no raw log file is claimed. `pure-result.json` records that distinction. Actual proposed transport and queue TypeScript are transpiled/executed with only Capacitor/browser/API/formatter/context boundaries recording synthetic calls. Cases exercise deferred bridge completion after local or caller identity retirement (zero native output); true-callback bypass denial; false/throwing callback denial; exact valid original native raw/HTML/name/config once; rejected/unready bridge and unsupported LAN/desktop denial; retirement after native handoff yields error without automatic repeat; browser popup retirement closes before print; and actual queue claim/ready/result/token/frozen-job agreement with and without retirement during bridge preparation. This is software boundary evidence, not physical output.
+
+Strict TypeScript6.0.3 virtual-overlay check **PASS** against current root source dependencies, no emit, install, build or shared file writes. It includes both proposed files through a compiler host override and actual unchanged dependency source. This is targeted source compatibility; root must still qualify the integrated full app/build and first-party flows.
+
+Limits: a synchronous identity callback cannot discover a server revocation that has not reached the client after the last `/ready` authorization. The existing server ready gate is retained; no instantaneous revocation/hardware guarantee is inferred. Once a native/browser output operation is handed off, software cannot retract already issued paper; the after-await check prevents a false completed result and leaves original unknown-output recovery intact. Native/desktop/installed-device/physical-printer/operator acceptance and the separate immutable capture-receipt backend print-source adapter remain pending. New capture code must not substitute mutable generic receipt reconstruction for its frozen snapshot. Super Admin, real provider/messages/payments and APK publication remain closed/excluded.

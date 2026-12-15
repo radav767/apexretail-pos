@@ -1,0 +1,19 @@
+{
+  "scope": "Original E04/C10 observed identity-retirement transport boundary only",
+  "proposal_only": true,
+  "main_files_modified": false,
+  "pure_cases_passed": 14,
+  "strict_typecheck_passed": true,
+  "physical_acceptance": false,
+  "files": {
+    "COMMANDS.md": "adabe83f8d082b89eb68e5b579a67b094185d5e445f6f0f4bf338840e73f73fd",
+    "ROOT-BASE.json": "d1e11e083284f86a75ce2adf90a4fe2ad715d4b41d2da0e27d8aa88571ff3eed",
+    "printer-identity.patch": "9e0cf2efba080a2e60647e9fc109dac29f3ee9012bd6976e6cf283ffafc089f7",
+    "guard.test.mjs": "bdb00b3cf5d1201cb7af081f04b0b04a65b2cc060af78a42040ab7daf0da2a4a",
+    "typecheck.mjs": "2a51dabc8e5a18bc453fff1576703ececbfca73874da88862b8368fe714f4f54",
+    "pure-result.json": "d8234a98cb78775b92afe328eb88860f9e91ff3d4459aa58540dac24ad8a1b9c",
+    "typecheck-result.json": "d265079bf5313d33c21f8e2760ecb156fd04fbe2219ee6bd724cbaf2c48c0dfd",
+    "proposal/pos-web/src/printing/printerConfig.ts": "3086ae68b63e2d76299cf5384441c34ade844cef798c1d84fbf5f8f11b85b9a3",
+    "proposal/pos-web/src/printing/queue.ts": "c8939dbad7d5d3abb16688e40ebd9bca2e46699c82696f74df2cace7b9958ad7"
+  }
+}

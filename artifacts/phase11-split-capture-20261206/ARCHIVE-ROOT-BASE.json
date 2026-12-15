@@ -1,0 +1,6 @@
+{
+  "root_head": "2d42b6c",
+  "file": "backend/app/main.py",
+  "sha256": "352df2261382e775f5ca6445e567ba3d615fc3488e873f6c9f10d9d251d8e66a",
+  "unapplied_router_only_patch": true
+}

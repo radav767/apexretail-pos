@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-capture-race-aw-source-240qxrut",
+  "fixture_sha256": {
+    "test_phase11_split_capture_concurrency.py": "6e6ba8e2832e15c8985d60c3a82dd2af9ba186477e0b190e41ec860126530830"
+  },
+  "exit_code": 0,
+  "selection": null,
+  "receipt_binding_sha256": "fe256f8c7fea27d99ef0ae2eedf46f3d2b3cb4f599842565a2bce08802bcebf3",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

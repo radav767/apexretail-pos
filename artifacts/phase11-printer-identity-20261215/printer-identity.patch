@@ -1,0 +1,99 @@
+--- a/pos-web/src/printing/printerConfig.ts
++++ b/pos-web/src/printing/printerConfig.ts
+@@ -1,5 +1,6 @@
+ import { Capacitor, registerPlugin } from "@capacitor/core";
+ import type { PluginListenerHandle } from "@capacitor/core";
++import { createPrintScope } from "./context";
+ 
+ import type {
+   BluetoothStatus,
+@@ -278,7 +279,16 @@
+   html: string;
+   rawDataBase64: string;
+   jobName: string;
++  /** Original caller context; combined with the transport's own identity scope. */
++  isCurrent?: () => boolean;
+ }) {
++  const scope = createPrintScope();
++  const requireCurrent = () => {
++    if (!scope.isCurrent() || (options.isCurrent && !options.isCurrent())) {
++      throw new Error("Print context changed; retain original output for review.");
++    }
++  };
++  requireCurrent();
+   if (!options.config.enabled) {
+     throw new Error("Printing is disabled on this device.");
+   }
+@@ -288,24 +298,39 @@
+       throw new Error("Desktop bridge output requires an original authenticated print job and claim. Use the retained printer queue; no system-dialog fallback is allowed.");
+     }
+     if (isNativeAndroid()) {
++      requireCurrent();
+       await verifyNativePrinterBridge();
++      requireCurrent();
+       await printerBridge.launchSystemPrint({
+         jobName: options.jobName,
+         html: options.html,
+       });
++      requireCurrent();
+       return;
+     }
+ 
++    requireCurrent();
+     const printWindow = window.open("", "_blank", "width=420,height=700");
+ 
+     if (!printWindow) {
+       throw new Error("Please allow pop-ups to print the receipt.");
+     }
+ 
+-    printWindow.document.write(options.html);
+-    printWindow.document.close();
+-    printWindow.focus();
+-    printWindow.print();
++    try {
++      requireCurrent();
++      printWindow.document.write(options.html);
++      requireCurrent();
++      printWindow.document.close();
++      requireCurrent();
++      printWindow.focus();
++      requireCurrent();
++      printWindow.print();
++      requireCurrent();
++    } catch (error) {
++      // A retired popup must not retain the old identity's receipt preview.
++      printWindow.close();
++      throw error;
++    }
+     return;
+   }
+ 
+@@ -317,7 +342,9 @@
+     throw new Error("Select a printer before printing.");
+   }
+ 
++  requireCurrent();
+   const status = await verifyNativePrinterBridge();
++  requireCurrent();
+   if (options.config.connectionType === "network" && !status?.networkPrinting) {
+     throw new Error("LAN printing needs the Phase 7C Android bridge. Use system printing until an approved APK update is installed.");
+   }
+@@ -327,6 +354,7 @@
+     copies: options.config.copies,
+     rawDataBase64: options.rawDataBase64,
+   });
++  requireCurrent();
+ }
+ 
+ export function createTestReceiptSnapshot(
+--- a/pos-web/src/printing/queue.ts
++++ b/pos-web/src/printing/queue.ts
+@@ -89,7 +89,7 @@
+       }).join("\n");
+       rawDataBase64 = encodeBase64(new TextEncoder().encode(`\x1b@${wrapped}\n\n\n`));
+     }
+-    await transport({ config, html, rawDataBase64, jobName: `Print ${job.id}` });
++    await transport({ config, html, rawDataBase64, jobName: `Print ${job.id}`, isCurrent: scope.isCurrent });
+     if (!scope.isCurrent()) throw new Error('Print context changed; delivery remains unconfirmed');
+     // "submitted" deliberately does not claim that paper physically printed.
+     await client.post(`/printing/jobs/${job.id}/result`, { token, outcome: "submitted" });

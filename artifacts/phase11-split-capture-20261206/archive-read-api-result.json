@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-capture-archive-read-source-x3vdwz1w",
+  "fixture_sha256": {
+    "test_phase11_split_capture_saved_read.py": "4db70efb7b68b00f0fa1740f9de1e117f6324d717fa7344b4f8f8d24847e63c3"
+  },
+  "exit_code": 1,
+  "selection": null,
+  "receipt_binding_sha256": "03c2e3021d060b7a9114ce06acffc1d1347c6551032a9fefdc483a38cf00fb99",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}
