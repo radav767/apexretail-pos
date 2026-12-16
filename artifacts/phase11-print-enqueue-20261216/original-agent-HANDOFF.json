@@ -1,0 +1,12 @@
+{
+  "scope": "Original E04/C10 observed enqueue wait plus immutable captured-source gaps",
+  "prepared_only": true,
+  "child_db_or_privileged_execution": false,
+  "main_source_changed": false,
+  "files": {
+    "CONTRACT.md": "b87f0fd0174b2e829943eed31bf3ed789c1cb7aadf0bdd52314bf471c8167d6b",
+    "BASELINE-SOURCE.json": "68e2fe12ccefecd6b04970911673fcd93e153edc4df5e5e9f5ff626556ce5d25",
+    "qualify-baseline.py": "00a475a464f92580a7406dc9a82a6d49fcd58f02e04a69f8fa6ede906f9ae81d",
+    "test_phase11_print_enqueue_boundary.py": "d908f9c25d748f7c75a3993f86cbfaa6d56a0c1e7b298f5f457ad9e14a1d3dd9"
+  }
+}

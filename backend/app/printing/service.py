@@ -113,8 +113,39 @@ class PrintingService:
         await self.db.commit()
         return {"id": row.id}
 
+    async def enqueue_context(self, branch_id=None):
+        from app.workflows.core import WorkflowService
+        from app.employees.service import EmployeeService
+        from app.models import EmployeeRole
+        proof = await WorkflowService(self.db, self.actor).current_context(self.actor.company_id, branch_id)
+        if self.actor.employee:
+            if self.actor.employee.role_id:
+                await self.db.execute(select(EmployeeRole).where(
+                    EmployeeRole.id == self.actor.employee.role_id,
+                    EmployeeRole.company_id == self.actor.company_id,
+                ).execution_options(populate_existing=True))
+            self.actor.permissions = await EmployeeService.effective_permissions(self.actor.employee, self.db)
+        return proof
+
+    async def check_enqueue_context(self, original, station, data):
+        if await self.enqueue_context(station.branch_id) != original:
+            raise HTTPException(403, "Print actor/register changed; original request is retained")
+        if data.kind == "test":
+            permit(self.actor, "printers_manage")
+        elif not data.reprint:
+            permit(self.actor, "sales_process")
+
     async def enqueue(self, station_id, data):
+        try:
+            return await self._enqueue_current(station_id, data)
+        except Exception:
+            await self.db.rollback()
+            raise
+
+    async def _enqueue_current(self, station_id, data):
+        original_context = await self.enqueue_context()
         station = await self.station(station_id, lock=True)
+        await self.check_enqueue_context(original_context, station, data)
         if station.purpose in {'kitchen','bar'}:
             from app.subscriptions.commercial import enforce_feature
             await enforce_feature(self.db,self.actor.company_id,'kitchen_printing')
@@ -130,9 +161,7 @@ class PrintingService:
         existing = (await self.db.execute(select(PrintJob).where(PrintJob.station_id == station.id, PrintJob.request_key == key))).scalar_one_or_none()
         # Original has one identity per sale/station, independent of network retries.
         if existing:
-            if existing.payload.get('payment_method') in {'split','split_refund','collection_refund','split_collection_refund'}:
-                from app.workflows.core import WorkflowService
-                await WorkflowService(self.db,self.actor).current_context(self.actor.company_id,station.branch_id)
+            await self.check_enqueue_context(original_context, station, data)
             if self.actor.employee and not has_permission(self.actor.permissions or {}, "printers_manage") and existing.requested_employee_id != self.actor.employee.id:
                 raise HTTPException(403, "Print job belongs to another employee")
             return self.job_out(existing)
@@ -143,15 +172,14 @@ class PrintingService:
             sale = await self.db.get(Sale, data.sale_id) if data.sale_id else None
             if not sale or sale.company_id != self.actor.company_id:
                 raise HTTPException(404, "Sale not found")
-            if sale.payment_method in {'split','split_refund','collection_refund','split_collection_refund'}:
-                from app.workflows.core import WorkflowService
-                await WorkflowService(self.db,self.actor).current_context(sale.company_id,sale.branch_id)
             enforce_actor_branch(self.actor, sale.branch_id)
             if sale.branch_id != station.branch_id or sale.shop_id != station.shop_id or sale.device_id != station.device_id:
                 raise HTTPException(403, "Sale belongs to another register")
+            manager_reprint = False
             if data.reprint:
                 if self.actor.actor_type == "employee" and not has_permission(self.actor.permissions or {}, "sales_receipt_reprint"):
                     await consume_manager_authorization(self.db, self.actor, data.manager_authorization, "receipt_reprint", {"sale_id": str(sale.id), "station_id": str(station.id)})
+                    manager_reprint = True
             else:
                 permit(self.actor, "sales_process")
                 if self.actor.employee and sale.employee_id != self.actor.employee.id:
@@ -211,6 +239,9 @@ class PrintingService:
         self.db.add(job)
         await self.db.flush()
         self.audit("print_job_queued", job_id=job.id, station_id=station.id, reprint=data.reprint)
+        await self.check_enqueue_context(original_context, station, data)
+        if data.kind != "test" and data.reprint and not manager_reprint:
+            permit(self.actor, "sales_receipt_reprint")
         await self.db.commit()
         return self.job_out(job)
 

@@ -1,0 +1,18 @@
+{
+  "scope": "One observed opaque legacy enqueue station-wait boundary; source unchanged",
+  "root_files": {
+    "backend/app/printing/service.py": "47fc95ac5ae2aba074a5a9a0fdc2c9675971d5540f9a253e23b08e1d8fd98d98",
+    "backend/app/printing/router.py": "db4d1edbdbee86dba9fb7176384000690fdc73b43c9f889a150246a0781e9f18",
+    "backend/app/auth/dependencies.py": "d5cc54c0e50400257e0124b54baf30c876ecb0ebabd503f7bd775a71306adbaa",
+    "backend/app/auth/current_session.py": "c392e3fc3b6c243e9146c49777ce2d51a900e31424880dc66879b3d69cfbc579",
+    "backend/app/employees/service.py": "ce023f1188eab8e90a9f3c5d7d21ffe2af5e32519653f7e854b61f9fe51b807d",
+    "backend/app/employees/permissions.py": "6cc0459559e0f65aa3458e9265eecfe0f8e841aa02fdb63f32155aca68cfe18a",
+    "backend/app/sales/service.py": "93b050ef8a260cc48b59119e2236c25e5ed6ee432d4bbb147d94a3be4a5fed63",
+    "backend/app/sales/commands.py": "7ca8140e187f6524e048ca7564e94b56f104032595b3ae35220df488270dbc0f",
+    "backend/app/financial_access.py": "23a529348f25108a9077fef68d8f45f00a138ed6b6dfd755eab56f59c847d943",
+    "backend/app/db/session.py": "d124f2fc1649ce25b5c8bc7cd289e766d73145f586b9ae5779e0ccb3c826921d",
+    "backend/app/subscriptions/feature_guard.py": "0eced555dcc6763298568b63264b88049acddbf205a194ce9f201b4fb875c185"
+  },
+  "fixture_sha256": "d908f9c25d748f7c75a3993f86cbfaa6d56a0c1e7b298f5f457ad9e14a1d3dd9",
+  "runner_sha256": "00a475a464f92580a7406dc9a82a6d49fcd58f02e04a69f8fa6ede906f9ae81d"
+}

@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-15",
-  "reviewed_source": "2d42b6c plus subsequent coherent programme source/evidence manifests",
+  "as_of": "2026-12-16",
+  "reviewed_source": "0aa7267 plus subsequent coherent programme source/evidence manifests",
   "application_evidence_source": "9983502",
   "production_deployed": false,
   "status_labels": {
@@ -357,7 +357,7 @@
       "audit_row": "11C: reports",
       "requirement": "Split-tender one-sale posting and refunds/credit notes",
       "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only; E48 strict nonsecret profile declaration/independent-target validator only, no activation or qualified posting; E49 integrated immutable capture/review/cancel/AV/AW with actual current-role/native0–4/original receipt/old-replay/rollback/SQL and independent mixed races, default-disabled/test-only; E50 actual two-browser invalid-tender then same-cart cash correction preserves one stock owner; E51 exact saved-response GET with unchanged canonical auth, explicit READ COMMITTED/READ ONLY and independent authority races; actual Chromium/Firefox bounded archive IDB primitives, not first-party shell",
-      "remaining": "Finish minimal POS capture/archive/cart/frozen-receipt journeys; authoritative legacy-vs-split admission/abandonment proof (not WebLock/metadata/404 alone); guarded immutable capture print-job source and backend after-wait authority; FIN02 qualified production profile/instruments/operator/native/physical/full-scope acceptance; new first-party split posting remains unavailable",
+      "remaining": "Finish minimal POS capture/archive/cart/frozen-receipt journeys; authoritative legacy-vs-split admission/abandonment proof (not WebLock/metadata/404 alone); immutable capture print-job source and affected printer acceptance; FIN02 qualified production profile/instruments/operator/native/physical/full-scope acceptance; new first-party split posting remains unavailable",
       "external_inputs": "X04",
       "completion_criterion": "One sale owns all legs/stock; partial/final refunds after collections reconcile without duplicates"
     },
@@ -526,8 +526,8 @@
       "status": "U",
       "audit_row": "11E: printers",
       "requirement": "Print/output request identity, logout/revocation, concurrent tabs and byte parity",
-      "evidence": "E33 revision-only queue defect reproduced/fixed; E37 changed desktop-aware queue same fence in2browsers, actual both identity audiences preserve original raw bytes/claim/request/payload hash/one attempt and logout revocation; E51 transport combines original caller scope with independent entry scope and rechecks internal bridge/output awaits;14 actual-source pure cases and strict TypeScript pass, original queue claim/ready/result/payload preserved",
-      "remaining": "Complete backend enqueue-after-wait authority investigation/fix and immutable captured receipt job source, final full app/installed Android/OS/physical transport/operator acceptance; no cancellation guarantee after actual native handoff or unseen server revocation",
+      "evidence": "E33 revision-only queue defect reproduced/fixed; E37 changed desktop-aware queue same fence in2browsers, actual both identity audiences preserve original raw bytes/claim/request/payload hash/one attempt and logout revocation; E51 transport combines original caller scope with independent entry scope and rechecks internal bridge/output awaits;14 actual-source pure cases and strict TypeScript pass, original queue claim/ready/result/payload preserved; E52 real opaque-POS station-wait revocation defect reproduced200/onejob, corrected current-role/register/precommit checks and service rollback;5API cases plus1direct-service case pass with original/reprint job recovery",
+      "remaining": "Complete immutable captured receipt job source, full affected manager/kitchen matrix, changed full app/first-party/installed Android/OS/physical transport/operator acceptance; preserve enqueue finalization in rollback, no post-handoff cancellation or unseen-revocation guarantee",
       "external_inputs": "X07",
       "completion_criterion": "No stale identity invokes transport; exact recovery preserves original job payload and document bytes"
     },

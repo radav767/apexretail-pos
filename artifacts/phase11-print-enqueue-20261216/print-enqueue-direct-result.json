@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-print-enqueue-fixed-source-uf1xcg56",
+  "fixture_sha256": {
+    "test_phase11_print_enqueue_direct.py": "368c2026af6837290b103923ad3657eadd17eb20a5c1d50b9ccc155a5ec52abd"
+  },
+  "exit_code": 0,
+  "selection": "direct_service_denial",
+  "receipt_binding_sha256": "678f9b4cbbc8363340f3610310c0b279c9c7969a4d25f57cf01c66598bf0858b",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

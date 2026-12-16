@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-print-enqueue-boundary-source-cnokv9xk",
+  "fixture_sha256": {
+    "test_phase11_print_enqueue_boundary.py": "05fa24f42723038216c186d85d88d0d2023d7653fc803493fccd6960d9096a1d"
+  },
+  "exit_code": 1,
+  "selection": null,
+  "receipt_binding_sha256": "55a8e6410dcaf3f6cadafc73a53fc2a93f6e956e87d174fd47931e8c5a1a9352",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

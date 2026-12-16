@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "baseline_source_preserved": "/tmp/apex-phase11-print-enqueue-boundary-source-cnokv9xk",
+  "files": {
+    "backend/app/printing/service.py": "b3055c2057c0a380fff6544c6a1905be7b551f5ce285b5bba15f5da8f5013515",
+    "backend/tests/test_phase11_print_enqueue_fixed.py": "c7edacb212da88634505f96e9e5fb16bd354db5364ce8a365838bc5768bf992f"
+  },
+  "runner_sha256": "b2b73f5b8a0f178ad0215042bfb8d376f13bee961853be07d66e33e9795efa0e",
+  "schema_changed": false
+}

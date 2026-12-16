@@ -1,0 +1,23 @@
+{
+  "synthetic_only": true,
+  "observed_defect_reproduced": true,
+  "application_acceptance_passed": false,
+  "business_stock": "99",
+  "print_transport_invoked": false,
+  "production_changed": false,
+  "source_binding_sha256": "55a8e6410dcaf3f6cadafc73a53fc2a93f6e956e87d174fd47931e8c5a1a9352",
+  "observed": {
+    "blockers": [
+      1463252
+    ],
+    "holder": 1463252,
+    "legacy_payment_method": "cash",
+    "new_print_jobs": 1,
+    "reader": 1463253,
+    "response_status": 200,
+    "revocation_committed_before_station_release": true,
+    "stock_after": "99.000",
+    "synthetic_only": true,
+    "writer": 1463255
+  }
+}

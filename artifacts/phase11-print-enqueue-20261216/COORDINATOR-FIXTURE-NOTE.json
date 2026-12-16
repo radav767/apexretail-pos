@@ -1,0 +1,7 @@
+{
+  "old_directory_preserved": "/tmp/apexpos-phase11-printer-enqueue-20261215",
+  "before_fixture_sha256": "d908f9c25d748f7c75a3993f86cbfaa6d56a0c1e7b298f5f457ad9e14a1d3dd9",
+  "after_fixture_sha256": "05fa24f42723038216c186d85d88d0d2023d7653fc803493fccd6960d9096a1d",
+  "reason": "Inherited chain supplies no self.station_id; create one synthetic system station and refresh expired session before capturing its UUID. No app/permission changes.",
+  "execution_pending": true
+}

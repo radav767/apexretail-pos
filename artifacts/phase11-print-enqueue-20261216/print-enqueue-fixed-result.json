@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-print-enqueue-fixed-source-kiz1aaz2",
+  "fixture_sha256": {
+    "test_phase11_print_enqueue_fixed.py": "c7edacb212da88634505f96e9e5fb16bd354db5364ce8a365838bc5768bf992f"
+  },
+  "exit_code": 0,
+  "selection": null,
+  "receipt_binding_sha256": "8a3365bc7ebab4875913206691016734b7757ceddcb551eec15a4c30d5162bec",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

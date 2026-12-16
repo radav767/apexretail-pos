@@ -1,0 +1,65 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ PrintEnqueueBoundaryTests.test_revoked_opaque_session_during_station_wait_cannot_enqueue_legacy_receipt _
+
+self = <test_phase11_print_enqueue_boundary.PrintEnqueueBoundaryTests testMethod=test_revoked_opaque_session_during_station_wait_cannot_enqueue_legacy_receipt>
+
+    async def test_revoked_opaque_session_during_station_wait_cannot_enqueue_legacy_receipt(self):
+        before=await self.job_count();await self.db.rollback()
+        station_id=self.station_id;observed={};at_wait=asyncio.Event();original=PrintingService.station
+        async def station(service,wanted,lock=False,management=False):
+            if wanted==station_id and lock:
+                observed['reader']=(await service.db.execute(text('SELECT pg_backend_pid()'))).scalar_one()
+                at_wait.set()
+            return await original(service,wanted,lock=lock,management=management)
+        async with AsyncSession(self.engine,expire_on_commit=False) as holder,AsyncSession(self.engine,expire_on_commit=False) as observer:
+            observed['holder']=(await holder.execute(text('SELECT pg_backend_pid()'))).scalar_one()
+            await holder.execute(select(PrinterStation.id).where(PrinterStation.id==station_id).with_for_update())
+            with patch.object(PrintingService,'station',station):
+                task=asyncio.create_task(self.client.post(f'/api/printing/station/{station_id}/jobs',json={'sale_id':str(self.sale_id),'kind':'receipt','request_key':str(uuid4())},headers=self.cashier_headers))
+                try:
+                    await asyncio.wait_for(at_wait.wait(),10)
+                    blockers=[]
+                    for _ in range(100):
+                        blockers=(await observer.execute(text('SELECT pg_blocking_pids(:pid)'),{'pid':observed['reader']})).scalar_one();await observer.rollback()
+                        if observed['holder'] in blockers:break
+                        await asyncio.sleep(.02)
+                    self.assertIn(observed['holder'],blockers);observed['blockers']=blockers
+                    async with AsyncSession(self.engine,expire_on_commit=False) as writer:
+                        observed['writer']=(await writer.execute(text('SELECT pg_backend_pid()'))).scalar_one()
+                        await writer.execute(update(PosSession).where(PosSession.id==self.session_id).values(revoked_at=datetime.now(timezone.utc),revoke_reason='Synthetic enqueue wait revocation'))
+                        await writer.commit()
+                    self.assertEqual(len({observed[k] for k in ['reader','holder','writer']}),3)
+                    await holder.rollback();response=await asyncio.wait_for(task,10)
+                finally:
+                    await holder.rollback()
+                    if not task.done():task.cancel();await asyncio.gather(task,return_exceptions=True)
+        after=await self.job_count();stock=await self.stock()
+        evidence={'synthetic_only':True,'legacy_payment_method':'cash','response_status':response.status_code,'new_print_jobs':after-before,'stock_after':str(stock),'revocation_committed_before_station_release':True,**observed}
+        print('SYNTHETIC_PRINT_ENQUEUE_BOUNDARY '+json.dumps(evidence,sort_keys=True))
+>       self.assertIn(response.status_code,{401,403},'A retired credential must not enqueue after its genuine station wait')
+E       AssertionError: 200 not found in {401, 403} : A retired credential must not enqueue after its genuine station wait
+
+apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/tests/test_phase11_print_enqueue_boundary.py:79: AssertionError
+----------------------------- Captured stdout call -----------------------------
+SYNTHETIC_PRINT_ENQUEUE_BOUNDARY {"blockers": [1463252], "holder": 1463252, "legacy_payment_method": "cash", "new_print_jobs": 1, "reader": 1463253, "response_status": 200, "revocation_committed_before_station_release": true, "stock_after": "99.000", "synthetic_only": true, "writer": 1463255}
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<PrintEnqueueBoundaryTests.asyncSetUp() running at /tmp/apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/tests/test_phase11_print_enqueue_boundary.py:29> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.243 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<PrintEnqueueBoundaryTests.asyncSetUp() running at /tmp/apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/tests/test_phase11_print_enqueue_boundary.py:29> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.533 seconds
+=============================== warnings summary ===============================
+apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/app/core/config.py:25
+  /tmp/apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-print-enqueue-boundary-source-cnokv9xk/backend/tests/test_phase11_print_enqueue_boundary.py::PrintEnqueueBoundaryTests::test_revoked_opaque_session_during_station_wait_cannot_enqueue_legacy_receipt
+1 failed, 3 warnings in 5.59s
