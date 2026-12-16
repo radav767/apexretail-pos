@@ -1,0 +1,11 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "original_AW_browser_database_touched": false,
+  "files": {
+    "qualify-sibling.py": "546ad49d6cff9b4524f31d6710f255dd47987eeea6ec79e743bc20825d50e8d0",
+    "root-source.json": "a9814ff44517cae3d49a69910fb0d4dad24cc2c339130ed1b066b59d2e8673b0",
+    "SIBLING-QUALIFICATION.md": "54e98caa2924162abc71740ffa392c5d6287abd1fdab34340ff9ad09890f3789",
+    "HANDOFF.json": "fbcf99e48b0b3058e217e4a04a05250f7064d3ece0dcd8f71f792889652f0f6b"
+  }
+}

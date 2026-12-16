@@ -1,0 +1,12 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "original_shell_sha256": "4557726f71b818538e9b552de4c0c55d0392192d5e7dbb11ee747f26c90edcbe",
+  "observed_failure_run": "2964d26e425d",
+  "root_target": "artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs",
+  "root_execution_required": true,
+  "files": {
+    "shell.mjs": "5f74c50c5db6a2b175ca7a43c8186179277fae1cef25c940631afb6ec2d7cc03",
+    "COMMANDS.md": "4e51f9cb291e81c04b0706009ec96577dfa69e48314961749bd2b8fd0841cefd"
+  }
+}

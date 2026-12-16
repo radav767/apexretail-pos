@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-capture-print-refund-source-b264gvlv",
+  "fixture_sha256": {
+    "test_phase11_capture_print_after_refund.py": "5d3d9dcbdbc11b391c1ad985e332f68815c5adbeab6b37a8bebb51b24459705d"
+  },
+  "exit_code": 0,
+  "selection": null,
+  "receipt_binding_sha256": "eb2a1e0136a3a19adf71483dcdfecc0ddda806a4a0c61f83459d777cf00bb735",
+  "provider_invoked": false,
+  "production_changed": false,
+  "first_party_shell_acceptance": false
+}

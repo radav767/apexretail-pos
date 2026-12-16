@@ -1,0 +1,11 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "baseline_shell_sha256": "5f74c50c5db6a2b175ca7a43c8186179277fae1cef25c940631afb6ec2d7cc03",
+  "observed_failure": "3f162dcecf90 raw-scale string compared to correct native rendered precision",
+  "root_target": "artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs",
+  "files": {
+    "shell.mjs": "b60ea7aa82261476fcfebcbd4363e52ff1a77644b7789cedc95f085d9b1ca800"
+  },
+  "change": "Exact DOM dt/dd ordered pairs equal persisted snapshot.split_accounting.rows. No float parsing, reformatting, inference or raw body/response/archive assertion changes."
+}

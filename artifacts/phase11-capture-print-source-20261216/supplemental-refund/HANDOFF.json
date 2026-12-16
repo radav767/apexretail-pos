@@ -1,0 +1,13 @@
+{
+  "proposal_only": true,
+  "fixture_sha256": "5d3d9dcbdbc11b391c1ad985e332f68815c5adbeab6b37a8bebb51b24459705d",
+  "runner_sha256": "5774a646fe8624a1bccf3b1674cd800d377f1098707a6ef1ef2200f4f8fdff0e",
+  "commands": [
+    "python3 qualify-refund.py prepare",
+    "python3 qualify-refund.py tests"
+  ],
+  "execution": "Python syntax compilation only; preparation/test actions not executed",
+  "one_case_only": true,
+  "external_money_movement": false,
+  "uses_existing_test_mode_fixture": true
+}

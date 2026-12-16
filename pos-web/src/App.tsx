@@ -1,3 +1,15 @@
+import SplitCapturePanel from './splitCapture/SplitCapturePanel';
+import ArchivedCaptureReceipts from './splitCapture/ArchivedCaptureReceipts';
+import {SplitCaptureStore} from './splitCapture/store';
+import {CartGeneration} from './splitCapture/cartGeneration';
+import type {CartView} from './splitCapture/cartGeneration';
+import {createCheckoutGate,browserCheckoutLock,mayClearOriginalCart} from './splitCapture/checkoutBridge';
+import type {CheckoutDraft} from './splitCapture/checkoutBridge';
+import {useSplitCheckoutCart} from './splitCapture/useSplitCheckoutCart';
+import {captureReceiptSnapshot} from './splitCapture/captureReceipt';
+import {scopeKey as splitScopeKey} from './splitCapture/protocol';
+import type {Scope as SplitScope} from './splitCapture/protocol';
+import AllocationDetails from './printing/AllocationDetails';
 import {useSellingPreferences} from './presentation/useSellingPreferences';
 import {CustomerDisplayView,customerDisplayToken,useCustomerDisplay} from './presentation/CustomerDisplay';
 import './presentation/selling.css';
@@ -17,7 +29,7 @@ import { canProcessSales, canAccessOperations } from "./business/access";
 import { flushPrintIntents, scheduleSalePrint } from "./printing/queue";
 import {createPrintScope} from './printing/context';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, SetStateAction } from "react";
 import {
   ArrowRightStartOnRectangleIcon,
   QrCodeIcon,
@@ -321,7 +333,17 @@ function initialPosModule(): PosModuleName {
     .includes(requested as PosModuleName) ? requested as PosModuleName : "Sales";
 }
 
+/** Root source edits retire reviews synchronously, before React applies state. */
+function useCheckoutState<T>(generation:CartGeneration,initial:T|(()=>T)) {
+  const [value,raw]=useState<T>(initial);
+  const changed=useCallback((next:SetStateAction<T>)=>{generation.changed();raw(next)},[generation]);
+  return [value,changed,raw] as const;
+}
+
 function PosWorkspace() {
+  const [checkoutGeneration]=useState(()=>new CartGeneration());
+  const captureMounted=useRef(true);
+  useEffect(()=>{captureMounted.current=true;return()=>{captureMounted.current=false}},[]);
   useEffect(() => {
     const recover = () => { void flushPrintIntents().catch(error => console.warn("Print queue needs review", error)); };
     window.addEventListener("online", recover);
@@ -331,15 +353,15 @@ function PosWorkspace() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [companyId, setCompanyId] = useState(
+  const [companyId, setCompanyId] = useCheckoutState(checkoutGeneration,
     localStorage.getItem("company_id") || "",
   );
-  
-  const [branchId, setBranchId] = useState(
+
+  const [branchId, setBranchId] = useCheckoutState(checkoutGeneration,
     localStorage.getItem("branch_id") || "",
   );
 
-const [loggedIn, setLoggedIn] = useState(
+const [loggedIn, setLoggedIn] = useCheckoutState(checkoutGeneration,
     Boolean(localStorage.getItem("token")),
   );
 
@@ -359,18 +381,18 @@ const [loggedIn, setLoggedIn] = useState(
   const [registrationCurrenciesError, setRegistrationCurrenciesError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const [authenticationRevision, setAuthenticationRevision] = useState(0);
-  const [terminalReady, setTerminalReady] = useState(false);
+  const [terminalReady, setTerminalReady] = useCheckoutState(checkoutGeneration, false);
   const [terminalChecking, setTerminalChecking] = useState(() => Boolean(localStorage.getItem("token")));
 
 
   const [products, setProducts] = useState<Product[]>([]);
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [saleDiscount, setSaleDiscount] = useState("0");
-  const [managerApproval, setManagerApproval] = useState<ManagerApprovalRequest | null>(null);
-  const [discountAuthorizationToken, setDiscountAuthorizationToken] = useState("");
+  const [cart, setCart, setCartRaw] = useCheckoutState<CartItem[]>(checkoutGeneration, []);
+  const [saleDiscount, setSaleDiscount, setSaleDiscountRaw] = useCheckoutState(checkoutGeneration, "0");
+  const [managerApproval, setManagerApproval] = useCheckoutState<ManagerApprovalRequest | null>(checkoutGeneration, null);
+  const [discountAuthorizationToken, setDiscountAuthorizationToken, setDiscountAuthorizationTokenRaw] = useCheckoutState(checkoutGeneration, "");
   const [search, setSearch] = useState("");
   const [salesScannerOpen, setSalesScannerOpen] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState("cash");
+  const [paymentMethod, setPaymentMethod] = useCheckoutState(checkoutGeneration, "cash");
   const [message, setMessage] = useState("");
   const [quarantinedSales, setQuarantinedSales] =
     useState<QuarantinedOfflineSale[]>([]);
@@ -378,11 +400,11 @@ const [loggedIn, setLoggedIn] = useState(
   const [showCreditSale, setShowCreditSale] = useState(false);
   const [creditCustomerSearch, setCreditCustomerSearch] = useState("");
   const [creditCustomers, setCreditCustomers] = useState<CreditCustomer[]>([]);
-  const [selectedCreditCustomer, setSelectedCreditCustomer] =
-    useState<CreditCustomer | null>(null);
+  const [selectedCreditCustomer, setSelectedCreditCustomer, setSelectedCreditCustomerRaw] =
+    useCheckoutState<CreditCustomer | null>(checkoutGeneration, null);
   const [creditCustomersLoading, setCreditCustomersLoading] = useState(false);
   const [variantProduct,setVariantProduct]=useState<Product|null>(null);
-  const [pricingCustomer,setPricingCustomer]=useState<CreditCustomer|null>(null);
+  const [pricingCustomer,setPricingCustomer, setPricingCustomerRaw] =useCheckoutState<CreditCustomer|null>(checkoutGeneration, null);
   const [creditDialogMessage, setCreditDialogMessage] = useState("");
   const [menuOpen, setMenuOpen] = useState(() =>
     window.matchMedia("(min-width: 1024px)").matches,
@@ -400,14 +422,23 @@ const [loggedIn, setLoggedIn] = useState(
   }, []);
 
   const [showTender, setShowTender] = useState(false);
-  const [amountReceived, setAmountReceived] = useState("");
-  const [currencyConfig, setCurrencyConfig] = useState<PosCurrencyConfig | null>(null);
-  const [selectedPaymentCurrencyCode, setSelectedPaymentCurrencyCode] = useState("");
+  const [amountReceived, setAmountReceived, setAmountReceivedRaw] = useCheckoutState(checkoutGeneration, "");
+  const [currencyConfig, setCurrencyConfig] = useCheckoutState<PosCurrencyConfig | null>(checkoutGeneration, null);
+  const [selectedPaymentCurrencyCode, setSelectedPaymentCurrencyCode] = useCheckoutState(checkoutGeneration, "");
   const [currencyQuoteError, setCurrencyQuoteError] = useState("");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [receiptItems, setReceiptItems] = useState<CartItem[]>([]);
+  const [captureReceipt,setCaptureReceipt]=useState<{scope:SplitScope;snapshot:ReceiptSnapshot|null}|null>(null);
+  const [showSplitCheckout,setShowSplitCheckout]=useState(false);
+  const [pendingCaptureScope,setPendingCaptureScope]=useState<SplitScope|null>(null);
+  const [splitOnline,setSplitOnline]=useState(false);
+  const [splitCurrencies,setSplitCurrencies]=useCheckoutState<PosCurrencyConfig|null>(checkoutGeneration,null);
+  const [splitAvailability,setSplitAvailability]=useState<{key:string;posting_available:boolean;credit_available:boolean;reason:string|null}|null>(null);
+  const splitAvailabilityRef=useRef<typeof splitAvailability>(null);
+  const captureViews=useRef(new Map<string,CartView>());
+
   const [businessSettings, setBusinessSettings] =
-    useState<BusinessSettings | null>(null);
+    useCheckoutState<BusinessSettings | null>(checkoutGeneration, null);
   const [entitlementSnapshot, setEntitlementSnapshot] =
     useState<CachedEntitlementSnapshot | null>(null);
   const [entitlementVerificationMessage, setEntitlementVerificationMessage] =
@@ -442,7 +473,7 @@ const [loggedIn, setLoggedIn] = useState(
   const [printerRefreshSignal, setPrinterRefreshSignal] = useState(0);
 
   const [cashier, setCashier] =
-    useState<CashierSession | null>(null);
+    useCheckoutState<CashierSession | null>(checkoutGeneration, null);
   useEffect(() => {
     if (cashier && !canProcessSales(cashier.permissions) && activePosModule === "Sales") {
       setActivePosModule("Business Operations");
@@ -450,7 +481,7 @@ const [loggedIn, setLoggedIn] = useState(
       history.replaceState(null, "", url);
     }
   }, [cashier, activePosModule]);
-  const [currentShift, setCurrentShift] = useState<(ShiftRecord & { offline_shift_token?: string | null }) | null>(null);
+  const [currentShift, setCurrentShift] = useCheckoutState<(ShiftRecord & { offline_shift_token?: string | null }) | null>(checkoutGeneration, null);
   const [shiftLoading, setShiftLoading] = useState(false);
   const [shiftPromptDismissed, setShiftPromptDismissed] = useState(false);
   const [cashierPin, setCashierPin] = useState("");
@@ -1378,7 +1409,11 @@ const [loggedIn, setLoggedIn] = useState(
   async function printReceiptSnapshot(
     snapshot: ReceiptSnapshot,
     config: PrinterConfig = printerConfig,
+    current:()=>boolean=()=>true,
   ) {
+    const printScope=createPrintScope();
+    const isCurrent=()=>printScope.isCurrent()&&current();
+    if(!isCurrent())throw new Error('Original print identity changed; receipt is retained');
     const html = buildReceiptHtml(
       snapshot,
       config,
@@ -1392,7 +1427,9 @@ const [loggedIn, setLoggedIn] = useState(
       html,
       rawDataBase64,
       jobName: snapshot.receipt_number,
+      isCurrent,
     });
+    if(!isCurrent())throw new Error('Print identity changed; delivery is unconfirmed');
   }
 
   async function handlePrintShiftSummary(shift: ShiftRecord, authoritativeHtml?: string) {
@@ -1463,23 +1500,30 @@ const [loggedIn, setLoggedIn] = useState(
 
   async function archiveAndMaybePrintReceipt(
     snapshot: ReceiptSnapshot,
+    current:()=>boolean=()=>true,
   ) {
+    const printScope=createPrintScope(),isCurrent=()=>printScope.isCurrent()&&current();
+    if(!isCurrent())return;
     try {
       await archiveReceiptSnapshot(snapshot);
+      if(!isCurrent())return;
 
       // Printing runs after sale commit and cannot resubmit the sale. Offline
       // provisional receipts keep their existing path until server sync.
       if (snapshot.status !== "offline_pending") {
         if (await scheduleSalePrint(snapshot.company_id, snapshot.id)) return;
       }
+      if(!isCurrent())return;
 
       if (!printerConfig.enabled || !printerConfig.autoPrint) {
         return;
       }
 
-      await printReceiptSnapshot(snapshot);
+      await printReceiptSnapshot(snapshot,printerConfig,isCurrent);
+      if(!isCurrent())return;
       setPrinterNotice(`Printed ${snapshot.receipt_number}`);
     } catch (error) {
+      if(!isCurrent())return;
       setPrinterNotice(
         getApiErrorMessage(
           error,
@@ -1494,6 +1538,18 @@ const [loggedIn, setLoggedIn] = useState(
       return;
     }
 
+    if(captureReceipt){
+      const original=captureReceipt;
+      if(!original.snapshot){setPrinterNotice('Original split receipt snapshot is unavailable; no current-data replacement was created');return;}
+      const printScope=createPrintScope();
+      const current=()=>printScope.isCurrent()&&currentSplitScope(original.scope);
+      try{
+        if(!current())throw new Error('Original receipt register or identity changed');
+        await printReceiptSnapshot(original.snapshot,printerConfig,current);
+        if(current())setPrinterNotice(`Original ${original.snapshot.receipt_number} output requested; paper acceptance is separate`);
+      }catch(error){if(current())setPrinterNotice(getApiErrorMessage(error,'Original output unavailable; saved receipt remains unchanged'))}
+      return;
+    }
     const snapshot = buildReceiptSnapshot(
       receipt,
       receiptItems.map((item) => ({
@@ -2192,6 +2248,7 @@ const [loggedIn, setLoggedIn] = useState(
   }
 
   function switchCashier() {
+    checkoutGeneration.newCart();
     customerDisplay.clear();
     const revocation = requestPosLogout(api, false);
     invalidateOfflineLease();
@@ -2211,6 +2268,7 @@ const [loggedIn, setLoggedIn] = useState(
     setShowTender(false);
     setAmountReceived("");
     setReceipt(null);
+    setCaptureReceipt(null);
     setReceiptItems([]);
     setMessage("");
     nonCreditSaleIdentityRef.current = null;
@@ -2546,11 +2604,27 @@ const [loggedIn, setLoggedIn] = useState(
     }
   }
 
+  function resetOriginalCheckout(view:CartView,current:()=>boolean) {
+    if(!current()||!checkoutGeneration.isCurrent(view))return false;
+    checkoutGeneration.newCart();
+    const reserved=checkoutGeneration.reserveReset(checkoutGeneration.read(),current);
+    if(!reserved)return false;
+    setCartRaw(value=>reserved()?[]:value);
+    setSaleDiscountRaw(value=>reserved()?'0':value);
+    setDiscountAuthorizationTokenRaw(value=>reserved()?'':value);
+    setSelectedCreditCustomerRaw(value=>reserved()?null:value);
+    setPricingCustomerRaw(value=>reserved()?null:value);
+    setAmountReceivedRaw(value=>reserved()?'':value);
+    return true;
+  }
+
   async function submitSale(
     cashAmount?: string | number,
     creditCustomer?: CreditCustomer,
   ) {
     if (discountError) { setMessage(discountError); return; }
+    const originalCheckoutView=checkoutGeneration.read();
+    const originalCheckoutContext=createPrintScope();
     if (!cart.length || processing || saleSubmissionInFlightRef.current) {
       return;
     }
@@ -2721,6 +2795,7 @@ const [loggedIn, setLoggedIn] = useState(
     }
 
     const completeOfflineSale = async () => {
+      if(!originalCheckoutContext.isCurrent())throw new Error("Original checkout identity changed; queues were preserved");
       const shiftError = currentSaleShiftError(true);
       if (shiftError) throw new Error(shiftError);
       if (discountAuthorizationToken) {
@@ -2756,8 +2831,10 @@ const [loggedIn, setLoggedIn] = useState(
         exchange_rate_id: undefined,
         client_created_at: offlineClientCreatedAt,
       };
+      if(!originalCheckoutContext.isCurrent())throw new Error('Original checkout identity changed; nothing else was queued');
       await queueOfflineSale(queuedPayload);
-      nonCreditSaleIdentityRef.current = null;
+      if(!originalCheckoutContext.isCurrent())return;
+      if(nonCreditSaleIdentityRef.current?.clientSaleId===clientSaleId)nonCreditSaleIdentityRef.current=null;
 
       const rate = Math.max(0, configuredTaxRate);
       const offlineTaxAmount = productTaxRules
@@ -2844,14 +2921,11 @@ const [loggedIn, setLoggedIn] = useState(
 
       setReceiptItems(completedItems);
       setShowTender(false);
-      setCart([]);
-      setSaleDiscount("0");
-      setDiscountAuthorizationToken("");
-      approvalClientSaleIdRef.current = null;
-      setAmountReceived("");
+      const originalCartReset=resetOriginalCheckout(originalCheckoutView,originalCheckoutContext.isCurrent);
+      if(approvalClientSaleIdRef.current===clientSaleId)approvalClientSaleIdRef.current=null;
 
       setMessage(
-        "Sale completed offline — it will sync automatically when internet returns",
+        originalCartReset?"Sale completed offline — it will sync automatically when internet returns":"Original sale queued. The current cart changed and was preserved; review it before another payment.",
       );
 
       await archiveAndMaybePrintReceipt(
@@ -2867,10 +2941,13 @@ const [loggedIn, setLoggedIn] = useState(
             line_discount_amount: item.line_discount_amount,
           })),
         ),
+        originalCheckoutContext.isCurrent,
       );
     };
 
     const acceptOnlineSale = async (savedReceipt: Receipt) => {
+      if(!originalCheckoutContext.isCurrent())return;
+      setCaptureReceipt(null);
       const completedReceipt = paymentMethod === "credit" && creditCustomer
         ? {
             ...savedReceipt,
@@ -2888,12 +2965,9 @@ const [loggedIn, setLoggedIn] = useState(
       setReceiptItems(completedItems);
       setShowTender(false);
       setShowCreditSale(false);
-      setCart([]);
-      setSaleDiscount("0");
-      setDiscountAuthorizationToken("");
-      approvalClientSaleIdRef.current = null;
-      setAmountReceived("");
-      setMessage("Sale completed successfully");
+      const originalCartReset=resetOriginalCheckout(originalCheckoutView,originalCheckoutContext.isCurrent);
+      if(approvalClientSaleIdRef.current===clientSaleId)approvalClientSaleIdRef.current=null;
+      setMessage(originalCartReset?"Sale completed successfully":"Original sale confirmed. The current cart changed and was preserved; review it before another payment.");
 
       await archiveAndMaybePrintReceipt(
         buildReceiptSnapshot(
@@ -2908,11 +2982,14 @@ const [loggedIn, setLoggedIn] = useState(
             line_discount_amount: item.line_discount_amount,
           })),
         ),
+        originalCheckoutContext.isCurrent,
       );
 
-      await loadProducts(companyId, branchId || undefined);
-      creditClientSaleIdRef.current = null;
-      nonCreditSaleIdentityRef.current = null;
+      if(originalCheckoutContext.isCurrent())await loadProducts(companyId, branchId || undefined,originalCheckoutContext.isCurrent);
+      if(originalCheckoutContext.isCurrent()){
+        if(creditClientSaleIdRef.current===clientSaleId)creditClientSaleIdRef.current=null;
+        if(nonCreditSaleIdentityRef.current?.clientSaleId===clientSaleId)nonCreditSaleIdentityRef.current=null;
+      }
     };
 
     // Validation above may return without posting. Acquire only where the
@@ -2925,6 +3002,9 @@ const [loggedIn, setLoggedIn] = useState(
     setCreditDialogMessage("");
     let savedOnlineReceipt: Receipt | null = null;
     try {
+      // Recovery-only integration: legacy admission/offline authorization keeps
+      // its existing server/queue contract. New split posting remains disabled.
+      if(!originalCheckoutContext.isCurrent()||!checkoutGeneration.isCurrent(originalCheckoutView))throw new Error('Cart, customer, shift or identity changed before checkout; review the original input');
       try {
         const response =
           await api.post("/sales", payload);
@@ -2984,6 +3064,7 @@ const [loggedIn, setLoggedIn] = useState(
         await acceptOnlineSale(savedOnlineReceipt);
       }
     } catch (error: any) {
+      if(!originalCheckoutContext.isCurrent())return;
       const failureMessage = getApiErrorMessage(error, "Sale failed");
       if (error?.response?.status === 403 && discountAuthorizationToken) setDiscountAuthorizationToken("");
       if (paymentMethod === "credit") {
@@ -3002,7 +3083,9 @@ const [loggedIn, setLoggedIn] = useState(
   }
 
   function newSale() {
+    checkoutGeneration.newCart();
     setReceipt(null);
+    setCaptureReceipt(null);
     setReceiptItems([]);
     setPaymentMethod("cash");
     setSelectedCreditCustomer(null);
@@ -3060,6 +3143,7 @@ const [loggedIn, setLoggedIn] = useState(
   }
 
   function logout() {
+    checkoutGeneration.newCart();
     customerDisplay.clear();
     const revocation = requestPosLogout(api, true);
     invalidateOfflineLease();
@@ -3082,6 +3166,7 @@ const [loggedIn, setLoggedIn] = useState(
     setManagerApproval(null);
     approvalClientSaleIdRef.current = null;
     setReceipt(null);
+    setCaptureReceipt(null);
     setReceiptItems([]);
     setBusinessSettings(null);
     setCompanyId("");
@@ -3378,6 +3463,122 @@ const [loggedIn, setLoggedIn] = useState(
       window.clearInterval(intervalId);
     };
   }, [loggedIn, companyId, terminalReady, cashier]);
+
+  // Original C10 admission is a finite CODE gate, separate from server test mode.
+  // The approved legacy-unknown contract has no authoritative cancellation proof
+  // yet. Never make new split POST available by changing APP_ENV/client flags.
+  const newSplitPostingQualified=false;
+  const [splitRefresh,setSplitRefresh]=useState(0);
+  const splitStore=useMemo(()=>new SplitCaptureStore(),[]);
+  const splitContextGeneration=useRef(0);
+  const splitContextRef=useRef<{scope:SplitScope;key:string;generation:number;guard:ReturnType<typeof createPrintScope>}|null>(null);
+  const splitDevice=localStorage.getItem('device_id')||'',splitRevision=Number(localStorage.getItem('device_assignment_revision'));
+  let desiredSplitScope:SplitScope|null=null;
+  try{
+    if(loggedIn&&terminalReady&&cashier&&canProcessSales(cashier.permissions)
+      &&localStorage.getItem('company_id')===companyId&&localStorage.getItem('employee_id')===cashier.id&&localStorage.getItem('branch_id')===branchId){
+      const value:SplitScope={company:companyId,actorType:'employee',actorId:cashier.id,branch:branchId,device:splitDevice,revision:splitRevision};
+      splitScopeKey(value);desiredSplitScope=value;
+    }
+  }catch{/* Invalid current scope cannot create or recover another register. */}
+  const desiredSplitKey=desiredSplitScope?splitScopeKey(desiredSplitScope):'';
+  if(!desiredSplitScope)splitContextRef.current=null;
+  else if(splitContextRef.current?.key!==desiredSplitKey||!splitContextRef.current.guard.isCurrent()){
+    splitContextRef.current={scope:desiredSplitScope,key:desiredSplitKey,generation:++splitContextGeneration.current,guard:createPrintScope()};
+  }
+  const splitContext=splitContextRef.current;
+  function currentSplitScope(original:SplitScope){
+    return Boolean(captureMounted.current&&splitContext&&splitContext.guard.isCurrent()
+      &&splitScopeKey(original)===splitContext.key
+      &&localStorage.getItem('company_id')===original.company
+      &&localStorage.getItem('employee_id')===original.actorId
+      &&localStorage.getItem('branch_id')===original.branch
+      &&localStorage.getItem('device_id')===original.device
+      &&Number(localStorage.getItem('device_assignment_revision'))===original.revision);
+  }
+  const splitContextNumber=splitContext?.generation||0;
+  useEffect(()=>{
+    const changed=()=>{checkoutGeneration.changed();setSplitRefresh(value=>value+1)};
+    window.addEventListener('online',changed);window.addEventListener('offline',changed);window.addEventListener('storage',changed);
+    return()=>{window.removeEventListener('online',changed);window.removeEventListener('offline',changed);window.removeEventListener('storage',changed)};
+  },[checkoutGeneration]);
+  useEffect(()=>{
+    let retired=false;splitAvailabilityRef.current=null;setSplitAvailability(null);setSplitOnline(false);setPendingCaptureScope(null);
+    const context=splitContext;
+    if(!context)return;
+    const current=()=>!retired&&currentSplitScope(context.scope);
+    void (async()=>{
+      try{
+        const online=await isDeviceOnline();if(!current())return;setSplitOnline(online);if(!online)return;
+        const {data}=await api.get('/sales/v2/split/capture/availability/'+context.scope.company,{params:{branch_id:context.scope.branch,device_id:context.scope.device,assignment_revision:context.scope.revision}});
+        if(!current())return;
+        if(data.contract_version!=='split-capture-availability-v1'||data.company_id!==context.scope.company||data.branch_id!==context.scope.branch||data.device_id!==context.scope.device||data.assignment_revision!==context.scope.revision||data.release_enabled!==false||typeof data.posting_available!=='boolean'||typeof data.credit_available!=='boolean')throw new Error('Original split availability scope differs');
+        const result={key:context.key,posting_available:data.posting_available,credit_available:data.credit_available,reason:typeof data.reason==='string'?data.reason:null};
+        splitAvailabilityRef.current=result;setSplitAvailability(result);
+      }catch{if(current()){splitAvailabilityRef.current=null;setSplitAvailability(null)}}
+    })();
+    return()=>{retired=true};
+  },[splitContextNumber,splitRefresh,currentShift?.id,currentShift?.status]);
+  const splitCheckoutGate=useMemo(()=>{
+    const context=splitContext;if(!context)return null;
+    return createCheckoutGate({scope:context.scope,current:()=>currentSplitScope(context.scope),reader:splitStore,
+      lock:navigator.locks?browserCheckoutLock:null,
+      postingPolicy:()=>{const policy=splitAvailabilityRef.current;return policy?.key===context.key?policy.posting_available:null},
+      authorizeNewSplit:async()=>{throw new Error('New split checkout is unavailable pending original legacy outcome qualification; requests were preserved')},
+    });
+  },[splitContextNumber,splitStore]);
+  const splitCustomer=selectedCreditCustomer||pricingCustomer;
+  const splitBase=splitCurrencies?.currencies.find(value=>value.is_base);
+  const draftView=checkoutGeneration.read();
+  const splitDraft:CheckoutDraft|null=splitContext&&splitCurrencies&&splitBase?{
+    scope:splitContext.scope,cart_instance:draftView.cart_instance,view_revision:draftView.view_revision,
+    items:discounted.items,
+    customer:splitCustomer?{id:splitCustomer.id,name:splitCustomer.name,price_level_name:splitCustomer.price_level_name}:null,
+    shift:currentShift?{id:currentShift.id,status:currentShift.status}:null,
+    discount_amount:discounted.discount_amount,sale_discount_amount:discounted.sale_discount_amount,
+    tax:{name:taxName,rate:String(businessSettings?.tax_rate||'0'),inclusive:taxInclusive},
+    currency:{version:splitCurrencies.version,base_code:splitCurrencies.base_currency_code,base_places:splitBase.decimal_places},
+    source_kind:'cart',manager_approval_active:Boolean(managerApproval||discountAuthorizationToken||approvalClientSaleIdRef.current),
+    legacy_request_unresolved:Boolean(nonCreditSaleIdentityRef.current||creditClientSaleIdRef.current),
+  }:null;
+  const splitCart=useSplitCheckoutCart(splitDraft,()=>checkoutGeneration.read());
+  if(splitCart.ready&&/^[a-f0-9]{64}$/.test(splitCart.cartKey)){
+    captureViews.current.set(splitCart.cartKey,draftView);
+    if(captureViews.current.size>100)captureViews.current.delete(captureViews.current.keys().next().value!);
+  }
+  async function openSplitCheckout(){
+    setShowSplitCheckout(true);const context=splitContext;if(!context||!currentSplitScope(context.scope))return;
+    try{
+      if(!(await isDeviceOnline())||!currentSplitScope(context.scope))return;
+      const {data}=await api.get('/currencies/'+context.scope.company+'/pos-config');if(!currentSplitScope(context.scope))return;
+      if(data.company_id!==context.scope.company||!data.base_currency_code||!Array.isArray(data.currencies))throw new Error('Original currency configuration is unavailable');
+      setSplitCurrencies(data as PosCurrencyConfig);setSplitRefresh(value=>value+1);
+    }catch(error){if(currentSplitScope(context.scope))setMessage(getApiErrorMessage(error,'Split currency review is unavailable; original requests were preserved'))}
+  }
+  function reviewPendingCaptureScope(original:SplitScope){
+    const context=splitContext;if(!context||!currentSplitScope(context.scope)||original.company!==context.scope.company||original.actorType!==context.scope.actorType||original.actorId!==context.scope.actorId)return;
+    setPendingCaptureScope({...original});
+  }
+  async function showOriginalCapture(result:Record<string,any>,originalCartKey:string|null,cartStillOriginal=false){
+    const context=splitContext;if(!context||!currentSplitScope(context.scope))return;
+    const printScope=createPrintScope(),current=()=>printScope.isCurrent()&&currentSplitScope(context.scope);
+    try{
+      const snapshot=captureReceiptSnapshot(result,context.scope);if(!current())return;
+      // Receipt display/archive is independent of permission to clear this cart.
+      setCaptureReceipt({scope:{...context.scope},snapshot});setReceipt(result.sale as Receipt);setReceiptItems([]);
+      if(!snapshot){setPrinterNotice('This original capture has no saved receipt snapshot. No current-data replacement was created');return;}
+      await archiveReceiptSnapshot(snapshot);if(!current())return;
+      const originalView=originalCartKey?captureViews.current.get(originalCartKey):null;
+      if(cartStillOriginal&&originalCartKey&&originalView&&mayClearOriginalCart(originalCartKey,splitCart.currentCartKey(),current())){
+        resetOriginalCheckout(originalView,current);
+      }
+      // Merely opening archived evidence never prints. New automatic output also
+      // needs the separately qualified immutable original-job source adapter;
+      // do not rebuild a generic current receipt or fabricate delivery success.
+      setPrinterNotice(printerConfig.autoPrint?'Original saved receipt archived. Automatic split output is unavailable; use explicit original receipt output after review.':'Original saved receipt archived. Recorded allocations do not confirm provider payment');
+    }catch(error){if(current())setPrinterNotice(getApiErrorMessage(error,'Original receipt/output unavailable; durable capture evidence remains retained'))}
+  }
+
 
   const sellingCacheIdentity=JSON.stringify([cashier?.id||'',localStorage.getItem('device_id')||'',localStorage.getItem('device_assignment_revision')||'']);
   const sellingIdentity=JSON.stringify([sellingCacheIdentity,authenticationRevision]);
@@ -4217,6 +4418,37 @@ const [loggedIn, setLoggedIn] = useState(
           ))}
         </div>
 
+        <button type="button" style={secondaryButton} disabled={processing||!splitContext||!currentSplitScope(splitContext.scope)} onClick={()=>void openSplitCheckout()}>
+          Split receipts & retained requests
+        </button>
+        {showSplitCheckout&&splitContext&&currentSplitScope(splitContext.scope)&&<section aria-label="Original split checkout recovery">
+          <p>New split checkout is unavailable. Original receipts and retained requests remain recoverable with current authorization.</p>
+          {splitAvailability?.reason&&<p>{splitAvailability.reason}</p>}
+          {newSplitPostingQualified&&splitCart.error&&<p>{splitCart.error}</p>}
+          <SplitCapturePanel key={'split-capture:'+splitContext.generation}
+            scope={splitContext.scope} cartKey={splitCart.cartKey} currentCartKey={splitCart.currentCartKey}
+            cart={splitCart.cart} currencyConfigVersion={splitCurrencies?.version||0}
+            baseCode={splitCurrencies?.base_currency_code||''}
+            cashCodes={(splitCurrencies?.currencies||[]).filter(value=>value.active&&value.cash_accepted&&Number.isInteger(value.decimal_places)&&value.decimal_places>=0&&value.decimal_places<=4&&(value.is_base||splitCurrencies?.multi_currency_enabled)).map(value=>value.code)}
+            available={newSplitPostingQualified&&splitCart.ready&&splitAvailability?.key===splitContext.key&&splitAvailability.posting_available===true}
+            creditAvailable={splitAvailability?.key===splitContext.key&&splitAvailability.credit_available===true}
+            sharedCheckout={operation=>{if(!splitCheckoutGate)throw new Error('Original current checkout scope is unavailable');return splitCheckoutGate.newSplit(operation)}}
+            unavailableReason="New split checkout is unavailable. Original requests and receipts remain retained."
+            online={splitOnline} current={()=>currentSplitScope(splitContext.scope)} client={api}
+            onReviewPendingScope={reviewPendingCaptureScope}
+            onCommitted={(result,key,original)=>{void showOriginalCapture(result,key,original)}}/>
+          <ArchivedCaptureReceipts key={'split-archive:'+splitContext.generation} scope={splitContext.scope} client={api}
+            current={()=>currentSplitScope(splitContext.scope)} online={splitOnline}
+            onReviewPendingScope={reviewPendingCaptureScope}
+            onReceipt={(_snapshot,originalBytes)=>{void showOriginalCapture(JSON.parse(originalBytes),null,false)}}/>
+          {pendingCaptureScope&&pendingCaptureScope.company===splitContext.scope.company&&pendingCaptureScope.actorId===splitContext.scope.actorId&&<aside aria-label="Original register evidence review">
+            <p>Original register {pendingCaptureScope.device}, assignment {pendingCaptureScope.revision}. Current assignment must authorize original recovery. Selecting this evidence never changes or restores a register assignment.</p>
+            <p>If the original assignment is no longer authorized, retain the request for business-owner review. It cannot be cleared or recreated here.</p>
+            <button type="button" style={secondaryButton} onClick={openBackoffice}>Open Backoffice securely for review</button>
+          </aside>}
+          <button type="button" style={secondaryButton} onClick={()=>setShowSplitCheckout(false)}>Close split recovery</button>
+        </section>}
+
         <button
           style={primaryButton}
           onClick={() => void startPayment()}
@@ -4536,7 +4768,7 @@ const [loggedIn, setLoggedIn] = useState(
         </div>
       )}
 
-      {receipt && (
+      {receipt && (!captureReceipt||currentSplitScope(captureReceipt.scope)) && (
         <div style={overlay}>
           <div style={modalCard}>
             <div style={successMark}>✓</div>
@@ -4549,6 +4781,17 @@ const [loggedIn, setLoggedIn] = useState(
             </p>
 
             <div style={receiptSummary}>
+              {captureReceipt?<>
+                {!captureReceipt.snapshot?<p>Original saved receipt amounts unavailable; no current values were substituted.</p>:<dl aria-label="Original saved split receipt totals">
+                  <dt>Recorded total</dt><dd>{captureReceipt.snapshot.total_amount} {captureReceipt.snapshot.base_currency_code}</dd>
+                  <dt>Recorded tax</dt><dd>{captureReceipt.snapshot.tax_amount??'Not separately retained'} {captureReceipt.snapshot.base_currency_code}</dd>
+                  <dt>Original amount received in base currency</dt><dd>{captureReceipt.snapshot.amount_received} {captureReceipt.snapshot.base_currency_code}</dd>
+                  <dt>Original cash change in base currency</dt><dd>{captureReceipt.snapshot.change_due} {captureReceipt.snapshot.base_currency_code}</dd>
+                  <dt>Original combined discount</dt><dd>{captureReceipt.snapshot.discount_amount??'Not separately retained'}</dd>
+                  <dt>Original sale-wide discount</dt><dd>{captureReceipt.snapshot.sale_discount_amount??'Not separately retained'}</dd>
+                  <dt>Original customer</dt><dd>{captureReceipt.snapshot.customer_name??'Not separately retained'}</dd>
+                </dl>}
+              </>:<>
               {receipt.discount_amount && Number(receipt.discount_amount) > 0 && (
                 <div>
                   <span>
@@ -4609,12 +4852,21 @@ const [loggedIn, setLoggedIn] = useState(
                   </div>
                 </>
               )}
+              </>}
             </div>
 
+            {captureReceipt&&<section aria-label="Original saved split receipt">
+              {!captureReceipt.snapshot?<p>Original saved receipt snapshot unavailable. Historical evidence was not replaced.</p>:<>
+                <p>Original saved receipt; no current refund budget or provider confirmation.</p>
+                <p>{captureReceipt.snapshot.business_name} · {captureReceipt.snapshot.receipt_number} · {captureReceipt.snapshot.total_amount} {captureReceipt.snapshot.base_currency_code}</p>
+                <ul>{captureReceipt.snapshot.items.map((item,index)=><li key={index}>{item.name} · {String(item.quantity)} {item.selling_unit} · {item.line_total}</li>)}</ul>
+                <AllocationDetails accounting={captureReceipt.snapshot.split_accounting} total={captureReceipt.snapshot.total_amount} method="split"/>
+              </>}
+            </section>}
             <FiscalSaleStatus key={`fiscal-${receipt.id}`} companyId={companyId} saleId={receipt.id}/>
             {cashier?.permissions?.tips_collect && <TipPaymentPanel key={receipt.id} api={api} companyId={companyId} saleId={receipt.id}/>}
-            <button style={primaryButton} onClick={printReceipt}>
-              Print Receipt
+            <button style={primaryButton} onClick={printReceipt} disabled={Boolean(captureReceipt&&!captureReceipt.snapshot)}>
+              {captureReceipt?'Print original saved receipt':'Print Receipt'}
             </button>
 
             <button style={secondaryButton} onClick={newSale}>

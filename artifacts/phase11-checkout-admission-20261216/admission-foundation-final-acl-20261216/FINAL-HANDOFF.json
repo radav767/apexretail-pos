@@ -1,0 +1,15 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "files": {
+    "root-source.json": "1199800e41ba6b19ee94591d6404311a3fb9ed89be1c2b5de40b209d8d9d7835",
+    "qualify-final-acl.py": "cf82b86bcf6e070bd394dd6f9d3beeaf4361538f6f6cb53b6c0c4b95503922a3",
+    "COMMANDS.md": "56dd4813ade2a0165e08a86274eb821aac653b3136b63b9d4d032e440d240839",
+    "HANDOFF.json": "2eea8be631f5baf673d99f4ac08a2b62a3a227899d5a092278a68e2353f32240",
+    "proposal/backend/migrations/versions/p11ax_checkout_admission.py": "6b6c0a6c33cfe79ffcdf4386b1a701118855b71e6dd1c7aaef81fc41782ea280",
+    "proposal/backend/app/models/checkout_admission.py": "b54b11393a32d76abb9b147f7b2a20b2e600b488d48ebca36d6a39782969641c",
+    "proposal/backend/app/sales/checkout_admission_schema.py": "b9c92f37eb1f34b22dd9370c35962534abca459133ded0b011a701984ea1f235",
+    "proposal/backend/app/sales/checkout_admission.py": "950f815fdcf17222e20e91f37b2a7c4306dca7d94e842d5bb32ee5e1421c8d97",
+    "proposal/backend/tests/test_phase11_checkout_admission_foundation.py": "d008aed0f1eba0e3cbb05c110bd0ea7c22e70b17b56512b0371ece50348e5521"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "synthetic_only": true,
+  "browser": "chromium",
+  "run": "2964d26e425d",
+  "exit_code": 1,
+  "build_receipt_sha256": "84388f1d5ad83623f792004a2fcc989423c7449a24989d515e12c0c8ab6d5241",
+  "schema_head": "p11aw_split_capture_receipt",
+  "backend_manifest_sha256": "ce846971a48d6bf71d6fd21961fac92012d5a144e33797431f8bdf7846b183fa",
+  "script_sha256": "4557726f71b818538e9b552de4c0c55d0392192d5e7dbb11ee747f26c90edcbe",
+  "protected_diagnostics": "/tmp/phase11-capture-read-private-fraia0gx",
+  "application_optional_modes_disabled": true,
+  "synthetic_seed_split_mode": "test",
+  "UI_write_acceptance": false,
+  "production_changed": false
+}

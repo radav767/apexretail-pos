@@ -1,0 +1,12 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "previous_revision_preserved": "/tmp/apexpos-phase11-programme-split-ui/artifacts/phase11-split-capture-20261206/admission-foundation-20261216",
+  "original_AW_browser_database_touched": false,
+  "files": {
+    "qualify-sibling.py": "feafde5f2934b6460f685d5aa97c7e1c36feb3bc773b9fa5f34bb32d419be43c",
+    "root-source.json": "1199800e41ba6b19ee94591d6404311a3fb9ed89be1c2b5de40b209d8d9d7835",
+    "SIBLING-QUALIFICATION.md": "3c925f161f6c297ad46cc3135a845f76ec904e160e5434c2ed8c05bb30949742",
+    "HANDOFF.json": "fbcf99e48b0b3058e217e4a04a05250f7064d3ece0dcd8f71f792889652f0f6b"
+  }
+}

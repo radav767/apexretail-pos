@@ -1,0 +1,22 @@
+{
+  "files": {
+    "pos-web/src/App.tsx": "3f7b691f3fde38fc816727e21771ccdd839095b8b1e3e451771b9a95a41d6931",
+    "pos-web/src/splitCapture/SplitReviewSummary.tsx": "b35bef2282b30e916bbac8de83b8ecb99d2076d01ebee02dc794c05b1dd5145f",
+    "pos-web/src/splitCapture/checkoutBridge.ts": "326d4c0a8e4f829846a49907d52a82b14739c5c73ddf4f15814be69d5fd08d0c",
+    "pos-web/src/splitCapture/controller.ts": "2307e3b23a60aa52bee1c0382fb307f6fb984ad3618d237050089083afbe5842",
+    "pos-web/src/splitCapture/cartGeneration.ts": "63faa9b04f5beb66beea84c2fe8e904d0de6e2b9334ad11bc9909c2e2f336923",
+    "pos-web/src/splitCapture/SplitCapturePanel.tsx": "393bc24900d58a1405cc4f8f9662031fecb0be50d8e3659f3f45c4ce84deb515",
+    "pos-web/src/splitCapture/store.ts": "90c282c45aa4a5c35fb80bd7ad591bfdc369d5082f70a3c3008a8dff42ffac88",
+    "pos-web/src/splitCapture/protocol.ts": "a79cc379a8ee535058db2fcb6a5f3c0a0640181f0b7321e800f1ff02b7163454",
+    "pos-web/src/splitCapture/useSplitCheckoutCart.ts": "a10b410e721d4065005ac4400e824427075d049b6886f8f5c3f542a1787c3b90",
+    "pos-web/src/splitCapture/archivedCaptureStore.ts": "2a7940cf6192f3d8b21668f8261aa0194301a676f6d3d46de6bef14f00a7a684",
+    "pos-web/src/splitCapture/archivedCaptureController.ts": "0abf9f7872b5e233fff248d4d7f8e04c8eb2997b62d2e651bb89aa7df25baa51",
+    "pos-web/src/splitCapture/ArchivedCaptureReceipts.tsx": "77e6d20f54f1e424df4ccc8164feefab67e192650a21f7a0911ecd6606a4cc56",
+    "pos-web/src/splitCapture/captureReceipt.ts": "d3f0c206b8ae3252fbbb10ff1667dc2bdbec791e58715729e0c3adb760140d53"
+  },
+  "proposal_sha256": "98fe3e836c8cad1df58d8a5a33169189aae8a34596ac95ce7fad494160c4214a",
+  "archive_manifest_sha256": "7f8d4f578da5d40c6d54d9cf48f91e47f3007e47e33925605afa35290fa0c7d4",
+  "new_split_posting_enabled": false,
+  "first_party_acceptance": false,
+  "production_changed": false
+}

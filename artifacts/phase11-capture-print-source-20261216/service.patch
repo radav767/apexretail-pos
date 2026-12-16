@@ -1,0 +1,16 @@
+--- a/backend/app/printing/service.py
++++ b/backend/app/printing/service.py
+@@ -210,7 +210,13 @@
+                     "unit_price": str(i.unit_price), "line_total": str(i.line_total),
+                     "line_discount_amount": str(i.line_discount_amount) if i.line_discount_amount is not None else None,
+                     "notes": data.item_notes.get(i.id, "")[:500]} for i in items]}
++            frozen_capture = None
+             if data.kind == "receipt":
++                from app.printing.capture_receipt_source import captured_receipt_payload
++                frozen_capture = await captured_receipt_payload(self.db, sale, reprint=data.reprint)
++            if frozen_capture is not None:
++                payload = frozen_capture
++            elif data.kind == "receipt":
+                 # Reuse authoritative receipt snapshot, never calculate money here.
+                 from app.models import Company
+                 company = await self.db.get(Company, sale.company_id)

@@ -1,0 +1,19 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: /employees/e34b6206-b4d8-48db-a191-87a4fa2b16dc status
+
+401 !== 200
+
+    at request (file:///tmp/apexpos-phase11/artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs:17:297)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///tmp/apexpos-phase11/artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs:57:368 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 401,
+  expected: 200,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

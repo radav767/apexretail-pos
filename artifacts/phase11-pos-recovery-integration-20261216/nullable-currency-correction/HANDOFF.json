@@ -1,0 +1,10 @@
+{
+  "proposal_only": true,
+  "base_adapter_sha256": "d3f0c206b8ae3252fbbb10ff1667dc2bdbec791e58715729e0c3adb760140d53",
+  "root_target": "pos-web/src/splitCapture/captureReceipt.ts",
+  "cause": "Native split service explicitly stores payment_currency_code=None; ReceiptSnapshot type permits null. Adapter wrongly required string. Preserve original null, never infer scalar from tender legs.",
+  "files": {
+    "captureReceipt.ts": "bfb667b68b4d99d1f1198d2026fa577e7afc075c78e782efeca8c6dc3c4af082",
+    "adapter.test.mjs": "395d98fdcab67426e9200ec32ed6ae0a6c9d6d7cea510fd5325dcaa64a55dab5"
+  }
+}

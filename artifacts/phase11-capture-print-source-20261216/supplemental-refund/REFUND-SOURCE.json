@@ -1,0 +1,9 @@
+{
+  "synthetic_only": true,
+  "qualified_source": "/tmp/apex-phase11-capture-print-source-htdz4k5x",
+  "source_binding_sha256": "5d07539106d15545c6f31b5542c93a4ee74c25e1736bf727059c5a2f5c29b76c",
+  "fixture_sha256": "5d3d9dcbdbc11b391c1ad985e332f68815c5adbeab6b37a8bebb51b24459705d",
+  "runner_sha256": "5774a646fe8624a1bccf3b1674cd800d377f1098707a6ef1ef2200f4f8fdff0e",
+  "schema_changed": false,
+  "one_supplemental_case_only": true
+}

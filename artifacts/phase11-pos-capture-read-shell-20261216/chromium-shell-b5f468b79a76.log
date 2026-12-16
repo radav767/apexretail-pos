@@ -1,0 +1,135 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Recovering old command must preserve newer cart
++ actual - expected ... Lines skipped
+
+  'Current Sale\n' +
+    'Customer pricing\n' +
+...
+    'SPLIT\n' +
+    'Split receipts & retained requests\n' +
++   '\n' +
++   'New split checkout is unavailable. Original receipts and retained requests remain recoverable with current authorization.\n' +
++   '\n' +
++   'Split checkout is not release-enabled; original recovery remains available\n' +
++   '\n' +
++   'Split checkout\n' +
++   '\n' +
++   'One online sale with cash and optional unpaid base-currency credit. Applied amounts, original cash change and debt stay separate. Card, mobile, offline and unsupported combinations are unavailable.\n' +
++   '\n' +
++   'New split checkout is unavailable. Original requests and receipts remain retained.\n' +
++   '\n' +
++   'Original split sale recorded. Accounting entries do not confirm a provider payment.\n' +
++   '\n' +
++   'Identified payment allocations\n' +
++   'Payment 1 method\n' +
++   'Cash\n' +
++   'Unpaid customer credit\n' +
++   'Payment 1 currency\n' +
++   'USD\n' +
++   'Payment 1 applied original amountPayment 1 original cash tenderRemove payment 1\n' +
++   'Payment 2 method\n' +
++   'Cash\n' +
++   'Unpaid customer credit\n' +
++   'Payment 2 currency\n' +
++   'USD\n' +
++   'Payment 2 applied original amountPayment 2 original cash tenderRemove payment 2\n' +
++   'Add cash allocationReview one split sale\n' +
++   'Saved original split receipts\n' +
++   '\n' +
++   'No original receipt is retained in this page.\n' +
++   '\n' +
++   'Newest retained receiptsOlder retained receipts\n' +
++   'Close split recovery\n' +
+    'Complete Sale\n' +
+    'Clear Cart'
+    at file:///tmp/apexpos-phase11/artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs:50:376 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'Current Sale\n' +
+    'Customer pricing\n' +
+    'Retail / standard\n' +
+    'New customer\n' +
+    'Changed current catalog b5f468b79a76\n' +
+    '\n' +
+    '1 each x $99.00\n' +
+    '\n' +
+    'Item total: $99.00\n' +
+    '\n' +
+    '−\n' +
+    '1 each\n' +
+    '+\n' +
+    '×\n' +
+    'Sale discount\n' +
+    'Subtotal\n' +
+    '$99.00\n' +
+    'Total:\n' +
+    '$99.00\n' +
+    'CASH\n' +
+    'SPLIT\n' +
+    'Split receipts & retained requests\n' +
+    '\n' +
+    'New split checkout is unavailable. Original receipts and retained requests remain recoverable with current authorization.\n' +
+    '\n' +
+    'Split checkout is not release-enabled; original recovery remains available\n' +
+    '\n' +
+    'Split checkout\n' +
+    '\n' +
+    'One online sale with cash and optional unpaid base-currency credit. Applied amounts, original cash change and debt stay separate. Card, mobile, offline and unsupported combinations are unavailable.\n' +
+    '\n' +
+    'New split checkout is unavailable. Original requests and receipts remain retained.\n' +
+    '\n' +
+    'Original split sale recorded. Accounting entries do not confirm a provider payment.\n' +
+    '\n' +
+    'Identified payment allocations\n' +
+    'Payment 1 method\n' +
+    'Cash\n' +
+    'Unpaid customer credit\n' +
+    'Payment 1 currency\n' +
+    'USD\n' +
+    'Payment 1 applied original amountPayment 1 original cash tenderRemove payment 1\n' +
+    'Payment 2 method\n' +
+    'Cash\n' +
+    'Unpaid customer credit\n' +
+    'Payment 2 currency\n' +
+    'USD\n' +
+    'Payment 2 applied original amountPayment 2 original cash tenderRemove payment 2\n' +
+    'Add cash allocationReview one split sale\n' +
+    'Saved original split receipts\n' +
+    '\n' +
+    'No original receipt is retained in this page.\n' +
+    '\n' +
+    'Newest retained receiptsOlder retained receipts\n' +
+    'Close split recovery\n' +
+    'Complete Sale\n' +
+    'Clear Cart',
+  expected: 'Current Sale\n' +
+    'Customer pricing\n' +
+    'Retail / standard\n' +
+    'New customer\n' +
+    'Changed current catalog b5f468b79a76\n' +
+    '\n' +
+    '1 each x $99.00\n' +
+    '\n' +
+    'Item total: $99.00\n' +
+    '\n' +
+    '−\n' +
+    '1 each\n' +
+    '+\n' +
+    '×\n' +
+    'Sale discount\n' +
+    'Subtotal\n' +
+    '$99.00\n' +
+    'Total:\n' +
+    '$99.00\n' +
+    'CASH\n' +
+    'SPLIT\n' +
+    'Split receipts & retained requests\n' +
+    'Complete Sale\n' +
+    'Clear Cart',
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

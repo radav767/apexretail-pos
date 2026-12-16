@@ -1,0 +1,16 @@
+{
+  "contract_only": true,
+  "behavior_edits": false,
+  "root_baseline": "0aa72676e601c29b0c041bad4bb22d6136bc22f0",
+  "files": {
+    "LEGACY-ADMISSION-DECISION.md": "379e801414bf09dcd74a74ecf095d3b330902bca7b9d54ea4daa1f222716d48d",
+    "LEGACY-ADMISSION-INPUTS.json": "fac3dd5c01633f812d160c1a4f2653440a5f2168fd0ec94ca07269bfb8319908",
+    "LEGACY-ADMISSION-INPUTS-20261216.json": "91352729c350573753d1f6d140f9c67b8920dadb644aa075bcd4aa730684653e"
+  },
+  "implementation_accepted": false,
+  "posting_enabled": false,
+  "named_requirements": [
+    "A03 original transaction recovery",
+    "C10 cross-mode POS checkout ownership"
+  ]
+}

@@ -1,0 +1,256 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ AdmissionFoundationTests.test_independent_distinct_ids_contend_one_metadata_slot_without_domain_effects _
+
+self = <test_phase11_checkout_admission_foundation.AdmissionFoundationTests testMethod=test_independent_distinct_ids_contend_one_metadata_slot_without_domain_effects>
+
+    async def test_independent_distinct_ids_contend_one_metadata_slot_without_domain_effects(self):
+>       first=await self.data();second=first.model_copy(deep=True);second.native['client_sale_id']=str(uuid4());second.declared_financial_sha256=digest(canonical(second.native));await self.db.commit();ready=asyncio.Event();pids=[];count=0
+              ^^^^^^^^^^^^^^^^^
+
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:30: in data
+    return Admission(contract_version='checkout-admission-foundation-v1',company_id=self.c,branch_id=self.b,device_id=UUID(native['device_id']),assignment_revision=native['assignment_revision'],purpose='legacy-online-sale',declared_financial_sha256=digest(canonical(native)),native=native)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/checkout_admission_schema.py:24: in bounded
+    canonical(value)
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/split_capture_proof.py:8: in canonical
+    result=json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x7f166f841cd0>
+o = UUID('b8bcd3be-b442-4c53-b753-a7cf155cfeeb')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type UUID is not JSON serializable
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:180: TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_split_capture_saved_read.py:21> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.248 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_split_capture_saved_read.py:21> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.588 seconds
+_ AdmissionFoundationTests.test_strict_credentials_unknown_fields_native_fingerprint_and_rollback _
+
+self = <test_phase11_checkout_admission_foundation.AdmissionFoundationTests testMethod=test_strict_credentials_unknown_fields_native_fingerprint_and_rollback>
+
+    async def test_strict_credentials_unknown_fields_native_fingerprint_and_rollback(self):
+>       data=await self.data();raw=data.model_dump(mode='json')
+             ^^^^^^^^^^^^^^^^^
+
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:30: in data
+    return Admission(contract_version='checkout-admission-foundation-v1',company_id=self.c,branch_id=self.b,device_id=UUID(native['device_id']),assignment_revision=native['assignment_revision'],purpose='legacy-online-sale',declared_financial_sha256=digest(canonical(native)),native=native)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/checkout_admission_schema.py:24: in bounded
+    canonical(value)
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/split_capture_proof.py:8: in canonical
+    result=json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x7f166e4e98d0>
+o = UUID('b241b8ee-bcea-4d69-b439-30926187cdef')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type UUID is not JSON serializable
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:180: TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-9' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_split_capture_saved_read.py:21> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.250 seconds
+_ AdmissionFoundationTests.test_terminal_sql_null_forgery_mutation_delete_fail_and_scope_denied _
+
+self = <test_phase11_checkout_admission_foundation.AdmissionFoundationTests testMethod=test_terminal_sql_null_forgery_mutation_delete_fail_and_scope_denied>
+
+    async def test_terminal_sql_null_forgery_mutation_delete_fail_and_scope_denied(self):
+>       data=await self.data();actor=await self.actor(self.db);await subject.admit(self.db,actor,data);key=UUID(data.native['client_sale_id']);resolution=Resolve(contract_version='checkout-admission-resolution-foundation-v1',company_id=self.c,branch_id=self.b,device_id=data.device_id,assignment_revision=1,client_sale_id=key,declared_financial_sha256=data.declared_financial_sha256,action='abandon-metadata',reason='Explicit original metadata abandonment')
+             ^^^^^^^^^^^^^^^^^
+
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:30: in data
+    return Admission(contract_version='checkout-admission-foundation-v1',company_id=self.c,branch_id=self.b,device_id=UUID(native['device_id']),assignment_revision=native['assignment_revision'],purpose='legacy-online-sale',declared_financial_sha256=digest(canonical(native)),native=native)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/checkout_admission_schema.py:24: in bounded
+    canonical(value)
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/split_capture_proof.py:8: in canonical
+    result=json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x7f166e6bc050>
+o = UUID('28266a61-2fc2-4bf3-bc8f-be7b92c5e592')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type UUID is not JSON serializable
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:180: TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-17' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_split_capture_saved_read.py:21> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.239 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-19' coro=<AdmissionFoundationTests.test_terminal_sql_null_forgery_mutation_delete_fail_and_scope_denied() running at /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:69> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.231 seconds
+_ AdmissionFoundationTests.test_unregistered_main_and_real_metadata_API_exact_replay_scope_and_known_rejection _
+
+self = <test_phase11_checkout_admission_foundation.AdmissionFoundationTests testMethod=test_unregistered_main_and_real_metadata_API_exact_replay_scope_and_known_rejection>
+
+    async def test_unregistered_main_and_real_metadata_API_exact_replay_scope_and_known_rejection(self):
+>       data=await self.data();baseline=await self.counts()
+             ^^^^^^^^^^^^^^^^^
+
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py:30: in data
+    return Admission(contract_version='checkout-admission-foundation-v1',company_id=self.c,branch_id=self.b,device_id=UUID(native['device_id']),assignment_revision=native['assignment_revision'],purpose='legacy-online-sale',declared_financial_sha256=digest(canonical(native)),native=native)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/checkout_admission_schema.py:24: in bounded
+    canonical(value)
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/split_capture_proof.py:8: in canonical
+    result=json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x7f166e719990>
+o = UUID('09290fe9-89c2-4c09-a22d-ea52cdf144bf')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type UUID is not JSON serializable
+
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/json/encoder.py:180: TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-25' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_split_capture_saved_read.py:21> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.246 seconds
+=============================== warnings summary ===============================
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/core/config.py:25
+  /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-admission-ax-corrected-source-_idt9llb/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py::AdmissionFoundationTests::test_independent_distinct_ids_contend_one_metadata_slot_without_domain_effects
+FAILED apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py::AdmissionFoundationTests::test_strict_credentials_unknown_fields_native_fingerprint_and_rollback
+FAILED apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py::AdmissionFoundationTests::test_terminal_sql_null_forgery_mutation_delete_fail_and_scope_denied
+FAILED apex-phase11-admission-ax-corrected-source-_idt9llb/backend/tests/test_phase11_checkout_admission_foundation.py::AdmissionFoundationTests::test_unregistered_main_and_real_metadata_API_exact_replay_scope_and_known_rejection
+4 failed, 3 warnings in 8.49s

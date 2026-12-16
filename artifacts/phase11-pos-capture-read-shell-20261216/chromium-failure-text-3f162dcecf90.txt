@@ -1,0 +1,142 @@
+ApexPOS POS
+Retail Workspace
+S
+Synthetic recovery owner
+Owner
+Sales
+Business Operations
+Sales activity
+Transaction History
+Cancel / Void Sales
+Shift Management
+Z Reports
+Request recovery
+Stock lookup
+Device settings
+Open Backoffice
+Log out
+CHECKOUT
+Sales
+Main Shop · Main Branch
+Synthetic recovery owner
+Dec 16, 2026 · 04:56 PM
+Shift Open
+Switch cashier
+Log out
+This POS authorization key has changed or retired. Reconnect and reload the POS to renew access.
+Scan Barcode
+CH
+Changed current catalog 3f162dcecf90
+
+SKU: APR-C69B4B1E7D
+
+Stock: 99 each
+
+$99.00
+Current Sale
+Customer pricing
+Retail / standard
+New customer
+Changed current catalog 3f162dcecf90
+
+1 each x $99.00
+
+Item total: $99.00
+
+−
+1 each
++
+×
+Sale discount
+Subtotal
+$99.00
+Total:
+$99.00
+CASH
+SPLIT
+Split receipts & retained requests
+
+New split checkout is unavailable. Original receipts and retained requests remain recoverable with current authorization.
+
+Split checkout is not release-enabled; original recovery remains available
+
+Split checkout
+
+One online sale with cash and optional unpaid base-currency credit. Applied amounts, original cash change and debt stay separate. Card, mobile, offline and unsupported combinations are unavailable.
+
+New split checkout is unavailable. Original requests and receipts remain retained.
+
+Original split sale recorded. Accounting entries do not confirm a provider payment.
+
+Identified payment allocations
+Payment 1 method
+Cash
+Unpaid customer credit
+Payment 1 currency
+USD
+Payment 1 applied original amountPayment 1 original cash tenderRemove payment 1
+Payment 2 method
+Cash
+Unpaid customer credit
+Payment 2 currency
+USD
+Payment 2 applied original amountPayment 2 original cash tenderRemove payment 2
+Add cash allocationReview one split sale
+Saved original split receipts
+
+No original receipt is retained in this page.
+
+Newest retained receiptsOlder retained receipts
+Close split recovery
+Complete Sale
+Clear Cart
+
+✓
+Sale Completed
+
+Receipt APR-20261216-9534B0E0
+
+Recorded total
+12.00 USD
+Recorded tax
+0.00 USD
+Original amount received in base currency
+14.00 USD
+Original cash change in base currency
+2.00 USD
+Original combined discount
+0.00
+Original sale-wide discount
+0.00
+Original customer
+Not separately retained
+
+Original saved receipt; no current refund budget or provider confirmation.
+
+Synthetic recovery 24e0418f-4bcd-4f69-a0cb-b6e293997e3e · APR-20261216-9534B0E0 · 12.00 USD
+
+Original recovery product 7c9a3998-3404-4231-9a08-9db49a5ccecc · 1.000 each · 12.00
+Payment
+SPLIT
+Scope
+Recorded accounting only
+Cash payment
+4.00 USD
+Applied base
+4.00 USD
+Tendered
+4.00 USD
+Change
+0.00 USD
+Cash payment
+8.00 USD
+Applied base
+8.00 USD
+Tendered
+10.00 USD
+Change
+2.00 USD
+Record separate tip payment
+Print original saved receiptNew Sale
+
+Original saved receipt archived. Recorded allocations do not confirm provider payment

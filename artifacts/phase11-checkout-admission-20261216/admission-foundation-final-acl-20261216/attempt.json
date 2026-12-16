@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "started_UTC": "2026-12-16T18:09:38.708781+00:00",
+  "existing_database": "apex_phase11_release_capture_c8af00463c74",
+  "new_retained_database": "apexretail_phase7c_test_admission_ax_acl_20261216",
+  "private_diagnostics": "/tmp/apex-phase11-clean-capture-aw-m17naa3m",
+  "proposal_sha256": "2eea8be631f5baf673d99f4ac08a2b62a3a227899d5a092278a68e2353f32240",
+  "source": "/tmp/apex-phase11-admission-ax-source-yspyyoej",
+  "no_automatic_retry_restore_or_delete": true
+}

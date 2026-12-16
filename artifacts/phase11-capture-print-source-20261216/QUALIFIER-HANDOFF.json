@@ -1,0 +1,17 @@
+{
+  "proposal_only": true,
+  "runner": "qualify-source.py",
+  "runner_sha256": "8c81c621ed011979c7c9372f9239c30d1bfcecd79b7737be4c1c005c75d41a5a",
+  "source_proposal_handoff_sha256": "c010628c7292f38ead76e6402029040f522071bd8e888ecbecee572c9b923f17",
+  "commands": [
+    "python3 qualify-source.py prepare",
+    "python3 qualify-source.py tests"
+  ],
+  "executed": "Syntax compilation only; preparation/test actions not executed",
+  "four_new_cases_only": true,
+  "main_backend_copy": true,
+  "schema_expected": "p11aw_split_capture_receipt",
+  "pointer": "/tmp/phase11-capture-print-source-state.json",
+  "binding": "QUALIFICATION-SOURCE.json",
+  "no_start_stop_migrate_reset_restore_permissions": true
+}

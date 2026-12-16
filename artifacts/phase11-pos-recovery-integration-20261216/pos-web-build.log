@@ -1,0 +1,5 @@
+
+> pos-web@0.0.0 build
+> node scripts/build-production.mjs
+
+src/splitCapture/archivedCaptureStore.ts(18,14): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.

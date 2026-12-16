@@ -1,0 +1,10 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "baseline_shell_sha256": "8b2ba888411957c9fa9f3430aae28ccc90a2cc73885d53d4677dbb556671b1bf",
+  "root_target": "artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs",
+  "files": {
+    "shell.mjs": "f8becdc0218c3a6bd58ee304a9ec1ad2986ea7bf01de9e4fcfc0da76fdd72dcf"
+  },
+  "change": "Capture genuine auth/login token response in memory; assert original registration owner token401 after logout, use only fresh email-login token for later owner API calls. Preserve existing opaque revocation401, retained proof, exact rows/cart and menu logout selector. No authstorage injection or appchange."
+}

@@ -1,0 +1,25 @@
+{
+  "main_head": "2d42b6ca07e43bfaff2065c18ff948917a46a241",
+  "App_sha256": "50f2540448d69955ab9bd6e09550fab837cfafb3c7fcacae22a85adf47f1d1ff",
+  "panel_proposal_sha256": "cec75e405700a99e75ab47ccc6e77950c740aa0f95fc7883167657f010de0f8f",
+  "panel_files": {
+    "integration-proposal/SplitCapturePanel.tsx": "393bc24900d58a1405cc4f8f9662031fecb0be50d8e3659f3f45c4ce84deb515",
+    "integration-proposal/store.ts": "90c282c45aa4a5c35fb80bd7ad591bfdc369d5082f70a3c3008a8dff42ffac88",
+    "integration-proposal/panel-store.patch": "85acae7f412cb7a6aa597ccfda84cc559dbbc44ffb8c5e249944e6ab0dbeb5b7",
+    "integration-proposal/ROOT-WIRING.md": "e03c773ca25632b217c4ea6ddd6b5c94bec1a12c80e04910064b3fa6483b3f2f",
+    "qualify-panel-proposal.mjs": "135e8a364115e7afc259b73665f281bf7d6b479339105081469a2516fb983292",
+    "qualify-panel-discovery.mjs": "9319c4c1388e51c2061cfb0d2f4d29b9d2fd6f253059af5d789ed965398ee8ce"
+  },
+  "dedicated_module_sha256": {
+    "pos-web/src/splitCapture/SplitReviewSummary.tsx": "b35bef2282b30e916bbac8de83b8ecb99d2076d01ebee02dc794c05b1dd5145f",
+    "pos-web/src/splitCapture/checkoutBridge.ts": "326d4c0a8e4f829846a49907d52a82b14739c5c73ddf4f15814be69d5fd08d0c",
+    "pos-web/src/splitCapture/controller.ts": "2307e3b23a60aa52bee1c0382fb307f6fb984ad3618d237050089083afbe5842",
+    "pos-web/src/splitCapture/cartGeneration.ts": "63faa9b04f5beb66beea84c2fe8e904d0de6e2b9334ad11bc9909c2e2f336923",
+    "pos-web/src/splitCapture/SplitCapturePanel.tsx": "1315e9c7dffc80a249c5ad2464fea3ae4489a645627ef9de1f61e28642d51280",
+    "pos-web/src/splitCapture/store.ts": "8d8f811c9f7825c67586ee4e18021fc01e53f34e1265bc04d0431076374a2050",
+    "pos-web/src/splitCapture/protocol.ts": "a79cc379a8ee535058db2fcb6a5f3c0a0640181f0b7321e800f1ff02b7163454",
+    "pos-web/src/splitCapture/useSplitCheckoutCart.ts": "a10b410e721d4065005ac4400e824427075d049b6886f8f5c3f542a1787c3b90"
+  },
+  "root_App_unchanged": true,
+  "proposal_only": true
+}

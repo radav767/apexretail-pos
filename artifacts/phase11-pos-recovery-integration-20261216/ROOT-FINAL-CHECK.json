@@ -1,0 +1,13 @@
+{
+  "branch": "phase11/baseline-reconciliation",
+  "source_lead_head": "72f8a553fafd7a748558d6275e5889f0e19c173b",
+  "single_source_migration_head": "p11ax_checkout_admission",
+  "migration_revisions": 100,
+  "missing_parents": false,
+  "router_registered": false,
+  "qualified_runtime_files_match": true,
+  "changed_python_syntax_passed": true,
+  "normalized_App_emission_identical": true,
+  "new_split_UI_posting_enabled": false,
+  "production_changed": false
+}

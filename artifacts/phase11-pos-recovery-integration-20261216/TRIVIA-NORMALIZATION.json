@@ -1,0 +1,9 @@
+{
+  "before_sha256": "3f7b691f3fde38fc816727e21771ccdd839095b8b1e3e451771b9a95a41d6931",
+  "after_sha256": "3386c7788037e4690af8432f08aedf7c080508879447986b4bfc180bc59340b3",
+  "typescript": "6.0.3",
+  "emitted_JS_identical": true,
+  "emitted_JS_sha256": "ef86f9cd63be93eb033690c067d0e1010ba71cc6d962800b101dfb36d6025068",
+  "change": "Trailing whitespace only; original browser/build source preserved, not relabelled",
+  "new_build_or_browser_execution": false
+}

@@ -1,0 +1,36 @@
+{
+  "analysis_only": true,
+  "root_head": "0aa72676e601c29b0c041bad4bb22d6136bc22f0",
+  "files": {
+    "backend/app/auth/current_session.py": "c392e3fc3b6c243e9146c49777ce2d51a900e31424880dc66879b3d69cfbc579",
+    "backend/app/business_operations/quotation_revisions.py": "5378936b62e5fbf609167c6fe578e7d7427ea4b4e74972ff1de2f7d66cc57858",
+    "backend/app/business_operations/saved_pricing.py": "afd9b5ba37dec3f30e561254e1ca636f8340a3aba90264f06ff332c262d6b8b5",
+    "backend/app/business_operations/service.py": "1ad0fcf756141020f686c682b2a48a0e19aaddaa36ebb44313bd3a4e08438613",
+    "backend/app/credit/service.py": "cc4255350b775777663783ae5ad5c1130d54e4d039e492b07146394cc26f2e17",
+    "backend/app/financial_commands.py": "937ddd480d3cb429e6384c4d38582c6591998715397567e38cdab5b4c1a2152f",
+    "backend/app/financial_context.py": "4ad6d825155e24ae85bb2287ee84eb5d3b5ff3447a688c3ecd630c06437696a1",
+    "backend/app/models/workflow_cancellation.py": "f87056363f12646fe12b29e2ca126b90da1c9eaa79037441e528ad8d5c4b1ebc",
+    "backend/app/sales/collection_refunds.py": "ea617be9af91629459b12c850b4f397c7d667d64e10557902c3508146c633052",
+    "backend/app/sales/commands.py": "7ca8140e187f6524e048ca7564e94b56f104032595b3ae35220df488270dbc0f",
+    "backend/app/sales/refund_commands.py": "0a1c74685b279680c8657992f0850dad8c07e31bec0fd049e7e99e68f6173a24",
+    "backend/app/sales/repository.py": "15c49173b83f12e17eeae4d74f2335d48f3503dd899e8b5345bfb72a78a42873",
+    "backend/app/sales/router.py": "849c8085b7a6d950dca7eb82eb0e3142c439d4c42ff34ded0de4e2350716ee62",
+    "backend/app/sales/service.py": "93b050ef8a260cc48b59119e2236c25e5ed6ee432d4bbb147d94a3be4a5fed63",
+    "backend/app/sales/split.py": "c47398046913ea57fbecc0fd9d8241ff0d72ddf1cbb2a10a84c93f14e2f5c16c",
+    "backend/app/sales/split_capture.py": "4f75d5becc5c0b48727d2a197362bcff55db12ec1ea4c0c3be51e387e70f7715",
+    "backend/app/sales/split_capture_proof.py": "4c28cfd6035d17f5c65a98180144c307e1265d08d29cac65389e6dd21a25168d",
+    "backend/app/sales/split_capture_review.py": "5a8f4562686e9c3b118c17cea4698a627447181614715248805d5344f1df3388",
+    "backend/app/sales/split_collection_refunds.py": "c778888c4f1bf2b84b2a0dd309749490e87074007dd15eaa4bcb5ba0b31dc704",
+    "backend/app/shifts/commands.py": "b41a15f47ebefbf814459d749d65cdf1f3360351c402d594f2eb9ae633916654",
+    "backend/app/shifts/service.py": "62a7cddb6abca033f22496e38260539b607c1a9e921ce7e90df06ae1ecb3edd3",
+    "backend/app/subscriptions/write_policy.py": "12ee1151d40f34d424a4e92cabc707d001d4049722f607525aa04ebbe1c3d6f1",
+    "backend/app/workflows/core.py": "ba5ae7a452111f1c310bd7ea1af9da436b608d47769c8ce5c4d77ea1fc4a6053",
+    "backend/app/workflows/recovery.py": "352f29ef4bdf851c4ae50fc54e2f1e3244615d8f30a873196cdf93d69cb9d3b0",
+    "pos-web/src/App.tsx": "50f2540448d69955ab9bd6e09550fab837cfafb3c7fcacae22a85adf47f1d1ff"
+  },
+  "changed_since_prior_read": [],
+  "documents_contract": {
+    "path": "/tmp/apexpos-phase11-programme-docs/artifacts/phase11-pos-capture-proposal-20261214/LEGACY-INTERLOCK-CONTRACT.md",
+    "sha256": "1f4cab30bedd6187e6b0ee238fa8f8c7f1977ba651f909921118361ca05ef617"
+  }
+}

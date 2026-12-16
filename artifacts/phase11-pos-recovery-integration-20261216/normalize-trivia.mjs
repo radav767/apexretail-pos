@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+const require=createRequire(import.meta.url),ts=require('/tmp/apex-phase11-purchase-review-ui-dvcljokr/source/pos-web/node_modules/typescript');
+assert.equal(process.version,'v20.20.2');assert.equal(ts.version,'6.0.3');
+const path='/tmp/apexpos-phase11/pos-web/src/App.tsx',before=readFileSync(path,'utf8'),sha=s=>createHash('sha256').update(s).digest('hex');
+assert.equal(sha(before),'3f7b691f3fde38fc816727e21771ccdd839095b8b1e3e451771b9a95a41d6931');
+const after=before.replace(/[ \t]+$/gm,'');
+const compile=source=>ts.transpileModule(source,{fileName:'App.tsx',compilerOptions:{target:ts.ScriptTarget.ES2023,module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true});
+const a=compile(before),b=compile(after);assert.equal(a.diagnostics.length,0);assert.equal(b.diagnostics.length,0);assert.equal(a.outputText,b.outputText);
+writeFileSync(path,after);
+writeFileSync(new URL('./TRIVIA-NORMALIZATION.json',import.meta.url),JSON.stringify({before_sha256:sha(before),after_sha256:sha(after),typescript:ts.version,emitted_JS_identical:true,emitted_JS_sha256:sha(a.outputText),change:'Trailing whitespace only; original browser/build source preserved, not relabelled',new_build_or_browser_execution:false},null,2)+'\n');
+console.log('Trailing whitespace normalized; complete TypeScript-emitted JS is byte-identical');

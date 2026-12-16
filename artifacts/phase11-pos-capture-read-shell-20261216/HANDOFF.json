@@ -1,0 +1,17 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "named_requirements": [
+    "C10",
+    "A03"
+  ],
+  "root_execution_required": true,
+  "application_optional_modes_disabled": true,
+  "separate_synthetic_seed_split_mode": "test",
+  "UI_write_acceptance": false,
+  "files": {
+    "COMMANDS.md": "c8303d9b1ef106033757b8c75eba147a6b63d2ec269f84b841ee4ae39b512335",
+    "run-shell.py": "63a5565b730da2defa8c39103648ea084cc2af2097df07199a8ec1b58ce2b6b8",
+    "shell.mjs": "4557726f71b818538e9b552de4c0c55d0392192d5e7dbb11ee747f26c90edcbe"
+  }
+}

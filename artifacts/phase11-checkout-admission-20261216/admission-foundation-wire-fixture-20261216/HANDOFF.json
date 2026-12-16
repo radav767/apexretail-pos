@@ -1,0 +1,9 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "files": {
+    "test_phase11_checkout_admission_foundation.py": "d008aed0f1eba0e3cbb05c110bd0ea7c22e70b17b56512b0371ece50348e5521",
+    "qualify-wire-fixture.py": "576c1661ba3ab4bd9ef31566df915ea32d27dc1c12773245d92e8e4eb6f00449",
+    "FAILED-SOURCE.json": "e01c6e6316c78ac38874eff01c2949e83d73cb2ef5ad6357660224c9cf4a9584"
+  }
+}

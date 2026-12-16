@@ -1,0 +1,11 @@
+{
+  "proposal_only": true,
+  "typescript": "6.0.3",
+  "node": "v20.20.2",
+  "App_proposal_sha256": "3f7b691f3fde38fc816727e21771ccdd839095b8b1e3e451771b9a95a41d6931",
+  "root_App_sha256": "50f2540448d69955ab9bd6e09550fab837cfafb3c7fcacae22a85adf47f1d1ff",
+  "root_source_changed": false,
+  "archive_frontend_manifest_sha256": "7f8d4f578da5d40c6d54d9cf48f91e47f3007e47e33925605afa35290fa0c7d4",
+  "overlaid_files": 13,
+  "build_DB_browser_or_first_party_acceptance": false
+}

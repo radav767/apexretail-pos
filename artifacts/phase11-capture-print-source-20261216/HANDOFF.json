@@ -1,0 +1,12 @@
+{
+  "proposal_only": true,
+  "executed": "Python syntax compilation only; no API cases run",
+  "base_service_sha256": "b3055c2057c0a380fff6544c6a1905be7b551f5ce285b5bba15f5da8f5013515",
+  "saved_read_dependency_sha256": "2a9b7b9174fddb45a25c0d8f713e3f39c6182f8dfd49fa370a9390a9d6f73d1c",
+  "files": {
+    "backend/app/printing/capture_receipt_source.py": "3d0569be62875fb88eca5cc26d11687f3145e21df38cf91e44536938410ef9c6",
+    "backend/tests/test_phase11_capture_print_source.py": "d6c36d9f1c0a91acf3f010fbb4f0956de9140c355af4e2af4e7096fb1f6c5bb7",
+    "service.patch": "c9bda873376c443ee0b2a1b61849204c22803940e53303201054dad095074b24",
+    "COMMANDS.md": "370eb59d51513b2c7d6aa758feefbd361b2a5d95bfa670b5c48525cdd50462d3"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "proposal_only": true,
+  "contract_sha256": "379e801414bf09dcd74a74ecf095d3b330902bca7b9d54ea4daa1f222716d48d",
+  "runtime_accepted": false,
+  "writer_enforcement": false,
+  "files": {
+    "backend/app/models/checkout_admission.py": "b54b11393a32d76abb9b147f7b2a20b2e600b488d48ebca36d6a39782969641c",
+    "backend/app/sales/checkout_admission_schema.py": "b9c92f37eb1f34b22dd9370c35962534abca459133ded0b011a701984ea1f235",
+    "backend/app/sales/checkout_admission.py": "950f815fdcf17222e20e91f37b2a7c4306dca7d94e842d5bb32ee5e1421c8d97",
+    "backend/migrations/versions/p11ax_checkout_admission.py": "b09bb648d66959abcf8ede6196acb5b315142c977a30171c0cc464b90dc229f8",
+    "backend/tests/test_phase11_checkout_admission_foundation.py": "56943cf0a4e5bc0213a132b44b84ee403ffb0296ff1a92d6be3788621efc1013",
+    "artifacts/phase11-split-capture-20261206/admission-foundation-20261216/COMMANDS.md": "0d4b902d7ae6c3d868b79ccdae52dea785308c31f48d1f60dd94c5d411f12732",
+    "artifacts/phase11-split-capture-20261206/admission-foundation-20261216/static-review-result.json": "3e6805a9030b2c1f577582eee8bc5d55e655cf9937a367a247847bc403703e4a"
+  }
+}

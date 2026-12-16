@@ -29,6 +29,12 @@ The frozen assignment table below retains its original starting statuses; [the a
 
 Current added source milestones:5187aee desktop connection/recovery,0024024 original business-copy purposes,95657eb optional dispatch,ef76fcf finite finance closeout,bab66c7 preimplementation combined-refund contract. [E37 assembled evidence and exact remaining criteria](../artifacts/phase11-programme-next-integration-20261204/COMMANDS.md) covers two-browser BO/POS/API/local-protocol software checks; no provider/physical/operator/production acceptance is inferred. FIN01 combined refunds and required split entry/production qualification remain code; B03/delivery-purpose and strict-peer rehearsal remain active. Original93criteria/current inventory, rather than area commits or test counts, determine closeout.
 
+## Current integration milestone —16December2026
+
+E53 actual Chromium153/Firefox159 POS original-receipt/lost-response/archive/cart/logout/revocation journeys pass with new posting disabled. E54 proven frozen captured PrintJob source includes actual partial unpaid-debt return before first enqueue; no output or payout acceptance. E55 adds the qualified AW→AX metadata foundation with minimum new-table ACL, preserves prior tables/functions/owners, and deliberately leaves its router unregistered. These advance original C10/A03/E04/M04/F01/F06;93statuses stay A1/U80/M5/B7. Exact sources, retained failures and commands are in the current progress report/inventory. New source milestones do not close original criteria or authorize test-mode promotion.
+
+Finite next integration dependency: authoritative native/capture admission before actual financial commit, original replay first, order/quotation and verified old-lease/offline-manager adapters, immutable committed proof lookup/ack and deterministic two-tab/unknown-response/queue/current-authority acceptance. Then protected FIN02 production qualification and final AX/runtime/permissions/interruption/recovery/full-scope release gates. The existing AT-pinned runner must refuse the new graph; no stamp/bypass or old restore. Existing physical/provider/operator/site inputs below remain distinct from independent code work. No new optional procurement/business case is added.
+
 ## Consolidated external inputs — single programme list
 
 No secrets or customer data in chat/Git. Exact public labels/product/model decisions are sufficient for planning; credentials use the existing protected configuration workflow. Agents report input dependencies to the lead instead of asking separate user questions.

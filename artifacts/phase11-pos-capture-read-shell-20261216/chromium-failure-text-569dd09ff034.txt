@@ -1,0 +1,11 @@
+Cashier Sign In
+
+Enter your four-digit employee PIN
+
+Main Branch
+
+Open POS
+
+This POS session was ended on another device. Please sign in again.
+
+Use Email Login

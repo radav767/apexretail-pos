@@ -1,0 +1,16 @@
+{
+  "files": {
+    "backend/app/models/checkout_admission.py": "b54b11393a32d76abb9b147f7b2a20b2e600b488d48ebca36d6a39782969641c",
+    "backend/app/sales/checkout_admission_schema.py": "b9c92f37eb1f34b22dd9370c35962534abca459133ded0b011a701984ea1f235",
+    "backend/app/sales/checkout_admission.py": "950f815fdcf17222e20e91f37b2a7c4306dca7d94e842d5bb32ee5e1421c8d97",
+    "backend/migrations/versions/p11ax_checkout_admission.py": "6b6c0a6c33cfe79ffcdf4386b1a701118855b71e6dd1c7aaef81fc41782ea280",
+    "backend/tests/test_phase11_checkout_admission_foundation.py": "d008aed0f1eba0e3cbb05c110bd0ea7c22e70b17b56512b0371ece50348e5521"
+  },
+  "qualified_source": "/tmp/apex-phase11-admission-ax-source-yspyyoej",
+  "final_handoff_sha256": "0fe653accd3950b7ba647cc7b8b0c1a6e0cacc4beea34ecc254d1bdb9bc75d46",
+  "main_router_registered": false,
+  "financial_posting": false,
+  "writer_enforcement": false,
+  "permanent_fence": false,
+  "production_changed": false
+}

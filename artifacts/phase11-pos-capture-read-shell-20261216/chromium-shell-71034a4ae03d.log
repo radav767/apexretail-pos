@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Error: strict mode violation: getByRole('button', { name: 'Log out', exact: true }) resolved to 2 elements:
+    1) <button type="button" class="pos-menu-logout">…</button> aka locator('button').filter({ hasText: /^Log out$/ })
+    2) <button type="button" class="pos-topbar-action">…</button> aka getByRole('main').getByRole('button', { name: 'Log out' })
+
+Call log:
+  - waiting for getByRole('button', { name: 'Log out', exact: true })
+
+    at /tmp/apexpos-phase11/artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs:54:267 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Log out', exact: true })"
+  ]
+}
+
+Node.js v20.20.2

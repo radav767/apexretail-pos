@@ -1,0 +1,8 @@
+{
+  "observed_run": "71034a4ae03d",
+  "cause": "Existing side menu and top bar both expose Log out; unscoped locator was ambiguous",
+  "specific_real_UI_action": "button.pos-menu-logout",
+  "application_changed": false,
+  "before_sha256": "570d0ca7b280a58e7d6b6bb18b6b06153e12777b3aaaa853f2f580b96a1c7de9",
+  "after_sha256": "8b2ba888411957c9fa9f3430aae28ccc90a2cc73885d53d4677dbb556671b1bf"
+}

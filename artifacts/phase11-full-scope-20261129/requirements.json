@@ -36,7 +36,7 @@
       "status": "U",
       "audit_row": "11A: backend subscription enforcement",
       "requirement": "Queued uncommitted sales versus committed replay and changed identity/register",
-      "evidence": "E01; transaction/lease policies",
+      "evidence": "E01; transaction/lease policies; E53 two-browser actual committed capture response loss and byte-identical retry/archive under current identity; retained newer cart and evidence, not installed/offline/new-sale UI acceptance",
       "remaining": "Installed original-queue/schema upgrade and full-feature replay acceptance",
       "external_inputs": "X07 X12",
       "completion_criterion": "Current policy governs new uploads; exact proof governs committed replay; no duplicate stock/payment or proof rebinding"
@@ -356,8 +356,8 @@
       "status": "U",
       "audit_row": "11C: reports",
       "requirement": "Split-tender one-sale posting and refunds/credit notes",
-      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only; E48 strict nonsecret profile declaration/independent-target validator only, no activation or qualified posting; E49 integrated immutable capture/review/cancel/AV/AW with actual current-role/native0–4/original receipt/old-replay/rollback/SQL and independent mixed races, default-disabled/test-only; E50 actual two-browser invalid-tender then same-cart cash correction preserves one stock owner; E51 exact saved-response GET with unchanged canonical auth, explicit READ COMMITTED/READ ONLY and independent authority races; actual Chromium/Firefox bounded archive IDB primitives, not first-party shell",
-      "remaining": "Finish minimal POS capture/archive/cart/frozen-receipt journeys; authoritative legacy-vs-split admission/abandonment proof (not WebLock/metadata/404 alone); immutable capture print-job source and affected printer acceptance; FIN02 qualified production profile/instruments/operator/native/physical/full-scope acceptance; new first-party split posting remains unavailable",
+      "evidence": "E05 split cash/credit source/tender/shift/refund foundations default-disabled; E37 finance closeout distinguishes missing FIN01 collected-credit combined refund and FIN03 first-party split capture; E46 atomic combined original/collection refunds and original proof/stock/shift/report/receipt/queued-output API plus real POS/BO lost-response recovery, disabled/test-only; E48 strict nonsecret profile declaration/independent-target validator only, no activation or qualified posting; E49 integrated immutable capture/review/cancel/AV/AW with actual current-role/native0–4/original receipt/old-replay/rollback/SQL and independent mixed races, default-disabled/test-only; E50 actual two-browser invalid-tender then same-cart cash correction preserves one stock owner; E51 exact saved-response GET with unchanged canonical auth, explicit READ COMMITTED/READ ONLY and independent authority races; actual Chromium/Firefox bounded archive IDB primitives, not first-party shell; E53 integrated recovery-only POS composition, actual Chromium/Firefox email/PIN/reload/shift/lost-response/exact body+bytes/frozen receipt/newer cart/archive GET/logout/blocked-outgoing revocation; native null scalar-currency adapter defect corrected, new split UI posting still disabled; E54 original captured PrintJob source4API cases plus actual partial debt-only return before first job1case preserve original bytes/status/amounts and stock owner; E55 unregistered metadata-only admission foundation4cases and genuine new-sibling AW→AX preserve113old populated tables/114functions+owners and explicit minimum new-table ACL; writer_enforcement/permanent_fence remainfalse, not completed financial admission",
+      "remaining": "Authoritative legacy admission/abandonment/native-writer and order/offline ingress proof before new split UI posting; first-party new-sale creation and complete Backoffice/final qualified profile/instruments/operator/native/physical/full-scope acceptance; metadata-only unregistered foundations cannot enable posting",
       "external_inputs": "X04",
       "completion_criterion": "One sale owns all legs/stock; partial/final refunds after collections reconcile without duplicates"
     },
@@ -526,8 +526,8 @@
       "status": "U",
       "audit_row": "11E: printers",
       "requirement": "Print/output request identity, logout/revocation, concurrent tabs and byte parity",
-      "evidence": "E33 revision-only queue defect reproduced/fixed; E37 changed desktop-aware queue same fence in2browsers, actual both identity audiences preserve original raw bytes/claim/request/payload hash/one attempt and logout revocation; E51 transport combines original caller scope with independent entry scope and rechecks internal bridge/output awaits;14 actual-source pure cases and strict TypeScript pass, original queue claim/ready/result/payload preserved; E52 real opaque-POS station-wait revocation defect reproduced200/onejob, corrected current-role/register/precommit checks and service rollback;5API cases plus1direct-service case pass with original/reprint job recovery",
-      "remaining": "Complete immutable captured receipt job source, full affected manager/kitchen matrix, changed full app/first-party/installed Android/OS/physical transport/operator acceptance; preserve enqueue finalization in rollback, no post-handoff cancellation or unseen-revocation guarantee",
+      "evidence": "E33 revision-only queue defect reproduced/fixed; E37 changed desktop-aware queue same fence in2browsers, actual both identity audiences preserve original raw bytes/claim/request/payload hash/one attempt and logout revocation; E51 transport combines original caller scope with independent entry scope and rechecks internal bridge/output awaits;14 actual-source pure cases and strict TypeScript pass, original queue claim/ready/result/payload preserved; E52 real opaque-POS station-wait revocation defect reproduced200/onejob, corrected current-role/register/precommit checks and service rollback;5API cases plus1direct-service case pass with original/reprint job recovery; E54 new original captured jobs use proven frozen nested snapshot, cached jobs unchanged; actual catalog/header edits, corrupt-source rollback, current permission, legacy cash and partial-return-before-first-job evidence; E53 first-party frozen receipt display/recovery, no output invoked",
+      "remaining": "Full affected manager/kitchen matrix, first-party actual output/installed Android/OS/physical transport/operator and final configuration acceptance; preserve E52 finalization and original jobs in rollback; no post-handoff cancellation or unseen-revocation guarantee",
       "external_inputs": "X07",
       "completion_criterion": "No stale identity invokes transport; exact recovery preserves original job payload and document bytes"
     },
@@ -576,7 +576,7 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Every visible button/form/deep-link/opaque overlay and realistic-scale matrix",
-      "evidence": "E01/E03/E04/E06/E07 bounded shells; E47 dispatch-note two-browser owner/restricted API recovery; E50 observed invalid cash tender permanent-lock fix and real Chromium/Firefox zero-POST then one-sale/one-movement same-cart recovery",
+      "evidence": "E01/E03/E04/E06/E07 bounded shells; E47 dispatch-note two-browser owner/restricted API recovery; E50 observed invalid cash tender permanent-lock fix and real Chromium/Firefox zero-POST then one-sale/one-movement same-cart recovery; E53 changed real POS recovery/receipt/newer-cart/logout/revocation journeys pass Chromium153/Firefox159; all failed harness/source attempts retained with exact causes",
       "remaining": "Complete action inventory against all full-scope features and roles; no test-count completion claims",
       "external_inputs": "X07 X13",
       "completion_criterion": "Every exposed required action has positive/failure/recovery/permission evidence"
@@ -626,8 +626,8 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Ordered populated upgrade/interruption and compatible forward recovery",
-      "evidence": "E02 earlier forward proof; E34 genuine same-host restored-data preservation; E42 actual production metadata confirms peer-only owner boundary, protected OSpostgres worker plus strict-peer synthetic AR interruption/ASAT forward recovery preserves106CURRENT tables/newer financial/stock/shift/revocation/queue/output evidence; E49 clean final corrected AQ→ARASATAUAVAW in a NEW retained synthetic sibling preserves104old populated tables/96old functions and owners, existing114-table AWdatabase unchanged",
-      "remaining": "Protected runner remains pinnedAT and cannot deploy the assembled AW graph; qualify final source/schema/profile/runtime/artifacts, ordered interruption/compatible forward recovery and genuine fresh one-VPS backup/device/queue/open-shift/write-pause/cutover/postchecks",
+      "evidence": "E02 earlier forward proof; E34 genuine same-host restored-data preservation; E42 actual production metadata confirms peer-only owner boundary, protected OSpostgres worker plus strict-peer synthetic AR interruption/ASAT forward recovery preserves106CURRENT tables/newer financial/stock/shift/revocation/queue/output evidence; E49 clean final corrected AQ→ARASATAUAVAW in a NEW retained synthetic sibling preserves104old populated tables/96old functions and owners, existing114-table AWdatabase unchanged; E55 genuine final AW→AX synthetic sibling preserves old rows/functions/owners and original AW donor; failed syntax/fixture/ACL attempts retained, not final production recovery",
+      "remaining": "Protected runner remains pinnedAT and cannot deploy assembledAX graph; qualify final source/schema/profile/runtime/artifacts, ordered interruption/compatible forward recovery and genuine fresh one-VPS backup/device/queue/open-shift/write-pause/cutover/postchecks",
       "external_inputs": "X12",
       "completion_criterion": "All newest sales/revocations/stock/immutable evidence survive interruption/forward repair"
     },
@@ -926,7 +926,7 @@
       "status": "U",
       "audit_row": "11M: reset/remember me",
       "requirement": "Business/employee/legacy/remembered logout revocation and identity changes",
-      "evidence": "E01; E11; old deployed POS leaves cached owner valid",
+      "evidence": "E01; E11; old deployed POS leaves cached owner valid; E53 actual two-browser logout retires opaque POS and initial owner tokens, delayed legitimate200 GET cannot reinstall receipt, real permission change denies held outgoing GET401 and retains original local evidence",
       "remaining": "Full cutover old-client owner+employee revocation/reload with original queues and multi-tab acceptance",
       "external_inputs": "X07 X12",
       "completion_criterion": "All required credentials revoked after logout/reset; no owner fallback or queue/proof loss"

@@ -1,0 +1,10 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "baseline_shell_sha256": "f8becdc0218c3a6bd58ee304a9ec1ad2986ea7bf01de9e4fcfc0da76fdd72dcf",
+  "root_target": "artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs",
+  "files": {
+    "shell.mjs": "dd5e4a01e9df72108b47044d31312b5d3427002ef0e5bdf99e72b905d450cdab"
+  },
+  "change": "Arm actual API401 listener before actual permission PATCH. Await firstparty automatic retirement and actual PIN form; directly issue exact prior saved GET URL with revoked opaque token401 and shifts401. Never click retired archive or revive oldidentity. Preserved namespace/receipt/stock/error assertions."
+}

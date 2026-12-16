@@ -1,0 +1,92 @@
+ApexPOS POS
+Retail Workspace
+S
+Synthetic recovery owner
+Owner
+Sales
+Business Operations
+Sales activity
+Transaction History
+Cancel / Void Sales
+Shift Management
+Z Reports
+Request recovery
+Stock lookup
+Device settings
+Open Backoffice
+Log out
+CHECKOUT
+Sales
+Main Shop · Main Branch
+Synthetic recovery owner
+Dec 16, 2026 · 04:58 PM
+Shift Open
+Switch cashier
+Log out
+This POS authorization key has changed or retired. Reconnect and reload the POS to renew access.
+Scan Barcode
+CH
+Changed current catalog b5f468b79a76
+
+SKU: APR-673BE3530C
+
+Stock: 99 each
+
+$99.00
+Current Sale
+Customer pricing
+Retail / standard
+New customer
+Changed current catalog b5f468b79a76
+
+1 each x $99.00
+
+Item total: $99.00
+
+−
+1 each
++
+×
+Sale discount
+Subtotal
+$99.00
+Total:
+$99.00
+CASH
+SPLIT
+Split receipts & retained requests
+
+New split checkout is unavailable. Original receipts and retained requests remain recoverable with current authorization.
+
+Split checkout is not release-enabled; original recovery remains available
+
+Split checkout
+
+One online sale with cash and optional unpaid base-currency credit. Applied amounts, original cash change and debt stay separate. Card, mobile, offline and unsupported combinations are unavailable.
+
+New split checkout is unavailable. Original requests and receipts remain retained.
+
+Original split sale recorded. Accounting entries do not confirm a provider payment.
+
+Identified payment allocations
+Payment 1 method
+Cash
+Unpaid customer credit
+Payment 1 currency
+USD
+Payment 1 applied original amountPayment 1 original cash tenderRemove payment 1
+Payment 2 method
+Cash
+Unpaid customer credit
+Payment 2 currency
+USD
+Payment 2 applied original amountPayment 2 original cash tenderRemove payment 2
+Add cash allocationReview one split sale
+Saved original split receipts
+
+No original receipt is retained in this page.
+
+Newest retained receiptsOlder retained receipts
+Close split recovery
+Complete Sale
+Clear Cart

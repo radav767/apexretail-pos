@@ -1,0 +1,17 @@
+{
+  "proposal_only": true,
+  "cases": 7,
+  "App_source_sha256": "3f7b691f3fde38fc816727e21771ccdd839095b8b1e3e451771b9a95a41d6931",
+  "exact_proposed_functions_executed": [
+    "resetOriginalCheckout",
+    "showOriginalCapture"
+  ],
+  "deferred_new_cart_not_erased": true,
+  "identical_new_instance_not_erased": true,
+  "frozen_receipt_always_exposed_and_archived": true,
+  "archived_read_never_clears_or_automatically_prints": true,
+  "retired_identity_no_late_notice": true,
+  "legacy_submit_has_no_unqualified_split_capability_dependency": true,
+  "new_split_posting_enabled": false,
+  "React_browser_DB_provider_or_first_party_acceptance": false
+}

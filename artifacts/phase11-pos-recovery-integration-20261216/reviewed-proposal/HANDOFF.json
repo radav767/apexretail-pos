@@ -1,0 +1,28 @@
+{
+  "proposal_only": true,
+  "main_App_base_sha256": "50f2540448d69955ab9bd6e09550fab837cfafb3c7fcacae22a85adf47f1d1ff",
+  "proposed_App_sha256": "3f7b691f3fde38fc816727e21771ccdd839095b8b1e3e451771b9a95a41d6931",
+  "previous_proposal_preserved": "artifacts/phase11-pos-capture-proposal-20261214",
+  "new_split_posting_enabled": false,
+  "legacy_admission_uses_split_gate": false,
+  "authoritative_legacy_split_admission_complete": false,
+  "first_party_acceptance": false,
+  "files": {
+    "App.patch": "9ea0b04edeeff58cfeb67c7b5cefe37fc6fe92810e7aeb8ffe08ced9c857fed0",
+    "BASELINE.json": "5d8500a167c25edfc8db8721e7e4b046c858419894fed37d7cef1475d1d5fb0f",
+    "COMMANDS.md": "6ff5b366ca4ffe03fc817c4a852e9a54d1ba2d2c28d291eb2156efee12b73456",
+    "LEGACY-INTERLOCK-CONTRACT.md": "1f4cab30bedd6187e6b0ee238fa8f8c7f1977ba651f909921118361ca05ef617",
+    "baseline/App.tsx": "50f2540448d69955ab9bd6e09550fab837cfafb3c7fcacae22a85adf47f1d1ff",
+    "proposal/App.tsx": "3f7b691f3fde38fc816727e21771ccdd839095b8b1e3e451771b9a95a41d6931",
+    "proposal-behavior-result.json": "f541fdbc7dd712dee7182660907b70ebe6348d02b4f1f066f23179b0327081d6",
+    "proposal-behavior.test.mjs": "48db210cffe6da37e2308d6f4cbbdf9a4b830568bdbc4bfd941783a37a51d207",
+    "typecheck-result.json": "cb89ea1694e23827fa26b2a77ee0da275de7e2fc76413283a8889605e2b8c8b4",
+    "typecheck.log": "efde9c615b440b82ca12363a6ef5ccf90d17d4747d0063220c0db1536d2ab48e",
+    "typecheck.mjs": "56f1a8881ada029b450839014f08883a1c62cdddbdff89a8bb74955c0e11ea27"
+  },
+  "root_print_dependencies_sha256": {
+    "pos-web/src/printing/printerConfig.ts": "3086ae68b63e2d76299cf5384441c34ade844cef798c1d84fbf5f8f11b85b9a3",
+    "pos-web/src/printing/queue.ts": "c8939dbad7d5d3abb16688e40ebd9bca2e46699c82696f74df2cace7b9958ad7",
+    "pos-web/src/printing/context.ts": "2f64804d412b8a1ab3d4cd3aedb705991a4fab86fbad16a19c1c1cbd11009caa"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "baseline_shell_sha256": "dd5e4a01e9df72108b47044d31312b5d3427002ef0e5bdf99e72b905d450cdab",
+  "root_target": "artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs",
+  "files": {
+    "shell.mjs": "9efde621445adbef60cc02a5a63e03cc191a1d9befa8ae162ba64949a2f3d229"
+  },
+  "change": "Hold genuine firstparty outgoing saved GET before route.fetch, actual permissionPATCH, release to actualAPI401, assert actualreadstatus and PINretirement; original fetched200 logout gate separate. No manufactured response or periodicpoll assumption. Finally releases both gates."
+}

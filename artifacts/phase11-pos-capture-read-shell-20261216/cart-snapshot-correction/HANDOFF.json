@@ -1,0 +1,10 @@
+{
+  "prepared_only": true,
+  "executed": false,
+  "baseline_shell_sha256": "b60ea7aa82261476fcfebcbd4363e52ff1a77644b7789cedc95f085d9b1ca800",
+  "root_target": "artifacts/phase11-pos-capture-read-shell-20261216/shell.mjs",
+  "files": {
+    "shell.mjs": "570d0ca7b280a58e7d6b6bb18b6b06153e12777b3aaaa853f2f580b96a1c7de9"
+  },
+  "change": "Cart snapshot exact clone textContent plus live input/select/textarea values/checked/selected excluding ONLY Original split checkout recovery subtree; same helper before and after both NewSale actions. No numerical inference, cart modification or appchange."
+}
