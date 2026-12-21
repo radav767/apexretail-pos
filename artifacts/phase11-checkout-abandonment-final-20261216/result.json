@@ -1,0 +1,29 @@
+{
+  "synthetic_only": true,
+  "completed_UTC": "2026-12-16T23:06:02.062042+00:00",
+  "same_host_only": true,
+  "socket": "/tmp/apex-phase11-programme-tests-jvxw8_nw/integrations-utf8",
+  "port": 55450,
+  "server_version_num": 140025,
+  "existing_database": "apexretail_phase7c_test_admission_ax_acl_20261216",
+  "AX_donor_unchanged": true,
+  "new_retained_database": "apexretail_phase7c_test_abandonment_ay_final_20261216",
+  "original_dump_sha256": "3b6337516bf778b25e124dad44c002489fd5634ca5238112a7f5614c6ea613d8",
+  "genuine_start": "p11ax_checkout_admission",
+  "genuine_ordered_heads": [
+    "p11ay_checkout_abandonment"
+  ],
+  "candidate_AW_sha256": "991d0c09d4e7d78442b6379ae32ad77850fa739e616799ea466466a19205edd6",
+  "candidate_source": "/tmp/apex-phase11-abandonment-ay-source-ee42qyk1",
+  "source_manifest_sha256": "87954329279ccd1e66067eb7bc9cb92c373951b75aa68828d14d75e4cda9827b",
+  "old_populated_tables_preserved": 114,
+  "old_functions_preserved": 115,
+  "all_old_owners_preserved": true,
+  "new_database_retained": true,
+  "no_restart_reset_drop_stamp_downgrade_or_guard_rewrite": true,
+  "new_table_narrow_ACL_verified": true,
+  "application_or_provider_workers_started": false,
+  "production_changed": false,
+  "browser_or_release_acceptance": false,
+  "private_diagnostics": "/tmp/apex-phase11-clean-capture-aw-9um4d94q"
+}

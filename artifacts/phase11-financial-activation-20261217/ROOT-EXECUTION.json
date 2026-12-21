@@ -1,0 +1,15 @@
+{
+  "executed_command": "env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/apexpos-financial-activation-reviewed-20261217/backend python3 -m unittest discover -s /tmp/apexpos-financial-activation-reviewed-20261217/tests -p test_financial_activation.py -v",
+  "recorded_date_UTC": "2026-12-17",
+  "tests_passed": 9,
+  "skipped": 0,
+  "duration_seconds": 0.01,
+  "profile_dependency_unchanged": true,
+  "main_module_sha256": "6d4f9bfa204a6aa561e2ae812194dfea27eb0734ff20e879655761fcd236604d",
+  "main_test_sha256": "c18eeb3f03badade9b6ac288f69c9047e316d982f5eadb49af46944880675e00",
+  "original_proposal_handoff_sha256": "04ffca6f75adab28bf082afa5f5e4d795976926fb8cdf7d9a430e95cce906f61",
+  "root_review_adjustment": "Activation numeric JSON fields explicitly rejected before parsing arbitrary integers/floats; added oversized-int/nonfinite-exponent negative fixtures. Original proposal retained in /tmp.",
+  "runtime_wired": false,
+  "posting_authorized": false,
+  "database_or_production_changed": false
+}

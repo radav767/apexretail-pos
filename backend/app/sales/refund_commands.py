@@ -40,6 +40,8 @@ async def begin(db, data, actor):
             return result, None
         if (await db.execute(select(Sale.id).where(Sale.client_sale_id == data.request_id))).first():
             raise HTTPException(409, 'Transaction identity is already recorded; retrieve the original receipt')
+    from .checkout_abandonment_fence import require_not_abandoned
+    await require_not_abandoned(db, data.request_id)
     await require_new_write(db, data.company_id)
     return None, {'actor_type':actor.actor_type, 'actor_id':identity, 'payload_hash':command_hash}
 

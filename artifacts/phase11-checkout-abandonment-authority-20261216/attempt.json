@@ -1,0 +1,8 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-abandonment-authority-source-4divqagk",
+  "fixture_sha256": "170443aafa4f378f6cb11a95d711ae9b12b680a787f7b47c557c4db9d80368a8",
+  "qualified_source": "/tmp/apex-phase11-abandonment-ay-source-ee42qyk1",
+  "database": "apexretail_phase7c_test_abandonment_ay_final_20261216",
+  "no_migration_or_restore": true
+}

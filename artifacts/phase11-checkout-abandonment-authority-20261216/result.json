@@ -1,0 +1,9 @@
+{
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-abandonment-authority-source-4divqagk",
+  "fixture_sha256": "170443aafa4f378f6cb11a95d711ae9b12b680a787f7b47c557c4db9d80368a8",
+  "exit_code": 0,
+  "functions_owners_and_AX_donor_unchanged": true,
+  "no_migration_or_restore": true,
+  "provider_or_production_changed": false
+}

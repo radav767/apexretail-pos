@@ -1,0 +1,22 @@
+{
+  "recorded_date_UTC": "2026-12-16",
+  "source": "explicit user report",
+  "user_reports_successful_receipt_printing": true,
+  "application": "ApexPOS Android POS app",
+  "device_kind": "Android phone",
+  "transport": "Bluetooth",
+  "paper_width_mm": 58,
+  "printer_brand": null,
+  "printer_model": null,
+  "tested_app_version": null,
+  "tested_app_signer": null,
+  "android_device_model": null,
+  "android_OS_version": null,
+  "actual_test_date": null,
+  "coordinator_witnessed": false,
+  "current_candidate_binding_verified": false,
+  "all_printers_or_transports_accepted": false,
+  "new_physical_or_provider_action_performed": false,
+  "email_provider": "not chosen",
+  "approved_system_branding": "resolved"
+}

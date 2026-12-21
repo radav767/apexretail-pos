@@ -1,0 +1,243 @@
+F.F.F..F                                                                 [100%]
+=================================== FAILURES ===================================
+_ CheckoutAbandonmentTests.test_admitted_abandonment_releases_only_original_slot_and_preserves_ax_meaning _
+
+self = <test_phase11_checkout_abandonment.CheckoutAbandonmentTests testMethod=test_admitted_abandonment_releases_only_original_slot_and_preserves_ax_meaning>
+
+    async def test_admitted_abandonment_releases_only_original_slot_and_preserves_ax_meaning(self):
+        _, admission, cancel, _ = await self.wire()
+        await metadata.admit(self.db, await self.actor(), admission)
+        first = await subject.abandon(self.db, await self.actor(), cancel)
+        row = await self.db.get(CheckoutAdmission, cancel.client_sale_id, populate_existing=True)
+        self.assertEqual(row.state, 'metadata-abandoned')
+        self.assertFalse(json.loads(row.outcome_json)['permanent_fence'])
+        self.assertTrue(json.loads(first.body)['permanent_fence'])
+        self.assertEqual(json.loads(first.body)['native_fingerprint'], row.native_fingerprint)
+>       _, second, _, _ = await self.wire()
+                          ^^^^^^^^^^^^^^^^^
+
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:43: in wire
+    wrapper, _ = await self.reviewed()
+                 ^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_split_capture_api.py:29: in reviewed
+    value=(await self.request('/review',input or self.input)).json()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_split_capture_api.py:25: in request
+    r=await self.client.post('/api/sales/v2/split/capture'+path,json=body,headers=headers or self.cashier_headers);self.assertEqual(r.status_code,status,r.text[:1000]);return r
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 409 != 200 : {"detail":"Original transaction was permanently abandoned; retain its original evidence.","message":"Original transaction was permanently abandoned; retain its original evidence.","code":"original_checkout_permanently_abandoned"}
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CheckoutAbandonmentTests.asyncSetUp() running at /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:38> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.240 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<CheckoutAbandonmentTests.asyncSetUp() running at /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:38> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.508 seconds
+_ CheckoutAbandonmentTests.test_capture_and_refund_exact_replay_survive_new_uuid_fence_and_mode_disable _
+
+self = <test_phase11_checkout_abandonment.CheckoutAbandonmentTests testMethod=test_capture_and_refund_exact_replay_survive_new_uuid_fence_and_mode_disable>
+
+    async def test_capture_and_refund_exact_replay_survive_new_uuid_fence_and_mode_disable(self):
+        from app.models import SaleItem
+        from decimal import Decimal
+        _, _, cancel, wrapper = await self.wire()
+        posted = await self.request('', wrapper)
+        original_id = UUID(posted.json()['sale']['id'])
+        item = (await self.db.execute(select(SaleItem).where(SaleItem.sale_id == original_id))).scalar_one()
+        credit = next(row for row in posted.json()['tenders'] if row['method'] == 'credit')
+        with self.assertRaises(HTTPException) as denied:
+            await subject.abandon(self.db, await self.actor(), cancel)
+        self.assertEqual(denied.exception.status_code, 409)
+        body = {'contract_version': 'split-refund-v2', 'request_id': str(uuid4()),
+                'company_id': str(self.c), 'original_sale_id': str(original_id), 'branch_id': str(self.b),
+                'device_id': self.body['device_id'], 'device_key': self.body['device_key'],
+                'assignment_revision': self.body['assignment_revision'],
+                'reason': 'Synthetic AY affected debt-only return', 'expected_total': '3.45',
+>               'items': [{'sale_item_id': str(item.id), 'quantity': '.25'}],
+                                               ^^^^^^^
+                'allocations': [{'tender_id': credit['id'], 'kind': 'debt_reduction',
+                                 'amount_base': '3.45', 'amount_original': '3.45'}]}
+
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:569: in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1096: in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/attributes.py:1126: in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/state.py:828: in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:1674: in load_scalar_attributes
+    result = load_on_ident(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:510: in load_on_ident
+    return load_on_pk_identity(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/loading.py:695: in load_on_pk_identity
+    session.execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2373: in execute
+    return self._execute_internal(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/orm/context.py:306: in orm_execute_statement
+    result = conn.execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1421: in execute
+    return meth(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1848: in _execute_context
+    return self._exec_single_context(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2368: in _handle_dbapi_exception
+    raise exc_info[1].with_traceback(exc_info[2])
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = <coroutine object AsyncAdapt_asyncpg_cursor._prepare_and_execute at 0x7ff762c5c160>
+
+    def await_only(awaitable: Awaitable[_T]) -> _T:
+        """Awaits an async function in a sync method.
+    
+        The sync method must be inside a :func:`greenlet_spawn` context.
+        :func:`await_only` calls cannot be nested.
+    
+        :param awaitable: The coroutine to call.
+    
+        """
+        # this is called in the context greenlet while running fn
+        current = getcurrent()
+        if not getattr(current, "__sqlalchemy_greenlet_provider__", False):
+            _safe_cancel_awaitable(awaitable)
+    
+>           raise exc.MissingGreenlet(
+                "greenlet_spawn has not been called; can't call await_only() "
+                "here. Was IO attempted in an unexpected place?"
+            )
+E           sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:123: MissingGreenlet
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-19' coro=<CheckoutAbandonmentTests.asyncSetUp() running at /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:38> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.247 seconds
+_ CheckoutAbandonmentTests.test_independent_abandonment_commit_fences_waiting_native_writer _
+
+self = <test_phase11_checkout_abandonment.CheckoutAbandonmentTests testMethod=test_independent_abandonment_commit_fences_waiting_native_writer>
+
+    async def test_independent_abandonment_commit_fences_waiting_native_writer(self):
+        from app.sales import split_capture
+        native, admission, cancel, _ = await self.wire()
+        await metadata.admit(self.db, await self.actor(), admission)
+        await self.independent_api()
+        reached, release = asyncio.Event(), asyncio.Event()
+        pids = {}
+        original = split_capture.current
+        async def held(db, actor, data):
+            result = await original(db, actor, data)
+            if any(isinstance(row, CheckoutAbandonment) for row in db.identity_map.values()):
+                pids['cancel'] = (await db.execute(text('SELECT pg_backend_pid()'))).scalar_one()
+                reached.set()
+                await asyncio.wait_for(release.wait(), 10)
+            return result
+        async def abandon_other():
+            async with AsyncSession(self.engine, expire_on_commit=False) as db:
+                return await subject.abandon(db, await self.actor(db), cancel)
+        with patch.object(split_capture, 'current', held):
+            other = asyncio.create_task(abandon_other())
+            await asyncio.wait_for(reached.wait(), 10)
+            # Obtain the waiting writer PID from its actual native lock query.
+            from app.sales import commands
+            original_begin = commands.begin
+            async def begin(db, data, actor):
+                pids['writer'] = (await db.execute(text('SELECT pg_backend_pid()'))).scalar_one()
+                return await original_begin(db, data, actor)
+            with patch.object(commands, 'begin', begin):
+                writer = asyncio.create_task(self.client.post('/api/sales', json=native, headers=self.cashier_headers))
+                try:
+                    for _ in range(100):
+                        if 'writer' in pids:
+                            break
+                        await asyncio.sleep(.01)
+                    await self.wait_blocked(self.db, pids['writer'], pids['cancel'])
+                finally:
+                    release.set()
+                outcome, posted = await asyncio.wait_for(asyncio.gather(other, writer), 15)
+        self.assertTrue(json.loads(outcome.body)['permanent_fence'])
+        self.assertEqual(posted.status_code, 409, posted.text)
+        self.assertEqual(await self.stock(), 100)
+>       self.assertEqual((await self.db.execute(select(func.count()).select_from(Sale).where(Sale.company_id == self.c))).scalar_one(), 0)
+E       AssertionError: 1 != 0
+
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:312: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-38' coro=<CheckoutAbandonmentTests.asyncSetUp() running at /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:38> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.239 seconds
+_ CheckoutAbandonmentTests.test_unseen_original_exact_api_abandonment_and_late_native_purposes_deny _
+
+self = <test_phase11_checkout_abandonment.CheckoutAbandonmentTests testMethod=test_unseen_original_exact_api_abandonment_and_late_native_purposes_deny>
+
+    async def test_unseen_original_exact_api_abandonment_and_late_native_purposes_deny(self):
+        native, admission, cancel, wrapper = await self.wire()
+        baseline = await self.counts()
+        # Production app exposes neither the unfinished admission nor this
+        # recovery router. The isolated real ASGI route uses canonical auth.
+        absent = await self.client.post('/api/sales/checkout-admission/abandon',
+            json=cancel.model_dump(mode='json'), headers=self.cashier_headers)
+        self.assertEqual(absent.status_code, 404)
+        isolated = FastAPI()
+        isolated.include_router(subject.router, prefix='/api')
+        async def database():
+            async with AsyncSession(self.engine, expire_on_commit=False) as db:
+                yield db
+        isolated.dependency_overrides[get_db] = database
+        async with AsyncClient(transport=ASGITransport(app=isolated), base_url='http://synthetic.invalid') as client:
+            first = await client.post('/api/sales/checkout-admission/abandon',
+                json=cancel.model_dump(mode='json'), headers=self.cashier_headers)
+            self.assertEqual(first.status_code, 200, first.text)
+            self.assertTrue(first.json()['permanent_fence'])
+            self.assertIsNone(first.json()['native_fingerprint'])
+            same = await client.post('/api/sales/checkout-admission/abandon',
+                json=cancel.model_dump(mode='json'), headers=self.cashier_headers)
+            self.assertEqual(same.content, first.content)
+            changed = cancel.model_copy(update={'reason': 'Different original reason'})
+            denied = await client.post('/api/sales/checkout-admission/abandon',
+                json=changed.model_dump(mode='json'), headers=self.cashier_headers)
+            self.assertEqual(denied.status_code, 409)
+            owner = await client.post('/api/sales/checkout-admission/abandon',
+                json=cancel.model_dump(mode='json'), headers={'Authorization': 'Bearer '+self.owner_token})
+            self.assertEqual(owner.status_code, 403)
+        await self.independent_api()
+        late = await self.client.post('/api/sales', json=native, headers=self.cashier_headers)
+        self.assertEqual(late.status_code, 409, late.text)
+>       self.assertEqual(late.json()['detail']['code'], 'original_checkout_permanently_abandoned')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: string indices must be integers, not 'str'
+
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:100: TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-80' coro=<CheckoutAbandonmentTests.asyncSetUp() running at /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py:38> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.240 seconds
+=============================== warnings summary ===============================
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/app/core/config.py:25
+  /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-abandonment-ay-source-_p1az0y_/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-abandonment-ay-source-_p1az0y_/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py::CheckoutAbandonmentTests::test_admitted_abandonment_releases_only_original_slot_and_preserves_ax_meaning
+FAILED apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py::CheckoutAbandonmentTests::test_capture_and_refund_exact_replay_survive_new_uuid_fence_and_mode_disable
+FAILED apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py::CheckoutAbandonmentTests::test_independent_abandonment_commit_fences_waiting_native_writer
+FAILED apex-phase11-abandonment-ay-source-_p1az0y_/backend/tests/test_phase11_checkout_abandonment.py::CheckoutAbandonmentTests::test_unseen_original_exact_api_abandonment_and_late_native_purposes_deny
+4 failed, 4 passed, 3 warnings in 13.41s

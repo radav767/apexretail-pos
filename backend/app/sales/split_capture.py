@@ -65,6 +65,8 @@ async def capture(db,actor,data):
         old=await saved(db,actor,data,context)
         if old is not None:
             await db.rollback();return old
+        from .checkout_abandonment_fence import require_not_abandoned
+        await require_not_abandoned(db,data.original_v2.client_sale_id)
         # An unrelated native sale/proof is never retroactively adopted.
         if await db.get(SaleCommandReceipt,data.original_v2.client_sale_id) or (await db.execute(select(Sale.id).where(Sale.client_sale_id==data.original_v2.client_sale_id))).first():raise HTTPException(409,'Native evidence already exists without this complete capture wrapper; retrieve its original receipt')
         from .split_capture_availability import policy
@@ -105,6 +107,8 @@ async def cancel(db,actor,data):
             if row.cancellation_json!=canonical(data) or row.cancellation_sha256!=digest(row.cancellation_json):raise HTTPException(409,'Original cancellation reason/proof differs')
         else:
             native=data.original.original_v2
+            from .checkout_abandonment_fence import require_not_abandoned
+            await require_not_abandoned(db,native.client_sale_id)
             if await db.get(SaleCommandReceipt,native.client_sale_id) or (await db.execute(select(Sale.id).where(Sale.client_sale_id==native.client_sale_id))).first():raise HTTPException(409,'Existing native evidence requires its original receipt; it cannot be cancelled or adopted')
             text_value=canonical(data)
             row=make_origin(actor,data.original,context,'cancelled',reason=data.reason,cancellation_json=text_value,cancellation_sha256=digest(text_value))

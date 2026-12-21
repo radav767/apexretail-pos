@@ -1,0 +1,22 @@
+{
+  "files": {
+    "backend/app/models/checkout_abandonment.py": "a35d8d803837c9770020c4a06456cebec17a1f3de2008a9290793a5d00a6960a",
+    "backend/app/models/checkout_admission.py": "b54b11393a32d76abb9b147f7b2a20b2e600b488d48ebca36d6a39782969641c",
+    "backend/app/sales/checkout_abandonment.py": "f06fca7aaa93176e4742d8e43ba3df9f6554e65f671f09f955765682c71b1101",
+    "backend/app/sales/checkout_abandonment_fence.py": "b08580a991a2b5e8aa3f0b453764066587ea3c005ffcc8b0c41dc1ebc5cdcd5c",
+    "backend/app/sales/checkout_admission.py": "0d3643e6c6f50be2073dd636f4a38d531a54ba52eb9383867d911346d2d51594",
+    "backend/app/sales/commands.py": "ac8d32c6e0031c6deb09334025851f4a80a48fe8518039a9d28f6fef48e7dadb",
+    "backend/app/sales/refund_commands.py": "c60128af5b026afe3856dd8abd7512d13800a471166cc4dc61e84dca05b54d46",
+    "backend/app/sales/split_capture.py": "e204e0904fe976419831e6680fea23d7eb48c97700d95100bf9519239ffb20d2",
+    "backend/migrations/versions/p11ax_checkout_admission.py": "6b6c0a6c33cfe79ffcdf4386b1a701118855b71e6dd1c7aaef81fc41782ea280",
+    "backend/migrations/versions/p11ay_checkout_abandonment.py": "97b55618620140fb2c2c5b45d9743b7c7ebcd7f98ad2603e6f2ac1698aa06189",
+    "backend/tests/test_phase11_checkout_abandonment.py": "a3b7bc97761e432314fd4fe1772f1201baea94872d703c1c518b4a67eb480298"
+  },
+  "source": "/tmp/apex-phase11-abandonment-ay-source-ee42qyk1",
+  "root_checked_date_UTC": "2026-12-17",
+  "router_registered": false,
+  "new_split_UI_posting_enabled": false,
+  "production_changed": false,
+  "active_actor_admission_enforced": false,
+  "original_UUID_abandonment_enforced": true
+}

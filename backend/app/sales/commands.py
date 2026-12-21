@@ -83,6 +83,8 @@ async def begin(db, data, actor):
             raise HTTPException(409, detail={'code': 'committed_sale_requires_lookup', 'message': 'Existing transaction has no complete replay proof. Retrieve the original receipt; do not resubmit with another identity.'})
     from .split_capture_proof import native_new_command_fence
     await native_new_command_fence(db,data,actor)
+    from .checkout_abandonment_fence import require_not_abandoned
+    await require_not_abandoned(db, data.client_sale_id)
     subscription = await require_new_write(db, data.company_id)
     if data.client_created_at and data.client_created_at > datetime.now(timezone.utc) + timedelta(minutes=5):
         raise HTTPException(422, 'Queued transaction capture time is more than five minutes ahead')

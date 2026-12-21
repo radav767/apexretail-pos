@@ -37,6 +37,8 @@ async def admit(db,actor,data):
             if await current(db,actor,data)!=context:raise HTTPException(403,'Original authority changed during proof lookup')
             result=view(row);await db.rollback();return result
         if any(await existing_native(db,key)):raise HTTPException(409,'Existing native evidence requires original lookup; never adopt or backfill it')
+        from .checkout_abandonment_fence import require_not_abandoned
+        await require_not_abandoned(db,key)
         require_test_mode();await require_new_write(db,data.company_id)
         row=CheckoutAdmission(client_sale_id=key,company_id=data.company_id,actor_type=context['actor_type'],actor_id=context['actor_id'],branch_id=data.branch_id,device_id=data.device_id,assignment_revision=data.assignment_revision,purpose=data.purpose,declared_financial_sha256=data.declared_financial_sha256,native_fingerprint=native_hash,wrapper_sha256=data.wrapper_sha256,state='admitted')
         db.add(row);await db.flush()

@@ -1,0 +1,12 @@
+{
+  "prepared_only": true,
+  "tests_executed": false,
+  "runtime_wiring": false,
+  "posting_authorization": false,
+  "files": {
+    "COMMANDS.md": "d3f7ff0a4c8996077489f32dca5a47caf3ae16eb2999207aa8f1a99cfdc8ee72",
+    "tests/test_financial_activation.py": "2733c99a6744eae8e121acd38d407c362ebde13514f161b136f423a16831d3fb",
+    "backend/app/core/financial_profile.py": "2cc455b9c927c0659c02246949833619417f470c9c54e0c36e47187a7da5a886",
+    "backend/app/core/financial_activation.py": "26b61dea1db3200a872076b7d2663297474745b0ecdf74c1474fc668dc939fff"
+  }
+}
