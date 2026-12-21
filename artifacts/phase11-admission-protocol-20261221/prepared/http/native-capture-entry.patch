@@ -1,0 +1,53 @@
+--- a/backend/app/sales/router.py
++++ b/backend/app/sales/router.py
+@@ -1,7 +1,7 @@
+ from datetime import date, datetime, time, timedelta, timezone
+ from uuid import UUID
+ 
+-from fastapi import APIRouter, Depends, HTTPException, Query, Request
++from fastapi import APIRouter, Depends, HTTPException, Query, Request, Header
+ from sqlalchemy import select
+ from sqlalchemy.ext.asyncio import AsyncSession
+ 
+@@ -37,12 +37,16 @@
+ )
+ async def create_sale(
+     data: SaleCreate,
++    checkout_attempt: str | None = Header(default=None, alias="X-Apex-Checkout-Attempt"),
+     service: SalesService = Depends(get_service),
+     actor: AuthActor | None = Depends(
+         get_auth_actor
+     ),
+ ):
+-    return await service.create_sale(data, actor=actor)
++    from .checkout_writer_binding import entry_reference
++    from .checkout_admission_registry import LegacyRequest
++    with entry_reference("native-sale", checkout_attempt, LegacyRequest(data.model_copy(deep=True))):
++        return await service.create_sale(data, actor=actor)
+ 
+ 
+ @router.post(
+--- a/backend/app/sales/split_capture.py
++++ b/backend/app/sales/split_capture.py
+@@ -1,7 +1,7 @@
+ """First-party cash/base-credit capture around the existing sole sale writer."""
+ from datetime import datetime,timezone,timedelta
+ import json
+-from fastapi import APIRouter,Depends,HTTPException,Response
++from fastapi import APIRouter,Depends,HTTPException,Header,Response
+ from sqlalchemy import select,text
+ from sqlalchemy.exc import IntegrityError
+ from app.auth.dependencies import get_auth_actor
+@@ -125,7 +125,11 @@
+ @router.post('/review')
+ async def review_route(data:SplitCaptureReview,db=Depends(get_db),actor=Depends(get_auth_actor)):return await review(db,actor,data)
+ @router.post('')
+-async def capture_route(data:SplitCapture,db=Depends(get_db),actor=Depends(get_auth_actor)):return await capture(db,actor,data)
++async def capture_route(data:SplitCapture,db=Depends(get_db),actor=Depends(get_auth_actor),checkout_attempt:str|None=Header(default=None,alias='X-Apex-Checkout-Attempt')):
++    from .checkout_writer_binding import entry_reference
++    from .checkout_admission_registry import CaptureRequest
++    with entry_reference('split-capture',checkout_attempt,CaptureRequest(data.model_copy(deep=True))):
++        return await capture(db,actor,data)
+ @router.post('/cancel')
+ async def cancel_route(data:SplitCaptureCancel,db=Depends(get_db),actor=Depends(get_auth_actor)):return await cancel(db,actor,data)
+ 

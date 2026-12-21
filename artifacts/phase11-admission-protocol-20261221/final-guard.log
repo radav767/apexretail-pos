@@ -1,0 +1,1 @@
+{"checks_passed": ["downgrade", "update", "delete", "late-writer"], "new_activation_or_business_commit": false, "posting_or_release_accepted": false, "synthetic_only": true}

@@ -1,0 +1,31 @@
+--- a/backend/app/shifts/router.py
++++ b/backend/app/shifts/router.py
+@@ -5,7 +5,7 @@
+ from math import ceil
+ from uuid import UUID
+ 
+-from fastapi import APIRouter, Depends, Query
++from fastapi import APIRouter, Depends, Query, Header
+ from fastapi.responses import HTMLResponse, Response
+ 
+ from app.auth.dependencies import AuthActor, get_auth_actor, require_path_permission
+@@ -82,8 +82,17 @@
+ 
+ 
+ @router.post("/offline-resolutions", response_model=OfflineSaleResolutionOut)
+-async def resolve_offline_sale(data: OfflineSaleResolutionCreate, service: ShiftService = Depends(get_service), actor: AuthActor = Depends(get_auth_actor)):
+-    return await service.resolve_offline_sale(data, actor)
++async def resolve_offline_sale(data: OfflineSaleResolutionCreate, service: ShiftService = Depends(get_service), actor: AuthActor = Depends(get_auth_actor),
++        checkout_attempt: str | None = Header(None, alias='X-Apex-Checkout-Attempt')):
++    return await service.resolve_offline_sale(data, actor, checkout_attempt_id=checkout_attempt)
++
++
++@router.post('/offline-resolutions/admission')
++async def admit_offline_resolution(data: OfflineSaleResolutionCreate,
++        service: ShiftService = Depends(get_service), actor: AuthActor = Depends(get_auth_actor),
++        attempt_id: UUID = Header(..., alias='X-Apex-Checkout-Attempt'),
++        predecessor_id: UUID | None = Header(None, alias='X-Apex-Checkout-Predecessor')):
++    return await service.admit_offline_resolution(data, actor, attempt_id=attempt_id, predecessor_id=predecessor_id)
+ 
+ 
+ @router.get("/offline-resolutions/company/{company_id}", response_model=OfflineSaleResolutionPage)

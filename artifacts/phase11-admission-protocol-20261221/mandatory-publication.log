@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/apexpos-phase11/artifacts/phase11-admission-protocol-20261221/provision-synthetic-protocol.py", line 76, in <module>
+    cursor.execute("INSERT INTO sales SELECT (jsonb_populate_record(NULL::sales,to_jsonb(s)||jsonb_build_object('id',gen_random_uuid(),'client_sale_id',gen_random_uuid(),'receipt_number','SYNTHETIC-NO-ADMISSION-'||gen_random_uuid()::text))).* FROM sales s WHERE original_sale_id IS NULL LIMIT 1")
+psycopg2.errors.StringDataRightTruncation: value too long for type character varying(40)
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/apexpos-phase11/artifacts/phase11-admission-protocol-20261221/provision-synthetic-protocol.py", line 81, in <module>
+    assert error.pgcode == 'P0001' and 'Actual original attempt posting required' in str(error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

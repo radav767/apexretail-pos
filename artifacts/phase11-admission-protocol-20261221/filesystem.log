@@ -1,0 +1,14 @@
+test_actual_root_owned_readonly_file_in_isolated_tmp (test_financial_activation.ActivationTests.test_actual_root_owned_readonly_file_in_isolated_tmp) ... ok
+test_duplicate_unknown_missing_noncanonical_and_resource_inputs_deny (test_financial_activation.ActivationTests.test_duplicate_unknown_missing_noncanonical_and_resource_inputs_deny) ... ok
+test_fifo_directory_hardlink_and_oversize_deny (test_financial_activation.ActivationTests.test_fifo_directory_hardlink_and_oversize_deny) ... ok
+test_independent_drift_contract_and_unsupported_feature_deny (test_financial_activation.ActivationTests.test_independent_drift_contract_and_unsupported_feature_deny) ... ok
+test_invalid_paths_missing_file_and_production_tmp_exception_deny (test_financial_activation.ActivationTests.test_invalid_paths_missing_file_and_production_tmp_exception_deny) ... ok
+test_isolated_cannot_be_promoted_to_production_and_test_environment_denies (test_financial_activation.ActivationTests.test_isolated_cannot_be_promoted_to_production_and_test_environment_denies) ... ok
+test_positive_exact_projection_and_immutable_descriptor (test_financial_activation.ActivationTests.test_positive_exact_projection_and_immutable_descriptor) ... ok
+test_writable_file_or_parent_and_symlinks_deny (test_financial_activation.ActivationTests.test_writable_file_or_parent_and_symlinks_deny) ... ok
+test_wrong_owner_and_change_during_read_deny (test_financial_activation.ActivationTests.test_wrong_owner_and_change_during_read_deny) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.011s
+
+OK

@@ -1,0 +1,47 @@
+--- a/backend/app/business_operations/service.py
++++ b/backend/app/business_operations/service.py
+@@ -151,8 +151,14 @@
+                 raise HTTPException(400, "Employee is not active in this branch")
+             return waiter
+ 
+-    async def guest(self, guest_id, branch_id):
+-        guest = (await self.db.execute(select(GuestAccount).where(GuestAccount.id == guest_id).with_for_update())).scalar_one_or_none()
++    async def guest(self, guest_id, branch_id, *, _for_update=True):
++        if _for_update:
++            guest = (await self.db.execute(select(GuestAccount).where(GuestAccount.id == guest_id).with_for_update())).scalar_one_or_none()
++        else:
++            from types import SimpleNamespace
++            values = (await self.db.execute(select(*GuestAccount.__table__.c).where(
++                GuestAccount.id == guest_id))).mappings().one_or_none()
++            guest = SimpleNamespace(**dict(values)) if values else None
+         if not guest or guest.company_id != self.actor.company_id or guest.branch_id != branch_id or not guest.active:
+             raise HTTPException(400, "Guest account is not active in this branch")
+         return guest
+@@ -488,21 +494,14 @@
+             guest = await self.guest(row.guest_id, row.branch_id)
+             customer_id = guest.customer_id
+             if data.payment.payment_method != "credit": raise HTTPException(400, "Room charges use the existing customer-credit workflow")
+-        from app.sales.schema import SaleItemCreate
+         from app.sales.repository import SalesRepository
+         from app.sales.service import SalesService
+-        grouped = {}
+-        for item in items:
+-            identity = (item.product_id, item.variant_id, item.unit)
+-            grouped[identity] = grouped.get(identity, Decimal("0")) + item.quantity
+-        payment = data.payment.model_copy(update={"company_id": row.company_id, "branch_id": row.branch_id, "device_id": row.device_id,
+-            "client_sale_id": row.id, "customer_id": customer_id,
+-            "items": [SaleItemCreate(product_id=p, variant_id=v, quantity=q, selling_unit=u) for (p, v, u), q in grouped.items()]})
+-        repository=SalesRepository(self.db,commit_on_save=False)
+-        if row.kind=='quotation' and row.quotation_terms.get('version')==2:
+-            from .saved_pricing import payment as quote_payment,QuoteRepository
+-            payment=quote_payment(row,payment);repository=QuoteRepository(self.db,row.quotation_terms)
+-        elif row.kind == 'quotation': payment = payment.model_copy(update={'discount_amount': Decimal('0'), 'sale_discount_amount': Decimal('0')})
++        from .settlement_source import prepare_payment
++        payment = prepare_payment(row, items, data, customer_id)
++        repository = SalesRepository(self.db, commit_on_save=False)
++        if row.kind == 'quotation' and row.quotation_terms.get('version') == 2:
++            from .saved_pricing import QuoteRepository
++            repository = QuoteRepository(self.db, row.quotation_terms)
+         try:
+             sale = await SalesService(repository).create_sale(payment, actor=self.actor)
+             if row.kind == 'quotation':

@@ -1,0 +1,13 @@
+{
+  "started_UTC": "2026-12-21T20:08:29.777138+00:00",
+  "source_manifest_sha256": "e949bd05d0063c09eac413830acef5e9a9a34e28f10e7e9b4f9ff87471d55b85",
+  "environment_keys": [
+    "APP_ENV",
+    "DATABASE_URL",
+    "HOME",
+    "JWT_SECRET",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONPATH"
+  ]
+}

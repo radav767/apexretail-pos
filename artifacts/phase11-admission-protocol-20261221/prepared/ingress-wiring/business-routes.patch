@@ -1,0 +1,28 @@
+--- a/backend/app/business_operations/router.py
++++ b/backend/app/business_operations/router.py
+@@ -1,6 +1,6 @@
+ from datetime import date
+ from uuid import UUID
+-from fastapi import APIRouter, Depends, Query, HTTPException
++from fastapi import APIRouter, Depends, Query, HTTPException, Header
+ from typing import Literal
+ from pydantic import ValidationError
+ from app.auth.dependencies import get_auth_actor
+@@ -214,7 +214,16 @@
+ 
+ 
+ @router.post("/orders/{order_id}/settle")
+-async def settle(order_id: UUID, data: SettlementInput, svc=Depends(service)): return await svc.settle(order_id, data)
++async def settle(order_id: UUID, data: SettlementInput, svc=Depends(service),
++                 checkout_attempt: str | None = Header(None, alias='X-Apex-Checkout-Attempt')):
++    return await svc.settle(order_id, data, checkout_attempt_id=checkout_attempt)
++
++
++@router.post('/orders/{order_id}/settle/admission')
++async def admit_settlement(order_id: UUID, data: SettlementInput, svc=Depends(service),
++        attempt_id: UUID = Header(..., alias='X-Apex-Checkout-Attempt'),
++        predecessor_id: UUID | None = Header(None, alias='X-Apex-Checkout-Predecessor')):
++    return await svc.admit_settlement(order_id, data, attempt_id=attempt_id, predecessor_id=predecessor_id)
+ 
+ 
+ @router.get("/kitchen")

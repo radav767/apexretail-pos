@@ -1,0 +1,11 @@
+{
+  "status": "prepared-unexecuted-unregistered",
+  "files": {
+    "INTEGRATION.md": "3dc808d17ecd4d2dacc4c5b7678b8216cc9e2ada700f447c3b707659f863dc04",
+    "backend/app/sales/checkout_attempt_router.py": "7d409e8abb8ff70048071d74e57bac9715fca3a6ff98230b44030215f8e20f13",
+    "backend/app/sales/checkout_attempt_schema.py": "7618c48ff88bd41ed59d0acd5c359fe0c744bf59d1c46c6b7650b0dc3223e69c",
+    "native-capture-entry.patch": "52e5e7ca65f09a53de2cb63858ab5e1591f3bf3a5546b94910df75ffb25fdc10",
+    "tests/test_checkout_attempt_http.py": "d4fc58caa466f476cd02635fe0fc953beadeb7cef3dfa8ea046ad64f5dbd4492",
+    "writer-hooks.patch": "76a89152698e25f20ae89f6baa0dbaa8aca2cc5da7bae4aa417362c585021e7b"
+  }
+}

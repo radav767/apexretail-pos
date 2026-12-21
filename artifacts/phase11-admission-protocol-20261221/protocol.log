@@ -1,0 +1,11 @@
+test_current_bytes_must_match_all_independent_pins (test_checkout_protocol.ProtocolTests.test_current_bytes_must_match_all_independent_pins) ... ok
+test_legacy_requires_exact_independent_allowlist (test_checkout_protocol.ProtocolTests.test_legacy_requires_exact_independent_allowlist) ... ok
+test_marker_identity_unknown_field_and_duplicate_deny (test_checkout_protocol.ProtocolTests.test_marker_identity_unknown_field_and_duplicate_deny) ... ok
+test_missing_or_mutated_activation_cannot_fallback (test_checkout_protocol.ProtocolTests.test_missing_or_mutated_activation_cannot_fallback) ... ok
+test_numeric_json_and_nonfinite_fields_are_bounded_errors (test_checkout_protocol.ProtocolTests.test_numeric_json_and_nonfinite_fields_are_bounded_errors) ... ok
+test_required_stays_required_when_every_financial_mode_disabled (test_checkout_protocol.ProtocolTests.test_required_stays_required_when_every_financial_mode_disabled) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

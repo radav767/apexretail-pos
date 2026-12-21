@@ -1,0 +1,9 @@
+test_current_resolved_revision_is_separate_from_original_nullable_revision (test_ingress_effective_scope.EffectiveScopeTests.test_current_resolved_revision_is_separate_from_original_nullable_revision) ... ok
+test_manager_uses_historical_register_without_current_revision_lookup (test_ingress_effective_scope.EffectiveScopeTests.test_manager_uses_historical_register_without_current_revision_lookup) ... ok
+test_missing_branch_does_not_guess_current_authority (test_ingress_effective_scope.EffectiveScopeTests.test_missing_branch_does_not_guess_current_authority) ... ok
+test_missing_device_projection_does_not_guess_revision (test_ingress_effective_scope.EffectiveScopeTests.test_missing_device_projection_does_not_guess_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK

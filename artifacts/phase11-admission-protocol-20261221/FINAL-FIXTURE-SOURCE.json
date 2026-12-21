@@ -1,0 +1,8 @@
+{
+  "original_source": "/tmp/apex-phase11-attempts-ba-source-ir90gq9r",
+  "source": "/tmp/apex-phase11-attempts-final-fixture-pwg6m5hu",
+  "original_fixture_sha256": "9a81b0994c2ca94557ee63bc6282e4cb7443e270d1f8326c5faa22ec9c6eedf4",
+  "corrected_fixture_sha256": "0d75ed279de13d2477802ef155d9a2c417fc5e082e6b4136b9d0821c55dfc765",
+  "product_and_migrations_changed": false,
+  "reason": "Opaque actor resolved per simulated request after explicit metadata rollback expires ORM state"
+}

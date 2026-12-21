@@ -1,0 +1,319 @@
+FF....                                                                   [100%]
+=================================== FAILURES ===================================
+_ AttemptPostgresTests.test_exact_attempt_retry_and_other_uuid_actor_slot_denial_preserve_stock _
+
+self = <AdaptedConnection <asyncpg.connection.Connection object at 0x7fd0825a71f0>>
+
+    def commit(self):
+        if self._started:
+            try:
+>               self.await_(self._commit_and_discard())
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:892: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:871: in _commit_and_discard
+    await self._transaction.commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/asyncpg/transaction.py:219: in commit
+    await self.__commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/asyncpg/transaction.py:187: in __commit
+    await self._connection.execute(query)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/asyncpg/connection.py:354: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   asyncpg.exceptions.RaiseError: Protected protocol activation missing
+
+asyncpg/protocol/protocol.pyx:369: RaiseError
+
+The above exception was the direct cause of the following exception:
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fd082adef50>
+
+    def _commit_impl(self) -> None:
+        if self._has_events or self.engine._has_events:
+            self.dispatch.commit(self)
+    
+        if self._echo:
+            if self._is_autocommit_isolation():
+                self._log_info(
+                    "COMMIT using DBAPI connection.commit(), "
+                    "has no effect due to autocommit mode"
+                )
+            else:
+                self._log_info("COMMIT")
+        try:
+>           self.engine.dialect.do_commit(self.connection)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:715: in do_commit
+    dbapi_connection.commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:898: in commit
+    self._handle_exception(error)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <AdaptedConnection <asyncpg.connection.Connection object at 0x7fd0825a71f0>>
+error = RaiseError('Protected protocol activation missing')
+
+    def _handle_exception(self, error):
+        if self._connection.is_closed():
+            self._transaction = None
+            self._started = False
+    
+        if not isinstance(error, AsyncAdapt_asyncpg_dbapi.Error):
+            exception_mapping = self.dbapi._asyncpg_error_translate
+    
+            for super_ in type(error).__mro__:
+                if super_ in exception_mapping:
+                    translated_error = exception_mapping[super_](
+                        "%s: %s" % (type(error), error)
+                    )
+                    translated_error.pgcode = translated_error.sqlstate = (
+                        getattr(error, "sqlstate", None)
+                    )
+>                   raise translated_error from error
+E                   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.Error: <class 'asyncpg.exceptions.RaiseError'>: Protected protocol activation missing
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:797: Error
+
+The above exception was the direct cause of the following exception:
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_phase11_split_capture_saved_read.py:21: in asyncSetUp
+    await fixtures.CaptureReceiptTests.asyncSetUp(self)
+apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_phase11_split_capture_receipt.py:31: in asyncSetUp
+    await self.db.commit();await self.transaction.commit() # actual deferred AW commit is required, never a rollback-only savepoint claim
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/ext/asyncio/engine.py:1402: in commit
+    await greenlet_spawn(self._proxied.commit)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:201: in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2642: in commit
+    self._do_commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2747: in _do_commit
+    self._connection_commit_impl()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2718: in _connection_commit_impl
+    self.connection._commit_impl()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1149: in _commit_impl
+    self._handle_dbapi_exception(e, None, None, None, None)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1147: in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:715: in do_commit
+    dbapi_connection.commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:898: in commit
+    self._handle_exception(error)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <AdaptedConnection <asyncpg.connection.Connection object at 0x7fd0825a71f0>>
+error = RaiseError('Protected protocol activation missing')
+
+    def _handle_exception(self, error):
+        if self._connection.is_closed():
+            self._transaction = None
+            self._started = False
+    
+        if not isinstance(error, AsyncAdapt_asyncpg_dbapi.Error):
+            exception_mapping = self.dbapi._asyncpg_error_translate
+    
+            for super_ in type(error).__mro__:
+                if super_ in exception_mapping:
+                    translated_error = exception_mapping[super_](
+                        "%s: %s" % (type(error), error)
+                    )
+                    translated_error.pgcode = translated_error.sqlstate = (
+                        getattr(error, "sqlstate", None)
+                    )
+>                   raise translated_error from error
+E                   sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.RaiseError'>: Protected protocol activation missing
+E                   (Background on this error at: https://sqlalche.me/e/20/dbapi)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:797: DBAPIError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_phase11_split_capture_saved_read.py:21> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.243 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_phase11_split_capture_saved_read.py:21> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.519 seconds
+_ AttemptPostgresTests.test_wrong_attempt_cannot_adopt_identical_native_fingerprint _
+
+self = <AdaptedConnection <asyncpg.connection.Connection object at 0x7fd08187a5c0>>
+
+    def commit(self):
+        if self._started:
+            try:
+>               self.await_(self._commit_and_discard())
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:892: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:871: in _commit_and_discard
+    await self._transaction.commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/asyncpg/transaction.py:219: in commit
+    await self.__commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/asyncpg/transaction.py:187: in __commit
+    await self._connection.execute(query)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/asyncpg/connection.py:354: in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   asyncpg.exceptions.RaiseError: Protected protocol activation missing
+
+asyncpg/protocol/protocol.pyx:369: RaiseError
+
+The above exception was the direct cause of the following exception:
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fd081925890>
+
+    def _commit_impl(self) -> None:
+        if self._has_events or self.engine._has_events:
+            self.dispatch.commit(self)
+    
+        if self._echo:
+            if self._is_autocommit_isolation():
+                self._log_info(
+                    "COMMIT using DBAPI connection.commit(), "
+                    "has no effect due to autocommit mode"
+                )
+            else:
+                self._log_info("COMMIT")
+        try:
+>           self.engine.dialect.do_commit(self.connection)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:715: in do_commit
+    dbapi_connection.commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:898: in commit
+    self._handle_exception(error)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <AdaptedConnection <asyncpg.connection.Connection object at 0x7fd08187a5c0>>
+error = RaiseError('Protected protocol activation missing')
+
+    def _handle_exception(self, error):
+        if self._connection.is_closed():
+            self._transaction = None
+            self._started = False
+    
+        if not isinstance(error, AsyncAdapt_asyncpg_dbapi.Error):
+            exception_mapping = self.dbapi._asyncpg_error_translate
+    
+            for super_ in type(error).__mro__:
+                if super_ in exception_mapping:
+                    translated_error = exception_mapping[super_](
+                        "%s: %s" % (type(error), error)
+                    )
+                    translated_error.pgcode = translated_error.sqlstate = (
+                        getattr(error, "sqlstate", None)
+                    )
+>                   raise translated_error from error
+E                   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.Error: <class 'asyncpg.exceptions.RaiseError'>: Protected protocol activation missing
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:797: Error
+
+The above exception was the direct cause of the following exception:
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:87: in _callSetUp
+    self._callAsync(self.asyncSetUp)
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/unittest/async_case.py:104: in _callAsync
+    return self._asyncioRunner.run(
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_phase11_split_capture_saved_read.py:21: in asyncSetUp
+    await fixtures.CaptureReceiptTests.asyncSetUp(self)
+apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_phase11_split_capture_receipt.py:31: in asyncSetUp
+    await self.db.commit();await self.transaction.commit() # actual deferred AW commit is required, never a rollback-only savepoint claim
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/ext/asyncio/engine.py:1402: in commit
+    await greenlet_spawn(self._proxied.commit)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py:201: in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2642: in commit
+    self._do_commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2747: in _do_commit
+    self._connection_commit_impl()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2718: in _connection_commit_impl
+    self.connection._commit_impl()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1149: in _commit_impl
+    self._handle_dbapi_exception(e, None, None, None, None)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1147: in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py:715: in do_commit
+    dbapi_connection.commit()
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:898: in commit
+    self._handle_exception(error)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <AdaptedConnection <asyncpg.connection.Connection object at 0x7fd08187a5c0>>
+error = RaiseError('Protected protocol activation missing')
+
+    def _handle_exception(self, error):
+        if self._connection.is_closed():
+            self._transaction = None
+            self._started = False
+    
+        if not isinstance(error, AsyncAdapt_asyncpg_dbapi.Error):
+            exception_mapping = self.dbapi._asyncpg_error_translate
+    
+            for super_ in type(error).__mro__:
+                if super_ in exception_mapping:
+                    translated_error = exception_mapping[super_](
+                        "%s: %s" % (type(error), error)
+                    )
+                    translated_error.pgcode = translated_error.sqlstate = (
+                        getattr(error, "sqlstate", None)
+                    )
+>                   raise translated_error from error
+E                   sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.RaiseError'>: Protected protocol activation missing
+E                   (Background on this error at: https://sqlalche.me/e/20/dbapi)
+
+apex-phase11-guard-payload-_jbxgmaq/venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:797: DBAPIError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-7' coro=<SavedCaptureReadTests.asyncSetUp() running at /tmp/apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_phase11_split_capture_saved_read.py:21> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.241 seconds
+=============================== warnings summary ===============================
+apex-phase11-attempts-ba-source-ir90gq9r/backend/app/core/config.py:25
+  /tmp/apex-phase11-attempts-ba-source-ir90gq9r/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-attempts-ba-source-ir90gq9r/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-attempts-ba-source-ir90gq9r/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-attempts-ba-source-ir90gq9r/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-attempts-ba-source-ir90gq9r/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_checkout_attempts_postgres.py::AttemptPostgresTests::test_exact_attempt_retry_and_other_uuid_actor_slot_denial_preserve_stock
+FAILED apex-phase11-attempts-ba-source-ir90gq9r/backend/tests/test_checkout_attempts_postgres.py::AttemptPostgresTests::test_wrong_attempt_cannot_adopt_identical_native_fingerprint
+2 failed, 4 passed, 3 warnings in 9.04s

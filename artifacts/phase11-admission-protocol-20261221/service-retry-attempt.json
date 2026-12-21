@@ -1,0 +1,10 @@
+{
+  "started_UTC": "2026-12-21T20:18:01.748326+00:00",
+  "synthetic_only": true,
+  "source": "/tmp/apex-phase11-attempts-ba-source-ir90gq9r",
+  "database": "apexretail_phase7c_test_attempts_ba_20261221",
+  "fixtures": {
+    "backend/tests/test_checkout_attempts_postgres.py": "9a81b0994c2ca94557ee63bc6282e4cb7443e270d1f8326c5faa22ec9c6eedf4"
+  },
+  "optional_configuration": "disabled; individual review fixtures explicitly use synthetic test configuration"
+}

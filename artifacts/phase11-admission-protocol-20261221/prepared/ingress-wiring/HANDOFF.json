@@ -1,0 +1,29 @@
+{
+  "prepared_only": true,
+  "ast_parse_passed": true,
+  "runtime_database_tests_executed": false,
+  "main_changed": false,
+  "files": {
+    "backend/app/business_operations/router.py": "dbf9c56c0085a95ff77085a915b762272c49aab9352ff588c7fbc5b281f61d51",
+    "backend/app/business_operations/service.py": "8a0abdf80d31aecfcdefda0eecf4aaaf4c0d539b5350e5732da0ed61b46afbe0",
+    "backend/app/shifts/router.py": "0d9c8abb5316fe7f0a65cb3ec156e8e5f8fee9f2e76a2010d7f29c6df02aa64f",
+    "backend/app/shifts/service.py": "8e91ecbc9b1f0c55b76d18f8645b2ac04b5514cfcf9494de08fc4e2476414700",
+    "business-entries.patch": "9cbdaf527a424b169ac3ea88544116b240c5adb9670cdb595fc02cc98053a68d",
+    "business-routes.patch": "b7cb0ba55a13814016ca5dd1864537bee369bd5c50b4df373058a87e28a97f6e",
+    "manager-entries.patch": "55e9b10457664aa071c9ac13e23b490e7f6bbf07aef2180b5ce3d237fb4294a4",
+    "manager-routes.patch": "1aea84c5149c948dc8fe2b5395137b4587f021bcaeee9bb139de3e4b7f30288b"
+  },
+  "dependencies": [
+    "Apply source extraction guest/scalar/prepare_payment patch from ingress frozen candidate before entries patch; both touch same business service but distinct hunks",
+    "Shared writer hooks must call check after legitimate command replay and stage_posting before actual save/commit",
+    "Noncommitting QuoteRepository retained; order outer guard checks actual native projection after staged settlement",
+    "Manager atomic repository commit retains resolution journal staging before save",
+    "Protected registry assembly/protocol qualification and SQL deferred link mandatory before routes operational"
+  ],
+  "unresolved": [
+    "No domain terminal HTTP adapters imported: original native projection must remain reconstructable without current-source pricing/availability; do not call mutable _order for historical recovery",
+    "Retire offline-auto requires source review implementation; current registry supports only manager/order no-effect retirement",
+    "Actual first-party clients must retain attempt header reference and exact original body; no auto-admit inside writers",
+    "No DB/race/browser/runtime acceptance inferred"
+  ]
+}

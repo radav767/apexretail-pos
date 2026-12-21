@@ -1,0 +1,28 @@
+{
+  "prepared_only": true,
+  "syntax_ast_passed": true,
+  "runtime_tests_executed": false,
+  "main_database_changed": false,
+  "files": {
+    "backend/app/business_operations/settlement_source.py": "18ce18617ec82c4266d8e98452a9ec39d72829712fd162e6033b55c707222ac4",
+    "backend/app/sales/checkout_admission_registry.py": "d0aaeb25802446baaa0873df1eaac64e4e7ad791258b93493851079b96252539",
+    "backend/app/sales/offline_source.py": "415601e4d4c45679833860a444d785f82c994a0adc62112508362eaf9556e15d",
+    "backend/tests/test_ingress_effective_scope.py": "7c07f291901dc75de3a988a5955cf376c4d031cd5b909821b8b401af823dda7a",
+    "backend/tests/test_phase11_ingress_preparation.py": "187eca89dca51f5080b1d1520a845e2681df9b1e42ea034a37b2504e0ccdfdf7",
+    "backend/tests/test_phase11_manager_transfer_source.py": "e15b768094b34b87fd6d1633281f25a21a54944ef80fe8b4b67d4b03f1414c62",
+    "business-service.patch": "67db575fe507db0b86b63110e57edea205a8a073cac2182866c70749f622f8ca"
+  },
+  "observed_defects_fixed": [
+    "manager source undefined resolution/row NameError",
+    "resolution command sale must retain identical raw original queue",
+    "generation tests now pass explicit attempt UUID",
+    "separate effective command scope without rewriting native nullable revision"
+  ],
+  "remaining": [
+    "Actual protected registry composition and protocol activation",
+    "HTTP entry/admit/retire/ack routes remain unregistered",
+    "Service entry pre-domain metadata transaction and outer commit hook wiring",
+    "Root execution of pure and real database tests and independent races",
+    "First-party durable attempts/offline queue lifecycle acceptance"
+  ]
+}

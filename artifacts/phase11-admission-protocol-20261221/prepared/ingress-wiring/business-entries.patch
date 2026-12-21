@@ -1,0 +1,45 @@
+--- a/backend/app/business_operations/service.py
++++ b/backend/app/business_operations/service.py
+@@ -454,7 +454,27 @@
+         self.audit("order_cancelled", order_id=row.id); await self.db.commit()
+         return await self.order_out(row)
+ 
+-    async def settle(self, order_id, data):
++    async def admit_settlement(self, order_id, data, *, attempt_id, predecessor_id=None):
++        # Explicit short metadata transaction; no lineage/order/guest locks.
++        from app.sales.checkout_admission_registry import _registry
++        registry = _registry()
++        replay = await registry.order_replay(self, order_id, data)
++        if replay is not None:
++            await self.db.rollback()
++            return {'status': 'committed', 'result': replay}
++        return await registry.admit_order(self, order_id, data,
++            attempt_id=attempt_id, predecessor_id=predecessor_id)
++
++    async def settle(self, order_id, data, *, checkout_attempt_id=None):
++        from app.sales.checkout_admission_registry import OrderRequest
++        from app.sales.checkout_writer_binding import entry_reference
++        # The reference grants nothing; native command replay runs before any
++        # attempt parsing/policy lookup. Original financial DTO is untouched.
++        request = OrderRequest(self, order_id, data.model_copy(deep=True))
++        with entry_reference('commerce-order', checkout_attempt_id, request):
++            return await self._settle_original(order_id, data)
++
++    async def _settle_original(self, order_id, data):
+         from .quotation_revisions import lock_lineage
+         await lock_lineage(self,order_id)
+         row = await self.order(order_id, settle=True)
+@@ -511,6 +531,13 @@
+             row.sale_id = sale.id; row.status = "settled"; row.version += 1
+             row.settlement_payload_hash = command_hash; row.settlement_actor_type = self.actor.actor_type; row.settlement_actor_id = command_actor
+             self.audit("order_settled", order_id=row.id, sale_id=sale.id, guest_id=row.guest_id, room_charge=data.charge_to_room)
++            from app.sales.checkout_writer_binding import before_commit
++            command = payment.model_copy(deep=True)
++            if self.actor.actor_type == 'employee':
++                command.employee_id = self.actor.employee.id
++            # The repository cannot authorize this outer commit. Revalidate
++            # after the actual settled transition, before committing its journal.
++            await before_commit(self.db, command, self.actor)
+             await self.db.commit()
+         except Exception:
+             await self.db.rollback(); raise

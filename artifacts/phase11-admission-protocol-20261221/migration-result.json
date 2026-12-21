@@ -1,0 +1,20 @@
+{
+  "synthetic_only": true,
+  "completed_UTC": "2026-12-21T20:14:25.534007+00:00",
+  "source": "/tmp/apex-phase11-attempts-ba-source-ir90gq9r",
+  "database": "apexretail_phase7c_test_attempts_ba_20261221",
+  "donor": "apexretail_phase7c_test_abandonment_ay_final_20261216",
+  "donor_unchanged": true,
+  "ordered_heads": [
+    "p11az_checkout_admission_v2",
+    "p11ba_checkout_protocol"
+  ],
+  "prior_populated_tables_preserved": 115,
+  "prior_functions_preserved": 117,
+  "all_prior_owners_preserved": true,
+  "synthetic_dump_sha256": "430351fe07fa8ef6c138cdbbdecefbc2ce1c05f371b0bf978897b972cc233697",
+  "private_diagnostics": "/tmp/apex-phase11-attempts-ba-private-sh0d74g3",
+  "production_changed": false,
+  "runtime_tests_executed": false,
+  "release_acceptance": false
+}

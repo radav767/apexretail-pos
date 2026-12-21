@@ -1,0 +1,32 @@
+--- a/backend/app/shifts/service.py
++++ b/backend/app/shifts/service.py
+@@ -705,7 +705,28 @@
+             "created_at": row.created_at,
+         }
+ 
+-    async def resolve_offline_sale(self, data, actor):
++    async def admit_offline_resolution(self, data, actor, *, attempt_id, predecessor_id=None):
++        from app.sales.checkout_admission_registry import _registry
++        registry = _registry()
++        if data.action != 'post_to_original_shift':
++            raise HTTPException(409, 'Quarantine retention is not financial admission')
++        if len(data.reason.strip()) < 3:
++            raise HTTPException(422, 'A review reason is required')
++        replay = await registry.manager_replay(self, data, actor)
++        if replay is not None:
++            await self.repo.db.rollback()
++            return {'status': 'committed', 'result': replay}
++        return await registry.admit_manager(self, data, actor,
++            attempt_id=attempt_id, predecessor_id=predecessor_id)
++
++    async def resolve_offline_sale(self, data, actor, *, checkout_attempt_id=None):
++        from app.sales.checkout_admission_registry import OfflineRequest
++        from app.sales.checkout_writer_binding import entry_reference
++        request = OfflineRequest(data.sale.model_copy(deep=True), self, data.model_copy(deep=True))
++        with entry_reference('offline-manager', checkout_attempt_id, request):
++            return await self._resolve_offline_sale_original(data, actor)
++
++    async def _resolve_offline_sale_original(self, data, actor):
+         if not self._can_manage_shifts(actor):
+             raise HTTPException(403, "Shift management permission denied")
+         from app.sales.commands import actor_identity

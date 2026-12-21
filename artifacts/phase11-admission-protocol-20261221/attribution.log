@@ -1,0 +1,8 @@
+test_actual_historical_null_command_revision_remains_null (test_command_attribution.CommandAttributionTests.test_actual_historical_null_command_revision_remains_null) ... ok
+test_nullable_original_revision_does_not_become_effective_revision (test_command_attribution.CommandAttributionTests.test_nullable_original_revision_does_not_become_effective_revision) ... ok
+test_source_command_hash_cannot_change_at_same_native_fingerprint (test_command_attribution.CommandAttributionTests.test_source_command_hash_cannot_change_at_same_native_fingerprint) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

@@ -118,23 +118,15 @@ def _custody(info, *, directory, tmp_exception=False):
         raise ActivationError('Activation must be protected read-only evidence')
 
 
-def read_activation(path: str, *, expected_sha256: str, profile_raw: bytes,
-                    expected_identity: ProfileIdentity, expected_modes: Mapping[str, str],
-                    reviewed_contracts: Mapping[str, str], supported_qualified_features: frozenset[str],
-                    target: ActivationTarget) -> QualifiedPolicy:
-    """Read through pinned directory FDs; never resolves/reopens checked paths.
-
-    /tmp's root-owned sticky directory is permitted only for explicit isolated
-    qualification; every descendant is still root-owned/non-group-writable.
-    Symlinks, devices, FIFOs, hardlinks, writable files and changed reads deny.
-    """
+def read_protected_bytes(path: str, *, isolated: bool) -> bytes:
+    """Shared bounded nonsecret evidence read; isolated is trusted target policy."""
+    if type(isolated) is not bool:
+        raise ActivationError('Invalid protected target class')
     if type(path) is not str or not path.startswith('/') or '\x00' in path or len(path) > 4096:
         raise ActivationError('Invalid activation path')
     parts = path.split('/')[1:]
     if not parts or any(part in {'', '.', '..'} for part in parts):
         raise ActivationError('Invalid activation path')
-    if type(expected_identity) is not ProfileIdentity or type(target) is not ActivationTarget:
-        raise ActivationError('Invalid trusted activation target')
     directory = file_fd = None
     try:
         directory = os.open('/', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
@@ -145,8 +137,7 @@ def read_activation(path: str, *, expected_sha256: str, profile_raw: bytes,
             directory = child
             info = os.fstat(directory)
             isolated_tmp = (index == 0 and part == 'tmp' and info.st_uid == 0
-                and bool(info.st_mode & stat.S_ISVTX) and target.synthetic is True
-                and expected_identity.environment_class == 'isolated-production-qualification')
+                and bool(info.st_mode & stat.S_ISVTX) and isolated is True)
             _custody(info, directory=True, tmp_exception=isolated_tmp)
         file_fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
         before = os.fstat(file_fd)
@@ -175,6 +166,22 @@ def read_activation(path: str, *, expected_sha256: str, profile_raw: bytes,
             os.close(file_fd)
         if directory is not None:
             os.close(directory)
+    return raw
+
+
+def read_activation(path: str, *, expected_sha256: str, profile_raw: bytes,
+                    expected_identity: ProfileIdentity, expected_modes: Mapping[str, str],
+                    reviewed_contracts: Mapping[str, str], supported_qualified_features: frozenset[str],
+                    target: ActivationTarget) -> QualifiedPolicy:
+    """Read through pinned directory FDs; never resolves/reopens checked paths.
+
+    /tmp's root-owned sticky directory is permitted only for explicit isolated
+    qualification; every descendant is still root-owned/non-group-writable.
+    Symlinks, devices, FIFOs, hardlinks, writable files and changed reads deny.
+    """
+    if type(expected_identity) is not ProfileIdentity or type(target) is not ActivationTarget:
+        raise ActivationError('Invalid trusted activation target')
+    raw = read_protected_bytes(path, isolated=target.synthetic is True and expected_identity.environment_class == 'isolated-production-qualification')
     return validate_activation(raw, expected_sha256=expected_sha256, profile_raw=profile_raw,
         expected_identity=expected_identity, expected_modes=expected_modes,
         reviewed_contracts=reviewed_contracts, supported_qualified_features=supported_qualified_features,

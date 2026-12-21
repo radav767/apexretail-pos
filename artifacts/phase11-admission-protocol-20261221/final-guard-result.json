@@ -1,0 +1,14 @@
+{
+  "checks_passed": [
+    "downgrade",
+    "update",
+    "delete",
+    "late-writer"
+  ],
+  "new_activation_or_business_commit": false,
+  "posting_or_release_accepted": false,
+  "synthetic_only": true,
+  "completed_UTC": "2026-12-21T20:21:16.074944+00:00",
+  "all_database_rows_functions_owners_unchanged": true,
+  "production_changed": false
+}

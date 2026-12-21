@@ -1,0 +1,23 @@
+{
+  "proposal_only": true,
+  "pure_tests_passed": 5,
+  "root_filesystem_regression_executed": false,
+  "runtime_wiring": false,
+  "ops_patch_ready": false,
+  "posting_authorized": false,
+  "main_base_sha256": {
+    "backend/app/core/financial_profile.py": "2cc455b9c927c0659c02246949833619417f470c9c54e0c36e47187a7da5a886",
+    "backend/app/core/financial_activation.py": "6d4f9bfa204a6aa561e2ae812194dfea27eb0734ff20e879655761fcd236604d",
+    "ops/phase11/release_guard.py": "97f560b9a82796d6a768f4683af7a64fbc333ee378006141b226b1985399de45",
+    "ops/phase11/owner_worker.py": "034bf36dfe0c017c09855f0422b2140f890af02a598c421ea0e45484e84a57ba"
+  },
+  "files": {
+    "COMMANDS.md": "0b1a4a91ad759716e746d6855accc9db74f703a9da7c583e3df6800fae1d78f7",
+    "release_guard.patch": "add184b501188018a7fb26082203c3f18e18c993485d060cefe88ae5e685bc14",
+    "OPS-INTERFACE.md": "06e7e1856d7be925da35ffaf14d14278d5783b8cefff5869c536baf0c662e57a",
+    "tests/test_checkout_protocol.py": "8383b9b01f0918eff506379cc999217a4665eab6c550210437fd4c4b4c75c704",
+    "backend/app/core/checkout_protocol.py": "2cf9c286f264af6eafe47cf4be4d1d9c66450e7a5fc3bd6bd3785dfcc7feb8c7",
+    "backend/app/core/financial_profile.py": "2cc455b9c927c0659c02246949833619417f470c9c54e0c36e47187a7da5a886",
+    "backend/app/core/financial_activation.py": "620154e6095bea36191f8863fba32ea2df150f23af24b22007dc61868d91f03f"
+  }
+}

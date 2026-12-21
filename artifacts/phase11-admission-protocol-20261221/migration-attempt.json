@@ -1,0 +1,9 @@
+{
+  "synthetic_only": true,
+  "started_UTC": "2026-12-21T20:14:18.415268+00:00",
+  "donor": "apexretail_phase7c_test_abandonment_ay_final_20261216",
+  "new_database": "apexretail_phase7c_test_attempts_ba_20261221",
+  "source": "/tmp/apex-phase11-attempts-ba-source-ir90gq9r",
+  "private_diagnostics": "/tmp/apex-phase11-attempts-ba-private-sh0d74g3",
+  "manifest_sha256": "9e463e3c75530db5cad87c6d2593d660f4d7135ba591be7707836d931d35997f"
+}

@@ -1,0 +1,11 @@
+{
+  "prepared_only": true,
+  "production_wired": false,
+  "full_preflight_acceptance": false,
+  "pure_tests_passed": 5,
+  "files": {
+    "HANDOFF.md": "793c3372108771b9e6338d9e5a5fc4fe061e415f47a19abf4fb94b817989f694",
+    "financial_release_binding.py": "73c15af632c09c238fcfe8d057cde1b6b1c4654d844a26394ffd7d8d613224d6",
+    "tests/test_preflight.py": "dcf47bf2f56973a39d8cba30621a6cb97b55fdec298af88ed9f51060e4d35339"
+  }
+}

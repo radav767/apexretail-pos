@@ -1,0 +1,9 @@
+test_committed_or_permanent_legacy_capture_identity_never_reopens (test_domain_attempt_policy.DomainAttemptPolicyTests.test_committed_or_permanent_legacy_capture_identity_never_reopens) ... ok
+test_explicit_successor_after_verified_retirement_can_preserve_identical_body (test_domain_attempt_policy.DomainAttemptPolicyTests.test_explicit_successor_after_verified_retirement_can_preserve_identical_body) ... ok
+test_native_uuid_domain_actor_and_generation_cannot_be_replaced (test_domain_attempt_policy.DomainAttemptPolicyTests.test_native_uuid_domain_actor_and_generation_cannot_be_replaced) ... ok
+test_same_native_fp_changed_source_requires_distinct_attempt_reference (test_domain_attempt_policy.DomainAttemptPolicyTests.test_same_native_fp_changed_source_requires_distinct_attempt_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

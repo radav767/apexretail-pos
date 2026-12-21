@@ -1,0 +1,28 @@
+{
+  "proposal_only": true,
+  "main_changed": false,
+  "db_executed": false,
+  "runtime_wiring": false,
+  "ops_patch_ready": false,
+  "posting_authorized": false,
+  "pure_tests": {
+    "passed": 10,
+    "seconds": 0.005,
+    "skipped": 0
+  },
+  "root_filesystem_regression_executed": false,
+  "files": {
+    "COMMANDS.md": "0b1a4a91ad759716e746d6855accc9db74f703a9da7c583e3df6800fae1d78f7",
+    "HANDOFF.json": "a0c5aedc00bff783cb687a7483dac4af463b2c8791a4f4e4453a0273bb5f7d21",
+    "OPS-INTERFACE.md": "06e7e1856d7be925da35ffaf14d14278d5783b8cefff5869c536baf0c662e57a",
+    "REVIEW-HANDOFF-20261221.md": "27dba905272cbbc8527330b598603ce2b32534d5bbee7cd47dca7ab43047db84",
+    "backend/app/core/checkout_protocol.py": "9e2ac6e3adfc3890634ae50962f7b351647a2d0958fb1d65c7a566540bc9821b",
+    "backend/app/core/financial_activation.py": "620154e6095bea36191f8863fba32ea2df150f23af24b22007dc61868d91f03f",
+    "backend/app/core/financial_profile.py": "2cc455b9c927c0659c02246949833619417f470c9c54e0c36e47187a7da5a886",
+    "backend/migrations/versions/p11ba_checkout_protocol.py": "2b528fd4353461812f643e150929e091fc759489b10e4b343d5d4194f049a09d",
+    "ops/phase11/checkout_protocol_publication.py": "1d42504ae04c8dde15894d3f6a9b32b1d6efefca11122ee8652beeffac3f0a5c",
+    "release_guard.patch": "add184b501188018a7fb26082203c3f18e18c993485d060cefe88ae5e685bc14",
+    "tests/test_checkout_protocol.py": "eef5b3c75bd2fa761fa284c0a77c238c46aad16a16c9aec0112c154d493a35e1",
+    "tests/test_protocol_publication.py": "84f155fb205768fd57d2ce47176df53582848f9419b9f98393a17978455a198c"
+  }
+}

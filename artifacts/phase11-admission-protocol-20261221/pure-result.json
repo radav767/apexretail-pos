@@ -1,0 +1,121 @@
+{
+  "completed_UTC": "2026-12-21T20:08:37.511204+00:00",
+  "source": "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx",
+  "results": [
+    {
+      "name": "protocol",
+      "command": [
+        "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx/tests",
+        "-p",
+        "test_checkout_protocol.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "de5f8410be458134eef9a28ad194c52e9f6261260484d7210432ec952d7fcb9f"
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx/tests",
+        "-p",
+        "test_protocol_publication.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "26d2058c073a82f11c313b7a492a2b355039fd712c76a97888e16535d9c4db24"
+    },
+    {
+      "name": "filesystem",
+      "command": [
+        "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx/backend/tests",
+        "-p",
+        "test_financial_activation.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "7df412ae8763441422e36c8249da24aa929e84eb87eb82011f49149cb70a1cbb"
+    },
+    {
+      "name": "domain",
+      "command": [
+        "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx/tests",
+        "-p",
+        "test_domain_attempt_policy.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "10605e8cb226ada6e84ffd405dff05af28ad04ad9d5760a58bd476c9633af9d1"
+    },
+    {
+      "name": "reference",
+      "command": [
+        "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx/tests",
+        "-p",
+        "test_attempt_reference.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2013cecb8b661590e1b884772a8cc79e1d9bee268e8e49e6c55ab081025cae00"
+    },
+    {
+      "name": "attribution",
+      "command": [
+        "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx/tests",
+        "-p",
+        "test_command_attribution.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "22600e483d0e8984e1b5ff049db55578818395b66ca3d0fcb82fedd3cf398d35"
+    },
+    {
+      "name": "ingress-scope",
+      "command": [
+        "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/apex-phase11-admission-protocol-pure-nw9ihrtx/backend/tests",
+        "-p",
+        "test_ingress_effective_scope.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "0ea74d0c3b08230f88a4eef5575ef17c7238cd6cc4d69c30b586f2bf6c5f75dd"
+    }
+  ],
+  "database_changed": false,
+  "posting_authorized": false,
+  "release_acceptance": false
+}

@@ -1,0 +1,22 @@
+--- a/ops/phase11/release_guard.py
++++ b/ops/phase11/release_guard.py
+@@ -216,7 +216,10 @@
+     plan=load(a.plan,a.plan_sha256);production=not a.rehearse
+     need(plan['start']==START and plan['head']==HEAD,'Unexpected release revisions')
+     check_clearance(plan,load(a.clearance),production)
+-    root=payload(plan);out=Path(a.output);protected(out,True);need(out.is_dir(),'Private output directory required')
++    root=payload(plan)
++    from financial_release_binding import preflight_financial_binding
++    financial_binding=preflight_financial_binding(plan,root,production,load=load,protected=protected)
++    out=Path(a.output);protected(out,True);need(out.is_dir(),'Private output directory required')
+     if production:
+         need(plan['database']=='apexretail_pos' and plan['socket']=='/var/run/postgresql' and plan['port']==5432,'Wrong production connection')
+         need(a.interrupt_after is None,'Fault injection forbidden in production');full_scope_acceptance(plan);recovery(plan)
+@@ -257,6 +260,7 @@
+                 if a.interrupt_after is not None and len(completed)==a.interrupt_after:
+                     write_private(out/'interrupted.json',{'completed':completed,'schema':revision,'downgrade_allowed':False});return 75
+             after=owner.capture(before['columns']);compare(before,after);need(after['revision']==HEAD,'Final head mismatch')
++            financial_binding.verify_actual_schema(after['revision'])
+             write_private(out/'complete.json',{'commit':plan['commit'],'head':HEAD,'completed':completed,'preserved':True,'deployment_performed':False})
+             print('Guarded migrations/preservation passed; no application switch or data restore performed')
+     return 0

@@ -1,0 +1,18 @@
+{
+  "status": "prepared-unexecuted",
+  "scope": "candidate-only; no migration/runtime acceptance",
+  "files": {
+    "backend/app/models/checkout_admission_v2.py": "64ff856e65286ceb8066bc2d03350fc0effbbb74fbe1c9845a89d99f0a740a60",
+    "backend/app/models/checkout_attempt_posting.py": "c6b10711691713aca0bb744f168dedd813f3e6d510642ff33d0d8453b0c67f89",
+    "backend/app/sales/checkout_admission_v2.py": "d838261ad00208665866b4f62b3beee08bdbc0dc9061468d18623a219f1c027a",
+    "backend/app/sales/checkout_posting_v2.py": "e6c41cfa5eac0ff554d82a1e9d520f047071a38e646155f23c35a9f75cdc3c2b",
+    "backend/app/sales/checkout_terminal_v2.py": "2690bc3e686e264e194b43d3d75e71d4aea5d17cb7f8490fd64effd289e9266a",
+    "backend/app/sales/checkout_writer_binding.py": "297de6afdb39a529fb0263037f7a4ca18b2b2f12232de35e085781693686195a",
+    "backend/app/sales/domain_attempt_policy.py": "8d756e92a133d467f92e2410f39a7ee797707fc709453b4abd39cf90819beaab",
+    "backend/migrations/versions/p11az_checkout_admission_v2.py": "c1cca4b5e2ccc89e5e276f24801c0b7e2cf52be50d4c7c10562879ed277b2100",
+    "tests/test_attempt_reference.py": "9dd35e29c397f92cc808afe6df654caed510ffa477d763b67a2bd74ae9556911",
+    "tests/test_checkout_attempts_postgres.py": "9a81b0994c2ca94557ee63bc6282e4cb7443e270d1f8326c5faa22ec9c6eedf4",
+    "tests/test_command_attribution.py": "91fe03e04b3bef62379d3387367dfb51866bafdf3e76649a9d44c07c8cfb5f7a",
+    "tests/test_domain_attempt_policy.py": "f6ed7e8983936266d0751f15e1823fc9093bb18800e8dd04a2e4e9bf367523c9"
+  }
+}
