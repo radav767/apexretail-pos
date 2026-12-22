@@ -466,8 +466,8 @@
       "status": "U",
       "audit_row": "11D: POS customization",
       "requirement": "Customer display and terminal/checkout modes",
-      "evidence": "E34 bounded read-only customer cart window with opener isolation, no credentials/PII/control API, heartbeat and assignment fences; component Chromium/Firefox evidence; persisted touch/checkout modes",
-      "remaining": "Assembled real POS shell and actual display/device acceptance; component/software window is not native hardware acceptance",
+      "evidence": "E34 bounded read-only customer cart window with opener isolation, no credentials/PII/control API, heartbeat and assignment fences; component Chromium/Firefox evidence; persisted touch/checkout modes; E62 view suppresses unchanged-heartbeat DOM updates and resets sequence per token; two-browser cart/total/clear behavior.",
+      "remaining": "Assembled real POS shell and actual display/device acceptance; isolated view checks are not installed or hardware acceptance.",
       "external_inputs": "X07 X13",
       "completion_criterion": "Actual supported display/modes function with permissions/cart/queue/recovery preserved"
     },
@@ -486,8 +486,8 @@
       "status": "U",
       "audit_row": "11D: POS customization",
       "requirement": "Accessibility/reflow for every required customization",
-      "evidence": "E07 bounded keyboard/reflow/forced-colour evidence",
-      "remaining": "Full keyboard/focus/native AT/real device/browser acceptance across all required surfaces",
+      "evidence": "E07 bounded keyboard/reflow/forced-colour evidence; E62 atomic accessible cart status, named quantities/amounts and two-browser 320px long-name reflow; unchanged heartbeat produces no DOM mutations.",
+      "remaining": "Full keyboard/focus/native AT/installed browser/device acceptance across required customization surfaces; bounded component reflow is not full accessibility acceptance.",
       "external_inputs": "X07",
       "completion_criterion": "Supported settings and selling remain operable at large text/contrast without overlays hiding actions"
     },
