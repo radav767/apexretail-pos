@@ -1,0 +1,14 @@
+[
+  {
+    "browser": "chromium",
+    "case": "workflow saved output bookmark, back/forward and retained request unchanged",
+    "passed": true,
+    "ms": 1966
+  },
+  {
+    "browser": "firefox",
+    "case": "workflow saved output bookmark, back/forward and retained request unchanged",
+    "passed": true,
+    "ms": 4234
+  }
+]

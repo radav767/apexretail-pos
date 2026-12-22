@@ -1,0 +1,20 @@
+[
+  {
+    "browser": "chromium",
+    "case": "units: page two keyboard choice and existing conversion form",
+    "passed": true,
+    "ms": 2165
+  },
+  {
+    "browser": "chromium",
+    "case": "barcode labels: inactive filter, exact search, preview and explicit clear",
+    "passed": true,
+    "ms": 1195
+  },
+  {
+    "browser": "chromium",
+    "case": "ten settings sections, bookmark and units workspace link",
+    "passed": false,
+    "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Settings sections' }) to be visible\u001b[22m\n"
+  }
+]

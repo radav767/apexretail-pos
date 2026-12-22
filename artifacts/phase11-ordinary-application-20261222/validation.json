@@ -1,0 +1,12 @@
+{
+  "baseline": "fcb604694001296b58e27dd59eb1a7b3872a7f4f",
+  "checks": {
+    "initial_attempt": "Two Chromium catalogue cases passed; settings case stopped because fixture returned an incomplete subscription response. Preserved in attempt-1-fixture-subscription-failure.json.",
+    "corrected_fixture_run": "Exit 0: remaining six Chromium cases and all eight Firefox cases passed. Catalogue Chromium cases were skipped because already passed and unchanged.",
+    "final_workflow_cleanup": "Exit 0: only the changed workflow case repeated in both browsers; exact timings in browser-results.json.",
+    "typecheck": "Both frontend tsc -b commands exited 0 in isolated source/dependency copies.",
+    "backoffice_bundle": "vite build exited 0; existing large-chunk warning.",
+    "pos_bundle": "Not qualified. An attempted isolated build command failed before loading build code because the limited frontend copy omitted scripts/build-production.mjs. The source checkout also lacks backend/secrets/entitlement_public_keyring.json; no keyring was invented or build prerequisite bypassed."
+  },
+  "limits": "Synthetic frontend adapters only. No backend/API/provider/production/native hardware or integrated release qualification; no restricted admission/security work retried."
+}

@@ -1,0 +1,6 @@
+{
+  "baseline": "fcb604694001296b58e27dd59eb1a7b3872a7f4f",
+  "isolated_frontend_workspace": "/tmp/phase11-ordinary-ui-19ov5u9a",
+  "dependency_source": "/tmp/apex-phase11-build-xijhpj7t",
+  "scope": "ordinary frontend components with synthetic HTTP adapter; no backend/live/provider actions"
+}

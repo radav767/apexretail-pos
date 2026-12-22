@@ -47,6 +47,12 @@ Finite next dependency: assemble the fixed protected registry with independently
 
 Next dependency order is finite: current-permission terminal lookup/ACK and genuine cancellation slot release; verified retirement/successor/manager transfer and changed cross-flow concurrency; saved-v2/unsigned cutoff shapes; durable original reference/body client integration with queue/old-tab recovery; actual protected runtime/intent/schema/activation and complete final release gates. Main graphAY/runnerAT/new split UI hard-disabled remain. Do not repeat unchanged passed API scopes without a changed boundary or defect. The consolidated external inputs below remain the only programme list.
 
+## Independent ordinary application continuation — 22 December 2026
+
+E61–E63 advance existing D01/D03/D04/D05/D09/D11/I01–I04/L01 against confirmed starting HEAD fcb6046 in `/tmp/apexpos-phase11`. The existing management selector now covers units/barcode labels; customer-display heartbeats no longer repeat unchanged accessible content; saved document outputs and workflow-record bookmarks support ordinary recovery; credit notes use a separate refund ID; email validity/history controls and the implemented manual WhatsApp path have bounded synthetic two-browser evidence. See [commands, precise limits and retained fixture failure](../artifacts/phase11-ordinary-application-20261222/COMMANDS.md) and the current acceptance inventory. No backend or immutable transaction/document contract was changed.
+
+These batches close the identified ordinary UI gaps, not entire original requirements:93statuses remain A1/U80/M5/B7. Both frontend typechecks and the isolated Backoffice bundle pass; the full POS production bundle still lacks its established build inputs in this isolated environment. Installed/native/operator/provider and exact integrated full-scope acceptance remain outstanding. The admission/security release impact remains unresolved and was not retried, reproduced or repackaged. No deployment; Super Admin stays closed. The single external-input list below is unchanged and remains authoritative.
+
 ## Consolidated external inputs — single programme list
 
 No secrets or customer data in chat/Git. Exact public labels/product/model decisions are sufficient for planning; credentials use the existing protected configuration workflow. Agents report input dependencies to the lead instead of asking separate user questions.

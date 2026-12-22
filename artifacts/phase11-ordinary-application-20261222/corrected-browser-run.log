@@ -1,0 +1,15 @@
+Exit 0; copied from observed command output (durations not recorded).
+chromium ten settings sections, bookmark and units workspace link PASS
+chromium workflow saved output bookmark, back/forward and retained request unchanged PASS
+chromium credit note has a separate refund ID, original sale reused for invoice PASS
+chromium email controls: invalid address blocked, original output and history, unknown outcome retained PASS
+chromium WhatsApp original PDF preparation, permission and manual compose intent PASS
+chromium customer display: cart, unchanged heartbeat, changed total, narrow reflow and clear PASS
+firefox units: page two keyboard choice and existing conversion form PASS
+firefox barcode labels: inactive filter, exact search, preview and explicit clear PASS
+firefox ten settings sections, bookmark and units workspace link PASS
+firefox workflow saved output bookmark, back/forward and retained request unchanged PASS
+firefox credit note has a separate refund ID, original sale reused for invoice PASS
+firefox email controls: invalid address blocked, original output and history, unknown outcome retained PASS
+firefox WhatsApp original PDF preparation, permission and manual compose intent PASS
+firefox customer display: cart, unchanged heartbeat, changed total, narrow reflow and clear PASS

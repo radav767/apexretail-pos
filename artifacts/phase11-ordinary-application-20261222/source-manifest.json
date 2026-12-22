@@ -1,0 +1,10 @@
+{
+  "backoffice/src/pages/ProductsPage.tsx": "18ddbe1e4c29006d5b7e8643ce5428b0f2858f6a4af639dece95d9a2ae9db44f",
+  "backoffice/src/pages/StockWorkflowPanel.tsx": "1c0f998862eb4da42deb5a0d1a99a8c069dd87bcd813f400c909d073c1dfd11d",
+  "backoffice/src/documentDesign/BusinessDocumentPanel.tsx": "255955d6317d77044551227f44832efa604584fb474816527804cde8ea2a8e12",
+  "backoffice/src/documentSharing/DocumentMailPanel.tsx": "59914f9651e08bfe787c200d068722f15c75cb67d0aed282f1a0a256f3bf6b95",
+  "pos-web/src/presentation/CustomerDisplay.tsx": "7d475dee06f28a9b467bc8cbfcf4959e864bee47650b7ce1a34285cf75d04df8",
+  "pos-web/src/presentation/selling.css": "aec77bc1cdfb4d7419d8852baca7800cae70db715657c57fe6cfa7aed9ab7eba",
+  "backoffice/src/documentSharing/DocumentSharePanel.tsx": "08edafd5d03760310456b315c3daa06f1ac887fe64eee1b98ddfa8edef253124",
+  "backoffice/src/documentSharing/originalCopy.ts": "056008035c81fdeda4294f4e03f9142b7a84025682f54c68be9455fb3ec5d934"
+}
