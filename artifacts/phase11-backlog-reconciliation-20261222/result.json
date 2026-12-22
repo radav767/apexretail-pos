@@ -1,0 +1,274 @@
+{
+  "source_inventory": "artifacts/phase11-full-scope-20261129/requirements.json",
+  "source_inventory_sha256": "cbd9d54ec0208f35aa0ada89983f0612ac9a70ed4587509febb0ae42033e7309",
+  "preserved_frozen_backlog_sha256": "2dc71917bf098f6909e033900a5545a87b7143a5599b783ad508479181694bb9",
+  "original_requirement_count": 93,
+  "acceptance_counts": {
+    "U": 80,
+    "B": 7,
+    "M": 5,
+    "A": 1
+  },
+  "updated_rows": [
+    {
+      "id": "A01",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Reconcile newly required modules into guard matrix; frozen full-config direct/race acceptance",
+      "current_remaining": "Finish newly integrated modules guard matrix and frozen full-config direct/race acceptance; shared metadata checks do not replace domain permissions"
+    },
+    {
+      "id": "B13",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "E30 real Chromium/Firefox0\u20133 explicit variants/lot/custom crate partial-final receipts/invoices after later catalog/rate changes and concurrent-tab logout recovery; complete supplier-return/credit/application native matrices, first-party restricted-actor/register/native-AT and operational qualification. E31 explicitly displays direct-conversion/source-rounding differences and freezes them in new documents without changing posting or original outputs; bounded evidence is not real-use release acceptance",
+      "current_remaining": "E32 completes bounded first-party0\u20133 supplier returns/partial-final credits/noncash applications with frozen rate/unit/lot/tax/ETA proof and role/branch/register/old-tab recovery; E31 explicit rounding/new documents retained. Remaining: production-supported availability/configuration, integrated full-candidate/operator/native acceptance; see finite purchasing closeout. No speculative unreceived/cross-native/settlement scope"
+    },
+    {
+      "id": "B03",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Implement issued/sent evidence and permitted real share/delivery with retry/recovery",
+      "current_remaining": "Chosen commissioned email/approved recipient channel and explicitly authorized real supplier delivery, operator/AT/frozen full-profile acceptance; issue/relay/sink/manual intent are not recipient acceptance, payable or payment"
+    },
+    {
+      "id": "B07",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "E28 adds actual pending-return logout/other-tenant/revoked-bearer recovery and revocation during in-flight posting; complete first-party employee/register/concurrent-tab, foreign/lot/variant/unit plan matrices and final frozen real-use configuration; default-disabled is not release acceptance",
+      "current_remaining": "E32 closes bounded mixed eight-connection and real Chromium/Firefox native0\u20133 partial-final lot/variant/crate return, role/branch/old-tab/revocation/register-handoff recovery. No remaining domain defect in tested original scope; production-supported configuration path, integrated release/operator/native clearance remain. See finite purchasing closeout; default-disabled is not release acceptance"
+    },
+    {
+      "id": "B08",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "E27 mixed receipt/return/credit/application race and E28 older credit-source pagination accepted within synthetic scope; complete role/register/tab/foreign application and archive operation matrices. E29 implements separately versioned received-slice partial invoices/explicit variances and combined legacy/v2 noncash applications, shared immutable capacities and source documents; cross-native conversion, return-claim-exceeding credits and actual settlement remain unavailable. No local entry proves supplier cash/provider payment",
+      "current_remaining": "E32 closes bounded independent mixed stock/new-contract races and actual first-party0\u20133 partial-final return/credit/application, current-role/branch/register/revocation/old-tab recovery; all original budgets/documents/lot attributions reconcile. Remaining production availability/integrated/operator/native qualification and actual supplier-refund instrument if applicable; unsupported cross-native/excess-claim/settlement stays unavailable. No local entry proves payment; finite closeout governs"
+    },
+    {
+      "id": "B09",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Scale/category/selected unavailable positions and full form acceptance",
+      "current_remaining": "Realistic full-candidate scale/unavailable-position and installed/operator full/partial/category resume acceptance; source-level sheet recovery gap closed."
+    },
+    {
+      "id": "B10",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Operational movement-cutoff/recount approval acceptance in final config",
+      "current_remaining": "Actual final-configuration stock-movement cutoff/recount/approval and operator acceptance; synthetic UI conflict does not replace retained E03/E34 domain/race evidence."
+    },
+    {
+      "id": "B11",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Map warehouse semantics to actual locations; finish held/unassigned/valuation acceptance",
+      "current_remaining": "Physical locations are existing branches. Finish supported variant/lot/held/unassigned position and valuation acceptance with final operational witness; no invented warehouse mapping."
+    },
+    {
+      "id": "B12",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Finish physical scan/count-sheet UI and operator journey; verify large counts",
+      "current_remaining": "Witness supported scanner/keyboard-wedge hardware, physical count-sheet output, native AT/installed devices and operator full/partial stocktake in the frozen integrated configuration. Existing reported Android58mmBluetooth receipt evidence remains valid for that setup; it does not prove count-sheet output."
+    },
+    {
+      "id": "C08",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Complete required dashboard/report/UI parity and unknown historical-evidence presentation",
+      "current_remaining": "Exact assembled production-qualified configuration and actual operator/accounting/AT/fiscal acceptance; preserve original billed semantics and unavailable history, read-only export is not live integration"
+    },
+    {
+      "id": "C10",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Implement/qualify requested cash/card/mobile/credit combinations and UI; preserve atomic proof and original-leg budgets",
+      "current_remaining": "Integrate protected runtime/static registry and durable first-party protocol only after terminal permissions/cancellation/no-effect successor/manager-transfer and changed independent concurrency qualify; saved-v2 and retained unsigned-cutoff cases, full requested instruments/native/operator/release acceptance remain. E60 synthetic API copies are not main feature enablement"
+    },
+    {
+      "id": "C11",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Release-qualify exact runtime/configuration and applicable operator/historical proof; finish approved provider/card/mobile payout contracts where required; qualify native/physical/old-client scope. Do not promote test mode",
+      "current_remaining": "FIN02 protected production qualification, final supported output/instrument/offline/native/physical/operator and full release acceptance; preserve original evidence and source precision, no real payout inferred from accounting"
+    },
+    {
+      "id": "C12",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Complete originally supported base/foreign precisions and all payment/refund paths",
+      "current_remaining": "Exact production-qualified availability/configuration, final supported currency/operator/installed acceptance; unsupported new base precision remains unavailable, never rewrite tenant currency or original amounts"
+    },
+    {
+      "id": "D01",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Finish all required operational/management form adoption; preserve semantic distinctions",
+      "current_remaining": "Remaining required operational/management form and realistic-scale acceptance; existing composite/component semantics stay separate and recipes disabled."
+    },
+    {
+      "id": "D03",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Complete dedicated management forms and required business-position semantics",
+      "current_remaining": "Complete remaining dedicated management/business-position semantics and final operational acceptance; no recipe/component enablement."
+    },
+    {
+      "id": "D04",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Verify every existing option/leaf/permission and separate required mixed-screen behavior safely",
+      "current_remaining": "Complete every existing option/leaf/permission and required mixed-screen behavior across final integrated configuration."
+    },
+    {
+      "id": "D05",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Full required pages, permission roles, pending recovery/back-forward acceptance",
+      "current_remaining": "Full report/page/role/pending-recovery/back-forward matrix in the integrated installed candidate; no complete report-navigation claim from isolated workflow/settings checks."
+    },
+    {
+      "id": "D07",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Complete required customization keys and assignment/version/recovery scopes",
+      "current_remaining": "Complete full POS operational/native scope; verify actual display and scoped preferences across final installed candidate"
+    },
+    {
+      "id": "D08",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Extend to complete requested daily POS surfaces; not just selector theme",
+      "current_remaining": "Final supported daily POS/browser/device/operator acceptance, preserving cart/queue/identity"
+    },
+    {
+      "id": "D09",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Define/build supported daily-selling display/checkout modes and safe scoped settings in BO",
+      "current_remaining": "Assembled real POS shell and actual display/device acceptance; isolated view checks are not installed or hardware acceptance."
+    },
+    {
+      "id": "D10",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Implement bounded authorized customization and reset/version/deep-link behavior",
+      "current_remaining": "Assembled real POS full permission/deep-link/menu/browser/native acceptance; cannot hide or grant administration"
+    },
+    {
+      "id": "D11",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Full keyboard/focus/native AT/real device/browser acceptance across all required surfaces",
+      "current_remaining": "Full keyboard/focus/native AT/installed browser/device acceptance across required customization surfaces; bounded component reflow is not full accessibility acceptance."
+    },
+    {
+      "id": "E03",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Implement authenticated origin/device-bound enumeration/selection/print transport and local installation path",
+      "current_remaining": "Native Windows/Linux installation, actual production TLS/DNS/browser PNA/trust, supported printers/drivers/physical58/80mm/status/cut/drawer/operator commissioning and final config; recording boundary is not hardware acceptance"
+    },
+    {
+      "id": "E04",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Qualify every real transport and installed package under full config",
+      "current_remaining": "Full affected manager/kitchen matrix, first-party actual output/installed Android/OS/physical transport/operator and final configuration acceptance; preserve E52 finalization and original jobs in rollback; no post-handoff cancellation or unseen-revocation guarantee"
+    },
+    {
+      "id": "E07",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Implement transaction-bound jobs/checkpoints/unknown-outcome recovery/callback reconciliation",
+      "current_remaining": "First-party prepared management plus original transaction-bound payment/collection/debt/FX adapters, attempts/external IDs/retry/unknown-outcome and actual chosen vendor reconciliation; preparation is not sync"
+    },
+    {
+      "id": "E08",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Implement requested XLSX/consumer contracts and full-ledger agreement; qualify export separately",
+      "current_remaining": "Actual supported Excel/accounting consumer/bookkeeper decimal-text import and full original financial source coverage; export is not live integration"
+    },
+    {
+      "id": "F06",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Repeat for remaining new migrations/final full candidate and complete protected service/static/ACL switch",
+      "current_remaining": "Protected runner remains pinnedAT and cannot deploy assembledAY graph; qualify final source/schema/profile/runtime/artifacts, ordered interruption/compatible forward recovery retaining abandonment fences and genuine fresh one-VPS backup/device/queue/open-shift/write-pause/cutover/postchecks"
+    },
+    {
+      "id": "G01",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Build actual requested dispatch workflow in dependency order; original audit labels module optional",
+      "current_remaining": "Production-qualified capability and actual applicable business/operator/source/device acceptance; no posting enablement from test mode or generic feature fallback"
+    },
+    {
+      "id": "G02",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Implement audited assignment/state/POD/report lifecycle",
+      "current_remaining": "Qualified production capability, actual applicable operator/AT/installed/source acceptance; restricted Backoffice shell remains unavailable under existing owner-auth boundary, operator POD is not witnessed physical delivery"
+    },
+    {
+      "id": "G03",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Define deduction owner and implement locked allocation/replay/cancel semantics",
+      "current_remaining": "Qualified postdispatch return-review and applicable lot/recipe/ambiguous/legacy/repeated/nonstock source mappings where originally needed; remain unavailable pending proof rather than inventing movements"
+    },
+    {
+      "id": "I01",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Full recipient/UI/layout release acceptance and protected delivery reuse",
+      "current_remaining": "Full recipient/UI/layout release acceptance and configured original delivery reuse; synthetic PDF selection is not renderer/output acceptance."
+    },
+    {
+      "id": "I02",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Wire original-document/consent-bound worker, recipient selection and actual approved delivery; no live path exists yet",
+      "current_remaining": "Chosen protected provider/worker commissioning and authorized recipient delivery, plus integrated current-candidate/operator acceptance; fixture callbacks send no email."
+    },
+    {
+      "id": "I03",
+      "old_status": "M",
+      "current_status": "U",
+      "old_remaining": "Implement original allowed sharing option; Business API only if selected/approved",
+      "current_remaining": "Actual supported OS/WhatsApp handoff and explicitly approved recipient/application acceptance with the installed assembled candidate; intent does not confirm delivery."
+    },
+    {
+      "id": "I04",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Generalize safely to real recipient/provider outcomes; protect PII and race handling",
+      "current_remaining": "Configured first-party and genuine provider outcomes/recipient acceptance; inherited consent/retry/revocation behavior still requires final integrated acceptance."
+    },
+    {
+      "id": "L01",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Full supported document-type/config/editor acceptance",
+      "current_remaining": "Complete remaining originally required source purposes and final configured/operator/immutable-output acceptance; component callback checks do not establish backend document generation."
+    },
+    {
+      "id": "L02",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Full BO upload/editor and actual thermal logo acceptance",
+      "current_remaining": "Full supported tenant-logo/thermal/physical output and operator acceptance; no physical rendering inferred from preview"
+    },
+    {
+      "id": "L03",
+      "old_status": "U",
+      "current_status": "U",
+      "old_remaining": "Complete originally required invoice/quotation/credit note/delivery document coverage and editor parity",
+      "current_remaining": "Commissioned real email/recipient delivery, exact final qualified profile and actual operator/native/physical supported output coverage; no fiscal/payment/provider/POD acceptance from a copy"
+    }
+  ],
+  "scope": "Documentation-only reconciliation; no acceptance promotions, feature reimplementation or restricted execution."
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "browser": "chromium",
+    "case": "scanner: page-two focus, repeat code reset, explicit zero and ambiguous lots",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "operator: lost measurement response, exact retry, submit/approve, frozen sheet/PDF and reload",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "operator: cutoff conflict retained/reviewed, explicit recount and older frozen sheet unchanged",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "operator: partial category count includes selected physical product and resumes saved scope",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "scanner: page-two focus, repeat code reset, explicit zero and ambiguous lots",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "operator: lost measurement response, exact retry, submit/approve, frozen sheet/PDF and reload",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "operator: cutoff conflict retained/reviewed, explicit recount and older frozen sheet unchanged",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "operator: partial category count includes selected physical product and resumes saved scope",
+    "passed": true
+  }
+]

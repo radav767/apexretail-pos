@@ -226,8 +226,8 @@
       "status": "U",
       "audit_row": "11B: complete stock take",
       "requirement": "Durable full/partial/category count drafts and resume",
-      "evidence": "E03; workflows/counts.py",
-      "remaining": "Scale/category/selected unavailable positions and full form acceptance",
+      "evidence": "E03; workflows/counts.py; E66 saved sheet/PDF→source-count reopening and partial/category scope reload;105-position paginated UI preserves explicit zero and original pending measurement bodies",
+      "remaining": "Realistic full-candidate scale/unavailable-position and installed/operator full/partial/category resume acceptance; source-level sheet recovery gap closed.",
       "external_inputs": "X13",
       "completion_criterion": "Saved scope/measurements survive reload/identity safely; draft changes no stock"
     },
@@ -236,8 +236,8 @@
       "status": "U",
       "audit_row": "11B: complete stock take",
       "requirement": "Movement revisions/cutoff, stale counts, recount and approval",
-      "evidence": "E03; E01 durable-count tests",
-      "remaining": "Operational movement-cutoff/recount approval acceptance in final config",
+      "evidence": "E03; E01 durable-count tests; E66 ordinary UI simulated cutoff-conflict retains exact approval request, supports existing review/cancel and explicit recount without changing old sheets; backend approval/cutoff rules unchanged",
+      "remaining": "Actual final-configuration stock-movement cutoff/recount/approval and operator acceptance; synthetic UI conflict does not replace retained E03/E34 domain/race evidence.",
       "external_inputs": "X13",
       "completion_criterion": "Concurrent movement forces review/recount; approved variance posts once"
     },
@@ -246,8 +246,8 @@
       "status": "U",
       "audit_row": "11B: complete stock take",
       "requirement": "Branch/warehouse/variant/batch isolation and valuation",
-      "evidence": "Existing branch/variant/batch count coverage; E03",
-      "remaining": "Map warehouse semantics to actual locations; finish held/unassigned/valuation acceptance",
+      "evidence": "Existing branch/variant/batch count coverage; E03; E66 explicit ambiguous lot-position choice and page-targeted count input reuse original frozen keys; no new location/stock-owner abstraction",
+      "remaining": "Physical locations are existing branches. Finish supported variant/lot/held/unassigned position and valuation acceptance with final operational witness; no invented warehouse mapping.",
       "external_inputs": "X13",
       "completion_criterion": "Every requested supported location/position reconciles stock and value without fabricated attribution"
     },
@@ -256,8 +256,8 @@
       "status": "U",
       "audit_row": "11B: complete stock take",
       "requirement": "Scanning/count sheets and complete operational count workflow",
-      "evidence": "E34 scoped count catalog/scan and durable first-party count workspace; Chromium/Firefox real authentication, response-lost draft/measurement/review/approval, saved count-sheet PDF and unchanged original bytes",
-      "remaining": "Final integrated configuration/operator/scanner/native AT/installed-device acceptance; do not treat software PDF as physical sheets",
+      "evidence": "E34 scoped count catalog/scan and durable first-party count workspace; Chromium/Firefox real authentication, response-lost draft/measurement/review/approval, saved count-sheet PDF and unchanged original bytes; E66 repeated-scan clear/refocus including later pages, no-hit recovery, explicit ambiguous-lot choice, saved-sheet/PDF discovery/paging/bookmark reload and older-sheet preservation through recount;105-row and partial/category actual-component journeys pass Chromium/Firefox",
+      "remaining": "Witness supported scanner/keyboard-wedge hardware, physical count-sheet output, native AT/installed devices and operator full/partial stocktake in the frozen integrated configuration. Existing reported Android58mmBluetooth receipt evidence remains valid for that setup; it does not prove count-sheet output.",
       "external_inputs": "X07 X13",
       "completion_criterion": "Requested full/partial stock take can be performed and audited end to end"
     },
@@ -726,7 +726,7 @@
       "status": "U",
       "audit_row": "11I: receipt delivery",
       "requirement": "Private PDF rendering/download tied to original sale/document",
-      "evidence": "E09 immutable original snapshot/output/PDF; E43/E45 purchasing and media; E46 original-source combined credit-note/PDF; E47 actual two-browser dispatch-event note/output exact recovery and unchanged saved PDF after later events; E63 existing saved-output history is selectable again after reload, with paginated document_output discovery.; E65 saved HTML read uses the original selected document and existing sandbox; stale read response cannot replace later preview; failed read reopens without a new document command",
+      "evidence": "E09 immutable original snapshot/output/PDF; E43/E45 purchasing and media; E46 original-source combined credit-note/PDF; E47 actual two-browser dispatch-event note/output exact recovery and unchanged saved PDF after later events; E63 existing saved-output history is selectable again after reload, with paginated document_output discovery.; E65 saved HTML read uses the original selected document and existing sandbox; stale read response cannot replace later preview; failed read reopens without a new document command; E66 existing document_output list route is accepted and generic reads expose metadata matching output service without duplicating/replacing stored bytes; original count-sheet selection/download chain works in synthetic browser journeys",
       "remaining": "Full recipient/UI/layout release acceptance and configured original delivery reuse; synthetic PDF selection is not renderer/output acceptance.",
       "external_inputs": "X06 X07",
       "completion_criterion": "Download/reprint/resend reuse original bytes and never create another sale"
@@ -941,5 +941,6 @@
       "external_inputs": "—",
       "completion_criterion": "Business features cannot assume platform authority; Super Admin commissioning remains user-deferred"
     }
-  ]
+  ],
+  "ordinary_operator_evidence": "E66: artifacts/phase11-count-operator-20261222/COMMANDS.md; starting ordinary application source5165f9b"
 }

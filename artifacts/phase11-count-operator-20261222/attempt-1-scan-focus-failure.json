@@ -1,0 +1,8 @@
+[
+  {
+    "browser": "chromium",
+    "case": "scanner: page-two focus, repeat code reset, explicit zero and ambiguous lots",
+    "passed": false,
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'BODY'\n- 'INPUT'"
+  }
+]

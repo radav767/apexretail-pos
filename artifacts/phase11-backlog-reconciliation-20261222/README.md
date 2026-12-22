@@ -1,0 +1,11 @@
+# Current programme ledger reconciliation
+
+Original requirements B09–B12 were the first functional priority; source inspection also confirmed the existing daily POS customization and document/sharing implementations. The old programme table was labelled “initial status / remaining at freeze,” but later milestones referred readers to it as work to implement. That produced stale missing-code claims.
+
+`reconcile.py` migrated the93original rows once from the authoritative machine-readable inventory, preserving ID/order/area and mirroring the original completion criterion, current status and exact remaining criteria. Existing evidence IDs point back to the authoritative Markdown inventory.37rows differed from the old table; details and old/current values are preserved in result.json. The original frozen-backlog.json is unchanged and its exact digest is recorded. All authoritative acceptance statuses remain A1/U80/M5/B7.
+
+In particular, B12, D09/D10, G01–G03 and I03 were already U in the inventory; correcting stale programme M labels is not acceptance promotion. Existing POS settings/theme/layout/menu/customer-display and original mail/manual-sharing components should be reused. Their remaining integrated installed/device/operator/provider criteria remain explicit; no cosmetic replacement work or speculative new feature is added. Restricted admission/security details are only retained as unresolved documentary release dependencies; no associated implementation, qualification or reproduction was performed.
+
+The one existing consolidated external-input table remains authoritative. Its physical/operator row now explicitly covers scanner/keyboard-wedge, physical count sheets and witnessed full/partial/category stocktake while retaining the user's successful58mm Bluetooth Android receipt report as current evidence for that setup. No second decision list, new printer purchase or provider action was introduced.
+
+Validation: every current programme row agrees with the authoritative JSON and Markdown status/remaining criterion; all93IDs and areas remain; the frozen backlog digest is unchanged. E61–E65 artifacts/builds/checks are unchanged. This is documentation reconciliation, not new acceptance of features or the full release.

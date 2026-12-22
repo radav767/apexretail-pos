@@ -1,0 +1,8 @@
+Functional ASGI route/DTO checks; no database or identity service is used.
+
+test_direct_output_record_has_same_metadata_without_rewriting_payload ... ok
+test_existing_count_summary_is_unchanged ... ok
+test_list_accepts_output_kind_and_preserves_stored_binary ... ok
+
+Ran 3 tests in 0.265s
+OK

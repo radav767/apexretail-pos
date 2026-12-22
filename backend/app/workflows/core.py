@@ -57,7 +57,7 @@ class WorkflowService:
         if not row:raise HTTPException(404,'Branch not found')
         return row
     def view(self,row):
-        payload={k:v for k,v in row.payload.items() if k!='data_base64'} if row.kind=='supplier_evidence' else row.payload
+        payload={k:v for k,v in row.payload.items() if k!='data_base64'} if row.kind in {'supplier_evidence','document_output'} else row.payload
         return {'id':str(row.id),'kind':row.kind,'state':row.state,'version':row.version,'company_id':str(row.company_id),'branch_id':str(row.branch_id) if row.branch_id else None,'payload':payload}
     async def current_context(self,company,branch=None):
         self.authorize(company)
