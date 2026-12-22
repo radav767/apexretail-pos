@@ -1,0 +1,76 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ NativeAdmissionTests.test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body _
+
+self = <test_native_admission.NativeAdmissionTests testMethod=test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body>
+
+    async def asyncSetUp(self):
+>       await fixtures.SavedCaptureReadTests.asyncSetUp(self)
+
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_native_admission.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase11_split_capture_saved_read.py:21: in asyncSetUp
+    await fixtures.CaptureReceiptTests.asyncSetUp(self)
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase11_split_capture_receipt.py:25: in asyncSetUp
+    await fixtures.SplitCaptureTests.asyncSetUp(self)
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase11_split_capture_api.py:18: in asyncSetUp
+    await fixtures.SplitShiftTests.asyncSetUp(self)
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase11_split_shifts.py:22: in asyncSetUp
+    await fixtures.SplitRefundTests.asyncSetUp(self)
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase11_split_checkout.py:15: in asyncSetUp
+    await fixtures.ProcurementTests.asyncSetUp(self)
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase11_procurement.py:21: in asyncSetUp
+    await fixtures.Phase7DOperationsTests.asyncSetUp(self)
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase7d_operations.py:50: in asyncSetUp
+    await fixtures.PrintingPostgresTests.asyncSetUp(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_native_admission.NativeAdmissionTests testMethod=test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body>
+
+    async def asyncSetUp(self):
+        url = os.getenv("APEX_PHASE7C_TEST_DATABASE_URL")
+        if not url: self.skipTest("APEX_PHASE7C_TEST_DATABASE_URL is not configured")
+        if not (make_url(url).database or "").startswith("apexretail_phase7c_test"):
+            self.fail("Refusing non-disposable printing database")
+        self.engine = create_async_engine(url)
+        self.connection = await self.engine.connect()
+        self.transaction = await self.connection.begin()
+        self.db = AsyncSession(bind=self.connection, expire_on_commit=False, join_transaction_mode="create_savepoint")
+        self.addAsyncCleanup(self.cleanup)
+        self.company = Company(name="Synthetic Kitchen", owner_email=f"{uuid4()}@example.test")
+        self.db.add(self.company); await self.db.flush()
+        self.shop = Shop(company_id=self.company.id, name="Synthetic shop")
+        self.db.add(self.shop); await self.db.flush()
+        self.branch = Branch(company_id=self.company.id, shop_id=self.shop.id, name="Main")
+        self.db.add(self.branch); await self.db.flush()
+        self.device = Device(company_id=self.company.id, shop_id=self.shop.id, branch_id=self.branch.id, name="Till A", device_key=str(uuid4()))
+        self.employee = Employee(company_id=self.company.id, shop_id=self.shop.id, branch_id=self.branch.id, name="Waiter", role="cashier", pin=hash_password("1234"), permissions=normalize_permissions("cashier", {}))
+        self.category = Category(company_id=self.company.id, name="Food")
+        self.db.add_all([self.device, self.employee, self.category]); await self.db.flush()
+        self.product = Product(company_id=self.company.id, name="Synthetic meal", category_id=self.category.id, selling_price=12, stock_qty=100)
+        self.db.add(self.product); await self.db.flush()
+        self.session = PosSession(company_id=self.company.id, shop_id=self.shop.id, branch_id=self.branch.id, device_id=self.device.id, employee_id=self.employee.id, token_hash=str(uuid4()), expires_at=datetime.now(timezone.utc)+timedelta(hours=1))
+>       self.db.add_all([self.item, self.session]); await self.db.commit()
+                         ^^^^^^^^^
+E       AttributeError: 'NativeAdmissionTests' object has no attribute 'item'
+
+apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_phase7c_printing.py:61: AttributeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<NativeAdmissionTests.asyncSetUp() running at /tmp/apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_native_admission.py:37> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.239 seconds
+=============================== warnings summary ===============================
+apex-phase11-native-admission-source-eaxmtbyk/backend/app/core/config.py:25
+  /tmp/apex-phase11-native-admission-source-eaxmtbyk/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-native-admission-source-eaxmtbyk/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-native-admission-source-eaxmtbyk/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-native-admission-source-eaxmtbyk/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-native-admission-source-eaxmtbyk/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-native-admission-source-eaxmtbyk/backend/tests/test_native_admission.py::NativeAdmissionTests::test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body
+1 failed, 3 warnings in 4.27s

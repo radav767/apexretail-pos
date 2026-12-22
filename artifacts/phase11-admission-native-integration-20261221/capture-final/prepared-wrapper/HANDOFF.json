@@ -1,0 +1,11 @@
+{
+  "status": "prepared-unexecuted",
+  "files": {
+    "REVIEW.md": "b542e8490c65df716cf5612eafb19d2cb53dc451d2e522897b461090e7fd398f",
+    "backend/app/sales/repository.py": "fbd2ca7e2641e273c823bd97cdd0b12387fa81d079bc134ac040a0b0a37af919",
+    "backend/app/sales/split.py": "c47398046913ea57fbecc0fd9d8241ff0d72ddf1cbb2a10a84c93f14e2f5c16c",
+    "backend/app/sales/split_capture_review.py": "71acfd33bc92ccb4bd05bb2356700d1c674759ebeee2bc905f7418d18a00e568",
+    "preserve-split-wrapper.patch": "80a408ac571cdb9fbc54c488f10a41980e835820579fa9919ccbf72dd3e0e0d8",
+    "tests/test_review_split_wrapper.py": "9c1ddbc03b17b5ecfc025c47aa24f9ba72e288e0790e83ffcf424e5288af030c"
+  }
+}

@@ -1,0 +1,31 @@
+--- a/backend/app/sales/checkout_terminal_v2.py
++++ b/backend/app/sales/checkout_terminal_v2.py
+@@ -6,6 +6,7 @@
+ from app.models.split_capture import SplitCaptureOrigin
+ from .checkout_admission_v2 import original,view
+ from .split_capture_proof import canonical,digest
++from .checkout_terminal_permissions import require_terminal_permission
+ 
+ async def committed(db,row):
+     command=await db.get(SaleCommandReceipt,row.client_sale_id,populate_existing=True)
+@@ -32,6 +33,7 @@
+         if await current_authority(db,actor,native)!=before:raise HTTPException(403,'Original authority changed while waiting')
+         row=(await db.execute(select(CheckoutAdmissionV2).where(CheckoutAdmissionV2.attempt_id==attempt_id,CheckoutAdmissionV2.client_sale_id==native.client_sale_id).with_for_update().execution_options(populate_existing=True))).scalar_one_or_none()
+         if row is None:raise HTTPException(404,'Original admission was not found; no terminal proof inferred')
++        require_terminal_permission(actor,row.purpose)
+         source=await derive_terminal_source(db,actor,native,row)
+         # Historical recovery must not depend on a currently enabled mode or the
+         # current profile digest. Preserve the ORIGINAL admission profile here.
+@@ -41,10 +43,12 @@
+         if proof is None:raise HTTPException(409,'Original transaction is unresolved; no absence/cancellation inferred')
+         await validate_terminal_source(db,actor,row,proof)
+         if await current_authority(db,actor,native)!=before:raise HTTPException(403,'Original authority changed before terminal recovery')
++        require_terminal_permission(actor,row.purpose)
+         if row.state=='admitted' and acknowledge:
+             row.state='acknowledged';row.outcome_json=canonical(proof);row.outcome_sha256=digest(row.outcome_json)
+             await db.flush()
+             if await current_authority(db,actor,native)!=before:raise HTTPException(403,'Original authority changed before acknowledgement commit')
++            require_terminal_permission(actor,row.purpose)
+             await db.commit()
+         else:await db.rollback()
+         return proof

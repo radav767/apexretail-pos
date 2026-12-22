@@ -1,0 +1,13 @@
+{
+  "prepared_only": true,
+  "runtime_provider_executed": false,
+  "installed": false,
+  "qualified_features": [],
+  "intent_pure_tests_passed": 4,
+  "files": {
+    "HANDOFF.md": "c7e05e9d28ec4861be6c205fc32f6472f0d9d7b4d643d32b05f8f683d8a6dd77",
+    "release_intent.py": "413e31f53ef08e4bf7268c94e096950b5abbbb7248612ca2a1cb0a2ac425b06c",
+    "runtime_financial_policy.py": "d2b2a8af37431f42e8017975aba4216dbed972a373498e7a510eb2d2540ed54e",
+    "tests/test_intent.py": "111017ea342f256f90c0bcb74f7495bb5c6551490d396d7373de5e85a2155d96"
+  }
+}

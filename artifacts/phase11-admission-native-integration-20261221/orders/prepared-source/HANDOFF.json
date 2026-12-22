@@ -1,0 +1,24 @@
+{
+  "prepared_only": true,
+  "ast_parse_passed": true,
+  "tests_prepared": 4,
+  "runtime_tests_executed": false,
+  "files": {
+    "backend/app/business_operations/quotation_admission_source.py": "dc0160dd88562d41737beb70fd5bb25d8302516bc6e9ea2dc7032a81b47c7bee",
+    "backend/app/sales/checkout_admission_registry.py": "b32b6fd2e2ad3814bb398f59826daea94ae33021696e5c30994a79254860ffb0",
+    "backend/tests/test_quotation_admission_source.py": "1a57a9cd0d58e2e89a31396dfabb5bf09ec0174c07c3b472573ef44d3b3d679f",
+    "registry-quotation-source.patch": "12146e359842f44326bf5b21ec4771def36ae97323eb00f64639478210580ce0"
+  },
+  "scope": [
+    "Metadata _order no longer calls require_conversion/frozen/compute/service.order",
+    "Unlocked scalar accepted terms/status/expiry/lineage checks; existing orders_settle required before metadata",
+    "Original financial BusinessService.settle require_conversion and validate_sale unchanged",
+    "Final source check ignores only exact own actual converted journal; no ORM row mutation",
+    "Saved-pricing payment pure transform still uses existing mode gate, no catalog reads or domain locks"
+  ],
+  "remaining": [
+    "Root actual source/order/quotation API tests including saved v2, changed catalog and competing conversion",
+    "Full financial original settlement must remain mode/config/subscription-qualified; snapshot is not a posting grant",
+    "Compose small registry patch with newer permission/source changes, not overlay old full registry"
+  ]
+}

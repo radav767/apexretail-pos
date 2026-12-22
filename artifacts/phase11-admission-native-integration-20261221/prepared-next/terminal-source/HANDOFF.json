@@ -1,0 +1,18 @@
+{
+  "prepared_only": true,
+  "ast_parse_passed": true,
+  "runtime_tests_executed": false,
+  "files": {
+    "backend/app/sales/checkout_terminal_ingress.py": "cb55fe5ce9c3e63e8b42ebbbbce20ea72fad058ec82501d154b19012313d85bd",
+    "backend/tests/test_terminal_ingress_projection.py": "2b2df8e9474ab5c842b172ef16ce0d74c010211aea924f58feaf6696695211cf"
+  },
+  "limits": [
+    "Current scalar order source must reproduce complete original immutable source digest or explicit409; no mutable current pricing/mode/rate checks",
+    "Signed offline source validates actual original signature/identities/time, permits original shift now closed only for terminal/no-effect review, not new auto posting",
+    "Unsigned no-effect review requires same exact originally admitted cutoff digest; changed policy denies rather than fabricate historical setting",
+    "Core must enforce original actor/register + UUID mutex + real committed evidence precedence before no-effect helper",
+    "Registry dispatch and actual tests remain integration work",
+    "No source/test/database/Git changes in main"
+  ],
+  "pure_tests_prepared_not_executed": 3
+}

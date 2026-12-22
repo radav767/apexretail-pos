@@ -1,0 +1,11 @@
+{
+  "status": "prepared-unexecuted-incomplete-http-composition",
+  "files": {
+    "REVIEW.md": "e639aaaa22cc75897cf6c189577b588daa229b23be4b43864f0040e1c806d10b",
+    "backend/app/sales/checkout_domain_terminal.py": "239210d09f453151c44cef1356ddb6af51739151325ae3c1eb153cfb79ff009f",
+    "backend/app/sales/checkout_permanent_terminal.py": "f93dfb6f5f15fba50884f2e5bce9e92a51e185b7ab430cf68d1c52ecba932687",
+    "backend/migrations/versions/p11az_checkout_admission_v2.py": "83de4ade21518914d339eb278939fb5c57eccba59136d356f91242bc16dc2904",
+    "permanent-hooks.patch": "cd44925b7a14da14dd340a171be89495612b4283a9ca4709e9592e73013529af",
+    "revised-unreleased-az.patch": "9b8730586b162b2022dd2a3600cbf906a570b52ace9a7e5d1e8c03b0b828e910"
+  }
+}

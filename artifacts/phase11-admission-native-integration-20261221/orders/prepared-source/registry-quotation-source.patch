@@ -1,0 +1,23 @@
+--- a/backend/app/sales/checkout_admission_registry.py
++++ b/backend/app/sales/checkout_admission_registry.py
+@@ -97,6 +97,8 @@
+             raise HTTPException(403, 'Settle on the assigned register')
+         if data.payment.company_id != row.company_id:
+             raise HTTPException(403, 'Forbidden')
++        permit(service.actor, 'orders_settle')
++        own_sale_id = row.sale_id if final and row.status == 'settled' else None
+         if final and row.status == 'settled' and row.sale_id is not None and row.version == data.version+1:
+             from app.sales.commands import actor_identity
+             if (row.settlement_actor_type, row.settlement_actor_id) != (service.actor.actor_type, actor_identity(service.actor, row.company_id)) or row.settlement_payload_hash != fingerprint(data):
+@@ -111,9 +113,8 @@
+         if row.kind == 'quotation':
+             if data.charge_to_room:
+                 raise HTTPException(409, 'Quotation customer terms cannot become room charges')
+-            from app.business_operations.quotations import require_conversion
+-            if not final:
+-                await require_conversion(service, row, data.payment)
++            from app.business_operations.quotation_admission_source import require_accepted_snapshot
++            await require_accepted_snapshot(service.db, row, data.payment, final=final, own_sale_id=own_sale_id)
+         all_items = [SimpleNamespace(**dict(value)) for value in (await service.db.execute(
+             select(*CommerceOrderItem.__table__.c).where(CommerceOrderItem.order_id == row.id)
+             .order_by(CommerceOrderItem.id))).mappings().all()]

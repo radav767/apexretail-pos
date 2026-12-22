@@ -1,0 +1,26 @@
+{
+  "prepared_only": true,
+  "coordinator_runtime_tests_executed": false,
+  "files": {
+    "terminal-core/REVIEW.md": "e639aaaa22cc75897cf6c189577b588daa229b23be4b43864f0040e1c806d10b",
+    "terminal-core/backend/app/sales/checkout_domain_terminal.py": "239210d09f453151c44cef1356ddb6af51739151325ae3c1eb153cfb79ff009f",
+    "terminal-core/backend/app/sales/checkout_permanent_terminal.py": "f93dfb6f5f15fba50884f2e5bce9e92a51e185b7ab430cf68d1c52ecba932687",
+    "terminal-core/backend/migrations/versions/p11az_checkout_admission_v2.py": "83de4ade21518914d339eb278939fb5c57eccba59136d356f91242bc16dc2904",
+    "terminal-core/permanent-hooks.patch": "cd44925b7a14da14dd340a171be89495612b4283a9ca4709e9592e73013529af",
+    "terminal-core/revised-unreleased-az.patch": "9b8730586b162b2022dd2a3600cbf906a570b52ace9a7e5d1e8c03b0b828e910",
+    "terminal-core/HANDOFF.json": "e056d9532d63c7a289bf149aa1f82e812eb81a1b5449f74e7c2d4b8bbe7b5773",
+    "terminal-source/backend/app/sales/checkout_terminal_ingress.py": "cb55fe5ce9c3e63e8b42ebbbbce20ea72fad058ec82501d154b19012313d85bd",
+    "terminal-source/backend/tests/test_terminal_ingress_projection.py": "2b2df8e9474ab5c842b172ef16ce0d74c010211aea924f58feaf6696695211cf",
+    "terminal-source/HANDOFF.json": "2d621c655611eb46693efa71c443205f1084a8c5392b8ebb31869e23d3ee968c",
+    "terminal-permissions/backend/app/sales/checkout_terminal_permissions.py": "ad8a168094e3dd59ef1e84b21879bf33d771cdb32af529b83d50994529db1a97",
+    "terminal-permissions/backend/tests/test_terminal_current_permissions.py": "ccba5c1e71ad02d4fef855369138e997348caf18c2949e800ec5613848b2c5fa",
+    "terminal-permissions/terminal-core.patch": "4cb6b35d361e9a4d3670e01ca66f7734625164a9a5dccddd9d19c8093063f071",
+    "terminal-permissions/registry-terminal-permissions.patch": "e1ccb0453816c8cffc75604686ec8d9719fedb0596af4856d5e99e04cff17a1a",
+    "terminal-permissions/HANDOFF.json": "c41a0d8d0acac922c18a339f264b9ab7ca7d580538ff410a69cfeb159d771f2c",
+    "runtime-binding/HANDOFF.md": "c7e05e9d28ec4861be6c205fc32f6472f0d9d7b4d643d32b05f8f683d8a6dd77",
+    "runtime-binding/release_intent.py": "413e31f53ef08e4bf7268c94e096950b5abbbb7248612ca2a1cb0a2ac425b06c",
+    "runtime-binding/runtime_financial_policy.py": "d2b2a8af37431f42e8017975aba4216dbed972a373498e7a510eb2d2540ed54e",
+    "runtime-binding/tests/test_intent.py": "111017ea342f256f90c0bcb74f7495bb5c6551490d396d7373de5e85a2155d96",
+    "runtime-binding/HANDOFF.json": "260bb32638c7363f0431f5a6777a3545ab6bbb929626cccf542e15f14f342980"
+  }
+}

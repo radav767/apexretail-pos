@@ -1,0 +1,24 @@
+--- a/backend/app/sales/repository.py
++++ b/backend/app/sales/repository.py
+@@ -38,6 +38,9 @@
+     async def begin_command(self, data, actor):
+         self.command_actor=actor
+         self.checkout_command=data
++        return await self._begin_native_command(data,actor)
++
++    async def _begin_native_command(self,data,actor):
+         from app.sales.commands import begin
+         return await begin(self.db, data, actor)
+ 
+--- a/backend/app/sales/split_capture_review.py
++++ b/backend/app/sales/split_capture_review.py
+@@ -67,8 +67,7 @@
+ class ReviewRepository(SplitRepository):
+     def __init__(self,db,input):
+         super().__init__(ReviewDB(db));self.input=input;self.clones={};self.originals={};self.source=None;self.native=None;self.saved_items=None;self.outstanding=None;self.lot_evidence=[];self.batch_allocations=[];self.return_holds=[];self.business_days={}
+-    async def begin_command(self,data,actor):
+-        self.command_actor=actor
++    async def _begin_native_command(self,data,actor):
+         from .commands import begin_review
+         return await begin_review(self.db,data,actor)
+     def clone(self,row):

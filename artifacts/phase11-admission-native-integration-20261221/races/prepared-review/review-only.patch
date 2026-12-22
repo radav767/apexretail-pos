@@ -1,0 +1,47 @@
+--- a/backend/app/sales/commands.py
++++ b/backend/app/sales/commands.py
+@@ -51,6 +51,19 @@
+ 
+ 
+ async def begin(db, data, actor):
++    return await _begin(db,data,actor,enforce_admission=True)
++
++
++async def begin_review(db,data,actor):
++    # Internal projection entry only. Exact facade rejects writes, flush and
++    # commit; a client flag, duck type or subclass cannot select this path.
++    from .split_capture_review import ReviewDB
++    if type(db) is not ReviewDB:
++        raise HTTPException(409,'Only the exact nonpersisting review facade can project a command')
++    return await _begin(db,data,actor,enforce_admission=False)
++
++
++async def _begin(db, data, actor, *, enforce_admission):
+     identity = actor_identity(actor, data.company_id)
+     await require_current_session(db,actor)
+     command_hash = fingerprint(data)
+@@ -85,8 +98,9 @@
+     await native_new_command_fence(db,data,actor)
+     from .checkout_abandonment_fence import require_not_abandoned
+     await require_not_abandoned(db, data.client_sale_id)
+-    from .checkout_writer_binding import check
+-    await check(db,data,actor)
++    if enforce_admission:
++        from .checkout_writer_binding import check
++        await check(db,data,actor)
+     subscription = await require_new_write(db, data.company_id)
+     if data.client_created_at and data.client_created_at > datetime.now(timezone.utc) + timedelta(minutes=5):
+         raise HTTPException(422, 'Queued transaction capture time is more than five minutes ahead')
+--- a/backend/app/sales/split_capture_review.py
++++ b/backend/app/sales/split_capture_review.py
+@@ -67,6 +67,10 @@
+ class ReviewRepository(SplitRepository):
+     def __init__(self,db,input):
+         super().__init__(ReviewDB(db));self.input=input;self.clones={};self.originals={};self.source=None;self.native=None;self.saved_items=None;self.outstanding=None;self.lot_evidence=[];self.batch_allocations=[];self.return_holds=[];self.business_days={}
++    async def begin_command(self,data,actor):
++        self.command_actor=actor
++        from .commands import begin_review
++        return await begin_review(self.db,data,actor)
+     def clone(self,row):
+         if row is None:return None
+         key=(type(row),row.id)

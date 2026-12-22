@@ -1,0 +1,24 @@
+{
+  "prepared_only": true,
+  "ast_parse_passed": true,
+  "tests_prepared": 6,
+  "runtime_tests_executed": false,
+  "files": {
+    "backend/app/sales/checkout_terminal_permissions.py": "ad8a168094e3dd59ef1e84b21879bf33d771cdb32af529b83d50994529db1a97",
+    "backend/tests/test_terminal_current_permissions.py": "ccba5c1e71ad02d4fef855369138e997348caf18c2949e800ec5613848b2c5fa",
+    "terminal-core.patch": "4cb6b35d361e9a4d3670e01ca66f7734625164a9a5dccddd9d19c8093063f071",
+    "registry-terminal-permissions.patch": "e1ccb0453816c8cffc75604686ec8d9719fedb0596af4856d5e99e04cff17a1a"
+  },
+  "integration": [
+    "Core lookup/ack checks source permission after actual attempt lookup, after refreshed final authority, and after acknowledgement flush before commit",
+    "Registry actual source journal validation refreshes canonical current actor and enforces same source permission",
+    "Order replay pre-admission path also retains orders_settle just like original BusinessService.order(settle=True)",
+    "Use existing ShiftService._can_manage_shifts policy exactly; original journal does not grant current manager permission",
+    "No subscription/mode/expiry gates introduced for original committed recovery"
+  ],
+  "remaining": [
+    "Root pure-test execution under sealed candidate runtime",
+    "Independent opaque custom-role/revocation/blocked-ACK service tests",
+    "Patch composition against newer integrated terminal source; frozen source originals untouched"
+  ]
+}

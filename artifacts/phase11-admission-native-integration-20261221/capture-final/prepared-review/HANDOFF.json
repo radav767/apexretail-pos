@@ -1,0 +1,10 @@
+{
+  "status": "prepared-unexecuted",
+  "files": {
+    "REVIEW.md": "da4ab4383cab5cc22b91011449818eddd87f6cf72b925ccfada5ed9fd486f073",
+    "backend/app/sales/commands.py": "e402171f05400e6c19647d0c6a442d07e7c85b349cdfdd2e96ffec27bddf645e",
+    "backend/app/sales/split_capture_review.py": "7aa3e3d96f5113e98e2cdf8365dac1ca0285c601341d9b3f08cb4565aedc600b",
+    "review-only.patch": "e86c35007b2fb7d8e415541d025be67d537e4c9a5eca0ef262f85ddfd714ffb0",
+    "tests/test_review_admission_boundary.py": "b0b47ba428b7e355e7854e85757bf6932406829fb3e6d36929c37b03d6e9dba8"
+  }
+}

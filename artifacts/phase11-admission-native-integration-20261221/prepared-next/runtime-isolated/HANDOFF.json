@@ -1,0 +1,14 @@
+{
+  "prepared_only": true,
+  "main_changed": false,
+  "database_executed": false,
+  "runtime_provider_executed": false,
+  "target_tests_passed": 5,
+  "files": {
+    "HANDOFF.md": "35277dc97b63c74ca3c6f163d465576b9506ed1a49acc5c876946967034d3481",
+    "release_intent.py": "413e31f53ef08e4bf7268c94e096950b5abbbb7248612ca2a1cb0a2ac425b06c",
+    "runtime_financial_policy.py": "c3f6861755727c06b1f71ae2202d27391a65d188ed61bd8f599d40f76aef7d58",
+    "runtime_target.py": "86919287c62412f5dc2602531c611c1eaef95eedfebe788a12bb7ddf26c1780a",
+    "tests/test_runtime_target.py": "97cbf9ea558b8bd9f2df052cb7c024b01bee06b1bc9451b2b4bb8af64e219afe"
+  }
+}

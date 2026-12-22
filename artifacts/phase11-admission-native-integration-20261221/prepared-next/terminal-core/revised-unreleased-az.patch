@@ -1,0 +1,32 @@
+--- a/backend/migrations/versions/p11az_checkout_admission_v2.py
++++ b/backend/migrations/versions/p11az_checkout_admission_v2.py
+@@ -87,8 +87,27 @@
+             OR NEW.outcome_json::jsonb->>'attempt_id' IS DISTINCT FROM NEW.attempt_id::text
+             THEN RAISE EXCEPTION 'Exact no-financial-effect original domain retirement required';END IF;
+         ELSE
+-          IF NOT EXISTS(SELECT 1 FROM pos_checkout_abandonments a WHERE a.client_sale_id=NEW.client_sale_id AND a.company_id=NEW.company_id AND a.actor_type=NEW.actor_type AND a.actor_id=NEW.actor_id AND a.declared_financial_sha256=NEW.declared_financial_sha256)
+-            THEN RAISE EXCEPTION 'Exact original permanent cancellation required';END IF;
++          IF NEW.outcome_json::jsonb->>'status' IS DISTINCT FROM 'cancelled'
++            OR NEW.outcome_json::jsonb->>'attempt_id' IS DISTINCT FROM NEW.attempt_id::text
++            OR NEW.outcome_json::jsonb->>'client_sale_id' IS DISTINCT FROM NEW.client_sale_id::text
++            OR NEW.outcome_json::jsonb->>'purpose' IS DISTINCT FROM NEW.purpose
++            OR NEW.outcome_json::jsonb->'permanent_native_fence' IS DISTINCT FROM 'true'::jsonb
++            OR EXISTS(SELECT 1 FROM sales WHERE client_sale_id=NEW.client_sale_id)
++            OR EXISTS(SELECT 1 FROM sale_command_receipts WHERE client_sale_id=NEW.client_sale_id)
++            OR EXISTS(SELECT 1 FROM refund_command_receipts WHERE request_id=NEW.client_sale_id)
++            OR NOT (
++              (NEW.purpose='legacy-online' AND EXISTS(SELECT 1 FROM pos_checkout_abandonments a
++                WHERE (a.client_sale_id,a.company_id,a.actor_type,a.actor_id,a.branch_id,a.device_id,a.assignment_revision,a.declared_financial_sha256)
++                  IS NOT DISTINCT FROM (NEW.client_sale_id,NEW.company_id,NEW.actor_type,NEW.actor_id,NEW.branch_id,NEW.device_id,NEW.assignment_revision,NEW.declared_financial_sha256)
++                  AND a.proof_sha256=encode(sha256(convert_to(a.proof_json,'UTF8')),'hex')
++                  AND NEW.outcome_json::jsonb->>'source_proof_sha256'=a.proof_sha256))
++              OR (NEW.purpose='split-capture' AND EXISTS(SELECT 1 FROM split_capture_origins o
++                WHERE (o.client_sale_id,o.company_id,o.actor_type,o.actor_id,o.branch_id,o.device_id,o.assignment_revision,o.native_fingerprint,o.wrapper_sha256)
++                  IS NOT DISTINCT FROM (NEW.client_sale_id,NEW.company_id,NEW.actor_type,NEW.actor_id,NEW.branch_id,NEW.device_id,NEW.assignment_revision,NEW.native_fingerprint,NEW.source_sha256)
++                  AND o.outcome='cancelled' AND o.sale_id IS NULL AND o.cancellation_json IS NOT NULL
++                  AND o.cancellation_sha256=encode(sha256(convert_to(o.cancellation_json,'UTF8')),'hex')
++                  AND NEW.outcome_json::jsonb->>'source_proof_sha256'=o.cancellation_sha256))
++            ) THEN RAISE EXCEPTION 'Exact original permanent cancellation required';END IF;
+         END IF;
+       END IF;
+       RETURN NEW;

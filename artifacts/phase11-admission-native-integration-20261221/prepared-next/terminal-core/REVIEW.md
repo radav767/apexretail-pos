@@ -1,0 +1,11 @@
+# Candidate only: terminal completion
+
+No runtime/DB tests executed; Python AST only. No routes registered or posting enabled.
+
+Owned cancellation hook consumes real AY/AV immutable proofs in their existing UUID-serialized cancellation transaction, validates original native fingerprint separately from declared digest, flushes the genuine proof before terminal SQL validation, and never frees committed/other actor slots. Existing AY/AV functions receive optional internal attempt arguments via patch; no historical proof bodies/functions are rewritten. Old-proof recovery may atomically release the same owned slot, returning the unchanged original AY response bytes. Legacy requests without attempt args retain their existing behavior. Scope mismatches rollback the cancellation transaction.
+
+Revised AZ is a NEW unreleased candidate, not an edit to the frozen tested proposal. It adds separate genuine AV cancellation linkage and stricter terminal JSON identity checks, with exact delta retained. Requires changed-boundary migration/SQL/concurrency requalification. No new production migration is proposed merely to update an unreleased candidate; actual historical AX/AY/AV definitions stay unchanged.
+
+The AY declared digest is read from the original v2 admission envelope/row, never equated to old raw canonical DTO digest or retroactively changed. Original native fingerprint is independently compared. Existing AY/AX proof with a different declared digest must fail; it cannot be adopted or rewritten. HTTP cancellation caller still needs to construct original Abandon from validated owned row and pass exact original_native; no route is supplied until that composition is reviewed.
+
+Domain terminal composition consumes retained normalized original native DTO as a fingerprint reference plus actual retained settlement/resolution DTO inside statically constructed service-bound source request. It never calls mutable quotation price/payment transforms. Current authority and actual original journal checks remain in terminal core. This avoids inventing a native body from a SHA; clients without that exact retained projection require explicit recovery evidence before these routes can work. Domain router wiring and durable client retention remain unfinished. Generic descriptors/policy/actor claims are not accepted.

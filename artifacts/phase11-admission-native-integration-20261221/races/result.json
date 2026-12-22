@@ -1,0 +1,9 @@
+{
+  "completed_UTC": "2026-12-21T20:37:00.566669+00:00",
+  "exit_code": 0,
+  "source": "/tmp/apex-phase11-native-admission-source-pb_i33he",
+  "functions_owners_preserved": true,
+  "production_changed": false,
+  "production_policy_qualified": false,
+  "posting_release_enabled": false
+}

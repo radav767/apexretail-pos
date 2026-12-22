@@ -1,0 +1,56 @@
+--- a/backend/app/sales/checkout_abandonment.py
++++ b/backend/app/sales/checkout_abandonment.py
+@@ -46,7 +46,7 @@
+     return Response(row.proof_json, media_type='application/json', headers={'Cache-Control': 'no-store'})
+ 
+ 
+-async def abandon(db, actor, data):
++async def abandon(db, actor, data, *, attempt_id=None, attempt_native=None):
+     from .split_capture import current
+     from .checkout_admission import LABELS
+     try:
+@@ -63,7 +63,12 @@
+             if await current(db, actor, data) != before:
+                 raise HTTPException(403, 'Original authority changed during recovery')
+             result = response(old)
+-            await db.rollback()
++            if attempt_id is not None:
++                from .checkout_permanent_terminal import finalize_permanent
++                await finalize_permanent(db,actor,attempt_native,attempt_id,kind='legacy-online')
++                await db.commit()
++            else:
++                await db.rollback()
+             return result
+         admission = (await db.execute(select(CheckoutAdmission).where(
+             CheckoutAdmission.client_sale_id == data.client_sale_id
+@@ -128,6 +133,9 @@
+         if await current(db, actor, data) != before:
+             raise HTTPException(403, 'Original authority changed before abandonment commit')
+         result = response(row)
++        if attempt_id is not None:
++            from .checkout_permanent_terminal import finalize_permanent
++            await finalize_permanent(db,actor,attempt_native,attempt_id,kind='legacy-online')
+         await db.commit()
+         return result
+     except Exception:
+--- a/backend/app/sales/split_capture.py
++++ b/backend/app/sales/split_capture.py
+@@ -95,7 +95,7 @@
+     wrapper=canonical(data);native=canonical(data.original_v2)
+     return SplitCaptureOrigin(client_sale_id=data.original_v2.client_sale_id,company_id=data.original_v2.company_id,branch_id=data.original_v2.branch_id,device_id=context['device_id'],assignment_revision=context['assignment_revision'],actor_type=context['actor_type'],actor_id=context['actor_id'],pos_session_id=actor.pos_session.id,session_version=actor.pos_session.session_version,outcome=outcome,wrapper_json=wrapper,wrapper_sha256=digest(wrapper),native_json=native,native_fingerprint=fingerprint(data.original_v2),**kwargs)
+ 
+-async def cancel(db,actor,data):
++async def cancel(db,actor,data,*,attempt_id=None):
+     try:
+         context=await lock(db,actor,data.original.original_v2)
+         row=await db.get(SplitCaptureOrigin,data.original.original_v2.client_sale_id)
+@@ -115,6 +115,9 @@
+             db.add(row)
+         final=await current(db,actor,data.original.original_v2)
+         if final!=context:raise HTTPException(403,'Original actor/register changed before cancellation')
++        if attempt_id is not None:
++            from .checkout_permanent_terminal import finalize_permanent
++            await finalize_permanent(db,actor,data.original.original_v2,attempt_id,kind='split-capture')
+         await db.commit()
+         return {'status':'cancelled','client_sale_id':str(row.client_sale_id),'original_body_sha256':row.wrapper_sha256,'permanent_fence':True}
+     except IntegrityError:

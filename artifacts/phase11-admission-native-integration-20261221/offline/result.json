@@ -1,0 +1,9 @@
+{
+  "completed_UTC": "2026-12-22T05:45:27.463637+00:00",
+  "exit_code": 0,
+  "source": "/tmp/apex-phase11-offline-admission-source-yyidcj23",
+  "functions_owners_preserved": true,
+  "production_changed": false,
+  "production_runtime_qualified": false,
+  "posting_release_enabled": false
+}

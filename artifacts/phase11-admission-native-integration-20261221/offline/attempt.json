@@ -1,0 +1,8 @@
+{
+  "started_UTC": "2026-12-22T05:45:16.771925+00:00",
+  "source": "/tmp/apex-phase11-offline-admission-source-yyidcj23",
+  "source_manifest_sha256": "0fb2b38c25c034cf7ac0ac016318f3f3a333290954e9b96781da233597ce6bd1",
+  "database": "apexretail_phase7c_test_attempts_ba_20261221",
+  "synthetic_only": true,
+  "no_migration_or_workers": true
+}

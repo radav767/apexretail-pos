@@ -1,0 +1,8 @@
+{
+  "started_UTC": "2026-12-22T05:53:41.324849+00:00",
+  "source": "/tmp/apex-phase11-saved-v2-admission-source-oqtnk8cf",
+  "source_manifest_sha256": "d46e95321ff4a78c7fc0c2a5676bf33981007a443c5ef0677ecc397a9062dddf",
+  "database": "apexretail_phase7c_test_attempts_ba_20261221",
+  "synthetic_only": true,
+  "no_migration_or_workers": true
+}

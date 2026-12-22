@@ -1,0 +1,42 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ NativeAdmissionTests.test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body _
+
+self = <test_native_admission.NativeAdmissionTests testMethod=test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body>
+
+    async def test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body(self):
+>       raw, _, _, _ = await self.wire()
+                       ^^^^^^^^^^^^^^^^^
+
+apex-phase11-native-admission-source-5k32o9qa/backend/tests/test_native_admission.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+apex-phase11-native-admission-source-5k32o9qa/backend/tests/test_phase11_checkout_abandonment.py:43: in wire
+    wrapper, _ = await self.reviewed()
+                 ^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-native-admission-source-5k32o9qa/backend/tests/test_phase11_split_capture_api.py:29: in reviewed
+    value=(await self.request('/review',input or self.input)).json()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apex-phase11-native-admission-source-5k32o9qa/backend/tests/test_phase11_split_capture_api.py:25: in request
+    r=await self.client.post('/api/sales/v2/split/capture'+path,json=body,headers=headers or self.cashier_headers);self.assertEqual(r.status_code,status,r.text[:1000]);return r
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 409 != 200 : {"detail":"Review refused a database write; no sale was posted","message":"Review refused a database write; no sale was posted"}
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<NativeAdmissionTests.asyncSetUp() running at /tmp/apex-phase11-native-admission-source-5k32o9qa/backend/tests/test_native_admission.py:37> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.242 seconds
+WARNING  asyncio:base_events.py:1931 Executing <Task pending name='Task-1' coro=<NativeAdmissionTests.asyncSetUp() running at /tmp/apex-phase11-native-admission-source-5k32o9qa/backend/tests/test_native_admission.py:37> cb=[_run_until_complete_cb() at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/base_events.py:181] created at /tmp/apex-phase11-guard-payload-_jbxgmaq/runtime/lib/python3.11/asyncio/runners.py:100> took 0.605 seconds
+=============================== warnings summary ===============================
+apex-phase11-native-admission-source-5k32o9qa/backend/app/core/config.py:25
+  /tmp/apex-phase11-native-admission-source-5k32o9qa/backend/app/core/config.py:25: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+apex-phase11-native-admission-source-5k32o9qa/backend/app/sales/schema.py:48
+  /tmp/apex-phase11-native-admission-source-5k32o9qa/backend/app/sales/schema.py:48: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleOut(BaseModel):
+
+apex-phase11-native-admission-source-5k32o9qa/backend/app/sales/schema.py:108
+  /tmp/apex-phase11-native-admission-source-5k32o9qa/backend/app/sales/schema.py:108: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SaleItemOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apex-phase11-native-admission-source-5k32o9qa/backend/tests/test_native_admission.py::NativeAdmissionTests::test_real_native_admit_post_replay_ack_and_expiry_preserve_original_body
+1 failed, 3 warnings in 4.80s

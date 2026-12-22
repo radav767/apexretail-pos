@@ -1,0 +1,9 @@
+{
+  "completed_UTC": "2026-12-21T20:30:58.107508+00:00",
+  "exit_code": 1,
+  "source": "/tmp/apex-phase11-native-admission-source-5k32o9qa",
+  "functions_owners_preserved": true,
+  "production_changed": false,
+  "production_policy_qualified": false,
+  "posting_release_enabled": false
+}

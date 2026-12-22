@@ -1,0 +1,8 @@
+{
+  "started_UTC": "2026-12-21T20:33:34.586113+00:00",
+  "source": "/tmp/apex-phase11-native-admission-source-u1brxpbf",
+  "database": "apexretail_phase7c_test_attempts_ba_20261221",
+  "synthetic_only": true,
+  "no_migration": true,
+  "source_manifest_sha256": "3349aa0893de7f419d84b70821d6cecc1f158e4d8cb529c2c858155fa878b230"
+}

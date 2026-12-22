@@ -1,0 +1,8 @@
+{
+  "started_UTC": "2026-12-22T05:40:13.236938+00:00",
+  "source": "/tmp/apex-phase11-order-admission-source-j8worwzo",
+  "source_manifest_sha256": "63ef2ae52d3f4b1a119e3afb46b534a9e0c70ef551c424d2980d857782bd4bcd",
+  "database": "apexretail_phase7c_test_attempts_ba_20261221",
+  "synthetic_only": true,
+  "no_migration_or_workers": true
+}
