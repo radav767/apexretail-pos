@@ -1548,3 +1548,8 @@ Latest dependency-ordered next work: complete current-permission terminal recove
 ## 22 December 2026 — independent ordinary application batches
 
 Confirmed `/tmp/apexpos-phase11`, branch `phase11/baseline-reconciliation`, starting HEAD `fcb6046` before edits. E61 selector adoption, E62 read-only customer-display accessibility and E63 existing-document/navigation controls advance original requirements without touching backend/admission/security work. See [ordinary application evidence](../artifacts/phase11-ordinary-application-20261222/COMMANDS.md), current inventory and programme backlog. Exact pending bodies and saved source identities are preserved in synthetic browser checks; no live data, queues, providers, deployments or divergent worktrees were changed. Both existing untracked Phase11 artifact directories remain untouched. Full-scope acceptance remains unqualified, admission/security release impact unresolved, Super Admin closed; statuses remain A1/U80/M5/B7.
+
+
+## 22 December 2026 — ordinary production-origin build qualification
+
+E64 supplies the previously omitted normal POS build script and locates the verified retained PUBLIC ring through existing build evidence. Both standard npm builds pass against source55bea65 in an exclusive complete frontend copy with matching locked dependencies. Exact source/public/dependency/dist hashes and logs are recorded in [E64](../artifacts/phase11-ordinary-production-build-20261222/COMMANDS.md). E61–E63 are preserved without unaffected repeats. No keys generated, private material copied, validation weakened, restricted work retried or deployment performed. Integrated full-scope acceptance remains unqualified and Super Admin closed.

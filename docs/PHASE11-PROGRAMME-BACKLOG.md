@@ -53,6 +53,10 @@ E61–E63 advance existing D01/D03/D04/D05/D09/D11/I01–I04/L01 against confirm
 
 These batches close the identified ordinary UI gaps, not entire original requirements:93statuses remain A1/U80/M5/B7. Both frontend typechecks and the isolated Backoffice bundle pass; the full POS production bundle still lacks its established build inputs in this isolated environment. Installed/native/operator/provider and exact integrated full-scope acceptance remain outstanding. The admission/security release impact remains unresolved and was not retried, reproduced or repackaged. No deployment; Super Admin stays closed. The single external-input list below is unchanged and remains authoritative.
 
+## Ordinary build qualification follow-up — 22 December 2026
+
+E64 resolves the preceding POS build-input gap: both standard production-origin npm builds pass from exact source55bea65 with the normal script, matching pinned dependency copies and the previously verified effective PUBLIC entitlement ring. [Exact provenance, source/dependency/public-input/artifact hashes and limits](../artifacts/phase11-ordinary-production-build-20261222/COMMANDS.md) are retained. No build prerequisite remains missing for this recorded source, and E61–E63 remain unchanged. This is frontend build qualification only; statuses stay A1/U80/M5/B7, the admission/security release impact remains unresolved, and the integrated full-scope candidate is still unqualified. No deployment or Super Admin commissioning.
+
 ## Consolidated external inputs — single programme list
 
 No secrets or customer data in chat/Git. Exact public labels/product/model decisions are sufficient for planning; credentials use the existing protected configuration workflow. Agents report input dependencies to the lead instead of asking separate user questions.

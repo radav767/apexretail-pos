@@ -466,7 +466,7 @@
       "status": "U",
       "audit_row": "11D: POS customization",
       "requirement": "Customer display and terminal/checkout modes",
-      "evidence": "E34 bounded read-only customer cart window with opener isolation, no credentials/PII/control API, heartbeat and assignment fences; component Chromium/Firefox evidence; persisted touch/checkout modes; E62 view suppresses unchanged-heartbeat DOM updates and resets sequence per token; two-browser cart/total/clear behavior.",
+      "evidence": "E34 bounded read-only customer cart window with opener isolation, no credentials/PII/control API, heartbeat and assignment fences; component Chromium/Firefox evidence; persisted touch/checkout modes; E62 view suppresses unchanged-heartbeat DOM updates and resets sequence per token; two-browser cart/total/clear behavior.; E64 standard production-origin POS/Backoffice builds pass with verified retained PUBLIC ring and matching locks; exact source55bea65/artifact hashes retained",
       "remaining": "Assembled real POS shell and actual display/device acceptance; isolated view checks are not installed or hardware acceptance.",
       "external_inputs": "X07 X13",
       "completion_criterion": "Actual supported display/modes function with permissions/cart/queue/recovery preserved"
@@ -486,7 +486,7 @@
       "status": "U",
       "audit_row": "11D: POS customization",
       "requirement": "Accessibility/reflow for every required customization",
-      "evidence": "E07 bounded keyboard/reflow/forced-colour evidence; E62 atomic accessible cart status, named quantities/amounts and two-browser 320px long-name reflow; unchanged heartbeat produces no DOM mutations.",
+      "evidence": "E07 bounded keyboard/reflow/forced-colour evidence; E62 atomic accessible cart status, named quantities/amounts and two-browser 320px long-name reflow; unchanged heartbeat produces no DOM mutations.; E64 standard production-origin POS/Backoffice builds pass with verified retained PUBLIC ring and matching locks; exact source55bea65/artifact hashes retained",
       "remaining": "Full keyboard/focus/native AT/installed browser/device acceptance across required customization surfaces; bounded component reflow is not full accessibility acceptance.",
       "external_inputs": "X07",
       "completion_criterion": "Supported settings and selling remain operable at large text/contrast without overlays hiding actions"
@@ -576,7 +576,7 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Every visible button/form/deep-link/opaque overlay and realistic-scale matrix",
-      "evidence": "E01/E03/E04/E06/E07 bounded shells; E47 dispatch-note two-browser owner/restricted API recovery; E50 observed invalid cash tender permanent-lock fix and real Chromium/Firefox zero-POST then one-sale/one-movement same-cart recovery; E53 changed real POS recovery/receipt/newer-cart/logout/revocation journeys pass Chromium153/Firefox159; all failed harness/source attempts retained with exact causes; E60 real changed API/service/deferred-link acceptance covers native/capture/order/v1quotation/signed queue/manager with original failures retained; no new browser/installed-device/provider acceptance",
+      "evidence": "E01/E03/E04/E06/E07 bounded shells; E47 dispatch-note two-browser owner/restricted API recovery; E50 observed invalid cash tender permanent-lock fix and real Chromium/Firefox zero-POST then one-sale/one-movement same-cart recovery; E53 changed real POS recovery/receipt/newer-cart/logout/revocation journeys pass Chromium153/Firefox159; all failed harness/source attempts retained with exact causes; E60 real changed API/service/deferred-link acceptance covers native/capture/order/v1quotation/signed queue/manager with original failures retained; no new browser/installed-device/provider acceptance; E64 standard production-origin POS/Backoffice builds pass with verified retained PUBLIC ring and matching locks; exact source55bea65/artifact hashes retained",
       "remaining": "Complete action inventory against all full-scope features and roles; no test-count completion claims",
       "external_inputs": "X07 X13",
       "completion_criterion": "Every exposed required action has positive/failure/recovery/permission evidence"
