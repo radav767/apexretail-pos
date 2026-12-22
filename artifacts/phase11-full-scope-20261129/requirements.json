@@ -386,8 +386,8 @@
       "status": "U",
       "audit_row": "11D: searchable product selection",
       "requirement": "Shared name/SKU/barcode/category/unit/price/branch-stock table",
-      "evidence": "E06; components/ProductSelector.tsx",
-      "remaining": "Finish all required operational/management form adoption; preserve semantic distinctions",
+      "evidence": "E06; components/ProductSelector.tsx; Unit and barcode management forms now reuse existing bounded management selector (E61).",
+      "remaining": "Remaining required operational/management form and realistic-scale acceptance; existing composite/component semantics stay separate and recipes disabled.",
       "external_inputs": "—",
       "completion_criterion": "Required forms use bounded scoped search with the requested fields and safe selected-ID reads"
     },
@@ -406,8 +406,8 @@
       "status": "U",
       "audit_row": "11D: searchable product selection",
       "requirement": "Active/inactive management and variant/product boundaries",
-      "evidence": "E06 management selector policy/tests",
-      "remaining": "Complete dedicated management forms and required business-position semantics",
+      "evidence": "E06 management selector policy/tests; E61 extends explicit management state/branch/search selection to units and barcode labels, retaining selected IDs across filters.",
+      "remaining": "Complete remaining dedicated management/business-position semantics and final operational acceptance; no recipe/component enablement.",
       "external_inputs": "X13",
       "completion_criterion": "Inactive products appear only with authorized management scope; no selling/stock guard bypass"
     },
