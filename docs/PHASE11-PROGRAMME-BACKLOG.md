@@ -57,6 +57,10 @@ These batches close the identified ordinary UI gaps, not entire original require
 
 E64 resolves the preceding POS build-input gap: both standard production-origin npm builds pass from exact source55bea65 with the normal script, matching pinned dependency copies and the previously verified effective PUBLIC entitlement ring. [Exact provenance, source/dependency/public-input/artifact hashes and limits](../artifacts/phase11-ordinary-production-build-20261222/COMMANDS.md) are retained. No build prerequisite remains missing for this recorded source, and E61–E63 remain unchanged. This is frontend build qualification only; statuses stay A1/U80/M5/B7, the admission/security release impact remains unresolved, and the integrated full-scope candidate is still unqualified. No deployment or Super Admin commissioning.
 
+## Ordinary saved-document continuation — 22 December 2026
+
+E65 closes the existing saved-HTML bookmark/preview-ordering gap through the original workflow record GET path. Four new ordinary browser cases and the single affected E63 workflow case pass in Chromium/Firefox with retained request bytes and no navigation writes. Changed Backoffice standard production-origin build passes against matching pinned dependencies; the unchanged POS import graph retains E64 qualification. [Exact source overlay, artifacts, fixture/build corrections and limits](../artifacts/phase11-document-preview-20261222/COMMANDS.md) are retained. This does not close whole D05/I01/L01 or qualify providers/native output/full scope; statuses remain A1/U80/M5/B7 and the external inputs below are unchanged. Restricted admission/security impact remains unresolved, deployment is not authorized by this evidence and Super Admin stays closed.
+
 ## Consolidated external inputs — single programme list
 
 No secrets or customer data in chat/Git. Exact public labels/product/model decisions are sufficient for planning; credentials use the existing protected configuration workflow. Agents report input dependencies to the lead instead of asking separate user questions.

@@ -1,0 +1,52 @@
+[
+  {
+    "browser": "chromium",
+    "case": "saved HTML bookmark reload/back/forward preserves pending bytes; GET only",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "slow earlier preview cannot replace later selected document",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "tab navigation discards in-flight preview without resending pending request",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "failed read ends loading and same saved record retries without new document",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "affected E63 saved-output bookmark and retained-request navigation",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "saved HTML bookmark reload/back/forward preserves pending bytes; GET only",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "slow earlier preview cannot replace later selected document",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "tab navigation discards in-flight preview without resending pending request",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "failed read ends loading and same saved record retries without new document",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "affected E63 saved-output bookmark and retained-request navigation",
+    "passed": true
+  }
+]

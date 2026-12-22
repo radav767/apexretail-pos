@@ -426,7 +426,7 @@
       "status": "U",
       "audit_row": "11D: settings/navigation",
       "requirement": "Sales & Reports compatible hierarchy/deep links/history",
-      "evidence": "E07; E01 actual owner/restricted shell; E63 workflow record bookmarks restore saved outputs on reload/back; retained exact request body is unchanged and navigation issues GETs only.",
+      "evidence": "E07; E01 actual owner/restricted shell; E63 workflow record bookmarks restore saved outputs on reload/back; retained exact request body is unchanged and navigation issues GETs only.; E65 saved HTML originals now reopen through workflow bookmarks/reload/back/forward; slow reads and tab changes preserve later selection and pending bytes in both browsers",
       "remaining": "Full report/page/role/pending-recovery/back-forward matrix in the integrated installed candidate; no complete report-navigation claim from isolated workflow/settings checks.",
       "external_inputs": "X07",
       "completion_criterion": "No orphaned report or pending request; old leaf URLs and browser navigation work"
@@ -726,7 +726,7 @@
       "status": "U",
       "audit_row": "11I: receipt delivery",
       "requirement": "Private PDF rendering/download tied to original sale/document",
-      "evidence": "E09 immutable original snapshot/output/PDF; E43/E45 purchasing and media; E46 original-source combined credit-note/PDF; E47 actual two-browser dispatch-event note/output exact recovery and unchanged saved PDF after later events; E63 existing saved-output history is selectable again after reload, with paginated document_output discovery.",
+      "evidence": "E09 immutable original snapshot/output/PDF; E43/E45 purchasing and media; E46 original-source combined credit-note/PDF; E47 actual two-browser dispatch-event note/output exact recovery and unchanged saved PDF after later events; E63 existing saved-output history is selectable again after reload, with paginated document_output discovery.; E65 saved HTML read uses the original selected document and existing sandbox; stale read response cannot replace later preview; failed read reopens without a new document command",
       "remaining": "Full recipient/UI/layout release acceptance and configured original delivery reuse; synthetic PDF selection is not renderer/output acceptance.",
       "external_inputs": "X06 X07",
       "completion_criterion": "Download/reprint/resend reuse original bytes and never create another sale"
@@ -846,7 +846,7 @@
       "status": "U",
       "audit_row": "11L: document designer",
       "requirement": "Durable company/branch versioned templates and immutable historical outputs",
-      "evidence": "E09 safe immutable templates; E36 actual versioned designer/parent publication/recovery and legacy HTML/PDF exact byte/engine preservation across3papers; E63 invoice copy retains original sale source; credit-note UI now has a separately labelled committed-refund ID and uses the existing purpose endpoint.",
+      "evidence": "E09 safe immutable templates; E36 actual versioned designer/parent publication/recovery and legacy HTML/PDF exact byte/engine preservation across3papers; E63 invoice copy retains original sale source; credit-note UI now has a separately labelled committed-refund ID and uses the existing purpose endpoint.; E65 restores the same saved HTML document after reload/history navigation; no template/source/output bytes are regenerated or rewritten",
       "remaining": "Complete remaining originally required source purposes and final configured/operator/immutable-output acceptance; component callback checks do not establish backend document generation.",
       "external_inputs": "X13",
       "completion_criterion": "New versions never alter old document/template/output bytes"

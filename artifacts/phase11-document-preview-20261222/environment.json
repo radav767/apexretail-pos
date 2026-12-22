@@ -1,0 +1,11 @@
+{
+  "source_parent_commit": "ce87413",
+  "isolated_source": "/tmp/phase11-ordinary-production-dw4wyul_/source",
+  "dependency_evidence": "artifacts/phase11-ordinary-production-build-20261222/build-result.json",
+  "scope": "only changed document preview plus affected E63 workflow case; pinned dependencies, synthetic HTTP adapter",
+  "browser_fixture_served_from": "/tmp/phase11-ordinary-production-dw4wyul_/source",
+  "final_isolated_source": "/tmp/phase11-document-preview-nfm3insd/source",
+  "tested_overlay_sha256": "badb1cca999fe2a2c9081702b27cd9b20573a0694a18db9ada21681ab80c3e23",
+  "e64_sources_and_artifacts_restored_and_reverified": true,
+  "preparation_correction": "Initial copy excluded package-internal dist directories as well as app outputs; retained incomplete copies and failed build logs, then recopied complete pinned dependency directories without that exclusion. No source or dependency versions changed."
+}

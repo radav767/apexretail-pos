@@ -1553,3 +1553,8 @@ Confirmed `/tmp/apexpos-phase11`, branch `phase11/baseline-reconciliation`, star
 ## 22 December 2026 — ordinary production-origin build qualification
 
 E64 supplies the previously omitted normal POS build script and locates the verified retained PUBLIC ring through existing build evidence. Both standard npm builds pass against source55bea65 in an exclusive complete frontend copy with matching locked dependencies. Exact source/public/dependency/dist hashes and logs are recorded in [E64](../artifacts/phase11-ordinary-production-build-20261222/COMMANDS.md). E61–E63 are preserved without unaffected repeats. No keys generated, private material copied, validation weakened, restricted work retried or deployment performed. Integrated full-scope acceptance remains unqualified and Super Admin closed.
+
+
+## 22 December 2026 — original saved HTML preview continuation
+
+E65 uses the existing document/record/history reads to reopen the original saved HTML on bookmarks/reload/back/forward, rejects older selection responses in the UI and makes a failed read retryable without a document command. Chromium/Firefox changed-case and affected E63 workflow checks pass; exact pending bytes are retained and navigation is GET-only. Changed Backoffice standard production-origin build passes; unchanged POS build/imports retain E64. [Evidence/source/artifact hashes and preparation corrections](../artifacts/phase11-document-preview-20261222/COMMANDS.md) are retained. No backend/provider/security/release advancement is claimed; full scope remains unqualified and Super Admin closed.

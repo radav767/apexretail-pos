@@ -1,0 +1,8 @@
+
+> backoffice@0.0.0 build
+> tsc -b && vite build
+
+../pos-web/src/barcode/cameraDetector.ts(11,5): error TS2307: Cannot find module 'barcode-detector/ponyfill' or its corresponding type declarations.
+../pos-web/src/offline/offlineAuth.ts(1,25): error TS2307: Cannot find module '@capacitor/network' or its corresponding type declarations.
+vite.config.ts(1,30): error TS2307: Cannot find module 'vite' or its corresponding type declarations.
+vite.config.ts(2,19): error TS2307: Cannot find module '@vitejs/plugin-react' or its corresponding type declarations.
