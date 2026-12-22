@@ -1,0 +1,56 @@
+{
+  "source_code_baseline": "cff1b228063d81139165914f2bab89dd19982f43",
+  "operator_plan": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md",
+  "operator_plan_sha256": "98c77b77391917c7da3cc3f6399dfda6d5ae8c06c1592e850cb6d4253e94ba90",
+  "operator_steps": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "V1",
+    "V2",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "P1",
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "plan_requirement_ids": [
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "I01",
+    "I03",
+    "I04",
+    "L01"
+  ],
+  "new_functional_checks_passed": 6,
+  "new_functional_requirement_progress": [
+    "I01",
+    "I03",
+    "I04"
+  ],
+  "planned_device_operator_steps_executed": false,
+  "actual_message_sent": false,
+  "application_code_changed": false,
+  "production_build_repeated": false,
+  "prior_passed_artifacts_changed": false,
+  "inventory_status_remaining_criteria_unchanged": true,
+  "acceptance_counts": {
+    "U": 80,
+    "B": 7,
+    "M": 5,
+    "A": 1
+  }
+}

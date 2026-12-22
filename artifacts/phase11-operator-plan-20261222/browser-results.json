@@ -1,0 +1,32 @@
+[
+  {
+    "browser": "chromium",
+    "case": "assembled saved output reaches file share with original PDF bytes and no API writes",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "cancelled OS share remains unconfirmed and needs an explicit second operator action",
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "case": "unsupported file sharing downloads the same PDF for explicit manual WhatsApp attachment",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "assembled saved output reaches file share with original PDF bytes and no API writes",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "cancelled OS share remains unconfirmed and needs an explicit second operator action",
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "case": "unsupported file sharing downloads the same PDF for explicit manual WhatsApp attachment",
+    "passed": true
+  }
+]

@@ -1,0 +1,25 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import StockWorkflowPanel from './src/pages/StockWorkflowPanel';
+import {api} from './src/api/client';
+const C='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222222222',A='33333333-3333-4333-8333-333333333333',D='77777777-7777-4777-8777-777777777777',O='88888888-8888-4888-8888-888888888888';
+sessionStorage.setItem('backoffice_user_id',A);sessionStorage.setItem('backoffice_company_id',C);sessionStorage.setItem('backoffice_token','ordinary-operator-fixture');
+const bytes=new TextEncoder().encode('%PDF-original-operator-sharing-fixture');const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(b=>b.toString(16).padStart(2,'0')).join('');
+const output={id:O,company_id:C,branch_id:B,kind:'document_output',state:'generated',version:1,payload:{source_kind:'sale',document_id:D,format:'pdf',content_type:'application/pdf',size_bytes:bytes.length,content_digest:digest}};
+const doc={id:D,company_id:C,branch_id:B,kind:'document',state:'saved',version:1,payload:{source_kind:'sale',source_id:'99999999-9999-4999-8999-999999999999',template_id:D,content_digest:digest,html:'<h1>Saved synthetic original</h1>'}};
+const controls:any={http:[],shares:[],compose:[],mode:'success',fileSharing:true,expectedText:new TextDecoder().decode(bytes),output};Object.assign(window,{operatorFixture:controls});
+Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>controls.fileSharing});
+Object.defineProperty(navigator,'share',{configurable:true,value:async(args:{files:File[];title:string})=>{controls.shares.push({name:args.files[0].name,type:args.files[0].type,text:await args.files[0].text(),title:args.title});if(controls.mode==='cancel')throw new DOMException('Operator cancelled','AbortError')}});
+window.open=((url:any)=>{controls.compose.push(String(url));return null}) as typeof window.open;
+api.defaults.adapter=async config=>{
+ const path=config.url!,params=config.params||{};controls.http.push({method:config.method,path,params});if(config.method!=='get')throw Error('Read-only sharing fixture forbids HTTP mutations');let data:any=[];
+ if(path===`/inventory/workflows/capabilities/${C}/current`)data={actor_id:A,templates:true};
+ else if(path===`/inventory/workflows/${C}`)data=params.kind==='document_output'?[output]:params.kind==='document'?[doc]:[];
+ else if(path===`/inventory/workflows/${C}/${O}`)data=output;
+ else if(path===`/inventory/workflows/${C}/${D}`)data=doc;
+ else if(path.endsWith('/download'))data=new Blob([bytes],{type:'application/pdf'});
+ else if(path.includes('/document-mail/capabilities/'))data={smtp_configured:false};
+ else if(path.endsWith('/html'))data=doc.payload.html;
+ return {data,status:200,statusText:'OK',config,headers:{}};
+};
+createRoot(document.getElementById('root')!).render(<StockWorkflowPanel companyId={C} branchId={B}/>);
