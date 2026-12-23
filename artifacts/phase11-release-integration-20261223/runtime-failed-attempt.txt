@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/tmp/apexpos-release-bundle-20261223-8c4z5rfz/venv/lib/python3.11/site-packages/pip/_vendor/packaging/requirements.py", line 84, in __init__
+    parsed = _parse_requirement(requirement_string)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/apexpos-release-bundle-20261223-8c4z5rfz/venv/lib/python3.11/site-packages/pip/_vendor/packaging/_parser.py", line 107, in parse_requirement
+    return _parse_requirement(Tokenizer(source, rules=DEFAULT_RULES))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/apexpos-release-bundle-20261223-8c4z5rfz/venv/lib/python3.11/site-packages/pip/_vendor/packaging/_parser.py", line 116, in _parse_requirement
+    name_token = tokenizer.expect(
+                 ^^^^^^^^^^^^^^^^^
+  File "/tmp/apexpos-release-bundle-20261223-8c4z5rfz/venv/lib/python3.11/site-packages/pip/_vendor/packaging/_tokenizer.py", line 148, in expect
+    raise self.raise_syntax_error(f"Expected {expected}")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/apexpos-release-bundle-20261223-8c4z5rfz/venv/lib/python3.11/site-packages/pip/_vendor/packaging/_tokenizer.py", line 173, in raise_syntax_error
+    raise ParserSyntaxError(
+pip._vendor.packaging._tokenizer.ParserSyntaxError: Expected package name at the start of dependency specifier
+    -r requirements-runtime.lock
+    ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+  File "/tmp/apexpos-release-bundle-20261223-8c4z5rfz/venv/lib/python3.11/site-packages/pip/_vendor/packaging/requirements.py", line 86, in __init__
+    raise InvalidRequirement(str(e)) from e
+pip._vendor.packaging.requirements.InvalidRequirement: Expected package name at the start of dependency specifier
+    -r requirements-runtime.lock
+    ^

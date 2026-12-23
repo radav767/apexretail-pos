@@ -1,0 +1,42 @@
+{
+  "candidate": "6980d99904fd7364a407370ebac9a524e7beb79e",
+  "target_schema": "p11ay_checkout_abandonment",
+  "candidate_revision_count": 101,
+  "installed_schema_heads": [
+    "p11a_shop_locations"
+  ],
+  "installed_revisions_missing_from_candidate": [
+    "p11a_shop_locations"
+  ],
+  "candidate_graph_accepts_installed_start": false,
+  "previous_populated_AQ_to_AW_executed_migration_hashes_match": [
+    "p11ar_accounting_outbox",
+    "p11as_document_mail",
+    "p11at_print_bridge_grants",
+    "p11au_split_credit_refunds",
+    "p11av_split_capture",
+    "p11aw_split_capture_receipt"
+  ],
+  "reused_populated_evidence": {
+    "reference": "artifacts/phase11-capture-clean-aw-20261214/result.json",
+    "preserved_old_populated_tables": 104,
+    "preserved_old_functions": 96,
+    "owners_preserved": true,
+    "not_installed_start_to_candidate_qualification": true
+  },
+  "strict_peer_runner_sources_unchanged_since_interrupted_populated_AT_rehearsal": {
+    "release_guard": true,
+    "owner_worker": true,
+    "snapshot": true
+  },
+  "protected_runner_head": "p11at_print_bridge_grants",
+  "restricted_transition_not_executed": true,
+  "new_populated_upgrade_or_forward_recovery_executed": false,
+  "database_accessed": false,
+  "production_changed": false,
+  "release_qualified": false,
+  "stop_reasons": [
+    "Installed shop-location branch is absent from candidate graph; no stamp/reparent/downgrade allowed.",
+    "Protected AT-to-AY runtime/recovery integration crosses the unresolved restricted boundary."
+  ]
+}

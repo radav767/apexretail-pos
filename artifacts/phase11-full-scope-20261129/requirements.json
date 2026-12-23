@@ -626,8 +626,8 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Ordered populated upgrade/interruption and compatible forward recovery",
-      "evidence": "E02 earlier forward proof; E34 genuine same-host restored-data preservation; E42 actual production metadata confirms peer-only owner boundary, protected OSpostgres worker plus strict-peer synthetic AR interruption/ASAT forward recovery preserves106CURRENT tables/newer financial/stock/shift/revocation/queue/output evidence; E49 clean final corrected AQ→ARASATAUAVAW in a NEW retained synthetic sibling preserves104old populated tables/96old functions and owners, existing114-table AWdatabase unchanged; E55 genuine final AW→AX synthetic sibling preserves old rows/functions/owners and original AW donor; failed syntax/fixture/ACL attempts retained, not final production recovery; E57 genuine fresh populated AX→AY preserves114prior table snapshots/115oldfunctions/allowners and unchanged AXdonor, additive immutable UUID/SQL guards; synthetic only, not production recovery; E59 candidate-only AY→AZ→BA in NEW synthetic sibling preserves115prior populated tables/117functions/allowners and unchanged AYdonor; four mandatory SQL negatives leave whole snapshot identical; not imported migrations or final interruption/recovery/runtime acceptance",
-      "remaining": "Protected runner remains pinnedAT and cannot deploy assembledAY graph; qualify final source/schema/profile/runtime/artifacts, ordered interruption/compatible forward recovery retaining abandonment fences and genuine fresh one-VPS backup/device/queue/open-shift/write-pause/cutover/postchecks",
+      "evidence": "E02 earlier forward proof; E34 genuine same-host restored-data preservation; E42 actual production metadata confirms peer-only owner boundary, protected OSpostgres worker plus strict-peer synthetic AR interruption/ASAT forward recovery preserves106CURRENT tables/newer financial/stock/shift/revocation/queue/output evidence; E49 clean final corrected AQ→ARASATAUAVAW in a NEW retained synthetic sibling preserves104old populated tables/96old functions and owners, existing114-table AWdatabase unchanged; E55 genuine final AW→AX synthetic sibling preserves old rows/functions/owners and original AW donor; failed syntax/fixture/ACL attempts retained, not final production recovery; E57 genuine fresh populated AX→AY preserves114prior table snapshots/115oldfunctions/allowners and unchanged AXdonor, additive immutable UUID/SQL guards; synthetic only, not production recovery; E59 candidate-only AY→AZ→BA in NEW synthetic sibling preserves115prior populated tables/117functions/allowners and unchanged AYdonor; four mandatory SQL negatives leave whole snapshot identical; not imported migrations or final interruption/recovery/runtime acceptance; E70 live read-only start is p11a_shop_locations, absent from candidate graph; earlier six populated AQ→AW migration and interrupted AT runner/worker/snapshot source hashes match; no final installed-start upgrade or restricted qualification",
+      "remaining": "Reconcile installed p11a_shop_locations graph and live location behavior before protected final source/schema/profile/runtime/artifact qualification; AT runner cannot deploy AY; restricted shared integration remains unresolved; populated interruption/forward recovery and fresh backup/operational cutover remain required",
       "external_inputs": "X12",
       "completion_criterion": "All newest sales/revocations/stock/immutable evidence survive interruption/forward repair"
     },
@@ -646,7 +646,7 @@
       "status": "U",
       "audit_row": "11F: whole-system QA",
       "requirement": "Actual runtime/private config/media/credential and least-privilege deployment",
-      "evidence": "E02 actual DynamicUser/systemd readonly credential + metadata test",
+      "evidence": "E02 actual DynamicUser/systemd readonly credential + metadata test; E70 complete relocated production-origin runtime/source/static bundle; UID65534 Python3.11.18,41 locked packages/pip check/real offline PDF pass; no production service/profile/private-config/media qualification",
       "remaining": "Finish reviewed other-principal grants/ownership and full candidate service/cutover bindings",
       "external_inputs": "X12",
       "completion_criterion": "Supported runtime operates with unchanged keys/policy and compatible media/access, no silent privilege broadening"
@@ -657,7 +657,7 @@
       "audit_row": "11F: whole-system QA",
       "requirement": "Device-local queue/open-shift inventory, confirmed pause and final postchecks",
       "evidence": "E02 server records72active/22open, local pending unknown",
-      "remaining": "Collect real per-device evidence and bounded pause; only then full-scope deployment/postchecks",
+      "remaining": "Collect real per-device evidence and bounded pause only after engineering qualification; then qualified enabled-scope deployment/postchecks, preserving all shared safety dependencies",
       "external_inputs": "X12",
       "completion_criterion": "No fabricated clearance, queue clearing, destructive downgrade or old restore over newer data"
     },
@@ -987,5 +987,19 @@
       "restricted_boundary": "unchanged/unresolved",
       "minimum_setup_reference": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md#environment-readiness-for-actual-use--inspected-22-december-2026"
     }
-  ]
+  ],
+  "release_engineering": {
+    "evidence": "E70: docs/PHASE11-RELEASE-INTEGRATION-HANDOFF-2026-12-23.md",
+    "candidate": "6980d99904fd7364a407370ebac9a524e7beb79e",
+    "application": "9b252a859822a670af1f0bc2bd32c22c8d87bbae",
+    "actual_installed_schema": "p11a_shop_locations",
+    "candidate_schema": "p11ay_checkout_abandonment",
+    "installed_revision_in_candidate_graph": false,
+    "runtime_bundle_manifest_sha256": "07a2acf577148168b5d2c31422bbc7bd50f97a2fd3407db3274cedfb33833bda",
+    "offline_runtime_qualified": true,
+    "protected_populated_upgrade_forward_recovery_qualified": false,
+    "restricted_boundary": "unchanged/unresolved; maintainer handoff prepared, not sent",
+    "production_changed": false,
+    "maintenance_clearance_requested": false
+  }
 }
