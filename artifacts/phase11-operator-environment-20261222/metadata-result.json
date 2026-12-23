@@ -1,0 +1,280 @@
+{
+  "source_commit": "e3dd76eeb18022ceba59f1e53bd65cf4c90610ad",
+  "inspection": "metadata_only",
+  "frontends": {
+    "pos-web": {
+      "dist": "/tmp/phase11-ordinary-production-dw4wyul_/source/pos-web/dist",
+      "artifact_count": 22,
+      "artifact_sha256": {
+        "assets/cameraDetector-bG1cus7T.js": "a225836501ce83330607b95fe65d024e4d7c7593e85e88033bc78541194dad26",
+        "assets/index-KDWJ3fc_.css": "886bfd0367b5e12338f512dce4caa4289252fdaf4aff31300b2311c569a8ae8b",
+        "assets/index-SKclRPMq.js": "273b4211ac9c6385f4ff1cd7f5a686460e6354f15e4f69e8ffba232c7ebcc912",
+        "assets/ponyfill-mSFP3S02.js": "7428447aca80b0446eeed8a51123614e66ed90176f3a760fd92d042c9830bbcf",
+        "assets/web-BnQKHKvY.js": "36bacb5bcd3cb2d09867f03c47fccc31ac2ff58c7e75442cd29b3eeb87ef6906",
+        "assets/web-t9TH6CuV.js": "7bf3e609c55e7fb2cfab29bebaf06cbf24481284ccd9673e590d4075dca14bc6",
+        "assets/zxing_reader-BxB2YfIY.wasm": "2ebda08a93eea3efcd8399cda6b276e6a0b1de4fec60b4d8988a047de4c6d1ba",
+        "branding/apexpos-system-logo.jpg": "b664e2e915be6c8e9c4f6cf295341a9a0cbf853627e9a820757cfd323a0d88bd",
+        "branding/icon-128.png": "f98630cc3629520ae94adadd982b1bb7e7107ac9a2bbd5a9e116e26fd9037a4f",
+        "branding/icon-16.png": "a6a2df44027333f7e1a54c3e25084dcf35114da1e5f4c900587ba17f1c2edc8e",
+        "branding/icon-180.png": "7440bc456419a2cf34f3f65676597570dfd632443b890b34a445eb2ba6d7b997",
+        "branding/icon-192.png": "6d8d70ee86d0f61c16664ef0737025902d12aa35eef4b91a04eb06a3115abd6e",
+        "branding/icon-32.png": "2b1ea087f71d0697b9a727a2c369c7d09fa7844016637077bf89e23c20ed5d90",
+        "branding/icon-48.png": "01ea744376b06e862cfdc0131040b46a35a700775ee2752a0a21fb6ce42012bf",
+        "branding/icon-512.png": "35cd9b6cd7e76fe9c88f55e2a2321be5d171703082fd746edd22c93580ab6271",
+        "branding/maskable-192.png": "47750668438edf8f87c4e21646da8dc495f1f3953c781d5b341ce26cbc01ff58",
+        "branding/maskable-512.png": "b4cab453b323b296de38b6ed4432255842847c3b6aa831b4d38953efc721a50c",
+        "favicon.ico": "76fda1893c3f1832eceac37f18f04eb5b5d4a0fbf13b10a8e57908c6393ad124",
+        "favicon.svg": "62c914eb48db30f0966a20f17849f460ba73673de7f735be0d06e003dba3b4dd",
+        "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+        "index.html": "f3b9471cd1a5f0fdcb970bdc24fbf9ffd20222d91520bc4ed405fb1c709993a7",
+        "manifest.webmanifest": "00b527574f454d1a8f99b2079ae26f46617103a416b8898fe09d35bc97118e98"
+      },
+      "canonical_artifact_manifest_sha256": "afbe6e87fd7daf4b91db0a49154c91080436af5eb4c0e22b02f278ace7203c1f",
+      "artifacts_still_match": true
+    },
+    "backoffice": {
+      "dist": "/tmp/phase11-count-operator-6dbqvuew/source/backoffice/dist",
+      "artifact_count": 17,
+      "artifact_sha256": {
+        "assets/index-DFvcKMQD.js": "fb5df5bd5ea4f80f7a06e86f097104f940dde5c5a4fe19c07d510a0968b1a0ae",
+        "assets/index-Oo-oRFWJ.css": "7439e987b342b32f017b920acf0f82a04de579a6161aa2ba3beaf0f9417e5ae1",
+        "branding/apexpos-system-logo.jpg": "b664e2e915be6c8e9c4f6cf295341a9a0cbf853627e9a820757cfd323a0d88bd",
+        "branding/icon-128.png": "f98630cc3629520ae94adadd982b1bb7e7107ac9a2bbd5a9e116e26fd9037a4f",
+        "branding/icon-16.png": "a6a2df44027333f7e1a54c3e25084dcf35114da1e5f4c900587ba17f1c2edc8e",
+        "branding/icon-180.png": "7440bc456419a2cf34f3f65676597570dfd632443b890b34a445eb2ba6d7b997",
+        "branding/icon-192.png": "6d8d70ee86d0f61c16664ef0737025902d12aa35eef4b91a04eb06a3115abd6e",
+        "branding/icon-32.png": "2b1ea087f71d0697b9a727a2c369c7d09fa7844016637077bf89e23c20ed5d90",
+        "branding/icon-48.png": "01ea744376b06e862cfdc0131040b46a35a700775ee2752a0a21fb6ce42012bf",
+        "branding/icon-512.png": "35cd9b6cd7e76fe9c88f55e2a2321be5d171703082fd746edd22c93580ab6271",
+        "branding/maskable-192.png": "47750668438edf8f87c4e21646da8dc495f1f3953c781d5b341ce26cbc01ff58",
+        "branding/maskable-512.png": "b4cab453b323b296de38b6ed4432255842847c3b6aa831b4d38953efc721a50c",
+        "favicon.ico": "76fda1893c3f1832eceac37f18f04eb5b5d4a0fbf13b10a8e57908c6393ad124",
+        "favicon.svg": "62c914eb48db30f0966a20f17849f460ba73673de7f735be0d06e003dba3b4dd",
+        "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+        "index.html": "bdeec145e96229b1ec9c9144edc5977cf423b19f41e7546463f8a6328f1b57d1",
+        "manifest.webmanifest": "56f1e3e05e0d8e31d4b5ebb34edb79e78b35c452eacff18e3cb27df547a1184e"
+      },
+      "canonical_artifact_manifest_sha256": "9cd33e734291923aad4a277f4460babc5827cbd8ec99bc690fa46bf0a3e87dbe",
+      "artifacts_still_match": true
+    }
+  },
+  "candidate_http_running": false,
+  "current_candidate_access_urls": {
+    "pos": null,
+    "backoffice": null
+  },
+  "databases": [
+    {
+      "state_reference": "/tmp/phase11-permissions-state.json",
+      "port": 55445,
+      "recorded_synthetic_only": true,
+      "recorded_mode_flags": {},
+      "recorded_python": null,
+      "recorded_backend_path": null,
+      "metadata_read_exit_code": 0,
+      "observed": {
+        "database": "apexretail_phase7c_test_phase7e",
+        "data_directory": "/tmp/apex-phase11-permissions-pg-4ze57fos/data",
+        "port": "55445",
+        "listen_addresses": "",
+        "encoding": "UTF8",
+        "server_version_num": "140024",
+        "schema_heads": [
+          "p11at_print_bridge_grants"
+        ],
+        "other_client_count": 0
+      },
+      "matches_current_source_schema": false
+    },
+    {
+      "state_reference": "/tmp/apex-phase11-programme-tests-jvxw8_nw/pos-state.json",
+      "port": 55448,
+      "recorded_synthetic_only": true,
+      "recorded_mode_flags": {
+        "APP_ENV": "test",
+        "SPLIT_CHECKOUT_MODE": "disabled",
+        "QUOTATION_PRICING_MODE": "disabled",
+        "COLLECTION_REFUND_MODE": "disabled",
+        "PURCHASE_TERMS_MODE": "disabled",
+        "BUSINESS_EMAIL_MODE": "disabled",
+        "DOCUMENT_DELIVERY_MODE": "disabled"
+      },
+      "recorded_python": "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+      "recorded_backend_path": "/tmp/apexpos-phase11/backend",
+      "recorded_runtime_public_ring_reference": "/tmp/apex-phase11-unpriv-home-_o38_gkd/finite-shell-test-ring.json",
+      "recorded_runtime_public_ring_sha256": "631fa4445367761ec424ef4c62419c7fb77380bfce71bc8aec1a830ea0942b0b",
+      "recorded_runtime_public_ring_matches_frontend": false,
+      "metadata_read_exit_code": 0,
+      "observed": {
+        "database": "apexretail_phase7c_test_phase7e",
+        "data_directory": "/tmp/apex-phase11-programme-tests-jvxw8_nw/pos-utf8/data",
+        "port": "55448",
+        "listen_addresses": "",
+        "encoding": "UTF8",
+        "server_version_num": "140024",
+        "schema_heads": [
+          "p11au_split_credit_refunds"
+        ],
+        "other_client_count": 0
+      },
+      "matches_current_source_schema": false
+    },
+    {
+      "state_reference": "/tmp/apex-phase11-programme-tests-jvxw8_nw/documents-state.json",
+      "port": 55449,
+      "recorded_synthetic_only": true,
+      "recorded_mode_flags": {
+        "APP_ENV": "test",
+        "SPLIT_CHECKOUT_MODE": "disabled",
+        "QUOTATION_PRICING_MODE": "disabled",
+        "COLLECTION_REFUND_MODE": "disabled",
+        "PURCHASE_TERMS_MODE": "disabled",
+        "BUSINESS_EMAIL_MODE": "disabled",
+        "DOCUMENT_DELIVERY_MODE": "disabled"
+      },
+      "recorded_python": "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+      "recorded_backend_path": "/tmp/apexpos-phase11/backend",
+      "recorded_runtime_public_ring_reference": "/tmp/apex-phase11-unpriv-home-_o38_gkd/finite-shell-test-ring.json",
+      "recorded_runtime_public_ring_sha256": "631fa4445367761ec424ef4c62419c7fb77380bfce71bc8aec1a830ea0942b0b",
+      "recorded_runtime_public_ring_matches_frontend": false,
+      "metadata_read_exit_code": 0,
+      "observed": {
+        "database": "apexretail_phase7c_test_phase7e",
+        "data_directory": "/tmp/apex-phase11-programme-tests-jvxw8_nw/documents-utf8/data",
+        "port": "55449",
+        "listen_addresses": "",
+        "encoding": "UTF8",
+        "server_version_num": "140025",
+        "schema_heads": [
+          "p11as_document_mail"
+        ],
+        "other_client_count": 0
+      },
+      "matches_current_source_schema": false
+    },
+    {
+      "state_reference": "/tmp/apex-phase11-programme-tests-jvxw8_nw/integrations-state.json",
+      "port": 55450,
+      "recorded_synthetic_only": true,
+      "recorded_mode_flags": {
+        "APP_ENV": "test",
+        "SPLIT_CHECKOUT_MODE": "disabled",
+        "QUOTATION_PRICING_MODE": "disabled",
+        "COLLECTION_REFUND_MODE": "disabled",
+        "PURCHASE_TERMS_MODE": "disabled",
+        "BUSINESS_EMAIL_MODE": "disabled",
+        "DOCUMENT_DELIVERY_MODE": "disabled"
+      },
+      "recorded_python": "/tmp/apex-phase11-guard-payload-_jbxgmaq/venv/bin/python",
+      "recorded_backend_path": "/tmp/apexpos-phase11/backend",
+      "recorded_runtime_public_ring_reference": "/tmp/apex-phase11-unpriv-home-_o38_gkd/finite-shell-test-ring.json",
+      "recorded_runtime_public_ring_sha256": "631fa4445367761ec424ef4c62419c7fb77380bfce71bc8aec1a830ea0942b0b",
+      "recorded_runtime_public_ring_matches_frontend": false,
+      "metadata_read_exit_code": 0,
+      "observed": {
+        "database": "apexretail_phase7c_test_phase7e",
+        "data_directory": "/tmp/apex-phase11-programme-tests-jvxw8_nw/integrations-utf8/data",
+        "port": "55450",
+        "listen_addresses": "",
+        "encoding": "UTF8",
+        "server_version_num": "140025",
+        "schema_heads": [
+          "p11aw_split_capture_receipt"
+        ],
+        "other_client_count": 0
+      },
+      "matches_current_source_schema": false
+    }
+  ],
+  "other_listeners": [
+    {
+      "pid": 346552,
+      "port": 18770,
+      "selected_as_candidate": false,
+      "cwd": "/tmp/apexretail-phase7f-runtime",
+      "reason": "Older phase7f source",
+      "backend_path": "/tmp/apexpos-phase7f/backend:/tmp/apexpos-phase7f/staging"
+    },
+    {
+      "pid": 398559,
+      "port": 18771,
+      "selected_as_candidate": false,
+      "cwd": "/tmp/apexretail-phase7f-runtime",
+      "reason": "Older phase7f source",
+      "backend_path": "/tmp/apexpos-phase7f/backend:/tmp/apexpos-phase7f/staging"
+    },
+    {
+      "pid": 2573358,
+      "port": 8000,
+      "selected_as_candidate": false,
+      "cwd": "/root/apexretail-pos/backend",
+      "reason": "Root checkout service behind public nginx; excluded"
+    }
+  ],
+  "services_started": false,
+  "production_changed": false,
+  "restricted_work_executed": false,
+  "source_migration_heads": [
+    "p11ay_checkout_abandonment"
+  ],
+  "suitable_running_integrated_environment_found": false,
+  "routing_verified_safe_for_operator_use": false,
+  "routing_reason": "No private candidate HTTP/reverse-proxy/browser-origin route is running. Existing public target names must not be used without isolated routing; historical Playwright interception is not a reusable operator URL.",
+  "backend_source_identity": {
+    "commit": "e3dd76eeb18022ceba59f1e53bd65cf4c90610ad",
+    "app_git_tree": "d136a49f8ef61a3d99fdec382d0d110e0fef9ece",
+    "migration_git_tree": "faae24c44f3ca79e2435f9e410ed2d905112690a",
+    "current_backend_process_found": false,
+    "observed_current_backend_config": null
+  },
+  "operator_step_status": {
+    "all_steps_currently": "BLOCKED: no matching running private integrated environment or verified private routing",
+    "independent_after_ordinary_environment_handoff": [
+      "S1",
+      "S2",
+      "S4",
+      "V1",
+      "V2",
+      "N1",
+      "N2",
+      "N3",
+      "N5",
+      "P1",
+      "W1",
+      "W2"
+    ],
+    "restricted_or_dependent_on_financial_boundary_remain_blocked": [
+      "S3",
+      "N4"
+    ],
+    "requires_named_real_message_permission_and_actual_device": [
+      "W3"
+    ]
+  },
+  "public_routing_observation": {
+    "files_read": [
+      "/etc/nginx/sites-enabled/apexretail.conf"
+    ],
+    "public_listeners": [
+      "0.0.0.0:80",
+      "0.0.0.0:443",
+      "[::]:80",
+      "[::]:443"
+    ],
+    "api_upstream": "127.0.0.1:8000",
+    "api_process_cwd": "/root/apexretail-pos/backend",
+    "production_business_records_queried": false,
+    "configuration_changed": false,
+    "approved_private_candidate_route_found": false
+  },
+  "minimum_setup_needed": [
+    "An already compatible, verified synthetic-only backend/database/runtime handoff for the current backend identity and declared schema (current source head p11ay_checkout_abandonment). Inspected ordinary retained clusters are AT/AU/AS/AW; no migration/activation is authorized or performed here.",
+    "The recorded test runtime configuration uses a different PUBLIC entitlement ring than the recorded frontend build. Supply an existing authorized compatible test configuration/identity; do not copy production private material, generate substitute keys or weaken validation. POS terminal-ready steps remain blocked until compatibility is established.",
+    "Private operator routing for the two compiled production-origin names and /api: fixed verified loopback backend only, strict local asset allowlist, deny unmatched/external traffic, no upstream fallback or production host access. An isolated controlled-browser mapping or separate private gateway is required; current public nginx must not be used.",
+    "A private operator access method to that same isolated browser/gateway (for example an explicitly scoped SSH tunnel/private session), plus existing synthetic operator/reviewer accounts and test records. Never place passwords in Git/chat.",
+    "Record effective disabled financial/provider/delivery modes and no workers, actual runtime/schema/source identity and dataset provenance before starting operator steps. No actual recipient send without named-test permission."
+  ],
+  "recorded_at_utc": "2026-12-22T19:58:47.119717+00:00",
+  "documented_phase11_http_ports_listening": [],
+  "listener_scope": "Documented ordinary candidate/fixture ports18139/18241/18242/5197/5198/5199/5200 checked with host ss; older phase7f18770/18771 and public API8000 excluded separately."
+}

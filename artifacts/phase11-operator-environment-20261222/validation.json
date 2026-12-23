@@ -1,0 +1,41 @@
+{
+  "continuation_context_date": "2026-12-23",
+  "schema_inspection_timestamp": "2026-12-22T19:58:47.119717+00:00",
+  "documented_private_candidate_http_ports_rechecked_closed": true,
+  "current_candidate_urls": {
+    "pos": null,
+    "backoffice": null
+  },
+  "no_suitable_running_integrated_environment": true,
+  "existing_plan_updated_in_place": true,
+  "operator_step_ids_preserved": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "V1",
+    "V2",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "P1",
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "requirement_status_and_remaining_rows_unchanged": true,
+  "previous_e61_e67_artifacts_unchanged": true,
+  "functional_tests_or_builds_repeated": false,
+  "services_started_or_reconfigured": false,
+  "production_data_or_queues_touched": false,
+  "metadata_result_sha256": "33fa4f145d22fc57020838d9a5648d1a3b1e780f907f82a9ca51a299cfecce19",
+  "updated_plan_sha256": "0abf6dab743196d71308ffadfe9cb63590aa54ea5509b059091a853a1aae4f24",
+  "acceptance_counts": {
+    "U": 80,
+    "B": 7,
+    "M": 5,
+    "A": 1
+  }
+}

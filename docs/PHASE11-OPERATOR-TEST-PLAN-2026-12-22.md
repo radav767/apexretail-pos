@@ -4,6 +4,33 @@
 
 **Current status:** frontend build inputs/artifacts are verified; the exact integrated runtime/full-scope candidate and installed-device/operator acceptance remain unqualified. Restricted admission/security work remains unresolved. No deployment or Super Admin commissioning is part of this plan.
 
+## Environment readiness for actual use — inspected 22 December 2026
+
+**Readiness gate: BLOCKED.** No existing running private integrated environment matching this frontend pair was found. The assets themselves still match their recorded hashes. Do not begin a live operator run or use the public production hostnames as test URLs. The [redacted metadata inspection](../artifacts/phase11-operator-environment-20261222/metadata-result.json) records exactly what was verified; [inspection method and limits](../artifacts/phase11-operator-environment-20261222/INSPECTION.md) distinguish recorded settings from an effective running backend.
+
+| Requested access/status | Verified result at inspection |
+|---|---|
+| Exact POS test access URL | **Unavailable — no approved private candidate URL is running.** The old fixture localhost5200 was a stopped synthetic component harness, not an operator environment. |
+| Exact Backoffice test access URL | **Unavailable — no approved private candidate URL is running.** No private mapping for the compiled Backoffice target is installed/verified. |
+| Current Phase11 backend | No current Phase11 HTTP/API listener found. Backend source identity is e3dd76e (app tree d136a49f8ef61a3d99fdec382d0d110e0fef9ece); its declared migration head is p11ay_checkout_abandonment. This identifies on-disk source, not a running backend. |
+| Existing private HTTP APIs |127.0.0.1:18770 and127.0.0.1:18771 are older phase7f-runtime services using /tmp/apexpos-phase7f/backend; they are excluded.127.0.0.1:8000 is behind the public nginx API route and has root-checkout cwd; it is excluded without querying business data. |
+| Retained synthetic databases | All four inspected clusters answer private Unix-socket metadata queries with listen_addresses empty and no other client at that observation.55445: p11at_print_bridge_grants;55448: p11au_split_credit_refunds;55449: p11as_document_mail;55450: p11aw_split_capture_receipt. None declares the current source head AY. Exact socket/data paths and versions are in the inspection record. No business rows were read and no migration was executed. |
+| Configuration/identity | Recorded test configs declare test environment and disabled split/quotation/collection/purchasing/email/delivery flags, but no current candidate process exists to verify effective settings. Their recorded runtime PUBLIC ring hash631fa4445367761ec424ef4c62419c7fb77380bfce71bc8aec1a830ea0942b0b differs from frontend PUBLIC build inputfae6a7d408cf0d2c6fc650bfab55159e09957ccb046cf7cbe508b462f8ed28cf. No private key was opened, generated or copied. |
+| `/api` and Backoffice isolation | **Not established for operator use.** Historical browser interception was scoped to completed automated runs; it is not a persistent user-access route. The compiled Backoffice destination is a public production-origin name. Current public nginx has a route to API8000, not a verified test backend. Ordinary access through those names could reach production; do not use them for this run. |
+
+Minimum handoff/setup before a URL can be marked usable:
+
+1. Supply an already compatible, synthetic-only backend/database/runtime identity for the current ordinary source and schema, or an explicitly reviewed compatible source/schema combination. The retained historical clusters are not relabelled compatible. No migration through unfinished work is authorized by this plan.
+2. Supply an existing authorized compatible test entitlement/runtime configuration for the unchanged recorded frontend build. Do not copy production private material, generate a substitute production keyring or weaken validation. Without that handoff, POS terminal-ready steps stay BLOCKED.
+3. Present and verify private routing before startup: the two compiled origin names and `/api` must resolve inside one controlled operator browser/private gateway; static bytes come only from the recorded dist directories and API forwarding has one fixed, verified loopback synthetic backend. Unmatched/external traffic and production fallback must be denied. A scoped SSH tunnel/private session or equivalent approved access method must reach that same isolated context. A plain localhost static server is insufficient because Open Backoffice still targets the compiled absolute origin.
+4. Bind effective backend source/interpreter/schema/configuration/dataset provenance and existing synthetic operator/reviewer credentials/test records. Keep unfinished financial/provider/email/delivery modes disabled and workers off; deliver credentials through the existing private workflow, never chat/Git. Then replace only the access/status entries above with observed endpoints.
+
+No public exposure, nginx/service/firewall change is proposed or performed. If one later becomes necessary, its exact config/upstream/bind/rollback change must be presented before action. A private browser/gateway can be considered only after the backend/configuration readiness gates are satisfied. No service was started by this inspection.
+
+**Step availability:** currently all15steps are BLOCKED for an actual integrated run because no suitable private environment exists. After an ordinary environment handoff and routing verification, S1/S2/S4, V1/V2, N1/N2/N3/N5, P1 and W1/W2 are the independent ordinary/read-or-ordinary-workflow subset, subject to each row's device/role/setup requirements. This is a proposed support set, not an executed capability claim. S3 cash posting and N4 movement/approval remain BLOCKED wherever they require the unresolved financial/admission boundary; this inspection does not authorize qualifying that dependency. W3 additionally needs actual WhatsApp/device and explicit named-message/recipient permission. No actual recipient send is authorized here.
+
+The single consolidated programme input table remains the owner of provider/product/device/operator decisions; these are concrete environment readiness gates for the same plan, not another operator plan or provider list. Existing58mm Bluetooth Android receipt evidence remains current for that setup.
+
 ## Identify the candidate before an operator run
 
 | Item | Recorded baseline / what to record at the run |

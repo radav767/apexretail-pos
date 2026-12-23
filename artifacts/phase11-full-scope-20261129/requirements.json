@@ -943,5 +943,15 @@
     }
   ],
   "ordinary_operator_evidence": "E66: artifacts/phase11-count-operator-20261222/COMMANDS.md; starting ordinary application source5165f9b",
-  "operator_test_plan": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md; code baselinecff1b22; E67 read-only build pairing and intercepted assembled sharing evidence"
+  "operator_test_plan": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md; code baselinecff1b22; E67 read-only build pairing and intercepted assembled sharing evidence",
+  "operator_environment_readiness": {
+    "evidence": "E68: artifacts/phase11-operator-environment-20261222/metadata-result.json",
+    "suitable_running_private_environment_found": false,
+    "pos_test_url": null,
+    "backoffice_test_url": null,
+    "api_and_backoffice_isolation_verified_for_operator_use": false,
+    "all_actual_operator_steps_environment_blocked": true,
+    "restricted_boundary": "unchanged/unresolved",
+    "minimum_setup_reference": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md#environment-readiness-for-actual-use--inspected-22-december-2026"
+  }
 }

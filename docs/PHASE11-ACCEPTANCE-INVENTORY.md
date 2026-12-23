@@ -91,6 +91,8 @@ Historical artifacts bind their recorded commit/config only. Paths not resolving
 
 - **E67:** [One current operator test plan](PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md) and [independent software evidence](../artifacts/phase11-operator-plan-20261222/COMMANDS.md). Read-only source/build-pair verification passes without rebuild; six new assembled original-output share/cancel/manual-fallback cases pass Chromium/Firefox with intercepted handoffs. E61–E66 unchanged scopes retained. Device/provider/runtime/operator and restricted-boundary/full-scope acceptance remain unresolved; no application changes or deployment.
 
+- **E68:** [Existing operator plan: actual environment readiness](PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md#environment-readiness-for-actual-use--inspected-22-december-2026) and [redacted read-only metadata inspection](../artifacts/phase11-operator-environment-20261222/INSPECTION.md). No suitable running current private environment/URL found; historical Unix-only synthetic schemas AT/AU/AS/AW differ from current declared AY, and recorded test runtime PUBLIC ring differs from the frontend build. No safe candidate /api/Backoffice route is established. All actual-run steps remain environment-BLOCKED; no test/build/migration/startup/restricted qualification or acceptance promotion.
+
 ## Single checklist
 
 | ID | Original requirement | Status | Source/evidence | Remaining code/acceptance | External input | Concrete completion criterion |
