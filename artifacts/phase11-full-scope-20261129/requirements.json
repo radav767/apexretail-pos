@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "reviewed_source": "f1c1da0 plus subsequent coherent programme source/evidence manifests",
   "application_evidence_source": "9983502",
   "production_deployed": false,
@@ -226,7 +226,7 @@
       "status": "U",
       "audit_row": "11B: complete stock take",
       "requirement": "Durable full/partial/category count drafts and resume",
-      "evidence": "E03; workflows/counts.py; E66 saved sheet/PDF→source-count reopening and partial/category scope reload;105-position paginated UI preserves explicit zero and original pending measurement bodies",
+      "evidence": "E03; workflows/counts.py; E66 saved sheet/PDF→source-count reopening and partial/category scope reload;105-position paginated UI preserves explicit zero and original pending measurement bodies; E69 exact private AY staging runtime: actual normal reviewer reads, barcode selection and saved baseline-equal measurement preserve stock; fresh partial operator practice count",
       "remaining": "Realistic full-candidate scale/unavailable-position and installed/operator full/partial/category resume acceptance; source-level sheet recovery gap closed.",
       "external_inputs": "X13",
       "completion_criterion": "Saved scope/measurements survive reload/identity safely; draft changes no stock"
@@ -256,7 +256,7 @@
       "status": "U",
       "audit_row": "11B: complete stock take",
       "requirement": "Scanning/count sheets and complete operational count workflow",
-      "evidence": "E34 scoped count catalog/scan and durable first-party count workspace; Chromium/Firefox real authentication, response-lost draft/measurement/review/approval, saved count-sheet PDF and unchanged original bytes; E66 repeated-scan clear/refocus including later pages, no-hit recovery, explicit ambiguous-lot choice, saved-sheet/PDF discovery/paging/bookmark reload and older-sheet preservation through recount;105-row and partial/category actual-component journeys pass Chromium/Firefox",
+      "evidence": "E34 scoped count catalog/scan and durable first-party count workspace; Chromium/Firefox real authentication, response-lost draft/measurement/review/approval, saved count-sheet PDF and unchanged original bytes; E66 repeated-scan clear/refocus including later pages, no-hit recovery, explicit ambiguous-lot choice, saved-sheet/PDF discovery/paging/bookmark reload and older-sheet preservation through recount;105-row and partial/category actual-component journeys pass Chromium/Firefox; E69 real synthetic count/PDF browser/API chain on pinned private staging build; no count approval or hardware/scale acceptance",
       "remaining": "Witness supported scanner/keyboard-wedge hardware, physical count-sheet output, native AT/installed devices and operator full/partial stocktake in the frozen integrated configuration. Existing reported Android58mmBluetooth receipt evidence remains valid for that setup; it does not prove count-sheet output.",
       "external_inputs": "X07 X13",
       "completion_criterion": "Requested full/partial stock take can be performed and audited end to end"
@@ -726,7 +726,7 @@
       "status": "U",
       "audit_row": "11I: receipt delivery",
       "requirement": "Private PDF rendering/download tied to original sale/document",
-      "evidence": "E09 immutable original snapshot/output/PDF; E43/E45 purchasing and media; E46 original-source combined credit-note/PDF; E47 actual two-browser dispatch-event note/output exact recovery and unchanged saved PDF after later events; E63 existing saved-output history is selectable again after reload, with paginated document_output discovery.; E65 saved HTML read uses the original selected document and existing sandbox; stale read response cannot replace later preview; failed read reopens without a new document command; E66 existing document_output list route is accepted and generic reads expose metadata matching output service without duplicating/replacing stored bytes; original count-sheet selection/download chain works in synthetic browser journeys; E67 assembled document workspace selects a saved original output and hands the same verified synthetic PDF bytes/name to an intercepted OS file share or download; GET-only, no new document/sale command",
+      "evidence": "E09 immutable original snapshot/output/PDF; E43/E45 purchasing and media; E46 original-source combined credit-note/PDF; E47 actual two-browser dispatch-event note/output exact recovery and unchanged saved PDF after later events; E63 existing saved-output history is selectable again after reload, with paginated document_output discovery.; E65 saved HTML read uses the original selected document and existing sandbox; stale read response cannot replace later preview; failed read reopens without a new document command; E66 existing document_output list route is accepted and generic reads expose metadata matching output service without duplicating/replacing stored bytes; original count-sheet selection/download chain works in synthetic browser journeys; E67 assembled document workspace selects a saved original output and hands the same verified synthetic PDF bytes/name to an intercepted OS file share or download; GET-only, no new document/sale command; E69 actual rendered count-sheet original PDF and HTML read through private matching runtime, digest unchanged after later measurements; no real send/physical output acceptance",
       "remaining": "Full recipient/UI/layout release acceptance and configured original delivery reuse; synthetic PDF selection is not renderer/output acceptance.",
       "external_inputs": "X06 X07",
       "completion_criterion": "Download/reprint/resend reuse original bytes and never create another sale"
@@ -943,15 +943,49 @@
     }
   ],
   "ordinary_operator_evidence": "E66: artifacts/phase11-count-operator-20261222/COMMANDS.md; starting ordinary application source5165f9b",
-  "operator_test_plan": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md; code baselinecff1b22; E67 read-only build pairing and intercepted assembled sharing evidence",
+  "operator_test_plan": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md; code baselinecff1b22; E67 read-only build pairing and intercepted assembled sharing evidence; E69 private staging source9b252a8/runtime/schema/build and operator access in same plan",
   "operator_environment_readiness": {
-    "evidence": "E68: artifacts/phase11-operator-environment-20261222/metadata-result.json",
-    "suitable_running_private_environment_found": false,
-    "pos_test_url": null,
-    "backoffice_test_url": null,
-    "api_and_backoffice_isolation_verified_for_operator_use": false,
-    "all_actual_operator_steps_environment_blocked": true,
+    "evidence": "E69: artifacts/phase11-private-operator-20261223/COMMANDS.md",
+    "source_commit": "9b252a859822a670af1f0bc2bd32c22c8d87bbae",
+    "configuration_sha256": "ec931e93edb09203338746d843c948dd1ea9aa1facb63b624f8256820f7c464c",
+    "suitable_running_private_environment_found": true,
+    "pos_test_url": "https://localhost:18443/pos/",
+    "backoffice_test_url": "https://localhost:18443/",
+    "api_and_backoffice_isolation_verified_for_operator_use": true,
+    "all_actual_operator_steps_environment_blocked": false,
+    "ordinary_step_support": [
+      "S1",
+      "S2",
+      "S4",
+      "V1",
+      "V2",
+      "N1",
+      "N2",
+      "N3 save/read only",
+      "N5",
+      "P1",
+      "W1 cancel only",
+      "W2 stop before Send"
+    ],
+    "blocked_steps": [
+      "S3 financial posting",
+      "N4 movement/approval qualification",
+      "W3 real sends"
+    ],
     "restricted_boundary": "unchanged/unresolved",
-    "minimum_setup_reference": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md#environment-readiness-for-actual-use--inspected-22-december-2026"
-  }
+    "full_financial_release_qualified": false,
+    "minimum_setup_reference": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md#environment-readiness-for-actual-use--started-23-december-2026"
+  },
+  "operator_environment_readiness_history": [
+    {
+      "evidence": "E68: artifacts/phase11-operator-environment-20261222/metadata-result.json",
+      "suitable_running_private_environment_found": false,
+      "pos_test_url": null,
+      "backoffice_test_url": null,
+      "api_and_backoffice_isolation_verified_for_operator_use": false,
+      "all_actual_operator_steps_environment_blocked": true,
+      "restricted_boundary": "unchanged/unresolved",
+      "minimum_setup_reference": "docs/PHASE11-OPERATOR-TEST-PLAN-2026-12-22.md#environment-readiness-for-actual-use--inspected-22-december-2026"
+    }
+  ]
 }

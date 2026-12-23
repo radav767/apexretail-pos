@@ -1,0 +1,11 @@
+"""Freeze the staging configuration identity without exporting secrets."""
+from pathlib import Path
+import json,hashlib,subprocess
+out=Path(__file__).resolve().parent;s=json.loads((out/'environment.json').read_text());root=Path(s['root']);stage=json.loads((out/'staging-identity.json').read_text());qualified=json.loads((out/'qualification.json').read_text());build=json.loads((out/'build-result.json').read_text())
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+config={'environment_id':s['environment_id'],'source_commit':s['source_commit'],'source_tree':s['source_tree'],'runtime_python_sha256':s['runtime_python_sha256'],'runtime_packages':qualified['runtime']['packages'],'schema_head':qualified['schema_and_data']['schema'],'database':s['database'],'postgres_version':qualified['schema_and_data']['version'],'postgres_socket_only':True,'pos_url':s['pos_url'],'backoffice_url':s['backoffice_url'],'gateway_bind':s['gateway_bind'],'fixed_api_bind':s['api_bind'],'pos_base':'/pos/','api_base':'/api','protected_runtime_config_sha256':stage['protected_config_sha256'],'staging_public_ring_sha256':stage['public_ring_sha256'],'staging_ca_sha256':stage['tls_ca_sha256'],'staging_ca_windows_thumbprint':stage['tls_ca_windows_thumbprint'],'tls_expires':stage['certificate_expires'],'disabled_modes':qualified['disabled_modes'],'gateway_script_sha256':sha(out/'gateway.py'),'control_script_sha256':sha(out/'control.py'),'staging_asset_manifest_sha256':hashlib.sha256(json.dumps(build['artifacts'],sort_keys=True,separators=(',',':')).encode()).hexdigest(),'backend_modes_unmodified':True,'provider_workers':False,'financial_endpoint_gateway_scope':'write allowlist excludes sales/refund/payments/provider/super-admin/restricted routes','production_services_changed':False,'production_keys_changed':False}
+digest=hashlib.sha256(json.dumps(config,sort_keys=True,separators=(',',':')).encode()).hexdigest();config['configuration_sha256']=digest
+(out/'configuration.json').write_text(json.dumps(config,indent=2)+'\n');(root/'configuration.json').write_text(json.dumps(config,indent=2)+'\n')
+# Public snapshot data only; login/passwords/tokens/private keys never enter this artifact.
+(root/'qualification.json').write_text(json.dumps(qualified,indent=2)+'\n');(out/'configuration-digest.txt').write_text(digest+'\n')
+print('Staging configuration identity:',digest)

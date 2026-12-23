@@ -1,0 +1,28 @@
+{
+  "source": "9b252a859822a670af1f0bc2bd32c22c8d87bbae",
+  "environment": "apexpos-operator-20261223-8touiabi",
+  "browser": "chromium",
+  "version": "153.0.8010.12",
+  "real_candidate_api": true,
+  "real_synthetic_database": true,
+  "staging_leaf_spki_sha256_base64": "iKcF7ESyamStsryIVuRK422mdolA9VuHZMWYcYgJY1g=",
+  "global_https_ignore": false,
+  "financial_posts_executed": false,
+  "actual_recipient_send": false,
+  "checks": [
+    {
+      "name": "actual Backoffice login with ordinary managed session over staging HTTPS",
+      "passed": true
+    },
+    {
+      "name": "current count workspace and original count-sheet PDF over fixed private API",
+      "passed": true
+    },
+    {
+      "name": "actual POS owner login PIN and ordinary selling view without a sale",
+      "passed": true
+    }
+  ],
+  "external_requests": [],
+  "page_errors": []
+}

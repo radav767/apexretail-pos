@@ -1,0 +1,18 @@
+{
+  "terminal_capacity": {
+    "active_terminals": 1,
+    "licensed_terminal_allowance": null,
+    "available_terminal_slots": null
+  },
+  "reviewer_normal_login_and_count_read": true,
+  "actual_scan_and_measure_no_stock_change": true,
+  "original_saved_pdf_digest_after_measurement": "745417c103c3a6fffc16082c5c6b40404305d75f2ab9c7d7e72ad047ba294a69",
+  "saved_html_original_read": true,
+  "fresh_operator_practice_count_id": "437f98b1-a4f4-4c28-ab46-013c1e4d48ae",
+  "source_commit": "9b252a859822a670af1f0bc2bd32c22c8d87bbae",
+  "synthetic_only": true,
+  "financial_posts_executed": false,
+  "count_approval_executed": false,
+  "actual_recipient_send": false,
+  "tls_ca_verified": true
+}

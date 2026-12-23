@@ -1,0 +1,18 @@
+{
+  "company_id": "8082bc57-a8bc-412c-a8e2-fc0051de15bc",
+  "branch_id": "53d2ddab-16cb-4691-ab82-7ff9538727d1",
+  "owner_user_id": "2bda1681-182f-4b14-876b-e9e4c1d1dcde",
+  "owner_employee_id": "c2d30626-be60-4a0f-9c5c-083fb12b2fea",
+  "products": [
+    "f6aee3ed-f41a-4b75-b9e2-9e319851ac81",
+    "7903a3be-32cb-4c2f-9fd9-6bb1f9dbeb67",
+    "9ded296e-683b-440b-ba83-087d4852c7a6"
+  ],
+  "source_commit": "9b252a859822a670af1f0bc2bd32c22c8d87bbae",
+  "synthetic_only": true,
+  "template_id": "733526e0-da1c-4814-916c-6e28b45b68fd",
+  "count_id": "a8bd5300-7f67-4c65-bc36-7136b8654c95",
+  "document_id": "c022d2c7-d28d-4133-aa01-95b955e409a5",
+  "output_id": "8eccebe3-776e-4c6b-8285-04c688a381e0",
+  "output_digest": "745417c103c3a6fffc16082c5c6b40404305d75f2ab9c7d7e72ad047ba294a69"
+}
